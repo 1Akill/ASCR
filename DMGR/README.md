@@ -1,0 +1,127 @@
+# DMGR Medical Implementation Workspace
+
+This repository contains the CBIS-DDSM implementation code used by the current
+research mainline.
+
+The canonical research positioning, task decomposition, and baseline plan now
+live in `../docs/README.md` and `../docs/research_positioning_v1/`.
+
+Read these first:
+
+- `../README.md`
+- `../docs/README.md`
+- `../docs/research_positioning_v1/paper_storyline_v1.md`
+
+Historical PCB/demo assets have been moved to
+`../archive/DMGR_legacy_20260705/`.
+
+## Repository Layout
+
+```text
+DMGR/
+├── dmgr_medical/                  # CBIS data, diagnostics, sampling, training helpers
+├── guided_diffusion/              # Diffusion and UNet implementation
+├── scripts/                       # CLI entry points for preprocessing, sampling, evaluation
+├── confs/                         # Training configs
+├── docs/                          # Legacy notes and superseded local docs
+├── tests/                         # Unit and CLI tests
+├── requirements-medical.txt
+├── requirements-torch-cu128.txt
+└── pyproject.toml
+```
+
+Experiment artifacts are expected outside the source tree:
+
+```bash
+export DMGR_REPO=/path/to/DMGR
+export DMGR_DATA_ROOT=/path/to/dmgr-data
+export CBIS_DATA_ROOT=/path/to/cbis-ddsm-archive
+```
+
+The data root should contain generated patches, checkpoints, synthetic
+composites, downstream outputs, reports, and the final experiment log.
+
+## Installation
+
+```bash
+cd "$DMGR_REPO"
+python -m pip install -r requirements-torch-cu128.txt
+python -m pip install -r requirements-medical.txt
+python -m pip install --editable .
+```
+
+Run the test suite:
+
+```bash
+python -m pytest -q
+```
+
+All scripts under `scripts/` can also be executed directly from the repository
+root, for example:
+
+```bash
+python scripts/evaluate_generation.py --help
+```
+
+See `scripts/README.md` for a grouped index of the available entry points.
+
+## CBIS-DDSM Preprocessing
+
+Build the calcification manifest:
+
+```bash
+python scripts/build_cbis_manifest.py \
+  --data-root "$CBIS_DATA_ROOT" \
+  --output "$DMGR_DATA_ROOT/manifests/calcification_manifest.csv" \
+  --val-fraction 0.2 \
+  --seed 42
+```
+
+Generate Global and Local training patches:
+
+```bash
+python scripts/generate_cbis_patches.py \
+  --manifest "$DMGR_DATA_ROOT/manifests/calcification_manifest.csv" \
+  --output-dir "$DMGR_DATA_ROOT/patches-v1" \
+  --splits train val \
+  --global-size 256 \
+  --local-size 96 \
+  --global-per-image 4 \
+  --local-per-lesion 2 \
+  --mask-threshold 127 \
+  --seed 42
+```
+
+The current research docs in `../docs/research_positioning_v1/` describe the
+active positioning, assumptions, and open questions.
+
+## Core CLIs
+
+- `scripts/train_diffusion.py`: train a single-channel Global or Local diffusion branch.
+- `scripts/sample_medical.py`: sample from an EMA checkpoint with DDPM/DDIM.
+- `scripts/reject_generated_samples.py`: nearest-neighbor, duplicate, and morphology-aware rejection.
+- `scripts/compose_synthetic_dataset.py`: build copy-paste, simple insert, and rectification composites.
+- `scripts/evaluate_composites.py`: measure boundary artifacts, lesion signal, repetition, and memorization.
+- `scripts/train_downstream_patch_classifier.py`: fixed small-CNN downstream classifier.
+- `scripts/evaluate_froc.py`: real lesion-level FROC with fixed FP/image targets.
+- `scripts/run_rectification_config.py`: run versioned trajectory-rectification configs such as A0.
+
+Freeze the DMGR-as-is CBIS baseline before anatomy-aware ablations:
+
+```bash
+python scripts/run_rectification_config.py \
+  --config confs/cbis_a0_dmgr_as_is.yml \
+  --dry-run
+```
+
+Remove `--dry-run` to execute sampling.
+
+## Historical Note
+
+The older PCB/demo code and related notes were archived out of the active tree
+to `../archive/DMGR_legacy_20260705/`. Keep that directory only for reference.
+
+## License
+
+This project keeps the upstream DMGR academic-use license terms. Confirm data
+and checkpoint redistribution rights before releasing any derived artifacts.

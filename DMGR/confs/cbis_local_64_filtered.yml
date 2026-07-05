@@ -1,0 +1,55 @@
+name: cbis_ddsm_local_64_filtered
+seed: 44
+device: cuda:0
+output_dir: ${DMGR_DATA_ROOT}/training/local-64-filtered
+
+data:
+  patch_manifest: ${DMGR_DATA_ROOT}/patches-local-64-filtered-v1/patch_manifest.csv
+  kind: local
+  train_split: train
+  val_split: val
+  random_horizontal_flip: true
+
+model:
+  image_size: 64
+  in_channels: 1
+  num_channels: 64
+  num_res_blocks: 2
+  channel_mult: "1,2,3,4"
+  num_heads: 4
+  num_heads_upsample: -1
+  num_head_channels: 16
+  attention_resolutions: "16,8"
+  dropout: 0.0
+  class_cond: false
+  use_checkpoint: false
+  use_scale_shift_norm: true
+  resblock_updown: true
+  use_fp16: false
+  use_new_attention_order: false
+  learn_sigma: true
+
+diffusion:
+  diffusion_steps: 1000
+  noise_schedule: linear
+  timestep_respacing: ""
+  use_kl: false
+  predict_xstart: false
+  rescale_timesteps: false
+  rescale_learned_sigmas: false
+
+training:
+  batch_size: 64
+  num_workers: 8
+  precision: bf16
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  max_steps: 30000
+  gradient_accumulation_steps: 1
+  gradient_clip: 1.0
+  ema_decay: 0.9999
+  schedule_sampler: uniform
+  log_interval: 50
+  val_interval: 1000
+  max_val_batches: 16
+  save_interval: 5000
