@@ -1,6 +1,6 @@
 import numpy as np
 
-from scripts.sample_global_local_rectified import (
+from dmgr_medical.ascr import (
     _anatomical_complexity_map,
     _apply_anatomy_gate,
 )

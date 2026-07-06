@@ -15,7 +15,7 @@
 | **Copy-paste lesion** | 非生成 baseline | **最便宜增广**，Rep/Mem 高但能拿到合成的数据增量 | **必须** | 否 | 有 |
 | **Random crop / CutMix** | 非生成 baseline | 传统 augmentation 对照 | 应有 | 否 | 缺 |
 | **DMGR 原版 (A0)** | 框架迁移 baseline | **最关键**：量化"适配增量 vs 框架贡献" | **必须** | 否 | 有（但见疑点 §A.9） |
-| **Simple insert (100%)** | 组合 baseline | 当前 mixed 是 67% simple，必须有 100% simple 同后处理的对照才能声称 mixed 本身有价值 | **必须** | 否 | **已有**（`posthoc_simple_insert_final_v1`）|
+| **Simple insert (100%)** | 组合 baseline | 当前 mixed 是 67% simple，必须有 100% simple 同后处理的对照才能声称 mixed 本身有价值 | **必须** | 否 | **已有**（matched simple-insert control）|
 | **Unconditional DDPM (local-only)** | 单模型 baseline | 只用病灶分支能否成立 | 应有 | 否 | 有（local-only 样本，但未进 FROC 主表） |
 | **Unconditional DDPM (global-only)** | 单模型 baseline | 只用背景分支，理论上敏感度大跌 | 应有 | 否 | 有（但未正式进主表） |
 | **Mask-conditioned inpainting** | 单流生成 baseline | AnomalyDiffusion / RePaint 式 | 应有 | 否 | **有**（`mask_inpaint_baseline`，supplemental） |
@@ -27,7 +27,7 @@
 - **最好有**：Random-crop/CutMix、local-only、mask-inpaint。
 - **来不及可只讨论**：Class-conditional、Latent diffusion。
 
-**关于 Simple insert 100% + NMS0.2/lightCC 对照（已完成，勘误）**：此对照**已经跑过**，结果在 `posthoc_simple_insert_final_v1/composition_postproc_dissection_summary_v1.md`。结论不是"缺"，而是"已做且不利于 mixed"：simple_insert_256_final Avg = 0.7181 ± 0.0192，mixed_256_final Avg = 0.7602 ± 0.0586，**mixed − simple = +0.0421，paired-t p=0.2694，且 seed 9301 为负（−0.013）**。也就是说 mixed 相对最公平对手在 n=3 下不显著。因此真正缺的不是这个 baseline，而是**独立 patient-level held-out test + 更多 seed**，用来判断这 +0.042 是否稳定存在。
+**关于 Simple insert 100% + NMS0.2/lightCC 对照（已完成，勘误）**：此对照**已经跑过**。结论不是"缺"，而是"已做且不利于 mixed"：simple_insert_256_final Avg = 0.7181 ± 0.0192，mixed_256_final Avg = 0.7602 ± 0.0586，**mixed − simple = +0.0421，paired-t p=0.2694，且 seed 9301 为负（−0.013）**。也就是说 mixed 相对最公平对手在 n=3 下不显著。因此真正缺的不是这个 baseline，而是**独立 patient-level held-out test + 更多 seed**，用来判断这 +0.042 是否稳定存在。
 
 ### A.9 关于 A0 的澄清（innovation_audit 已确认）
 
@@ -113,7 +113,7 @@
 ### B.2 单 seed 是否足够？
 
 **否。** 理由：
-1. 现有 3-seed 实验已显示 seed-to-seed 波动 std≈0.06–0.12（见 `../../EXPERIMENT_LOG.md` 模块 18–25）。单 seed 结果完全可能是随机波动。
+1. 现有 3-seed 实验已显示 seed-to-seed 波动 std≈0.06–0.12。单 seed 结果完全可能是随机波动。
 2. 审稿人会要求至少 3 seed（医学 AI 标准）或 5 seed（更严格）。
 3. 当前 hybrid trajectory (模块 28) 就是单 seed 涨、三 seed 跌的例子，若只报单 seed 会误导。
 

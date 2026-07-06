@@ -1,0 +1,455 @@
+#!/usr/bin/env python
+"""ASCR trajectory-level Global/Local synthesis."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import torch
+from PIL import Image
+
+from dmgr_medical.sampling import build_ema_model, load_ema_package
+from dmgr_medical.ascr import (
+    _anatomical_complexity_map,
+    _boundary_ring,
+    _rectified_ddpm_batch,
+    _soft_ring,
+)
+from dmgr_medical.composition import (
+    bbox,
+    file_sha256,
+    lesion_mask,
+    match_local_intensity,
+    read_gray,
+    save_gray,
+    source_records,
+    soft_alpha,
+    valid_insert_locations,
+)
+from dmgr_medical.stratification import CLINICAL_METADATA_COLUMNS
+
+
+EVAL_BOUNDARY_WIDTH = 5
+
+def _trajectory_clinical_metadata(
+    *,
+    background_metadata: dict[str, str],
+    local_metadata: dict[str, str],
+) -> dict[str, str]:
+    metadata = {name: local_metadata.get(name, "") for name in CLINICAL_METADATA_COLUMNS}
+    for name in ("breast_density", "laterality", "view"):
+        metadata[name] = background_metadata.get(name, "") or local_metadata.get(name, "")
+    return metadata
+
+
+def _to_tensor(images: list[np.ndarray], device: torch.device) -> torch.Tensor:
+    arrays = np.stack(images).astype(np.float32)
+    tensor = torch.from_numpy(arrays[:, None] / 127.5 - 1.0)
+    return tensor.to(device)
+
+
+def _to_uint8(tensor: torch.Tensor) -> np.ndarray:
+    pixels = ((tensor.detach().cpu() + 1.0) * 127.5).round().clamp(0, 255)
+    return pixels.to(torch.uint8).numpy()
+
+
+def _mask_tensor(masks: list[np.ndarray], device: torch.device) -> torch.Tensor:
+    arrays = np.stack(masks).astype(np.float32)
+    return torch.from_numpy(arrays[:, None]).to(device)
+
+
+def _write_grid(paths: list[Path], destination: Path) -> None:
+    if not paths:
+        return
+    with Image.open(paths[0]) as first:
+        width, height = first.size
+    side = math.ceil(math.sqrt(len(paths)))
+    grid = Image.new("L", (side * width, side * height))
+    for index, path in enumerate(paths):
+        with Image.open(path).convert("L") as image:
+            grid.paste(image, ((index % side) * width, (index // side) * height))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    grid.save(destination)
+
+
+def _prepare_records(
+    *,
+    background_records: list[dict[str, Any]],
+    local_records: list[dict[str, Any]],
+    count: int,
+    seed: int,
+    tissue_threshold: int,
+    min_tissue_fraction: float,
+    max_location_attempts: int,
+    alpha_dilate: int,
+    alpha_blur_sigma: float,
+    ring_width: int,
+    anatomy_complexity_window: int,
+    anatomy_complexity_tissue_mask: bool,
+) -> list[dict[str, Any]]:
+    rng = np.random.default_rng(seed)
+    records: list[dict[str, Any]] = []
+    for index in range(count):
+        background_record = background_records[index % len(background_records)]
+        local_record = local_records[int(rng.integers(0, len(local_records)))]
+        background_path = Path(background_record["path"])
+        local_path = Path(local_record["path"])
+        background = read_gray(background_path)
+        tissue_mask = background > tissue_threshold if anatomy_complexity_tissue_mask else None
+        anatomy_rho_full = _anatomical_complexity_map(
+            background,
+            tissue_mask=tissue_mask,
+            window_size=anatomy_complexity_window,
+        )
+        local = read_gray(local_path)
+        lesion = lesion_mask(local)
+        alpha = soft_alpha(lesion, dilate=alpha_dilate, blur_sigma=alpha_blur_sigma)
+        support = alpha > 0.01
+        injection_ring = _soft_ring(lesion, support, ring_width)
+        eval_ring = _boundary_ring(support, EVAL_BOUNDARY_WIDTH)
+        top, left = valid_insert_locations(
+            background,
+            local.shape[0],
+            rng,
+            tissue_threshold=tissue_threshold,
+            min_tissue_fraction=min_tissue_fraction,
+            attempts=max_location_attempts,
+        )
+        region = background[top : top + local.shape[0], left : left + local.shape[1]]
+        anatomy_rho = anatomy_rho_full[top : top + local.shape[0], left : left + local.shape[1]]
+        adjusted_local = match_local_intensity(local, region, lesion)
+        records.append(
+            {
+                "index": index,
+                "background_path": background_path,
+                "local_path": local_path,
+                "background": background,
+                "adjusted_local": adjusted_local.astype(np.uint8),
+                "lesion": lesion,
+                "alpha": alpha.astype(np.float32),
+                "core": lesion.astype(np.float32),
+                "ring": injection_ring.astype(np.float32),
+                "eval_ring": eval_ring.astype(np.float32),
+                "anatomy_rho": anatomy_rho.astype(np.float32),
+                "support": support,
+                "top": int(top),
+                "left": int(left),
+                "background_metadata": background_record.get("metadata", {}),
+                "local_metadata": local_record.get("metadata", {}),
+            }
+        )
+    return records
+
+
+def run(args: argparse.Namespace) -> dict[str, Any]:
+    if args.injection_mode != "ascr_score_rect":
+        raise ValueError("Only ascr_score_rect is supported")
+    if args.anatomy_gate_gamma < 0:
+        raise ValueError("anatomy_gate_gamma must be non-negative")
+    if args.anatomy_complexity_window < 1:
+        raise ValueError("anatomy_complexity_window must be >= 1")
+    if args.count <= 0:
+        raise ValueError("count must be positive")
+    if args.batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    output_dir = Path(args.output_dir)
+    if output_dir.exists() and not args.overwrite:
+        raise FileExistsError(f"Output directory already exists: {output_dir}")
+    if output_dir.exists():
+        for path in sorted(output_dir.rglob("*"), reverse=True):
+            if path.is_file():
+                path.unlink()
+            elif path.is_dir():
+                path.rmdir()
+    images_dir = output_dir / "images"
+    masks_dir = output_dir / "masks"
+    support_dir = output_dir / "support_masks"
+    alpha_dir = output_dir / "alpha_masks"
+    ring_dir = output_dir / "ring_masks"
+    injection_ring_dir = output_dir / "injection_ring_masks"
+    anatomy_rho_dir = output_dir / "anatomy_rho_maps"
+    directories = [
+        images_dir,
+        masks_dir,
+        support_dir,
+        alpha_dir,
+        ring_dir,
+        injection_ring_dir,
+        anatomy_rho_dir,
+    ]
+    for directory in directories:
+        directory.mkdir(parents=True, exist_ok=True)
+
+    device = torch.device(args.device)
+    global_model, global_diffusion = build_ema_model(
+        load_ema_package(args.global_checkpoint),
+        device,
+        None,
+    )
+    local_model, local_diffusion = build_ema_model(
+        load_ema_package(args.local_checkpoint),
+        device,
+        None,
+    )
+    background_records = source_records(
+        directory=args.background_dir,
+        manifest=args.background_manifest,
+        kind=args.background_kind,
+        split=args.background_split,
+    )
+    local_records = source_records(
+        directory=args.local_dir,
+        manifest=args.local_manifest,
+        kind=args.local_kind,
+        split=args.local_split,
+    )
+    records = _prepare_records(
+        background_records=background_records,
+        local_records=local_records,
+        count=args.count,
+        seed=args.seed,
+        tissue_threshold=args.tissue_threshold,
+        min_tissue_fraction=args.min_tissue_fraction,
+        max_location_attempts=args.max_location_attempts,
+        alpha_dilate=args.alpha_dilate,
+        alpha_blur_sigma=args.alpha_blur_sigma,
+        ring_width=args.ring_width,
+        anatomy_complexity_window=args.anatomy_complexity_window,
+        anatomy_complexity_tissue_mask=bool(args.anatomy_complexity_tissue_mask),
+    )
+
+    manifest_rows: list[dict[str, Any]] = []
+    image_paths: list[Path] = []
+    for batch_start in range(0, len(records), args.batch_size):
+        batch_records = records[batch_start : batch_start + args.batch_size]
+        backgrounds = _to_tensor([row["background"] for row in batch_records], device)
+        locals_x0 = _to_tensor([row["adjusted_local"] for row in batch_records], device)
+        core_crops = _mask_tensor([row["core"] for row in batch_records], device)
+        ring_crops = _mask_tensor([row["ring"] for row in batch_records], device)
+        anatomy_rho_crops = _mask_tensor([row["anatomy_rho"] for row in batch_records], device)
+        support_canvases_np = []
+        for row in batch_records:
+            canvas = np.zeros(row["background"].shape, dtype=np.float32)
+            size = row["adjusted_local"].shape[0]
+            top, left = row["top"], row["left"]
+            canvas[top : top + size, left : left + size] = row["support"].astype(np.float32)
+            support_canvases_np.append(canvas)
+        support_canvases = _mask_tensor(support_canvases_np, device)
+        top_left = [(row["top"], row["left"]) for row in batch_records]
+        samples = _rectified_ddpm_batch(
+            global_model=global_model,
+            local_model=local_model,
+            global_diffusion=global_diffusion,
+            local_diffusion=local_diffusion,
+            backgrounds=backgrounds,
+            locals_x0=locals_x0,
+            core_crops=core_crops,
+            ring_crops=ring_crops,
+            anatomy_rho_crops=anatomy_rho_crops,
+            support_canvases=support_canvases,
+            top_left=top_left,
+            seed=args.seed + batch_start,
+            anatomy_gate_gamma=args.anatomy_gate_gamma,
+            ring_alpha=args.ring_alpha,
+            lambda_min=args.lambda_min,
+            lambda_max=args.lambda_max,
+            lambda_power=args.lambda_power,
+            lambda_schedule=args.lambda_schedule,
+            lambda_switch_frac=args.lambda_switch_frac,
+            ascr_step_size=args.ascr_step_size,
+            ascr_hf_weight=args.ascr_hf_weight,
+            ascr_sparse_boost=args.ascr_sparse_boost,
+            ascr_dc_weight=args.ascr_dc_weight,
+        )
+        pre_pixels = _to_uint8(samples)
+        for item, row in enumerate(batch_records):
+            index = row["index"]
+            filename = f"sample_{index:05d}.png"
+            image_path = images_dir / filename
+            mask_path = masks_dir / filename
+            support_path = support_dir / filename
+            alpha_path = alpha_dir / filename
+            ring_path = ring_dir / filename
+            injection_ring_path = injection_ring_dir / filename
+            anatomy_rho_path = anatomy_rho_dir / filename
+            hard_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            support_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            alpha_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            ring_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            injection_ring_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            anatomy_rho_canvas = np.zeros(row["background"].shape, dtype=np.uint8)
+            size = row["adjusted_local"].shape[0]
+            top, left = row["top"], row["left"]
+            hard_canvas[top : top + size, left : left + size] = row["lesion"].astype(np.uint8) * 255
+            support_canvas[top : top + size, left : left + size] = row["support"].astype(np.uint8) * 255
+            alpha_canvas[top : top + size, left : left + size] = np.round(row["alpha"] * 255).astype(np.uint8)
+            ring_canvas[top : top + size, left : left + size] = np.round(row["eval_ring"] * 255).astype(np.uint8)
+            injection_ring_canvas[top : top + size, left : left + size] = np.round(row["ring"] * 255).astype(np.uint8)
+            anatomy_rho_canvas[top : top + size, left : left + size] = np.round(
+                np.clip(row["anatomy_rho"], 0.0, 1.0) * 255
+            ).astype(np.uint8)
+            final_image = pre_pixels[item, 0]
+            save_gray(image_path, final_image)
+            save_gray(mask_path, hard_canvas)
+            save_gray(support_path, support_canvas)
+            save_gray(alpha_path, alpha_canvas)
+            save_gray(ring_path, ring_canvas)
+            save_gray(injection_ring_path, injection_ring_canvas)
+            save_gray(anatomy_rho_path, anatomy_rho_canvas)
+            image_paths.append(image_path)
+            bbox_values = bbox(hard_canvas > 0)
+            manifest_rows.append(
+                {
+                    "sample_id": Path(filename).stem,
+                    "mode": f"trajectory_x0_{args.injection_mode}",
+                    "seed": args.seed,
+                    "image_path": str(image_path.resolve()),
+                    "mask_path": str(mask_path.resolve()),
+                    "support_mask_path": str(support_path.resolve()),
+                    "alpha_mask_path": str(alpha_path.resolve()),
+                    "ring_mask_path": str(ring_path.resolve()),
+                    "injection_ring_mask_path": str(injection_ring_path.resolve()),
+                    "anatomy_rho_map_path": str(anatomy_rho_path.resolve()),
+                    "background_path": str(Path(row["background_path"]).resolve()),
+                    "local_path": str(Path(row["local_path"]).resolve()),
+                    "top": top,
+                    "left": left,
+                    "patch_size": size,
+                    "bbox_left": bbox_values[0],
+                    "bbox_top": bbox_values[1],
+                    "bbox_width": bbox_values[2],
+                    "bbox_height": bbox_values[3],
+                    "image_sha256": file_sha256(image_path),
+                    "mask_sha256": file_sha256(mask_path),
+                    "injection_mode": args.injection_mode,
+                    "anatomy_gate_gamma": args.anatomy_gate_gamma,
+                    "anatomy_complexity_window": args.anatomy_complexity_window,
+                    "anatomy_complexity_tissue_mask": int(args.anatomy_complexity_tissue_mask),
+                    "anatomy_rho_mean": float(np.mean(row["anatomy_rho"])),
+                    "anatomy_rho_max": float(np.max(row["anatomy_rho"])),
+                    "ring_width": args.ring_width,
+                    "ring_alpha": args.ring_alpha,
+                    "ascr_step_size": args.ascr_step_size,
+                    "ascr_hf_weight": args.ascr_hf_weight,
+                    "ascr_sparse_boost": args.ascr_sparse_boost,
+                    "ascr_dc_weight": args.ascr_dc_weight,
+                    **_trajectory_clinical_metadata(
+                        background_metadata=row.get("background_metadata", {}),
+                        local_metadata=row.get("local_metadata", {}),
+                    ),
+                }
+            )
+
+    manifest_path = output_dir / "manifest.csv"
+    with manifest_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(manifest_rows[0]))
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+    _write_grid(image_paths, output_dir / "grid.png")
+    metadata = {
+        "mode": f"trajectory_x0_{args.injection_mode}",
+        "count": args.count,
+        "seed": args.seed,
+        "global_checkpoint": str(args.global_checkpoint.resolve()),
+        "local_checkpoint": str(args.local_checkpoint.resolve()),
+        "background_dir": str(args.background_dir.resolve()),
+        "local_dir": str(args.local_dir.resolve()),
+        "background_manifest": (
+            str(args.background_manifest.resolve()) if args.background_manifest else ""
+        ),
+        "background_kind": args.background_kind,
+        "background_split": args.background_split,
+        "local_manifest": str(args.local_manifest.resolve()) if args.local_manifest else "",
+        "local_kind": args.local_kind,
+        "local_split": args.local_split,
+        "lambda_max": args.lambda_max,
+        "lambda_min": args.lambda_min,
+        "lambda_power": args.lambda_power,
+        "lambda_schedule": args.lambda_schedule,
+        "lambda_switch_frac": args.lambda_switch_frac,
+        "injection_mode": args.injection_mode,
+        "anatomy_gate_gamma": args.anatomy_gate_gamma,
+        "anatomy_complexity_window": args.anatomy_complexity_window,
+        "anatomy_complexity_tissue_mask": int(args.anatomy_complexity_tissue_mask),
+        "ring_width": args.ring_width,
+        "ring_alpha": args.ring_alpha,
+        "ascr_step_size": args.ascr_step_size,
+        "ascr_hf_weight": args.ascr_hf_weight,
+        "ascr_sparse_boost": args.ascr_sparse_boost,
+        "ascr_dc_weight": args.ascr_dc_weight,
+        "eval_boundary_width": EVAL_BOUNDARY_WIDTH,
+        "alpha_dilate": args.alpha_dilate,
+        "alpha_blur_sigma": args.alpha_blur_sigma,
+        "tissue_threshold": args.tissue_threshold,
+        "min_tissue_fraction": args.min_tissue_fraction,
+        "manifest": str(manifest_path.resolve()),
+    }
+    (output_dir / "metadata.json").write_text(
+        json.dumps(metadata, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return metadata
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--global-checkpoint", type=Path, required=True)
+    parser.add_argument("--local-checkpoint", type=Path, required=True)
+    parser.add_argument("--background-dir", type=Path, required=True)
+    parser.add_argument("--local-dir", type=Path, required=True)
+    parser.add_argument("--background-manifest", type=Path)
+    parser.add_argument("--background-kind", default="global")
+    parser.add_argument("--background-split", default="train")
+    parser.add_argument("--local-manifest", type=Path)
+    parser.add_argument("--local-kind", default="local")
+    parser.add_argument("--local-split", default="train")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--count", type=int, default=16)
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--injection-mode",
+        choices=("ascr_score_rect",),
+        default="ascr_score_rect",
+    )
+    parser.add_argument("--ring-width", type=int, default=2)
+    parser.add_argument("--ring-alpha", type=float, default=0.5)
+    parser.add_argument(
+        "--lambda-schedule",
+        choices=("power", "constant", "late", "cosine"),
+        default="power",
+    )
+    parser.add_argument("--lambda-min", type=float, default=0.3)
+    parser.add_argument("--lambda-max", type=float, default=1.0)
+    parser.add_argument("--lambda-power", type=float, default=0.7)
+    parser.add_argument("--lambda-switch-frac", type=float, default=0.7)
+    parser.add_argument("--anatomy-gate-gamma", type=float, default=0.0)
+    parser.add_argument("--anatomy-complexity-window", type=int, default=9)
+    parser.add_argument("--anatomy-complexity-tissue-mask", type=int, choices=(0, 1), default=1)
+    parser.add_argument("--ascr-step-size", type=float, default=0.25)
+    parser.add_argument("--ascr-hf-weight", type=float, default=0.5)
+    parser.add_argument("--ascr-sparse-boost", type=float, default=1.0)
+    parser.add_argument("--ascr-dc-weight", type=float, default=1.0)
+    parser.add_argument("--tissue-threshold", type=int, default=5)
+    parser.add_argument("--min-tissue-fraction", type=float, default=0.70)
+    parser.add_argument("--max-location-attempts", type=int, default=500)
+    parser.add_argument("--alpha-dilate", type=int, default=4)
+    parser.add_argument("--alpha-blur-sigma", type=float, default=2.0)
+    parser.add_argument("--overwrite", action="store_true")
+    return parser.parse_args()
+
+
+def main() -> None:
+    metadata = run(parse_args())
+    print(f"Saved {metadata['count']} rectified samples to {metadata['manifest']}")
+
+
+if __name__ == "__main__":
+    main()

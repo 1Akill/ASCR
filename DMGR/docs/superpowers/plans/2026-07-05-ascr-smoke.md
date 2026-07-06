@@ -24,7 +24,7 @@
 - Test: `tests/test_medical_sampling.py`
 
 **Interfaces:**
-- Consumes: existing sampler helper behavior in `scripts/sample_global_local_rectified.py`
+- Consumes: existing sampler helper behavior in `dmgr_medical/ascr_pipeline.py`
 - Produces: failing tests for a new `ascr_score_rect` injection mode
 
 - [ ] Step 1: Write failing tests for the new mode and for unchanged legacy behavior.
@@ -35,8 +35,8 @@
 ### Task 2: Implement minimal ASCR guidance
 
 **Files:**
-- Modify: `scripts/sample_global_local_rectified.py`
-- Modify: `dmgr_medical/calc_metrics.py` if a reusable sparse-response helper is needed
+- Modify: `dmgr_medical/ascr_pipeline.py`
+- Modify: `dmgr_medical/ascr.py` or `dmgr_medical/composition.py` if a reusable sparse-response helper is needed
 - Test: `tests/test_medical_sampling.py`
 
 **Interfaces:**
@@ -51,7 +51,7 @@
 ### Task 3: Run generation-side smoke
 
 **Files:**
-- Reuse existing scripts under `scripts/`
+- Reuse existing package modules and thin wrappers under `scripts/`
 - Write outputs under a new smoke report directory
 
 **Interfaces:**
@@ -67,7 +67,7 @@
 
 **Files:**
 - Reuse `scripts/train_downstream_patch_classifier.py`
-- Reuse `scripts/evaluate_froc.py` if needed
+- Reuse `dmgr_medical/evaluation/froc.py`; the `scripts/` wrapper remains available if needed
 
 **Interfaces:**
 - Consumes: alpha-blend and ASCR synthetic manifests

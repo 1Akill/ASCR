@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from scripts.evaluate_composites import evaluate_composites
+from dmgr_medical.evaluation.composites import evaluate_composites
 
 
 def _write_gray(path: Path, value: np.ndarray) -> None:
@@ -37,7 +37,7 @@ def test_evaluate_composites_writes_assessment_strata(tmp_path: Path) -> None:
         rows.append(
             {
                 "sample_id": f"s{index}",
-                "mode": "trajectory_x0_legacy_blend",
+                "mode": "trajectory_x0_ascr_score_rect",
                 "image_path": str(image_path),
                 "background_path": str(background_path),
                 "mask_path": str(mask_path),
@@ -69,14 +69,14 @@ def test_evaluate_composites_writes_assessment_strata(tmp_path: Path) -> None:
     assert "| 4 | 1 |" in report
 
 
-def test_a0_config_dry_run_expands_sampling_command() -> None:
+def test_ascr_config_dry_run_expands_ascr_only_sampling_command() -> None:
     repo = Path(__file__).parents[1]
     result = subprocess.run(
         [
             sys.executable,
             "scripts/run_rectification_config.py",
             "--config",
-            "confs/cbis_a0_dmgr_as_is.yml",
+            "confs/cbis_ascr.yml",
             "--dry-run",
         ],
         cwd=repo,
@@ -88,5 +88,9 @@ def test_a0_config_dry_run_expands_sampling_command() -> None:
 
     assert result.returncode == 0, result.stderr
     assert "sample_global_local_rectified.py" in result.stdout
-    assert "--injection-mode legacy_blend" in result.stdout
-    assert "--output-dir /tmp/dmgr-data/synthetic/a0_dmgr_as_is" in result.stdout
+    assert "--injection-mode ascr_score_rect" in result.stdout
+    assert "--output-dir /tmp/dmgr-data/synthetic/ascr_main" in result.stdout
+    assert "--legacy-blend" not in result.stdout
+    assert "--final-cleanup" not in result.stdout
+    assert "--posterior-cleanup" not in result.stdout
+    assert "--calc-specific-mode" not in result.stdout

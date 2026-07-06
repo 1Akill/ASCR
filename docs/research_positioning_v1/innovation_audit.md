@@ -5,8 +5,8 @@
 
 已交叉核实的三个来源：
 1. 源码 `/root/code/DMGR/`（含未提交的工作区文件）
-2. 实验记录 `../../EXPERIMENT_LOG.md`（模块 0–25 + trajectory/anatomy/calc 各轮）
-3. 已有批判复核 `reports/critical_review_memo_v1.md`
+2. 先前的内部实验记录与汇总
+3. 先前的批判复核笔记
 
 ---
 
@@ -79,9 +79,9 @@ sample = sample*support + background_prev*(1-support)      # ← RePaint 硬约�
 | 两模型 Global/Local 分离训练 + 两尺度 patch | `confs/cbis_global.yml`、`cbis_local_80_v3b.yml`、`data/patches.py` | 数据适配 + 结构安排 | 弱（组合已有组件） | 否 | 只是"分别训两个无条件 DDPM"，无联合训练、无共享隐空间 |
 | 轨迹级 rectification（alpha 融合） | `sample_global_local_rectified.py:_rectified_ddpm_batch` | 采样策略 | **名义有，实质弱** | 否 | 是手工 x̂₀ alpha 融合 + RePaint，非 score rectification；FROC 不如 simple insert |
 | 图像域 rectification v1/v2d/v3 | `compose_synthetic_dataset.py` | 后处理 | 否 | 否 | 经典 alpha 融合 + 高斯缝合 + 统计匹配 |
-| anatomy-aware gate `exp(-γρ)` | `sample_global_local_rectified.py:266-314`、`confs/cbis_a0_anatomy_gate_gamma*.yml`、`reports/anatomy_gate_v1/` | 医学先验（采样门控） | 概念有，实现简单 | **否（负结果）** | γ=1.0 三 seed：0.6801 vs A0 0.6812（噪声内），Assessment=4 / malignant 反而下降 |
-| calc-specific consistency C1/C2/C3 | `apply_calc_specific_consistency.py`、`calc_metrics.py`、`reports/calc_specific_v1/` | 医学先验（后编辑一致性） | 概念有，实现为像素后编辑 | **否（负结果）** | seed9101 最好 C3=0.7112 vs A0 0.7091，噪声内；未进三 seed |
-| signal-preserving mixed（67 simple + 33 v3d） | `reports/` 模块 24–25 | 数据增广配方 | 否（经验配方） | **勉强算实用贡献，非方法** | 在 val 上选比例/后处理再在同一 val 报告；已补对照（`posthoc_simple_insert_final_v1`）：simple-insert 同后处理 0.7181，mixed 0.7602，delta +0.042，p=0.27（不显著） |
+| anatomy-aware gate `exp(-γρ)` | `sample_global_local_rectified.py:266-314`、`confs/cbis_a0_anatomy_gate_gamma*.yml`、早期 anatomy-gate 实验 | 医学先验（采样门控） | 概念有，实现简单 | **否（负结果）** | γ=1.0 三 seed：0.6801 vs A0 0.6812（噪声内），Assessment=4 / malignant 反而下降 |
+| calc-specific consistency C1/C2/C3 | `apply_calc_specific_consistency.py`、`calc_metrics.py`、早期 calc-specific 实验 | 医学先验（后编辑一致性） | 概念有，实现为像素后编辑 | **否（负结果）** | seed9101 最好 C3=0.7112 vs A0 0.7091，噪声内；未进三 seed |
+| signal-preserving mixed（67 simple + 33 v3d） | 早期后处理消融 | 数据增广配方 | 否（经验配方） | **勉强算实用贡献，非方法** | 在 val 上选比例/后处理再在同一 val 报告；已补对照：simple-insert 同后处理 0.7181，mixed 0.7602，delta +0.042，p=0.27（不显著） |
 | NMS0.2 + light CC 后处理 | `evaluate_froc.py`、模块 25 | 检测后处理 | 否 | 否 | 单独后处理就把 A0 从 0.6001→0.6812，吃掉 headline 一大块 |
 | rejection sampling（NN/dup/morphology） | `reject_generated_samples.py` | 后处理筛选 | 否 | 否 | 隐私/记忆控制手段，工程价值有，非方法 |
 | 训练目标 | — | — | **无改动** | 否 | 全程 stock DDPM loss |
@@ -96,12 +96,12 @@ sample = sample*support + background_prev*(1-support)      # ← RePaint 硬约�
 
 1. **核心机制名不副实。** "Global-Local trajectory rectification" 在代码里是图像域 alpha 融合 + RePaint，不是 DMGR 的 score rectification，也没改训练目标。审稿人对照代码会立刻发现"这是带第二模型的 RePaint 合成"，"dual-manifold gradient rectification"的措辞撑不住。
 2. **想当贡献的两个机制都是负结果。** anatomy gate 和 calc-specific consistency 在项目自己的实验里都没稳定超过 A0，且 anatomy gate 在困难样本上更差。这恰好正面印证了设计文档 §4 的红线："没有任何一个方向在 BI-RADS 4 上打出稳健增量，领域适配的方法 claim 不成立。"
-3. **存活结果是配方 + 有确认偏误。** `mixed_67simple_33v3 + NMS0.2/lightCC` 是增广比例 + 后处理调出来的；headline 0.5680→0.7602 里很大一块是后处理（A0 单靠后处理就 +0.081），且比例/NMS/CC 都在唯一的 val 上选、又在同一 val 上报，缺独立 test。**关键对照已完成**（`posthoc_simple_insert_final_v1`）：100% simple-insert 同后处理三 seed = 0.7181，mixed = 0.7602，mixed − simple = **+0.042，paired-t p=0.2694，三 seed 中 9301 为负（−0.013）**——即在最公平的对照下，mixed 相对 simple-insert 的增益不显著。
+3. **存活结果是配方 + 有确认偏误。** `mixed_67simple_33v3 + NMS0.2/lightCC` 是增广比例 + 后处理调出来的；headline 0.5680→0.7602 里很大一块是后处理（A0 单靠后处理就 +0.081），且比例/NMS/CC 都在唯一的 val 上选、又在同一 val 上报，缺独立 test。**关键对照已完成**：100% simple-insert 同后处理三 seed = 0.7181，mixed = 0.7602，mixed − simple = **+0.042，paired-t p=0.2694，三 seed 中 9301 为负（−0.013）**——即在最公平的对照下，mixed 相对 simple-insert 的增益不显著。
 
 **5.2 缺的到底是什么？**
 - 一个**真正落在 score/采样动力学层面、且能被消融证明有效**的机制（现在的融合是像素域、且效果不如 simple insert）。
 - 一个**独立 held-out test**（现有 train/val/test 里 test=326 例从未用过）。
-- 一个**公平主表**：所有行同后处理、同 seed 数（100% simple insert 同后处理三 seed 已在 `posthoc_simple_insert_final_v1` 完成，见下），并做配对统计检验。
+- 一个**公平主表**：所有行同后处理、同 seed 数（100% simple insert 同后处理三 seed 已完成），并做配对统计检验。
 - 一个**真正的病灶级评价**（现在是 patch 分类器滑窗 + 弱 hit 判据 + 3 个 FP 点，非标准 FROC/CPM）。
 
 **5.3 哪些方向应停止继续投入？**

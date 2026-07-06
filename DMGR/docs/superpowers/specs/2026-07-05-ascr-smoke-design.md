@@ -30,8 +30,8 @@ Downstream-side smoke:
 - Judge by direction only, not significance.
 
 Implementation boundary:
-- Primary file: `scripts/sample_global_local_rectified.py`
-- Optional support in `dmgr_medical/calc_metrics.py` if needed for differentiable sparse-response guidance.
+- Primary file: `dmgr_medical/ascr_pipeline.py`
+- Optional support in `dmgr_medical/ascr.py` or `dmgr_medical/composition.py` if shared guidance helpers are needed.
 - No retraining of Global or Local diffusion models.
 - No changes to the final held-out test protocol at this stage.
 

@@ -1,0 +1,51 @@
+name: cbis_ascr
+description: >
+  ASCR-only trajectory synthesis config for calcification-only CBIS experiments.
+  This is the single active method path. Pixel-blend rectification variants and
+  post-hoc cleanup recipes are intentionally not configurable here.
+
+generation:
+  global_checkpoint: ${DMGR_DATA_ROOT}/samples/global-256-ddpm1000-v1-n256-seed-4701/ema.pt
+  local_checkpoint: ${DMGR_DATA_ROOT}/samples/local-80-v3b-ddpm1000-n256-step-0032000/ema.pt
+  background_dir: ${DMGR_DATA_ROOT}/samples/global-256-ddpm1000-reject-v1-n256-seed-4701
+  local_dir: ${DMGR_DATA_ROOT}/samples/local-80-v3b-ddpm1000-reject-morph-n256-seed-4701-step-0032000
+  background_manifest: ${DMGR_DATA_ROOT}/patches-v1/patch_manifest_clinical.csv
+  background_kind: global
+  background_split: val
+  local_manifest: ${DMGR_DATA_ROOT}/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  local_kind: local
+  local_split: val
+  output_dir: ${DMGR_DATA_ROOT}/synthetic/ascr_main
+  count: 128
+  batch_size: 8
+  seed: 20260702
+  device: cuda:0
+  injection_mode: ascr_score_rect
+  lambda_schedule: power
+  lambda_min: 0.3
+  lambda_max: 1.0
+  lambda_power: 0.7
+  lambda_switch_frac: 0.7
+  ring_width: 2
+  ring_alpha: 0.5
+  anatomy_gate_gamma: 0.0
+  anatomy_complexity_window: 9
+  anatomy_complexity_tissue_mask: 1
+  ascr_step_size: 0.25
+  ascr_hf_weight: 0.5
+  ascr_sparse_boost: 1.0
+  ascr_dc_weight: 1.0
+  tissue_threshold: 5
+  min_tissue_fraction: 0.70
+  max_location_attempts: 500
+  alpha_dilate: 4
+  alpha_blur_sigma: 2.0
+  overwrite: true
+
+evaluation:
+  composite_quality:
+    reference_manifest: ${DMGR_DATA_ROOT}/patches-v1/patch_manifest_clinical.csv
+    output_dir: ${DMGR_DATA_ROOT}/reports/ascr_main/composite_quality
+  froc:
+    positive_manifest: ASCR=${DMGR_DATA_ROOT}/synthetic/ascr_main/manifest.csv
+    fixed_fp_targets: [0.5, 1.0, 2.0]

@@ -4,6 +4,11 @@ DMGR/.git.bak/
 .claude/settings.local.json
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
 
 *.pt
 *.pth

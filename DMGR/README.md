@@ -12,9 +12,6 @@ Read these first:
 - `../docs/README.md`
 - `../docs/research_positioning_v1/paper_storyline_v1.md`
 
-Historical PCB/demo assets have been moved to
-`../archive/DMGR_legacy_20260705/`.
-
 ## Repository Layout
 
 ```text
@@ -56,11 +53,12 @@ Run the test suite:
 python -m pytest -q
 ```
 
-All scripts under `scripts/` can also be executed directly from the repository
-root, for example:
+All scripts under `scripts/` are compatibility wrappers around the package
+modules and can still be executed directly from the repository root, for
+example:
 
 ```bash
-python scripts/evaluate_generation.py --help
+python -m dmgr_medical.evaluation.generation --help
 ```
 
 See `scripts/README.md` for a grouped index of the available entry points.
@@ -100,26 +98,22 @@ active positioning, assumptions, and open questions.
 - `scripts/train_diffusion.py`: train a single-channel Global or Local diffusion branch.
 - `scripts/sample_medical.py`: sample from an EMA checkpoint with DDPM/DDIM.
 - `scripts/reject_generated_samples.py`: nearest-neighbor, duplicate, and morphology-aware rejection.
-- `scripts/compose_synthetic_dataset.py`: build copy-paste, simple insert, and rectification composites.
+- `scripts/compose_synthetic_dataset.py`: build copy-paste, simple insert, and mask-inpaint baselines.
 - `scripts/evaluate_composites.py`: measure boundary artifacts, lesion signal, repetition, and memorization.
 - `scripts/train_downstream_patch_classifier.py`: fixed small-CNN downstream classifier.
-- `scripts/evaluate_froc.py`: real lesion-level FROC with fixed FP/image targets.
-- `scripts/run_rectification_config.py`: run versioned trajectory-rectification configs such as A0.
+- `dmgr_medical/evaluation/generation.py` and `scripts/evaluate_generation.py`: generated patch quality screening.
+- `dmgr_medical/evaluation/froc.py` and `scripts/evaluate_froc.py`: real lesion-level FROC with fixed FP/image targets.
+- `dmgr_medical/evaluation/weak_detection.py` and `scripts/evaluate_weak_detection.py`: weak detector evaluation.
+- `dmgr_medical/evaluation/split_leakage.py` and `scripts/audit_split_leakage.py`: leakage and split audit.
+- `run_ascr_pipeline.py`: run the ASCR mainline generation and composite evaluation pipeline.
 
-Freeze the DMGR-as-is CBIS baseline before anatomy-aware ablations:
+Run the ASCR pipeline:
 
 ```bash
-python scripts/run_rectification_config.py \
-  --config confs/cbis_a0_dmgr_as_is.yml \
-  --dry-run
+python run_ascr_pipeline.py --config confs/cbis_ascr.yml
 ```
 
-Remove `--dry-run` to execute sampling.
-
-## Historical Note
-
-The older PCB/demo code and related notes were archived out of the active tree
-to `../archive/DMGR_legacy_20260705/`. Keep that directory only for reference.
+Add `--dry-run` to print the intended stages without executing them.
 
 ## License
 

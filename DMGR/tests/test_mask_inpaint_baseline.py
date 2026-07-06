@@ -1,6 +1,7 @@
 import numpy as np
+import pytest
 
-from scripts.compose_synthetic_dataset import _compose
+from dmgr_medical.composition import _compose
 
 
 def test_mask_inpaint_baseline_preserves_outside_support_and_adds_core_signal() -> None:
@@ -21,8 +22,6 @@ def test_mask_inpaint_baseline_preserves_outside_support_and_adds_core_signal() 
         max_location_attempts=20,
         alpha_dilate=3,
         alpha_blur_sigma=1.0,
-        v2d_cleanup_weight=0.30,
-        v2d_ring_width=0,
     )
 
     image = result["image"]
@@ -33,3 +32,22 @@ def test_mask_inpaint_baseline_preserves_outside_support_and_adds_core_signal() 
     assert float(image[lesion].max()) > float(background.mean()) + 40.0
     assert result["bbox"][2] > 0
     assert result["bbox"][3] > 0
+
+
+def test_compose_rejects_removed_rectification_modes() -> None:
+    background = np.full((128, 128), 90, dtype=np.uint8)
+    local = np.full((32, 32), 92, dtype=np.uint8)
+    local[14, 14] = 235
+
+    with pytest.raises(ValueError, match="mode must be one of"):
+        _compose(
+            background,
+            local,
+            mode="removed_rectification_mode",
+            rng=np.random.default_rng(123),
+            tissue_threshold=5,
+            min_tissue_fraction=0.70,
+            max_location_attempts=20,
+            alpha_dilate=3,
+            alpha_blur_sigma=1.0,
+        )

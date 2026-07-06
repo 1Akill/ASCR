@@ -570,7 +570,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--local-manifest", type=Path, required=True)
     parser.add_argument("--copy-paste-manifest", type=Path, required=True)
     parser.add_argument("--simple-insert-manifest", type=Path, required=True)
-    parser.add_argument("--rectification-manifest", type=Path, required=True)
+    parser.add_argument("--ascr-manifest", type=Path, required=True)
     parser.add_argument(
         "--extra-synthetic-manifest",
         action="append",
@@ -642,9 +642,9 @@ def main() -> None:
             source="synthetic_simple_insert",
             limit=args.synthetic_limit,
         ),
-        "rectification_v1": _synthetic_positive_records(
-            args.rectification_manifest,
-            source="synthetic_rectification_v1",
+        "ascr": _synthetic_positive_records(
+            args.ascr_manifest,
+            source="synthetic_ascr",
             limit=args.synthetic_limit,
         ),
     }
