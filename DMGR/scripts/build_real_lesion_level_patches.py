@@ -43,6 +43,17 @@ def _as_bool(series: pd.Series) -> pd.Series:
     return series.astype(str).str.lower().isin({"true", "1", "yes"})
 
 
+def _first_existing_column(frame: pd.DataFrame, candidates: tuple[str, ...]) -> str:
+    for column in candidates:
+        if column in frame.columns:
+            return column
+    raise ValueError(f"Manifest missing all source columns: {list(candidates)}")
+
+
+def _valid_path_series(series: pd.Series) -> pd.Series:
+    return series.notna() & (series.astype(str).str.len() > 0)
+
+
 def _aligned_mask(path: str | Path, shape: tuple[int, int], threshold: int) -> np.ndarray:
     mask = _read_gray(path)
     if mask.shape != shape:
@@ -122,8 +133,24 @@ def build_real_lesion_patches(
     overwrite: bool,
 ) -> dict[str, object]:
     frame = pd.read_csv(manifest)
-    frame["is_complete"] = _as_bool(frame["is_complete"])
-    selected = frame[(frame["split"] == split) & frame["is_complete"]].copy()
+    image_column = _first_existing_column(
+        frame,
+        ("full_image_path", "source_image_path", "image_path"),
+    )
+    mask_column = _first_existing_column(
+        frame,
+        ("roi_mask_path", "source_mask_path", "mask_path"),
+    )
+    if "is_complete" in frame.columns:
+        complete = _as_bool(frame["is_complete"])
+    else:
+        complete = _valid_path_series(frame[image_column]) & _valid_path_series(frame[mask_column])
+    selected = frame[
+        (frame["split"] == split)
+        & complete
+        & _valid_path_series(frame[image_column])
+        & _valid_path_series(frame[mask_column])
+    ].copy()
     if selected.empty:
         raise ValueError(f"No complete records found for split={split!r}")
     if output_dir.exists():
@@ -138,8 +165,10 @@ def build_real_lesion_patches(
     records: list[dict[str, object]] = []
     image_paths: list[Path] = []
     for index, row in selected.sort_values(["patient_id", "case_id", "abnormality_id"]).iterrows():
-        image = _read_gray(row["full_image_path"])
-        lesion_mask = _aligned_mask(row["roi_mask_path"], image.shape, mask_threshold)
+        source_image_path = Path(str(row[image_column]))
+        source_mask_path = Path(str(row[mask_column]))
+        image = _read_gray(source_image_path)
+        lesion_mask = _aligned_mask(source_mask_path, image.shape, mask_threshold)
         coords = np.argwhere(lesion_mask)
         if not len(coords):
             continue
@@ -201,8 +230,8 @@ def build_real_lesion_patches(
                 "tissue_fraction": float((image_patch > tissue_threshold).mean()),
                 "roi_bbox_width_full": int(max_x - min_x + 1),
                 "roi_bbox_height_full": int(max_y - min_y + 1),
-                "source_full_image_path": str(Path(row["full_image_path"]).resolve()),
-                "source_roi_mask_path": str(Path(row["roi_mask_path"]).resolve()),
+                "source_full_image_path": str(source_image_path.resolve()),
+                "source_roi_mask_path": str(source_mask_path.resolve()),
                 "image_sha256": _sha256(image_path),
                 "mask_sha256": _sha256(mask_path),
             }

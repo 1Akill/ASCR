@@ -24,11 +24,11 @@ from dmgr_medical.ascr import (
 from dmgr_medical.composition import (
     bbox,
     file_sha256,
+    generated_source_records,
     lesion_mask,
     match_local_intensity,
     read_gray,
     save_gray,
-    source_records,
     soft_alpha,
     valid_insert_locations,
 )
@@ -36,6 +36,7 @@ from dmgr_medical.stratification import CLINICAL_METADATA_COLUMNS
 
 
 EVAL_BOUNDARY_WIDTH = 5
+
 
 def _trajectory_clinical_metadata(
     *,
@@ -197,13 +198,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         device,
         None,
     )
-    background_records = source_records(
+    background_records = generated_source_records(
         directory=args.background_dir,
         manifest=args.background_manifest,
         kind=args.background_kind,
         split=args.background_split,
     )
-    local_records = source_records(
+    local_records = generated_source_records(
         directory=args.local_dir,
         manifest=args.local_manifest,
         kind=args.local_kind,
@@ -266,6 +267,68 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             ascr_hf_weight=args.ascr_hf_weight,
             ascr_sparse_boost=args.ascr_sparse_boost,
             ascr_dc_weight=args.ascr_dc_weight,
+            ascr_x0_target_weight=float(getattr(args, "ascr_x0_target_weight", 0.0)),
+            ascr_topk_fraction=float(getattr(args, "ascr_topk_fraction", 0.05)),
+            ascr_topk_min_pixels=int(getattr(args, "ascr_topk_min_pixels", 8)),
+            ascr_topk_max_pixels=int(getattr(args, "ascr_topk_max_pixels", 64)),
+            ascr_topk_temperature=float(getattr(args, "ascr_topk_temperature", 0.05)),
+            ascr_adaptive_topk=bool(getattr(args, "ascr_adaptive_topk", False)),
+            ascr_topk_small_area_threshold=float(
+                getattr(args, "ascr_topk_small_area_threshold", 100.0)
+            ),
+            ascr_topk_large_area_threshold=float(
+                getattr(args, "ascr_topk_large_area_threshold", 400.0)
+            ),
+            ascr_topk_small_fraction=float(
+                getattr(args, "ascr_topk_small_fraction", 0.10)
+            ),
+            ascr_topk_medium_fraction=float(
+                getattr(args, "ascr_topk_medium_fraction", 0.05)
+            ),
+            ascr_topk_large_fraction=float(
+                getattr(args, "ascr_topk_large_fraction", 0.03)
+            ),
+            ascr_count_weight=float(getattr(args, "ascr_count_weight", 0.25)),
+            ascr_calibrated_x0_weight=float(
+                getattr(args, "ascr_calibrated_x0_weight", 0.0)
+            ),
+            ascr_contrast_weight=float(getattr(args, "ascr_contrast_weight", 0.0)),
+            ascr_contrast_target=getattr(args, "ascr_contrast_target", None),
+            ascr_boundary_preserve_weight=float(
+                getattr(args, "ascr_boundary_preserve_weight", 0.0)
+            ),
+            ascr_core_erode=int(getattr(args, "ascr_core_erode", 0)),
+            ascr_boundary_guard_width=int(getattr(args, "ascr_boundary_guard_width", 0)),
+            ascr_boundary_blend=float(getattr(args, "ascr_boundary_blend", 0.0)),
+            ascr_boundary_blend_distance_width=int(
+                getattr(args, "ascr_boundary_blend_distance_width", 0)
+            ),
+            ascr_boundary_blend_distance_power=float(
+                getattr(args, "ascr_boundary_blend_distance_power", 1.0)
+            ),
+            ascr_soft_update_width=int(getattr(args, "ascr_soft_update_width", 0)),
+            ascr_soft_update_floor=float(getattr(args, "ascr_soft_update_floor", 1.0)),
+            ascr_soft_update_power=float(getattr(args, "ascr_soft_update_power", 1.0)),
+            ascr_boundary_trajectory_lock_width=int(
+                getattr(args, "ascr_boundary_trajectory_lock_width", 0)
+            ),
+            ascr_boundary_trajectory_lock_weight=float(
+                getattr(args, "ascr_boundary_trajectory_lock_weight", 0.0)
+            ),
+            ascr_boundary_trajectory_lock_distance_width=int(
+                getattr(args, "ascr_boundary_trajectory_lock_distance_width", 0)
+            ),
+            ascr_boundary_trajectory_lock_distance_power=float(
+                getattr(args, "ascr_boundary_trajectory_lock_distance_power", 1.0)
+            ),
+            ascr_edge_preserve_weight=float(
+                getattr(args, "ascr_edge_preserve_weight", 0.0)
+            ),
+            ascr_edge_laplacian_weight=float(
+                getattr(args, "ascr_edge_laplacian_weight", 0.0)
+            ),
+            ascr_dark_halo_weight=float(getattr(args, "ascr_dark_halo_weight", 0.0)),
+            ascr_dark_halo_margin=float(getattr(args, "ascr_dark_halo_margin", 0.0)),
         )
         pre_pixels = _to_uint8(samples)
         for item, row in enumerate(batch_records):
@@ -339,6 +402,90 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     "ascr_hf_weight": args.ascr_hf_weight,
                     "ascr_sparse_boost": args.ascr_sparse_boost,
                     "ascr_dc_weight": args.ascr_dc_weight,
+                    "ascr_x0_target_weight": float(
+                        getattr(args, "ascr_x0_target_weight", 0.0)
+                    ),
+                    "ascr_topk_fraction": float(getattr(args, "ascr_topk_fraction", 0.05)),
+                    "ascr_topk_min_pixels": int(getattr(args, "ascr_topk_min_pixels", 8)),
+                    "ascr_topk_max_pixels": int(getattr(args, "ascr_topk_max_pixels", 64)),
+                    "ascr_topk_temperature": float(
+                        getattr(args, "ascr_topk_temperature", 0.05)
+                    ),
+                    "ascr_adaptive_topk": int(
+                        bool(getattr(args, "ascr_adaptive_topk", False))
+                    ),
+                    "ascr_topk_small_area_threshold": float(
+                        getattr(args, "ascr_topk_small_area_threshold", 100.0)
+                    ),
+                    "ascr_topk_large_area_threshold": float(
+                        getattr(args, "ascr_topk_large_area_threshold", 400.0)
+                    ),
+                    "ascr_topk_small_fraction": float(
+                        getattr(args, "ascr_topk_small_fraction", 0.10)
+                    ),
+                    "ascr_topk_medium_fraction": float(
+                        getattr(args, "ascr_topk_medium_fraction", 0.05)
+                    ),
+                    "ascr_topk_large_fraction": float(
+                        getattr(args, "ascr_topk_large_fraction", 0.03)
+                    ),
+                    "ascr_count_weight": float(getattr(args, "ascr_count_weight", 0.25)),
+                    "ascr_calibrated_x0_weight": float(
+                        getattr(args, "ascr_calibrated_x0_weight", 0.0)
+                    ),
+                    "ascr_contrast_weight": float(
+                        getattr(args, "ascr_contrast_weight", 0.0)
+                    ),
+                    "ascr_contrast_target": getattr(args, "ascr_contrast_target", None),
+                    "ascr_boundary_preserve_weight": float(
+                        getattr(args, "ascr_boundary_preserve_weight", 0.0)
+                    ),
+                    "ascr_core_erode": int(getattr(args, "ascr_core_erode", 0)),
+                    "ascr_boundary_guard_width": int(
+                        getattr(args, "ascr_boundary_guard_width", 0)
+                    ),
+                    "ascr_boundary_blend": float(
+                        getattr(args, "ascr_boundary_blend", 0.0)
+                    ),
+                    "ascr_boundary_blend_distance_width": int(
+                        getattr(args, "ascr_boundary_blend_distance_width", 0)
+                    ),
+                    "ascr_boundary_blend_distance_power": float(
+                        getattr(args, "ascr_boundary_blend_distance_power", 1.0)
+                    ),
+                    "ascr_soft_update_width": int(
+                        getattr(args, "ascr_soft_update_width", 0)
+                    ),
+                    "ascr_soft_update_floor": float(
+                        getattr(args, "ascr_soft_update_floor", 1.0)
+                    ),
+                    "ascr_soft_update_power": float(
+                        getattr(args, "ascr_soft_update_power", 1.0)
+                    ),
+                    "ascr_boundary_trajectory_lock_width": int(
+                        getattr(args, "ascr_boundary_trajectory_lock_width", 0)
+                    ),
+                    "ascr_boundary_trajectory_lock_weight": float(
+                        getattr(args, "ascr_boundary_trajectory_lock_weight", 0.0)
+                    ),
+                    "ascr_boundary_trajectory_lock_distance_width": int(
+                        getattr(args, "ascr_boundary_trajectory_lock_distance_width", 0)
+                    ),
+                    "ascr_boundary_trajectory_lock_distance_power": float(
+                        getattr(args, "ascr_boundary_trajectory_lock_distance_power", 1.0)
+                    ),
+                    "ascr_edge_preserve_weight": float(
+                        getattr(args, "ascr_edge_preserve_weight", 0.0)
+                    ),
+                    "ascr_edge_laplacian_weight": float(
+                        getattr(args, "ascr_edge_laplacian_weight", 0.0)
+                    ),
+                    "ascr_dark_halo_weight": float(
+                        getattr(args, "ascr_dark_halo_weight", 0.0)
+                    ),
+                    "ascr_dark_halo_margin": float(
+                        getattr(args, "ascr_dark_halo_margin", 0.0)
+                    ),
                     **_trajectory_clinical_metadata(
                         background_metadata=row.get("background_metadata", {}),
                         local_metadata=row.get("local_metadata", {}),
@@ -383,6 +530,68 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "ascr_hf_weight": args.ascr_hf_weight,
         "ascr_sparse_boost": args.ascr_sparse_boost,
         "ascr_dc_weight": args.ascr_dc_weight,
+        "ascr_x0_target_weight": float(getattr(args, "ascr_x0_target_weight", 0.0)),
+        "ascr_topk_fraction": float(getattr(args, "ascr_topk_fraction", 0.05)),
+        "ascr_topk_min_pixels": int(getattr(args, "ascr_topk_min_pixels", 8)),
+        "ascr_topk_max_pixels": int(getattr(args, "ascr_topk_max_pixels", 64)),
+        "ascr_topk_temperature": float(getattr(args, "ascr_topk_temperature", 0.05)),
+        "ascr_adaptive_topk": int(bool(getattr(args, "ascr_adaptive_topk", False))),
+        "ascr_topk_small_area_threshold": float(
+            getattr(args, "ascr_topk_small_area_threshold", 100.0)
+        ),
+        "ascr_topk_large_area_threshold": float(
+            getattr(args, "ascr_topk_large_area_threshold", 400.0)
+        ),
+        "ascr_topk_small_fraction": float(
+            getattr(args, "ascr_topk_small_fraction", 0.10)
+        ),
+        "ascr_topk_medium_fraction": float(
+            getattr(args, "ascr_topk_medium_fraction", 0.05)
+        ),
+        "ascr_topk_large_fraction": float(
+            getattr(args, "ascr_topk_large_fraction", 0.03)
+        ),
+        "ascr_count_weight": float(getattr(args, "ascr_count_weight", 0.25)),
+        "ascr_calibrated_x0_weight": float(
+            getattr(args, "ascr_calibrated_x0_weight", 0.0)
+        ),
+        "ascr_contrast_weight": float(getattr(args, "ascr_contrast_weight", 0.0)),
+        "ascr_contrast_target": getattr(args, "ascr_contrast_target", None),
+        "ascr_boundary_preserve_weight": float(
+            getattr(args, "ascr_boundary_preserve_weight", 0.0)
+        ),
+        "ascr_core_erode": int(getattr(args, "ascr_core_erode", 0)),
+        "ascr_boundary_guard_width": int(getattr(args, "ascr_boundary_guard_width", 0)),
+        "ascr_boundary_blend": float(getattr(args, "ascr_boundary_blend", 0.0)),
+        "ascr_boundary_blend_distance_width": int(
+            getattr(args, "ascr_boundary_blend_distance_width", 0)
+        ),
+        "ascr_boundary_blend_distance_power": float(
+            getattr(args, "ascr_boundary_blend_distance_power", 1.0)
+        ),
+        "ascr_soft_update_width": int(getattr(args, "ascr_soft_update_width", 0)),
+        "ascr_soft_update_floor": float(getattr(args, "ascr_soft_update_floor", 1.0)),
+        "ascr_soft_update_power": float(getattr(args, "ascr_soft_update_power", 1.0)),
+        "ascr_boundary_trajectory_lock_width": int(
+            getattr(args, "ascr_boundary_trajectory_lock_width", 0)
+        ),
+        "ascr_boundary_trajectory_lock_weight": float(
+            getattr(args, "ascr_boundary_trajectory_lock_weight", 0.0)
+        ),
+        "ascr_boundary_trajectory_lock_distance_width": int(
+            getattr(args, "ascr_boundary_trajectory_lock_distance_width", 0)
+        ),
+        "ascr_boundary_trajectory_lock_distance_power": float(
+            getattr(args, "ascr_boundary_trajectory_lock_distance_power", 1.0)
+        ),
+        "ascr_edge_preserve_weight": float(
+            getattr(args, "ascr_edge_preserve_weight", 0.0)
+        ),
+        "ascr_edge_laplacian_weight": float(
+            getattr(args, "ascr_edge_laplacian_weight", 0.0)
+        ),
+        "ascr_dark_halo_weight": float(getattr(args, "ascr_dark_halo_weight", 0.0)),
+        "ascr_dark_halo_margin": float(getattr(args, "ascr_dark_halo_margin", 0.0)),
         "eval_boundary_width": EVAL_BOUNDARY_WIDTH,
         "alpha_dilate": args.alpha_dilate,
         "alpha_blur_sigma": args.alpha_blur_sigma,
@@ -437,6 +646,35 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ascr-hf-weight", type=float, default=0.5)
     parser.add_argument("--ascr-sparse-boost", type=float, default=1.0)
     parser.add_argument("--ascr-dc-weight", type=float, default=1.0)
+    parser.add_argument("--ascr-x0-target-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-topk-fraction", type=float, default=0.05)
+    parser.add_argument("--ascr-topk-min-pixels", type=int, default=8)
+    parser.add_argument("--ascr-topk-max-pixels", type=int, default=64)
+    parser.add_argument("--ascr-topk-temperature", type=float, default=0.05)
+    parser.add_argument("--ascr-adaptive-topk", action="store_true")
+    parser.add_argument("--ascr-topk-small-area-threshold", type=float, default=100.0)
+    parser.add_argument("--ascr-topk-large-area-threshold", type=float, default=400.0)
+    parser.add_argument("--ascr-topk-small-fraction", type=float, default=0.10)
+    parser.add_argument("--ascr-topk-medium-fraction", type=float, default=0.05)
+    parser.add_argument("--ascr-topk-large-fraction", type=float, default=0.03)
+    parser.add_argument("--ascr-count-weight", type=float, default=0.25)
+    parser.add_argument("--ascr-calibrated-x0-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-contrast-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-contrast-target", type=float)
+    parser.add_argument("--ascr-boundary-preserve-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-core-erode", type=int, default=0)
+    parser.add_argument("--ascr-boundary-guard-width", type=int, default=0)
+    parser.add_argument("--ascr-boundary-blend", type=float, default=0.0)
+    parser.add_argument("--ascr-boundary-blend-distance-width", type=int, default=0)
+    parser.add_argument("--ascr-boundary-blend-distance-power", type=float, default=1.0)
+    parser.add_argument("--ascr-boundary-trajectory-lock-width", type=int, default=0)
+    parser.add_argument("--ascr-boundary-trajectory-lock-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-boundary-trajectory-lock-distance-width", type=int, default=0)
+    parser.add_argument("--ascr-boundary-trajectory-lock-distance-power", type=float, default=1.0)
+    parser.add_argument("--ascr-edge-preserve-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-edge-laplacian-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-dark-halo-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-dark-halo-margin", type=float, default=0.0)
     parser.add_argument("--tissue-threshold", type=int, default=5)
     parser.add_argument("--min-tissue-fraction", type=float, default=0.70)
     parser.add_argument("--max-location-attempts", type=int, default=500)

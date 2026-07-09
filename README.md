@@ -5,6 +5,7 @@ This workspace now has a clear split:
 - `docs/research_positioning_v1/`: canonical research positioning, task framing, and baseline plans.
 - `DMGR/`: implementation workspace for the CBIS-DDSM code path.
 - `archive/DMGR_legacy_20260705/`: archived PCB/demo assets that are no longer part of the active mainline.
+- `EXPERIMENT_LOG.md`: canonical merged experiment record, including Global/Local, composition, ASCR, and downstream summaries.
 
 Read these first:
 
@@ -13,6 +14,6 @@ Read these first:
 3. `docs/research_positioning_v1/downstream_task_and_metrics.md`
 4. `docs/research_positioning_v1/baseline_and_sota_plan.md`
 5. `docs/research_positioning_v1/architecture_innovation_plan.md`
+6. `EXPERIMENT_LOG.md`
 
-Implementation code and scripts remain in `DMGR/`. The working experiment log is kept in
-`EXPERIMENT_LOG.md`.
+Implementation code and scripts remain in `DMGR/`.

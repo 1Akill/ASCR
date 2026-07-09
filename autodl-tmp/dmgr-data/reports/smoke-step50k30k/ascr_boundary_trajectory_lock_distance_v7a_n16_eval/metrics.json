@@ -1,0 +1,2122 @@
+{
+  "boundary_width": 5,
+  "generation_metadata": {
+    "alpha_blur_sigma": 2.0,
+    "alpha_dilate": 4,
+    "anatomy_complexity_tissue_mask": 1,
+    "anatomy_complexity_window": 9,
+    "anatomy_gate_gamma": 0.0,
+    "ascr_adaptive_topk": 0,
+    "ascr_boundary_blend": 0.5,
+    "ascr_boundary_blend_distance_power": 1.0,
+    "ascr_boundary_blend_distance_width": 2,
+    "ascr_boundary_guard_width": 2,
+    "ascr_boundary_preserve_weight": 0.0,
+    "ascr_boundary_trajectory_lock_distance_power": 1.0,
+    "ascr_boundary_trajectory_lock_distance_width": 2,
+    "ascr_boundary_trajectory_lock_weight": 0.25,
+    "ascr_boundary_trajectory_lock_width": 2,
+    "ascr_calibrated_x0_weight": 1.0,
+    "ascr_contrast_target": 0.28,
+    "ascr_contrast_weight": 4.0,
+    "ascr_core_erode": 0,
+    "ascr_count_weight": 0.1,
+    "ascr_dark_halo_margin": 0.0,
+    "ascr_dark_halo_weight": 0.0,
+    "ascr_dc_weight": 3.0,
+    "ascr_edge_laplacian_weight": 0.0,
+    "ascr_edge_preserve_weight": 0.0,
+    "ascr_hf_weight": 0.2,
+    "ascr_soft_update_floor": 1.0,
+    "ascr_soft_update_power": 1.0,
+    "ascr_soft_update_width": 0,
+    "ascr_sparse_boost": 1.0,
+    "ascr_step_size": 0.4,
+    "ascr_topk_fraction": 0.05,
+    "ascr_topk_large_area_threshold": 400.0,
+    "ascr_topk_large_fraction": 0.03,
+    "ascr_topk_max_pixels": 64,
+    "ascr_topk_medium_fraction": 0.05,
+    "ascr_topk_min_pixels": 8,
+    "ascr_topk_small_area_threshold": 100.0,
+    "ascr_topk_small_fraction": 0.1,
+    "ascr_topk_temperature": 0.05,
+    "ascr_x0_target_weight": 1.0,
+    "background_dir": "/root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-reject-v1-n256-seed-4701",
+    "background_kind": "global",
+    "background_manifest": "/root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv",
+    "background_split": "val",
+    "count": 16,
+    "eval_boundary_width": 5,
+    "global_checkpoint": "/root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-candidate-n320-seed-4701/ema.pt",
+    "injection_mode": "ascr_score_rect",
+    "lambda_max": 1.5,
+    "lambda_min": 0.0,
+    "lambda_power": 0.7,
+    "lambda_schedule": "late",
+    "lambda_switch_frac": 0.8,
+    "local_checkpoint": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-candidate-n384-seed-4701-step-0030000/ema.pt",
+    "local_dir": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000",
+    "local_kind": "local",
+    "local_manifest": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv",
+    "local_split": "val",
+    "manifest": "/root/autodl-tmp/dmgr-data/rectified-smoke-step50k30k/ascr_boundary_trajectory_lock_distance_v7a_n16/manifest.csv",
+    "min_tissue_fraction": 0.7,
+    "mode": "trajectory_x0_ascr_score_rect",
+    "ring_alpha": 0.0,
+    "ring_width": 0,
+    "seed": 9101,
+    "tissue_threshold": 5
+  },
+  "metrics": {
+    "border_touching": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "boundary_laplacian_abs_shift": {
+      "max": 0.01083416417414423,
+      "mean": 0.00959146892710961,
+      "p50": 0.009417064122946477,
+      "p95": 0.010645906054335191
+    },
+    "boundary_mae": {
+      "max": 0.006892532575875521,
+      "mean": 0.005238569458015263,
+      "p50": 0.005101718241348863,
+      "p95": 0.006729542626999319
+    },
+    "bright_component_count": {
+      "max": 2.0,
+      "mean": 0.5,
+      "p50": 0.0,
+      "p95": 1.25
+    },
+    "bright_component_count_near_insert": {
+      "max": 1.0,
+      "mean": 0.875,
+      "p50": 1.0,
+      "p95": 1.0
+    },
+    "component_per_image": {
+      "max": 2.0,
+      "mean": 0.5,
+      "p50": 0.0,
+      "p95": 1.25
+    },
+    "lesion_background_contrast": {
+      "max": 0.2401960790157318,
+      "mean": 0.18590419087558985,
+      "p50": 0.19869280606508255,
+      "p95": 0.2287990152835846
+    },
+    "lesion_component_area_max": {
+      "max": 22.0,
+      "mean": 5.6875,
+      "p50": 5.0,
+      "p95": 13.0
+    },
+    "lesion_component_area_p50": {
+      "max": 22.0,
+      "mean": 5.0,
+      "p50": 3.0,
+      "p95": 13.0
+    },
+    "lesion_component_area_p95": {
+      "max": 22.0,
+      "mean": 5.61875,
+      "p50": 4.8,
+      "p95": 13.0
+    },
+    "lesion_component_count": {
+      "max": 3.0,
+      "mean": 1.25,
+      "p50": 1.0,
+      "p95": 2.25
+    },
+    "lesion_highpass_abs_mean": {
+      "max": 0.18070458916143117,
+      "mean": 0.12488948891778273,
+      "p50": 0.12561240767112994,
+      "p95": 0.17317442265223415
+    },
+    "lesion_highpass_abs_p95": {
+      "max": 0.24922056662373204,
+      "mean": 0.17405058832362139,
+      "p50": 0.17593846202883856,
+      "p95": 0.22219382125535792
+    },
+    "lesion_laplacian_abs_mean": {
+      "max": 0.7607843137254906,
+      "mean": 0.44081065380697737,
+      "p50": 0.4262371615312791,
+      "p95": 0.7490196078431375
+    },
+    "lesion_peak_background_contrast": {
+      "max": 0.45407846570014954,
+      "mean": 0.2599852969869971,
+      "p50": 0.25423531234264374,
+      "p95": 0.38704901188611984
+    },
+    "outside_mae": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "outside_p95_abs_diff": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "outside_ssim": {
+      "max": 0.9999999998671705,
+      "mean": 0.9999999982785466,
+      "p50": 0.9999999996145812,
+      "p95": 0.9999999998463979
+    },
+    "tissue_violation_fraction": {
+      "max": 0.0,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "topk_mean_intensity": {
+      "max": 0.9392156600952148,
+      "mean": 0.6425452437251806,
+      "p50": 0.6419607996940613,
+      "p95": 0.9142156839370728
+    },
+    "topk_response_sum": {
+      "max": 1.3224222660064697,
+      "mean": 0.5852224407717586,
+      "p50": 0.5190183818340302,
+      "p95": 1.096786618232727
+    }
+  },
+  "mode": "trajectory_x0_ascr_score_rect",
+  "nearest_neighbor_screen": {
+    "baseline_percentile_01": 0.00018942565487245497,
+    "distance_min": 0.0004924762083971593,
+    "distance_p01": 0.0005108056752170315,
+    "distance_p05": 0.0005841235424965206,
+    "distance_p50": 0.0015063620829341151,
+    "memorization_count": 0,
+    "repetition_count": 0
+  },
+  "rows": [
+    {
+      "abnormality_id": "2",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.010574909575480677,
+      "boundary_mae": 0.005092327948659658,
+      "breast_density": "2",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 1.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.1738562285900116,
+      "lesion_component_area_max": 6.0,
+      "lesion_component_area_p50": 6.0,
+      "lesion_component_area_p95": 6.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.10578985713843093,
+      "lesion_highpass_abs_p95": 0.21318490613256652,
+      "lesion_laplacian_abs_mean": 0.3006535947712418,
+      "lesion_peak_background_contrast": 0.32235291600227356,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999829070797,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00000",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "1",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.27581700682640076,
+      "topk_response_sum": 0.6347391605377197,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "5",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.008896243919562707,
+      "boundary_mae": 0.0038664061576128006,
+      "breast_density": "2",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "SEGMENTAL",
+      "calc_type": "AMORPHOUS-PLEOMORPHIC",
+      "component_per_image": 0.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.18823528289794922,
+      "lesion_component_area_max": 3.0,
+      "lesion_component_area_p50": 3.0,
+      "lesion_component_area_p95": 3.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.1338442517226934,
+      "lesion_highpass_abs_p95": 0.1551215026670182,
+      "lesion_laplacian_abs_mean": 0.4575163398692809,
+      "lesion_peak_background_contrast": 0.21176469326019287,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.999999999812412,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00001",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "5",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.9058823585510254,
+      "topk_response_sum": 0.4015326499938965,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "2",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009304719263033296,
+      "boundary_mae": 0.005100097972899675,
+      "breast_density": "2",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 0.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.1823529601097107,
+      "lesion_component_area_max": 2.0,
+      "lesion_component_area_p50": 2.0,
+      "lesion_component_area_p95": 2.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.1546009227860317,
+      "lesion_highpass_abs_p95": 0.18142011676582423,
+      "lesion_laplacian_abs_mean": 0.5588235294117647,
+      "lesion_peak_background_contrast": 0.21117645502090454,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.999999999187558,
+      "pathology": "BENIGN",
+      "sample_id": "sample_00002",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "5",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.7392157316207886,
+      "topk_response_sum": 0.3092018961906433,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "2",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009496555378908322,
+      "boundary_mae": 0.0047270809300243855,
+      "breast_density": "2",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "SEGMENTAL",
+      "calc_type": "DYSTROPHIC",
+      "component_per_image": 1.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.1921568661928177,
+      "lesion_component_area_max": 1.0,
+      "lesion_component_area_p50": 1.0,
+      "lesion_component_area_p95": 1.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.16591854128345368,
+      "lesion_highpass_abs_p95": 0.16591854128345368,
+      "lesion_laplacian_abs_mean": 0.7372549019607844,
+      "lesion_peak_background_contrast": 0.1921568661928177,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999972724037,
+      "pathology": "BENIGN_WITHOUT_CALLBACK",
+      "sample_id": "sample_00003",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "5",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.40392157435417175,
+      "topk_response_sum": 0.1659185141324997,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.010517776850692996,
+      "boundary_mae": 0.005052612163126469,
+      "breast_density": "3",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "SEGMENTAL",
+      "calc_type": "PUNCTATE",
+      "component_per_image": 0.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.2196078598499298,
+      "lesion_component_area_max": 10.0,
+      "lesion_component_area_p50": 10.0,
+      "lesion_component_area_p95": 10.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.10785475069772577,
+      "lesion_highpass_abs_p95": 0.18484383668897497,
+      "lesion_laplacian_abs_mean": 0.30941176470588233,
+      "lesion_peak_background_contrast": 0.32372549176216125,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.999999999626053,
+      "pathology": "BENIGN",
+      "sample_id": "sample_00004",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "2",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.5500000715255737,
+      "topk_response_sum": 1.0215747356414795,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "5",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.01014936992166594,
+      "boundary_mae": 0.005215784534811974,
+      "breast_density": "3",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 0.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 1.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.12156865000724792,
+      "lesion_component_area_max": 6.0,
+      "lesion_component_area_p50": 6.0,
+      "lesion_component_area_p95": 6.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.11362367822428428,
+      "lesion_highpass_abs_p95": 0.24922056662373204,
+      "lesion_laplacian_abs_mean": 0.5006535947712417,
+      "lesion_peak_background_contrast": 0.31686273217201233,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999997825711,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00005",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "5",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.5490196347236633,
+      "topk_response_sum": 0.5602864027023315,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "2",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009151149446562767,
+      "boundary_mae": 0.004003011155873537,
+      "breast_density": "3",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "",
+      "calc_type": "VASCULAR",
+      "component_per_image": 0.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.21254903078079224,
+      "lesion_component_area_max": 8.0,
+      "lesion_component_area_p50": 1.0,
+      "lesion_component_area_p95": 7.299999999999999,
+      "lesion_component_count": 3.0,
+      "lesion_highpass_abs_mean": 0.10911516744385748,
+      "lesion_highpass_abs_p95": 0.2127357023811867,
+      "lesion_laplacian_abs_mean": 0.3215686274509803,
+      "lesion_peak_background_contrast": 0.3647058606147766,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999997342088,
+      "pathology": "BENIGN_WITHOUT_CALLBACK",
+      "sample_id": "sample_00006",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "3",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.7495098114013672,
+      "topk_response_sum": 0.9959357976913452,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.010583153347732178,
+      "boundary_mae": 0.006322788540273905,
+      "breast_density": "3",
+      "bright_component_count": 2.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "SEGMENTAL",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 2.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.21354731917381287,
+      "lesion_component_area_max": 22.0,
+      "lesion_component_area_p50": 22.0,
+      "lesion_component_area_p95": 22.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.06915979152210389,
+      "lesion_highpass_abs_p95": 0.2048973278577037,
+      "lesion_laplacian_abs_mean": 0.19732620320855612,
+      "lesion_peak_background_contrast": 0.45407846570014954,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999996005973,
+      "pathology": "BENIGN",
+      "sample_id": "sample_00007",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "2",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.856372594833374,
+      "topk_response_sum": 1.3224222660064697,
+      "view": "CC"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "5",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009189189189189194,
+      "boundary_mae": 0.004764175973832607,
+      "breast_density": "2",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "PLEOMORPHIC",
+      "component_per_image": 1.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.22352942824363708,
+      "lesion_component_area_max": 1.0,
+      "lesion_component_area_p50": 1.0,
+      "lesion_component_area_p95": 1.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.18070458916143117,
+      "lesion_highpass_abs_p95": 0.18070458916143117,
+      "lesion_laplacian_abs_mean": 0.7607843137254906,
+      "lesion_peak_background_contrast": 0.22352942824363708,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999997165195,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00008",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "4",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.5803921818733215,
+      "topk_response_sum": 0.18070456385612488,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "3",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.010264444760955232,
+      "boundary_mae": 0.00564497010782361,
+      "breast_density": "2",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "PLEOMORPHIC",
+      "component_per_image": 0.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.2401960790157318,
+      "lesion_component_area_max": 8.0,
+      "lesion_component_area_p50": 8.0,
+      "lesion_component_area_p95": 8.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.11738056361956647,
+      "lesion_highpass_abs_p95": 0.15998341525783497,
+      "lesion_laplacian_abs_mean": 0.3112745098039216,
+      "lesion_peak_background_contrast": 0.3047843277454376,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.999999997527584,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00009",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "2",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.5147058963775635,
+      "topk_response_sum": 0.9390445947647095,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "3",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.01083416417414423,
+      "boundary_mae": 0.0066752126440405846,
+      "breast_density": "2",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "PLEOMORPHIC",
+      "component_per_image": 0.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": 0.22499999403953552,
+      "lesion_component_area_max": 8.0,
+      "lesion_component_area_p50": 8.0,
+      "lesion_component_area_p95": 8.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.11446118115111993,
+      "lesion_highpass_abs_p95": 0.15560427432443905,
+      "lesion_laplacian_abs_mean": 0.3058823529411765,
+      "lesion_peak_background_contrast": 0.28517648577690125,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999995370475,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00010",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "2",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.7191176414489746,
+      "topk_response_sum": 0.9156894683837891,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.007817958644131817,
+      "boundary_mae": 0.005879206117242575,
+      "breast_density": "2",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 0.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 1.0,
+      "laterality": "LEFT",
+      "lesion_background_contrast": -0.014117658138275146,
+      "lesion_component_area_max": 4.0,
+      "lesion_component_area_p50": 2.5,
+      "lesion_component_area_p95": 3.8499999999999996,
+      "lesion_component_count": 2.0,
+      "lesion_highpass_abs_mean": 0.023785107930169948,
+      "lesion_highpass_abs_p95": 0.036591085274501785,
+      "lesion_laplacian_abs_mean": 0.10274509803921564,
+      "lesion_peak_background_contrast": 0.033254921436309814,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999998371063,
+      "pathology": "BENIGN",
+      "sample_id": "sample_00011",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "3",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.6721568703651428,
+      "topk_response_sum": 0.0538640022277832,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "2",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.007668159127167927,
+      "boundary_mae": 0.0039061298593878746,
+      "breast_density": "1",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "AMORPHOUS",
+      "component_per_image": 0.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.1862744688987732,
+      "lesion_component_area_max": 2.0,
+      "lesion_component_area_p50": 2.0,
+      "lesion_component_area_p95": 2.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.1380643650606933,
+      "lesion_highpass_abs_p95": 0.14011927887945583,
+      "lesion_laplacian_abs_mean": 0.4921568627450981,
+      "lesion_peak_background_contrast": 0.19203919172286987,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999998671705,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00012",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "1",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.9392156600952148,
+      "topk_response_sum": 0.27612870931625366,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "2",
+      "abnormality_type": "calcification",
+      "assessment": "4",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009322501379068248,
+      "boundary_mae": 0.005571436136960983,
+      "breast_density": "1",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "CLUSTERED",
+      "calc_type": "PLEOMORPHIC",
+      "component_per_image": 0.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.2052287459373474,
+      "lesion_component_area_max": 3.0,
+      "lesion_component_area_p50": 3.0,
+      "lesion_component_area_p95": 3.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.1592501642881846,
+      "lesion_highpass_abs_p95": 0.20262756783440494,
+      "lesion_laplacian_abs_mean": 0.5568627450980392,
+      "lesion_peak_background_contrast": 0.2545098066329956,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999998394736,
+      "pathology": "MALIGNANT",
+      "sample_id": "sample_00013",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "3",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.7189542651176453,
+      "topk_response_sum": 0.47775036096572876,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "2",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.010355634988473595,
+      "boundary_mae": 0.006892532575875521,
+      "breast_density": "1",
+      "bright_component_count": 0.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "",
+      "calc_type": "VASCULAR",
+      "component_per_image": 0.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.18879550695419312,
+      "lesion_component_area_max": 6.0,
+      "lesion_component_area_p50": 3.5,
+      "lesion_component_area_p95": 5.75,
+      "lesion_component_count": 2.0,
+      "lesion_highpass_abs_mean": 0.1340145235056087,
+      "lesion_highpass_abs_p95": 0.17117233489624595,
+      "lesion_laplacian_abs_mean": 0.3949579831932773,
+      "lesion_peak_background_contrast": 0.25396081805229187,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.999999998605851,
+      "pathology": "BENIGN_WITHOUT_CALLBACK",
+      "sample_id": "sample_00014",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "3",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.494677871465683,
+      "topk_response_sum": 0.9381015300750732,
+      "view": "MLO"
+    },
+    {
+      "abnormality_id": "1",
+      "abnormality_type": "calcification",
+      "assessment": "2",
+      "border_touching": 0.0,
+      "boundary_laplacian_abs_shift": 0.009337572866984632,
+      "boundary_mae": 0.00510333850979805,
+      "breast_density": "1",
+      "bright_component_count": 1.0,
+      "bright_component_count_near_insert": 1.0,
+      "calc_distribution": "",
+      "calc_type": "VASCULAR",
+      "component_per_image": 1.0,
+      "laterality": "RIGHT",
+      "lesion_background_contrast": 0.21568629145622253,
+      "lesion_component_area_max": 1.0,
+      "lesion_component_area_p50": 1.0,
+      "lesion_component_area_p95": 1.0,
+      "lesion_component_count": 1.0,
+      "lesion_highpass_abs_mean": 0.1706643671491685,
+      "lesion_highpass_abs_p95": 0.1706643671491685,
+      "lesion_laplacian_abs_mean": 0.7450980392156865,
+      "lesion_peak_background_contrast": 0.21568629145622253,
+      "manifest_sample_quality_status": "FAIL_BOUNDARY",
+      "mode": "trajectory_x0_ascr_score_rect",
+      "outside_mae": 0.0,
+      "outside_p95_abs_diff": 0.0,
+      "outside_ssim": 0.9999999996031093,
+      "pathology": "BENIGN_WITHOUT_CALLBACK",
+      "sample_id": "sample_00015",
+      "sample_quality_status": "FAIL_BOUNDARY",
+      "subtlety": "4",
+      "tissue_violation_fraction": 0.0,
+      "topk_mean_intensity": 0.6117647290229797,
+      "topk_response_sum": 0.17066439986228943,
+      "view": "MLO"
+    }
+  ],
+  "sample_count": 16,
+  "stratified_metrics": {
+    "assessment": {
+      "2": {
+        "count": 5,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010355634988473595,
+            "mean": 0.009529126388792521,
+            "p50": 0.009337572866984632,
+            "p95": 0.01018381906656054
+          },
+          "boundary_mae": {
+            "max": 0.006892532575875521,
+            "mean": 0.005165212228894234,
+            "p50": 0.005100097972899675,
+            "p95": 0.0065346937626600266
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.4,
+            "p50": 0.0,
+            "p95": 1.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.4,
+            "p50": 0.0,
+            "p95": 1.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.21568629145622253,
+            "mean": 0.19830813109874726,
+            "p50": 0.1921568661928177,
+            "p95": 0.21505883932113648
+          },
+          "lesion_component_area_max": {
+            "max": 8.0,
+            "mean": 3.6,
+            "p50": 2.0,
+            "p95": 7.6
+          },
+          "lesion_component_area_p50": {
+            "max": 3.5,
+            "mean": 1.7,
+            "p50": 1.0,
+            "p95": 3.1999999999999997
+          },
+          "lesion_component_area_p95": {
+            "max": 7.299999999999999,
+            "mean": 3.4099999999999993,
+            "p50": 2.0,
+            "p95": 6.989999999999998
+          },
+          "lesion_component_count": {
+            "max": 3.0,
+            "mean": 1.6,
+            "p50": 1.0,
+            "p95": 2.8
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.1706643671491685,
+            "mean": 0.146862704433624,
+            "p50": 0.1546009227860317,
+            "p95": 0.16971520197602552
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.2127357023811867,
+            "mean": 0.1803822124951758,
+            "p50": 0.17117233489624595,
+            "p95": 0.20647258525811418
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7450980392156865,
+            "mean": 0.5515406162464986,
+            "p50": 0.5588235294117647,
+            "p95": 0.7435294117647061
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.3647058606147766,
+            "mean": 0.24753725826740264,
+            "p50": 0.21568629145622253,
+            "p95": 0.34255685210227965
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999997342088,
+            "mean": 0.9999999988806263,
+            "p50": 0.999999999187558,
+            "p95": 0.9999999997079889
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.7495098114013672,
+            "mean": 0.599817943572998,
+            "p50": 0.6117647290229797,
+            "p95": 0.7474509954452515
+          },
+          "topk_response_sum": {
+            "max": 0.9959357976913452,
+            "mean": 0.5159644275903702,
+            "p50": 0.3092018961906433,
+            "p95": 0.9843689441680908
+          }
+        }
+      },
+      "3": {
+        "count": 2,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.01083416417414423,
+            "mean": 0.01054930446754973,
+            "p50": 0.01054930446754973,
+            "p95": 0.01080567820348478
+          },
+          "boundary_mae": {
+            "max": 0.0066752126440405846,
+            "mean": 0.0061600913759320974,
+            "p50": 0.0061600913759320974,
+            "p95": 0.006623700517229736
+          },
+          "bright_component_count": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.2401960790157318,
+            "mean": 0.23259803652763367,
+            "p50": 0.23259803652763367,
+            "p95": 0.239436274766922
+          },
+          "lesion_component_area_max": {
+            "max": 8.0,
+            "mean": 8.0,
+            "p50": 8.0,
+            "p95": 8.0
+          },
+          "lesion_component_area_p50": {
+            "max": 8.0,
+            "mean": 8.0,
+            "p50": 8.0,
+            "p95": 8.0
+          },
+          "lesion_component_area_p95": {
+            "max": 8.0,
+            "mean": 8.0,
+            "p50": 8.0,
+            "p95": 8.0
+          },
+          "lesion_component_count": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.11738056361956647,
+            "mean": 0.11592087238534321,
+            "p50": 0.11592087238534321,
+            "p95": 0.11723459449614415
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.15998341525783497,
+            "mean": 0.157793844791137,
+            "p50": 0.157793844791137,
+            "p95": 0.15976445821116517
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.3112745098039216,
+            "mean": 0.30857843137254903,
+            "p50": 0.30857843137254903,
+            "p95": 0.31100490196078434
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.3047843277454376,
+            "mean": 0.29498040676116943,
+            "p50": 0.29498040676116943,
+            "p95": 0.3038039356470108
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999995370475,
+            "mean": 0.9999999985323158,
+            "p50": 0.9999999985323158,
+            "p95": 0.9999999994365744
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.7191176414489746,
+            "mean": 0.616911768913269,
+            "p50": 0.616911768913269,
+            "p95": 0.708897054195404
+          },
+          "topk_response_sum": {
+            "max": 0.9390445947647095,
+            "mean": 0.9273670315742493,
+            "p50": 0.9273670315742493,
+            "p95": 0.9378768384456635
+          }
+        }
+      },
+      "4": {
+        "count": 6,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010583153347732178,
+            "mean": 0.009414076487378974,
+            "p50": 0.009920139114880622,
+            "p95": 0.010581092404669302
+          },
+          "boundary_mae": {
+            "max": 0.006322788540273905,
+            "mean": 0.005304083460941911,
+            "p50": 0.005331882042810321,
+            "p95": 0.006211892934516072
+          },
+          "bright_component_count": {
+            "max": 2.0,
+            "mean": 0.6666666666666666,
+            "p50": 0.5,
+            "p95": 1.75
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.8333333333333334,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 2.0,
+            "mean": 0.6666666666666666,
+            "p50": 0.5,
+            "p95": 1.75
+          },
+          "lesion_background_contrast": {
+            "max": 0.2196078598499298,
+            "mean": 0.16406616071859995,
+            "p50": 0.1957516074180603,
+            "p95": 0.21809272468090057
+          },
+          "lesion_component_area_max": {
+            "max": 22.0,
+            "mean": 7.833333333333333,
+            "p50": 5.0,
+            "p95": 19.0
+          },
+          "lesion_component_area_p50": {
+            "max": 22.0,
+            "mean": 7.583333333333333,
+            "p50": 4.5,
+            "p95": 19.0
+          },
+          "lesion_component_area_p95": {
+            "max": 22.0,
+            "mean": 7.808333333333334,
+            "p50": 4.925,
+            "p95": 19.0
+          },
+          "lesion_component_count": {
+            "max": 2.0,
+            "mean": 1.1666666666666667,
+            "p50": 1.0,
+            "p95": 1.75
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.1592501642881846,
+            "mean": 0.10065067277288474,
+            "p50": 0.10682230391807834,
+            "p95": 0.15395371448131176
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.21318490613256652,
+            "mean": 0.16371066711126797,
+            "p50": 0.19373570226168996,
+            "p95": 0.21111301156385082
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.5568627450980392,
+            "mean": 0.3265260447613389,
+            "p50": 0.3050326797385621,
+            "p95": 0.540686274509804
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.45407846570014954,
+            "mean": 0.2633267988761266,
+            "p50": 0.2884313613176346,
+            "p95": 0.42149022221565247
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999998671705,
+            "mean": 0.9999999969462466,
+            "p50": 0.9999999997315796,
+            "p95": 0.9999999998602462
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.9392156600952148,
+            "mean": 0.6687527447938919,
+            "p50": 0.695555567741394,
+            "p95": 0.9185048937797546
+          },
+          "topk_response_sum": {
+            "max": 1.3224222660064697,
+            "mean": 0.6310798724492391,
+            "p50": 0.5562447607517242,
+            "p95": 1.2472103834152222
+          }
+        }
+      },
+      "5": {
+        "count": 3,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.01014936992166594,
+            "mean": 0.009411601010139279,
+            "p50": 0.009189189189189194,
+            "p95": 0.010053351848418265
+          },
+          "boundary_mae": {
+            "max": 0.005215784534811974,
+            "mean": 0.0046154555554191274,
+            "p50": 0.004764175973832607,
+            "p95": 0.005170623678714037
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.6666666666666666,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.6666666666666666,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.6666666666666666,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.22352942824363708,
+            "mean": 0.17777778704961142,
+            "p50": 0.18823528289794922,
+            "p95": 0.2200000137090683
+          },
+          "lesion_component_area_max": {
+            "max": 6.0,
+            "mean": 3.3333333333333335,
+            "p50": 3.0,
+            "p95": 5.699999999999999
+          },
+          "lesion_component_area_p50": {
+            "max": 6.0,
+            "mean": 3.3333333333333335,
+            "p50": 3.0,
+            "p95": 5.699999999999999
+          },
+          "lesion_component_area_p95": {
+            "max": 6.0,
+            "mean": 3.3333333333333335,
+            "p50": 3.0,
+            "p95": 5.699999999999999
+          },
+          "lesion_component_count": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.18070458916143117,
+            "mean": 0.1427241730361363,
+            "p50": 0.1338442517226934,
+            "p95": 0.1760185554175574
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.24922056662373204,
+            "mean": 0.1950155528173938,
+            "p50": 0.18070458916143117,
+            "p95": 0.24236896887750195
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7607843137254906,
+            "mean": 0.5729847494553377,
+            "p50": 0.5006535947712417,
+            "p95": 0.7347712418300657
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.31686273217201233,
+            "mean": 0.25071895122528076,
+            "p50": 0.22352942824363708,
+            "p95": 0.3075294017791748
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.999999999812412,
+            "mean": 0.9999999997705009,
+            "p50": 0.9999999997825711,
+            "p95": 0.999999999809428
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.9058823585510254,
+            "mean": 0.6784313917160034,
+            "p50": 0.5803921818733215,
+            "p95": 0.873333340883255
+          },
+          "topk_response_sum": {
+            "max": 0.5602864027023315,
+            "mean": 0.380841205517451,
+            "p50": 0.4015326499938965,
+            "p95": 0.5444110274314881
+          }
+        }
+      }
+    },
+    "breast_density": {
+      "1": {
+        "count": 4,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010355634988473595,
+            "mean": 0.009170967090423601,
+            "p50": 0.009330037123026439,
+            "p95": 0.010202925670250251
+          },
+          "boundary_mae": {
+            "max": 0.006892532575875521,
+            "mean": 0.005368359270505607,
+            "p50": 0.005337387323379517,
+            "p95": 0.00669436811003834
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.25,
+            "p50": 0.0,
+            "p95": 0.8499999999999996
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.25,
+            "p50": 0.0,
+            "p95": 0.8499999999999996
+          },
+          "lesion_background_contrast": {
+            "max": 0.21568629145622253,
+            "mean": 0.19899625331163406,
+            "p50": 0.19701212644577026,
+            "p95": 0.21411765962839127
+          },
+          "lesion_component_area_max": {
+            "max": 6.0,
+            "mean": 3.0,
+            "p50": 2.5,
+            "p95": 5.549999999999999
+          },
+          "lesion_component_area_p50": {
+            "max": 3.5,
+            "mean": 2.375,
+            "p50": 2.5,
+            "p95": 3.425
+          },
+          "lesion_component_area_p95": {
+            "max": 5.75,
+            "mean": 2.9375,
+            "p50": 2.5,
+            "p95": 5.337499999999999
+          },
+          "lesion_component_count": {
+            "max": 2.0,
+            "mean": 1.25,
+            "p50": 1.0,
+            "p95": 1.8499999999999996
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.1706643671491685,
+            "mean": 0.1504983550009138,
+            "p50": 0.14865726467443896,
+            "p95": 0.1689522367200209
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.20262756783440494,
+            "mean": 0.17114588718981882,
+            "p50": 0.17091835102270722,
+            "p95": 0.1979092828936811
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7450980392156865,
+            "mean": 0.5472689075630253,
+            "p50": 0.5245098039215687,
+            "p95": 0.7168627450980394
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.2545098066329956,
+            "mean": 0.22904902696609497,
+            "p50": 0.2348235547542572,
+            "p95": 0.25442745834589003
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999998671705,
+            "mean": 0.9999999994789011,
+            "p50": 0.9999999997212914,
+            "p95": 0.9999999998630159
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.9392156600952148,
+            "mean": 0.6911531314253807,
+            "p50": 0.6653594970703125,
+            "p95": 0.9061764508485793
+          },
+          "topk_response_sum": {
+            "max": 0.9381015300750732,
+            "mean": 0.4656612500548363,
+            "p50": 0.3769395351409912,
+            "p95": 0.8690488547086714
+          }
+        }
+      },
+      "2": {
+        "count": 8,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.01083416417414423,
+            "mean": 0.009547273113175684,
+            "p50": 0.009400637320970809,
+            "p95": 0.010743425064611987
+          },
+          "boundary_mae": {
+            "max": 0.0066752126440405846,
+            "mean": 0.005218684731516987,
+            "p50": 0.005096212960779667,
+            "p95": 0.00639661035966128
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.5,
+            "p50": 0.5,
+            "p95": 1.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.875,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.5,
+            "p50": 0.5,
+            "p95": 1.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.2401960790157318,
+            "mean": 0.1764011476188898,
+            "p50": 0.19019607454538345,
+            "p95": 0.2348774492740631
+          },
+          "lesion_component_area_max": {
+            "max": 8.0,
+            "mean": 4.125,
+            "p50": 3.5,
+            "p95": 8.0
+          },
+          "lesion_component_area_p50": {
+            "max": 8.0,
+            "mean": 3.9375,
+            "p50": 2.75,
+            "p95": 8.0
+          },
+          "lesion_component_area_p95": {
+            "max": 8.0,
+            "mean": 4.10625,
+            "p50": 3.425,
+            "p95": 8.0
+          },
+          "lesion_component_count": {
+            "max": 2.0,
+            "mean": 1.125,
+            "p50": 1.0,
+            "p95": 1.6499999999999995
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.18070458916143117,
+            "mean": 0.12456062684911216,
+            "p50": 0.12561240767112994,
+            "p95": 0.17552947240413905
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.21318490613256652,
+            "mean": 0.1560660538583837,
+            "p50": 0.1629509782706443,
+            "p95": 0.2020672298542067
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7607843137254906,
+            "mean": 0.4418668300653595,
+            "p50": 0.3843954248366013,
+            "p95": 0.7525490196078434
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.32235291600227356,
+            "mean": 0.2230245117098093,
+            "p50": 0.21764706075191498,
+            "p95": 0.31620391011238097
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999998371063,
+            "mean": 0.999999996974714,
+            "p50": 0.9999999993623028,
+            "p95": 0.9999999998284633
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.9058823585510254,
+            "mean": 0.6014011576771736,
+            "p50": 0.6262745261192322,
+            "p95": 0.8475490391254424
+          },
+          "topk_response_sum": {
+            "max": 0.9390445947647095,
+            "mean": 0.45008685626089573,
+            "p50": 0.3553672730922699,
+            "p95": 0.9308703005313873
+          }
+        }
+      },
+      "3": {
+        "count": 4,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010583153347732178,
+            "mean": 0.01010036239166347,
+            "p50": 0.010333573386179469,
+            "p95": 0.010573346873176301
+          },
+          "boundary_mae": {
+            "max": 0.006322788540273905,
+            "mean": 0.005148549098521471,
+            "p50": 0.005134198348969221,
+            "p95": 0.006156737939454615
+          },
+          "bright_component_count": {
+            "max": 2.0,
+            "mean": 0.75,
+            "p50": 0.5,
+            "p95": 1.8499999999999996
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.75,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 2.0,
+            "mean": 0.75,
+            "p50": 0.5,
+            "p95": 1.8499999999999996
+          },
+          "lesion_background_contrast": {
+            "max": 0.2196078598499298,
+            "mean": 0.1918182149529457,
+            "p50": 0.21304817497730255,
+            "p95": 0.21869877874851226
+          },
+          "lesion_component_area_max": {
+            "max": 22.0,
+            "mean": 11.5,
+            "p50": 9.0,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_area_p50": {
+            "max": 22.0,
+            "mean": 9.75,
+            "p50": 8.0,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_area_p95": {
+            "max": 22.0,
+            "mean": 11.325,
+            "p50": 8.649999999999999,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_count": {
+            "max": 3.0,
+            "mean": 1.5,
+            "p50": 1.0,
+            "p95": 2.6999999999999993
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.11362367822428428,
+            "mean": 0.09993834697199284,
+            "p50": 0.10848495907079161,
+            "p95": 0.11294740160722025
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.24922056662373204,
+            "mean": 0.21292435838789936,
+            "p50": 0.2088165151194452,
+            "p95": 0.24374783698735022
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.5006535947712417,
+            "mean": 0.33224004753416514,
+            "p50": 0.3154901960784313,
+            "p95": 0.47379084967320245
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.45407846570014954,
+            "mean": 0.36484313756227493,
+            "p50": 0.34421567618846893,
+            "p95": 0.4406725749373436
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999997825711,
+            "mean": 0.9999999996858576,
+            "p50": 0.999999999680131,
+            "p95": 0.9999999997753168
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.856372594833374,
+            "mean": 0.6762255281209946,
+            "p50": 0.6497549414634705,
+            "p95": 0.840343177318573
+          },
+          "topk_response_sum": {
+            "max": 1.3224222660064697,
+            "mean": 0.9750548005104065,
+            "p50": 1.0087552666664124,
+            "p95": 1.277295136451721
+          }
+        }
+      }
+    },
+    "pathology": {
+      "BENIGN": {
+        "count": 4,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010583153347732178,
+            "mean": 0.009555902026397573,
+            "p50": 0.009911248056863147,
+            "p95": 0.010573346873176301
+          },
+          "boundary_mae": {
+            "max": 0.006322788540273905,
+            "mean": 0.005588676198385656,
+            "p50": 0.005489652045071125,
+            "p95": 0.006256251176819205
+          },
+          "bright_component_count": {
+            "max": 2.0,
+            "mean": 0.75,
+            "p50": 0.5,
+            "p95": 1.8499999999999996
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.75,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 2.0,
+            "mean": 0.75,
+            "p50": 0.5,
+            "p95": 1.8499999999999996
+          },
+          "lesion_background_contrast": {
+            "max": 0.2196078598499298,
+            "mean": 0.15034762024879456,
+            "p50": 0.19795013964176178,
+            "p95": 0.21869877874851226
+          },
+          "lesion_component_area_max": {
+            "max": 22.0,
+            "mean": 9.5,
+            "p50": 7.0,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_area_p50": {
+            "max": 22.0,
+            "mean": 9.125,
+            "p50": 6.25,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_area_p95": {
+            "max": 22.0,
+            "mean": 9.4625,
+            "p50": 6.925,
+            "p95": 20.199999999999996
+          },
+          "lesion_component_count": {
+            "max": 2.0,
+            "mean": 1.25,
+            "p50": 1.0,
+            "p95": 1.8499999999999996
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.1546009227860317,
+            "mean": 0.08885014323400783,
+            "p50": 0.08850727110991483,
+            "p95": 0.1475889969727858
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.2048973278577037,
+            "mean": 0.15193809164675118,
+            "p50": 0.18313197672739961,
+            "p95": 0.2018893041823944
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.5588235294117647,
+            "mean": 0.2920766488413547,
+            "p50": 0.25336898395721924,
+            "p95": 0.5214117647058822
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.45407846570014954,
+            "mean": 0.2555588334798813,
+            "p50": 0.2674509733915329,
+            "p95": 0.43452551960945124
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999998371063,
+            "mean": 0.9999999995628286,
+            "p50": 0.9999999996133251,
+            "p95": 0.9999999998054483
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.856372594833374,
+            "mean": 0.7044363170862198,
+            "p50": 0.7056863009929657,
+            "p95": 0.8387990653514862
+          },
+          "topk_response_sum": {
+            "max": 1.3224222660064697,
+            "mean": 0.6767657250165939,
+            "p50": 0.6653883159160614,
+            "p95": 1.277295136451721
+          }
+        }
+      },
+      "BENIGN_WITHOUT_CALLBACK": {
+        "count": 4,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.010355634988473595,
+            "mean": 0.00958522817023233,
+            "p50": 0.009417064122946477,
+            "p95": 0.010226773047038803
+          },
+          "boundary_mae": {
+            "max": 0.006892532575875521,
+            "mean": 0.005181490792892873,
+            "p50": 0.004915209719911218,
+            "p95": 0.006624153465963899
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.5,
+            "p50": 0.5,
+            "p95": 1.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.5,
+            "p50": 0.5,
+            "p95": 1.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.21568629145622253,
+            "mean": 0.2022969238460064,
+            "p50": 0.20235294848680496,
+            "p95": 0.215215702354908
+          },
+          "lesion_component_area_max": {
+            "max": 8.0,
+            "mean": 4.0,
+            "p50": 3.5,
+            "p95": 7.699999999999999
+          },
+          "lesion_component_area_p50": {
+            "max": 3.5,
+            "mean": 1.625,
+            "p50": 1.0,
+            "p95": 3.124999999999999
+          },
+          "lesion_component_area_p95": {
+            "max": 7.299999999999999,
+            "mean": 3.7624999999999997,
+            "p50": 3.375,
+            "p95": 7.067499999999998
+          },
+          "lesion_component_count": {
+            "max": 3.0,
+            "mean": 1.75,
+            "p50": 1.5,
+            "p95": 2.8499999999999996
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.1706643671491685,
+            "mean": 0.1449281498455221,
+            "p50": 0.14996653239453117,
+            "p95": 0.16995249326931128
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.2127357023811867,
+            "mean": 0.1801227364275137,
+            "p50": 0.17091835102270722,
+            "p95": 0.20650119725844557
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7450980392156865,
+            "mean": 0.5497198879551821,
+            "p50": 0.5661064425770308,
+            "p95": 0.7439215686274512
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.3647058606147766,
+            "mean": 0.2566274590790272,
+            "p50": 0.2348235547542572,
+            "p95": 0.3480941042304039
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999997342088,
+            "mean": 0.9999999988038932,
+            "p50": 0.9999999991044801,
+            "p95": 0.9999999997145439
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.7495098114013672,
+            "mean": 0.5649684965610504,
+            "p50": 0.5532213002443314,
+            "p95": 0.728848049044609
+          },
+          "topk_response_sum": {
+            "max": 0.9959357976913452,
+            "mean": 0.5676550604403019,
+            "p50": 0.5543829649686813,
+            "p95": 0.9872606575489044
+          }
+        }
+      },
+      "MALIGNANT": {
+        "count": 8,
+        "metrics": {
+          "border_touching": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "boundary_laplacian_abs_shift": {
+            "max": 0.01083416417414423,
+            "mean": 0.00961237275590427,
+            "p50": 0.009735935650367095,
+            "p95": 0.010743425064611987
+          },
+          "boundary_mae": {
+            "max": 0.0066752126440405846,
+            "mean": 0.005092055420391262,
+            "p50": 0.005154056241735816,
+            "p95": 0.006314627756364643
+          },
+          "bright_component_count": {
+            "max": 1.0,
+            "mean": 0.375,
+            "p50": 0.0,
+            "p95": 1.0
+          },
+          "bright_component_count_near_insert": {
+            "max": 1.0,
+            "mean": 0.875,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "component_per_image": {
+            "max": 1.0,
+            "mean": 0.375,
+            "p50": 0.0,
+            "p95": 1.0
+          },
+          "lesion_background_contrast": {
+            "max": 0.2401960790157318,
+            "mean": 0.19548610970377922,
+            "p50": 0.19673201441764832,
+            "p95": 0.2348774492740631
+          },
+          "lesion_component_area_max": {
+            "max": 8.0,
+            "mean": 4.625,
+            "p50": 4.5,
+            "p95": 8.0
+          },
+          "lesion_component_area_p50": {
+            "max": 8.0,
+            "mean": 4.625,
+            "p50": 4.5,
+            "p95": 8.0
+          },
+          "lesion_component_area_p95": {
+            "max": 8.0,
+            "mean": 4.625,
+            "p50": 4.5,
+            "p95": 8.0
+          },
+          "lesion_component_count": {
+            "max": 1.0,
+            "mean": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          },
+          "lesion_highpass_abs_mean": {
+            "max": 0.18070458916143117,
+            "mean": 0.1328898312958005,
+            "p50": 0.12561240767112994,
+            "p95": 0.17319554045579486
+          },
+          "lesion_highpass_abs_p95": {
+            "max": 0.24922056662373204,
+            "mean": 0.18207076261011035,
+            "p50": 0.17034400220963308,
+            "p95": 0.2366080854518241
+          },
+          "lesion_laplacian_abs_mean": {
+            "max": 0.7607843137254906,
+            "mean": 0.46072303921568636,
+            "p50": 0.4748366013071895,
+            "p95": 0.6894117647058825
+          },
+          "lesion_peak_background_contrast": {
+            "max": 0.32235291600227356,
+            "mean": 0.26387744769454,
+            "p50": 0.2698431462049484,
+            "p95": 0.32043135166168213
+          },
+          "outside_mae": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_p95_abs_diff": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "outside_ssim": {
+            "max": 0.9999999998671705,
+            "mean": 0.9999999973737324,
+            "p50": 0.9999999997495453,
+            "p95": 0.9999999998574766
+          },
+          "tissue_violation_fraction": {
+            "max": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "topk_mean_intensity": {
+            "max": 0.9392156600952148,
+            "mean": 0.6503880806267262,
+            "p50": 0.6496732234954834,
+            "p95": 0.9275490045547485
+          },
+          "topk_response_sum": {
+            "max": 0.9390445947647095,
+            "mean": 0.5482344888150692,
+            "p50": 0.5190183818340302,
+            "p95": 0.9308703005313873
+          }
+        }
+      }
+    }
+  }
+}

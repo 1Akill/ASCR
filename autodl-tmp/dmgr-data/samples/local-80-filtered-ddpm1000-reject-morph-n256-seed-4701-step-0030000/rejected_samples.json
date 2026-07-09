@@ -1,0 +1,233 @@
+{
+  "rejected": [
+    {
+      "name": "sample_00007.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00047.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00056.png",
+      "reasons": [
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00098.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00109.png",
+      "reasons": [
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00111.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00119.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00129.png",
+      "reasons": [
+        "generated_duplicate_pair"
+      ]
+    },
+    {
+      "name": "sample_00140.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00150.png",
+      "reasons": [
+        "morphology_max_area_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00158.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00164.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00165.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00171.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00173.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00187.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00190.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00198.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00205.png",
+      "reasons": [
+        "morphology_max_area_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00217.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00221.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00225.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00245.png",
+      "reasons": [
+        "generated_duplicate_pair"
+      ]
+    },
+    {
+      "name": "sample_00247.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00261.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00279.png",
+      "reasons": [
+        "morphology_component_count_above_reference",
+        "morphology_border_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00290.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00308.png",
+      "reasons": [
+        "generated_duplicate_pair"
+      ]
+    },
+    {
+      "name": "sample_00313.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00320.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00325.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00326.png",
+      "reasons": [
+        "generated_duplicate_pair"
+      ]
+    },
+    {
+      "name": "sample_00338.png",
+      "reasons": [
+        "morphology_nearest_offset_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00351.png",
+      "reasons": [
+        "morphology_nearest_offset_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00360.png",
+      "reasons": [
+        "morphology_max_area_above_reference"
+      ]
+    },
+    {
+      "name": "sample_00367.png",
+      "reasons": [
+        "training_nearest_neighbor_suspicious"
+      ]
+    },
+    {
+      "name": "sample_00372.png",
+      "reasons": [
+        "morphology_component_count_above_reference"
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Read these first:
 - `../README.md`
 - `../docs/README.md`
 - `../docs/research_positioning_v1/paper_storyline_v1.md`
+- `../EXPERIMENT_LOG.md`
 
 ## Repository Layout
 
@@ -20,7 +21,7 @@ DMGR/
 ├── guided_diffusion/              # Diffusion and UNet implementation
 ├── scripts/                       # CLI entry points for preprocessing, sampling, evaluation
 ├── confs/                         # Training configs
-├── docs/                          # Legacy notes and superseded local docs
+├── docs/                          # Planning docs and a small number of retained local notes
 ├── tests/                         # Unit and CLI tests
 ├── requirements-medical.txt
 ├── requirements-torch-cu128.txt
@@ -91,7 +92,8 @@ python scripts/generate_cbis_patches.py \
 ```
 
 The current research docs in `../docs/research_positioning_v1/` describe the
-active positioning, assumptions, and open questions.
+active positioning, assumptions, and open questions. Experiment conclusions are
+merged into `../EXPERIMENT_LOG.md`.
 
 ## Core CLIs
 

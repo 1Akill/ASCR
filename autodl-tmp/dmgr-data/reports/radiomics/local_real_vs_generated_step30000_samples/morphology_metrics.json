@@ -1,0 +1,3022 @@
+{
+  "flags": {
+    "border_touching_count": 45,
+    "generated_zero_component_images": 0,
+    "large_blob_count": 12,
+    "low_circularity_count": 9,
+    "low_edge_count": 134,
+    "real_zero_component_images": 0
+  },
+  "generated": {
+    "component_summary": {
+      "count": 484,
+      "metrics": {
+        "area": {
+          "max": 49.0,
+          "mean": 5.210743801652892,
+          "p50": 3.0,
+          "p90": 11.0,
+          "p95": 14.849999999999966
+        },
+        "aspect_ratio": {
+          "max": 3.0,
+          "mean": 1.1676874262101533,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        },
+        "circularity": {
+          "max": 1.0,
+          "mean": 0.9824637398668804,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "edge_gradient": {
+          "max": 1.8346336458577843,
+          "mean": 0.4003617687682657,
+          "p50": 0.27063223312559104,
+          "p90": 0.9278264267648245,
+          "p95": 1.0712689415593768
+        },
+        "equivalent_diameter": {
+          "max": 7.898654169668588,
+          "mean": 2.247961671969398,
+          "p50": 1.9544100476116797,
+          "p90": 3.742410318509555,
+          "p95": 4.347965900859777
+        },
+        "local_contrast": {
+          "max": 0.6627450980392158,
+          "mean": 0.16613595851563764,
+          "p50": 0.14803921568627454,
+          "p90": 0.36078431372549025,
+          "p95": 0.42686274509803906
+        },
+        "mean_intensity": {
+          "max": 0.9882352941176471,
+          "mean": 0.5700118877543507,
+          "p50": 0.6025138260432379,
+          "p90": 0.8086274509803921,
+          "p95": 0.8623529411764705
+        },
+        "peak_intensity": {
+          "max": 1.0,
+          "mean": 0.6212121212121211,
+          "p50": 0.6470588235294118,
+          "p90": 0.8941176470588236,
+          "p95": 0.9445098039215685
+        }
+      }
+    },
+    "image_component_counts": [
+      {
+        "component_count": 6,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00000.png",
+        "max_area": 4,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00001.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00002.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00003.png",
+        "max_area": 7,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00004.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00005.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00006.png",
+        "max_area": 13,
+        "total_area": 13
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00007.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00008.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00009.png",
+        "max_area": 12,
+        "total_area": 12
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00010.png",
+        "max_area": 10,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00011.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00012.png",
+        "max_area": 11,
+        "total_area": 14
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00013.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00014.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00015.png",
+        "max_area": 22,
+        "total_area": 22
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00016.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00017.png",
+        "max_area": 8,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00018.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00019.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00020.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00021.png",
+        "max_area": 14,
+        "total_area": 14
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00022.png",
+        "max_area": 39,
+        "total_area": 58
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00023.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00024.png",
+        "max_area": 7,
+        "total_area": 12
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00025.png",
+        "max_area": 8,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00026.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00027.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00028.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00029.png",
+        "max_area": 7,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00030.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00031.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00032.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00033.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00034.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00035.png",
+        "max_area": 12,
+        "total_area": 12
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00036.png",
+        "max_area": 8,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00037.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00038.png",
+        "max_area": 7,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00039.png",
+        "max_area": 17,
+        "total_area": 17
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00040.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00041.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00042.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00043.png",
+        "max_area": 6,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00044.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 12,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00045.png",
+        "max_area": 29,
+        "total_area": 60
+      },
+      {
+        "component_count": 6,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00046.png",
+        "max_area": 10,
+        "total_area": 28
+      },
+      {
+        "component_count": 11,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00047.png",
+        "max_area": 22,
+        "total_area": 45
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00048.png",
+        "max_area": 10,
+        "total_area": 11
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00049.png",
+        "max_area": 9,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00050.png",
+        "max_area": 16,
+        "total_area": 16
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00051.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00052.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00053.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00054.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00055.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00056.png",
+        "max_area": 3,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00057.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00058.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 9,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00059.png",
+        "max_area": 8,
+        "total_area": 20
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00060.png",
+        "max_area": 11,
+        "total_area": 22
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00061.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00062.png",
+        "max_area": 16,
+        "total_area": 16
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00063.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00064.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00065.png",
+        "max_area": 12,
+        "total_area": 12
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00066.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00067.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00068.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00069.png",
+        "max_area": 18,
+        "total_area": 18
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00070.png",
+        "max_area": 13,
+        "total_area": 13
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00071.png",
+        "max_area": 2,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00072.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 10,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00073.png",
+        "max_area": 41,
+        "total_area": 60
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00074.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00075.png",
+        "max_area": 3,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00076.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00077.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00078.png",
+        "max_area": 8,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00079.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00080.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 8,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00081.png",
+        "max_area": 27,
+        "total_area": 37
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00082.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00083.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00084.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00085.png",
+        "max_area": 4,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00086.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00087.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00088.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00089.png",
+        "max_area": 4,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00090.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00091.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00092.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00093.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00094.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00095.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00096.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00097.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 8,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00098.png",
+        "max_area": 12,
+        "total_area": 39
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00099.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00100.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00101.png",
+        "max_area": 7,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00102.png",
+        "max_area": 14,
+        "total_area": 14
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00103.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00104.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00105.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00106.png",
+        "max_area": 36,
+        "total_area": 36
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00107.png",
+        "max_area": 13,
+        "total_area": 13
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00108.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00109.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00110.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00111.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00112.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00113.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00114.png",
+        "max_area": 5,
+        "total_area": 6
+      },
+      {
+        "component_count": 5,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00115.png",
+        "max_area": 9,
+        "total_area": 13
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00116.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00117.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00118.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00119.png",
+        "max_area": 27,
+        "total_area": 28
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00120.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00121.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00122.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00123.png",
+        "max_area": 48,
+        "total_area": 48
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00124.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00125.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00126.png",
+        "max_area": 8,
+        "total_area": 9
+      },
+      {
+        "component_count": 10,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00127.png",
+        "max_area": 6,
+        "total_area": 25
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00128.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00129.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00130.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00131.png",
+        "max_area": 6,
+        "total_area": 7
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00132.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00133.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00134.png",
+        "max_area": 14,
+        "total_area": 14
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00135.png",
+        "max_area": 5,
+        "total_area": 6
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00136.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00137.png",
+        "max_area": 19,
+        "total_area": 21
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00138.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00139.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00140.png",
+        "max_area": 15,
+        "total_area": 15
+      },
+      {
+        "component_count": 5,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00141.png",
+        "max_area": 14,
+        "total_area": 30
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00142.png",
+        "max_area": 5,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00143.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00144.png",
+        "max_area": 3,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00145.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00146.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00147.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 8,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00148.png",
+        "max_area": 4,
+        "total_area": 18
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00149.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00150.png",
+        "max_area": 8,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00151.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00152.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00153.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00154.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00155.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00156.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00157.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00158.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00159.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00160.png",
+        "max_area": 13,
+        "total_area": 13
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00161.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00162.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00163.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 7,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00164.png",
+        "max_area": 10,
+        "total_area": 20
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00165.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00166.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00167.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00168.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00169.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00170.png",
+        "max_area": 12,
+        "total_area": 15
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00171.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00172.png",
+        "max_area": 49,
+        "total_area": 64
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00173.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00174.png",
+        "max_area": 11,
+        "total_area": 18
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00175.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00176.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00177.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00178.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00179.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00180.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00181.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00182.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00183.png",
+        "max_area": 10,
+        "total_area": 15
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00184.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00185.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00186.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 5,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00187.png",
+        "max_area": 4,
+        "total_area": 12
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00188.png",
+        "max_area": 7,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00189.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00190.png",
+        "max_area": 5,
+        "total_area": 8
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00191.png",
+        "max_area": 11,
+        "total_area": 13
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00192.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00193.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00194.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00195.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 7,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00196.png",
+        "max_area": 8,
+        "total_area": 19
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00197.png",
+        "max_area": 38,
+        "total_area": 38
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00198.png",
+        "max_area": 4,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00199.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00200.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00201.png",
+        "max_area": 5,
+        "total_area": 6
+      },
+      {
+        "component_count": 7,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00202.png",
+        "max_area": 4,
+        "total_area": 14
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00203.png",
+        "max_area": 23,
+        "total_area": 25
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00204.png",
+        "max_area": 17,
+        "total_area": 17
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00205.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00206.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00207.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00208.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00209.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00210.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00211.png",
+        "max_area": 18,
+        "total_area": 25
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00212.png",
+        "max_area": 12,
+        "total_area": 14
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00213.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00214.png",
+        "max_area": 22,
+        "total_area": 22
+      },
+      {
+        "component_count": 6,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00215.png",
+        "max_area": 9,
+        "total_area": 22
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00216.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00217.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00218.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00219.png",
+        "max_area": 5,
+        "total_area": 7
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00220.png",
+        "max_area": 14,
+        "total_area": 16
+      },
+      {
+        "component_count": 8,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00221.png",
+        "max_area": 21,
+        "total_area": 32
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00222.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00223.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00224.png",
+        "max_area": 10,
+        "total_area": 11
+      },
+      {
+        "component_count": 11,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00225.png",
+        "max_area": 47,
+        "total_area": 62
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00226.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00227.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00228.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00229.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00230.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00231.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00232.png",
+        "max_area": 17,
+        "total_area": 17
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00233.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00234.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 3,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00235.png",
+        "max_area": 7,
+        "total_area": 10
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00236.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00237.png",
+        "max_area": 11,
+        "total_area": 12
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00238.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00239.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00240.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00241.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00242.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 6,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00243.png",
+        "max_area": 5,
+        "total_area": 15
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00244.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00245.png",
+        "max_area": 12,
+        "total_area": 12
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00246.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00247.png",
+        "max_area": 7,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00248.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00249.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00250.png",
+        "max_area": 12,
+        "total_area": 17
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00251.png",
+        "max_area": 11,
+        "total_area": 11
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00252.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00253.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00254.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 4,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00255.png",
+        "max_area": 47,
+        "total_area": 55
+      }
+    ],
+    "image_count": 256
+  },
+  "generated_vs_real": {
+    "generated_area_p95": 14.849999999999966,
+    "generated_over_real_area_p95": 0.6527472524603294,
+    "largest_area_ratio": 0.7903225805176899,
+    "real_area_p95": 22.75,
+    "real_circularity_reference": 1.0,
+    "real_edge_gradient_reference": 0.07434357039123543
+  },
+  "real": {
+    "component_summary": {
+      "count": 426,
+      "metrics": {
+        "area": {
+          "max": 62.0,
+          "mean": 5.406103286384977,
+          "p50": 2.0,
+          "p90": 12.0,
+          "p95": 22.75
+        },
+        "aspect_ratio": {
+          "max": 4.0,
+          "mean": 1.187613791913273,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.107142857142857
+        },
+        "circularity": {
+          "max": 1.0,
+          "mean": 0.956310064444306,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "edge_gradient": {
+          "max": 3.6549019607843136,
+          "mean": 0.264056038272927,
+          "p50": 0.07434357039123543,
+          "p90": 0.656255399175059,
+          "p95": 0.9537975635116058
+        },
+        "equivalent_diameter": {
+          "max": 8.884866446580956,
+          "mean": 2.158064438343893,
+          "p50": 1.5957691216057308,
+          "p90": 3.9088200952233594,
+          "p95": 5.381779141954814
+        },
+        "local_contrast": {
+          "max": 0.7568627450980392,
+          "mean": 0.12147657184939702,
+          "p50": 0.03921568627450989,
+          "p90": 0.2941176470588236,
+          "p95": 0.6715686274509803
+        },
+        "mean_intensity": {
+          "max": 0.9254901960784314,
+          "mean": 0.6333799133046668,
+          "p50": 0.6470588235294118,
+          "p90": 0.8450980392156863,
+          "p95": 0.9176470588235294
+        },
+        "peak_intensity": {
+          "max": 1.0,
+          "mean": 0.6489919911626623,
+          "p50": 0.6588235294117647,
+          "p90": 0.8666666666666667,
+          "p95": 0.9176470588235294
+        }
+      }
+    },
+    "image_component_counts": [
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00085_RIGHT_CC_1_l000.png",
+        "max_area": 27,
+        "total_area": 41
+      },
+      {
+        "component_count": 10,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00085_RIGHT_MLO_1_l000.png",
+        "max_area": 29,
+        "total_area": 42
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_LEFT_CC_4_l000.png",
+        "max_area": 18,
+        "total_area": 26
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_LEFT_MLO_5_l000.png",
+        "max_area": 53,
+        "total_area": 58
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_CC_2_l000.png",
+        "max_area": 44,
+        "total_area": 56
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_3_l000.png",
+        "max_area": 62,
+        "total_area": 64
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_5_l000.png",
+        "max_area": 59,
+        "total_area": 59
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_6_l000.png",
+        "max_area": 44,
+        "total_area": 55
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00136_LEFT_CC_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 19,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00136_LEFT_MLO_2_l000.png",
+        "max_area": 3,
+        "total_area": 31
+      },
+      {
+        "component_count": 9,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00188_RIGHT_MLO_1_l000.png",
+        "max_area": 21,
+        "total_area": 61
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00188_RIGHT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00201_LEFT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00201_LEFT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00270_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_CC_1_l000.png",
+        "max_area": 4,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_CC_1_l001.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 11,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_MLO_1_l001.png",
+        "max_area": 23,
+        "total_area": 52
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00346_RIGHT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 11,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00443_RIGHT_MLO_1_l000.png",
+        "max_area": 15,
+        "total_area": 48
+      },
+      {
+        "component_count": 12,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_CC_1_l000.png",
+        "max_area": 12,
+        "total_area": 40
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_MLO_1_l000.png",
+        "max_area": 4,
+        "total_area": 12
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_MLO_1_l001.png",
+        "max_area": 7,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_CC_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_MLO_1_l000.png",
+        "max_area": 7,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_MLO_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_CC_1_l001.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_MLO_1_l000.png",
+        "max_area": 51,
+        "total_area": 64
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00480_LEFT_CC_1_l000.png",
+        "max_area": 32,
+        "total_area": 57
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00510_LEFT_CC_2_l000.png",
+        "max_area": 31,
+        "total_area": 59
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00510_RIGHT_MLO_2_l000.png",
+        "max_area": 23,
+        "total_area": 24
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00559_RIGHT_MLO_2_l000.png",
+        "max_area": 37,
+        "total_area": 57
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00574_RIGHT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_2_l000.png",
+        "max_area": 1,
+        "total_area": 2
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_2_l001.png",
+        "max_area": 3,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_MLO_2_l000.png",
+        "max_area": 7,
+        "total_area": 12
+      },
+      {
+        "component_count": 21,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_MLO_2_l001.png",
+        "max_area": 15,
+        "total_area": 59
+      },
+      {
+        "component_count": 9,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00624_LEFT_CC_1_l000.png",
+        "max_area": 17,
+        "total_area": 41
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00624_LEFT_CC_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 15,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00642_RIGHT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 16
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00642_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 8
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00767_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00767_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 10,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00799_LEFT_CC_1_l000.png",
+        "max_area": 16,
+        "total_area": 59
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00799_LEFT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 14
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00808_LEFT_MLO_1_l000.png",
+        "max_area": 24,
+        "total_area": 41
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00812_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00812_LEFT_MLO_1_l001.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 7,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00882_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 16
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00882_LEFT_CC_1_l001.png",
+        "max_area": 4,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 15,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_MLO_1_l001.png",
+        "max_area": 11,
+        "total_area": 44
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_CC_1_l000.png",
+        "max_area": 3,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_MLO_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 17,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_MLO_1_l001.png",
+        "max_area": 21,
+        "total_area": 51
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_CC_1_l000.png",
+        "max_area": 50,
+        "total_area": 62
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_MLO_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_MLO_1_l001.png",
+        "max_area": 41,
+        "total_area": 52
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01053_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 13,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01053_LEFT_MLO_1_l000.png",
+        "max_area": 13,
+        "total_area": 43
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01065_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01094_RIGHT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01094_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01135_RIGHT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_CC_1_l000.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_CC_1_l001.png",
+        "max_area": 38,
+        "total_area": 50
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_MLO_1_l000.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_MLO_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_CC_1_l000.png",
+        "max_area": 12,
+        "total_area": 13
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01249_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 8
+      },
+      {
+        "component_count": 22,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_LEFT_CC_1_l000.png",
+        "max_area": 9,
+        "total_area": 57
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_1_l000.png",
+        "max_area": 21,
+        "total_area": 21
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_1_l001.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_2_l000.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_2_l001.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_1_l000.png",
+        "max_area": 48,
+        "total_area": 61
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_2_l000.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_2_l001.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01297_LEFT_CC_2_l000.png",
+        "max_area": 15,
+        "total_area": 45
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_CC_1_l001.png",
+        "max_area": 8,
+        "total_area": 14
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 12,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_MLO_1_l001.png",
+        "max_area": 7,
+        "total_area": 33
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01334_RIGHT_MLO_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01337_LEFT_MLO_1_l000.png",
+        "max_area": 53,
+        "total_area": 62
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01462_LEFT_CC_1_l000.png",
+        "max_area": 10,
+        "total_area": 12
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01505_RIGHT_MLO_1_l000.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01537_RIGHT_CC_1_l000.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01537_RIGHT_CC_1_l001.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01545_RIGHT_CC_1_l000.png",
+        "max_area": 22,
+        "total_area": 40
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01545_RIGHT_MLO_1_l000.png",
+        "max_area": 24,
+        "total_area": 40
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01574_RIGHT_MLO_1_l000.png",
+        "max_area": 5,
+        "total_area": 18
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02232_LEFT_CC_1_l000.png",
+        "max_area": 40,
+        "total_area": 50
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02232_LEFT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02313_LEFT_CC_1_l000.png",
+        "max_area": 7,
+        "total_area": 17
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02313_LEFT_CC_1_l001.png",
+        "max_area": 22,
+        "total_area": 36
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02424_RIGHT_CC_1_l000.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02424_RIGHT_CC_1_l001.png",
+        "max_area": 31,
+        "total_area": 57
+      }
+    ],
+    "image_count": 106
+  },
+  "top_generated_components": [
+    {
+      "area": 49,
+      "aspect_ratio": 2.1666666666666665,
+      "bbox": [
+        16,
+        74,
+        13,
+        6
+      ],
+      "circularity": 0.5748692629782924,
+      "component_index": 1,
+      "edge_gradient": 0.11502663125207205,
+      "equivalent_diameter": 7.898654169668588,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00172.png",
+      "local_background_median": 0.3176470588235294,
+      "local_contrast": 0.10588235294117648,
+      "mean_intensity": 0.3811124449779911,
+      "peak_intensity": 0.4235294117647059,
+      "touches_border": true
+    },
+    {
+      "area": 48,
+      "aspect_ratio": 0.8,
+      "bbox": [
+        34,
+        33,
+        8,
+        10
+      ],
+      "circularity": 0.8664515490263797,
+      "component_index": 0,
+      "edge_gradient": 0.7694971015218509,
+      "equivalent_diameter": 7.817640190446719,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00123.png",
+      "local_background_median": 0.40784313725490196,
+      "local_contrast": 0.45882352941176474,
+      "mean_intensity": 0.608251633986928,
+      "peak_intensity": 0.8666666666666667,
+      "touches_border": false
+    },
+    {
+      "area": 47,
+      "aspect_ratio": 1.4285714285714286,
+      "bbox": [
+        49,
+        67,
+        10,
+        7
+      ],
+      "circularity": 0.9217139898076249,
+      "component_index": 3,
+      "edge_gradient": 1.0333439399821032,
+      "equivalent_diameter": 7.735777827895049,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00255.png",
+      "local_background_median": 0.4549019607843137,
+      "local_contrast": 0.43921568627450985,
+      "mean_intensity": 0.7380892782644974,
+      "peak_intensity": 0.8941176470588236,
+      "touches_border": false
+    },
+    {
+      "area": 47,
+      "aspect_ratio": 2.1666666666666665,
+      "bbox": [
+        45,
+        74,
+        13,
+        6
+      ],
+      "circularity": 0.6606630566337015,
+      "component_index": 2,
+      "edge_gradient": 0.06413224191362712,
+      "equivalent_diameter": 7.735777827895049,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00225.png",
+      "local_background_median": 0.7137254901960784,
+      "local_contrast": 0.05490196078431375,
+      "mean_intensity": 0.7533583646224447,
+      "peak_intensity": 0.7686274509803922,
+      "touches_border": true
+    },
+    {
+      "area": 41,
+      "aspect_ratio": 1.6666666666666667,
+      "bbox": [
+        21,
+        68,
+        10,
+        6
+      ],
+      "circularity": 0.8425942322021457,
+      "component_index": 9,
+      "edge_gradient": 0.9755026150939042,
+      "equivalent_diameter": 7.225151993843567,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00073.png",
+      "local_background_median": 0.4980392156862745,
+      "local_contrast": 0.388235294117647,
+      "mean_intensity": 0.7368723098995695,
+      "peak_intensity": 0.8862745098039215,
+      "touches_border": false
+    },
+    {
+      "area": 39,
+      "aspect_ratio": 2.0,
+      "bbox": [
+        63,
+        73,
+        14,
+        7
+      ],
+      "circularity": 0.24607697348279314,
+      "component_index": 2,
+      "edge_gradient": 0.08015711749876941,
+      "equivalent_diameter": 7.046725639945928,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00022.png",
+      "local_background_median": 0.6784313725490196,
+      "local_contrast": 0.050980392156862675,
+      "mean_intensity": 0.7089994972347915,
+      "peak_intensity": 0.7294117647058823,
+      "touches_border": true
+    },
+    {
+      "area": 38,
+      "aspect_ratio": 1.2857142857142858,
+      "bbox": [
+        33,
+        35,
+        9,
+        7
+      ],
+      "circularity": 0.8785586192749668,
+      "component_index": 0,
+      "edge_gradient": 0.72828840928682,
+      "equivalent_diameter": 6.955796338302048,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00197.png",
+      "local_background_median": 0.611764705882353,
+      "local_contrast": 0.3254901960784313,
+      "mean_intensity": 0.8094943240454078,
+      "peak_intensity": 0.9372549019607843,
+      "touches_border": false
+    },
+    {
+      "area": 36,
+      "aspect_ratio": 1.1428571428571428,
+      "bbox": [
+        34,
+        37,
+        8,
+        7
+      ],
+      "circularity": 0.9432877047314965,
+      "component_index": 0,
+      "edge_gradient": 0.509141825183971,
+      "equivalent_diameter": 6.770275002573076,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00106.png",
+      "local_background_median": 0.01568627450980392,
+      "local_contrast": 0.32941176470588235,
+      "mean_intensity": 0.14106753812636164,
+      "peak_intensity": 0.34509803921568627,
+      "touches_border": false
+    },
+    {
+      "area": 29,
+      "aspect_ratio": 1.6666666666666667,
+      "bbox": [
+        42,
+        0,
+        10,
+        6
+      ],
+      "circularity": 0.3581296288552115,
+      "component_index": 0,
+      "edge_gradient": 0.11168760736741475,
+      "equivalent_diameter": 6.076507779746499,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00045.png",
+      "local_background_median": 0.4980392156862745,
+      "local_contrast": 0.09411764705882353,
+      "mean_intensity": 0.5567275185936443,
+      "peak_intensity": 0.592156862745098,
+      "touches_border": true
+    },
+    {
+      "area": 27,
+      "aspect_ratio": 1.0,
+      "bbox": [
+        36,
+        37,
+        6,
+        6
+      ],
+      "circularity": 1.0,
+      "component_index": 0,
+      "edge_gradient": 0.9721492801413247,
+      "equivalent_diameter": 5.863230142835039,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00119.png",
+      "local_background_median": 0.4196078431372549,
+      "local_contrast": 0.4313725490196078,
+      "mean_intensity": 0.6129266521423383,
+      "peak_intensity": 0.8509803921568627,
+      "touches_border": false
+    },
+    {
+      "area": 27,
+      "aspect_ratio": 1.6666666666666667,
+      "bbox": [
+        48,
+        68,
+        10,
+        6
+      ],
+      "circularity": 0.5194885817652707,
+      "component_index": 4,
+      "edge_gradient": 0.16477016410031048,
+      "equivalent_diameter": 5.863230142835039,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00081.png",
+      "local_background_median": 0.11764705882352941,
+      "local_contrast": 0.11764705882352941,
+      "mean_intensity": 0.19477124183006536,
+      "peak_intensity": 0.23529411764705882,
+      "touches_border": false
+    },
+    {
+      "area": 23,
+      "aspect_ratio": 1.2,
+      "bbox": [
+        36,
+        38,
+        6,
+        5
+      ],
+      "circularity": 1.0,
+      "component_index": 2,
+      "edge_gradient": 1.0376101635352162,
+      "equivalent_diameter": 5.4115163798060095,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00203.png",
+      "local_background_median": 0.42745098039215684,
+      "local_contrast": 0.4196078431372549,
+      "mean_intensity": 0.6632566069906222,
+      "peak_intensity": 0.8470588235294118,
+      "touches_border": false
+    },
+    {
+      "area": 22,
+      "aspect_ratio": 0.8333333333333334,
+      "bbox": [
+        39,
+        38,
+        5,
+        6
+      ],
+      "circularity": 1.0,
+      "component_index": 0,
+      "edge_gradient": 1.0157433413585175,
+      "equivalent_diameter": 5.292567428401227,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00214.png",
+      "local_background_median": 0.5019607843137255,
+      "local_contrast": 0.4392156862745098,
+      "mean_intensity": 0.707843137254902,
+      "peak_intensity": 0.9411764705882353,
+      "touches_border": false
+    },
+    {
+      "area": 22,
+      "aspect_ratio": 1.2,
+      "bbox": [
+        37,
+        38,
+        6,
+        5
+      ],
+      "circularity": 1.0,
+      "component_index": 0,
+      "edge_gradient": 0.8741127891202165,
+      "equivalent_diameter": 5.292567428401227,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00015.png",
+      "local_background_median": 0.5666666666666667,
+      "local_contrast": 0.3549019607843137,
+      "mean_intensity": 0.7393939393939394,
+      "peak_intensity": 0.9215686274509803,
+      "touches_border": false
+    },
+    {
+      "area": 22,
+      "aspect_ratio": 1.1666666666666667,
+      "bbox": [
+        73,
+        10,
+        7,
+        6
+      ],
+      "circularity": 0.45212373435237085,
+      "component_index": 3,
+      "edge_gradient": 0.08204773269858724,
+      "equivalent_diameter": 5.292567428401227,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00047.png",
+      "local_background_median": 0.596078431372549,
+      "local_contrast": 0.050980392156862786,
+      "mean_intensity": 0.6208556149732619,
+      "peak_intensity": 0.6470588235294118,
+      "touches_border": true
+    },
+    {
+      "area": 21,
+      "aspect_ratio": 1.1666666666666667,
+      "bbox": [
+        34,
+        38,
+        7,
+        6
+      ],
+      "circularity": 0.8236593239908263,
+      "component_index": 2,
+      "edge_gradient": 0.5640589538430777,
+      "equivalent_diameter": 5.170882945826411,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/samples/sample_00221.png",
+      "local_background_median": 0.0392156862745098,
+      "local_contrast": 0.37254901960784315,
+      "mean_intensity": 0.16097105508870216,
+      "peak_intensity": 0.4117647058823529,
+      "touches_border": false
+    }
+  ]
+}

@@ -73,6 +73,170 @@ def _high_pass(tensor: torch.Tensor, kernel_size: int = 5) -> torch.Tensor:
     return tensor - low
 
 
+def _ascr_dilate_mask(mask: torch.Tensor, radius: int) -> torch.Tensor:
+    binary = (mask > 0).to(dtype=mask.dtype)
+    if radius <= 0:
+        return binary
+    kernel_size = int(radius) * 2 + 1
+    return F.max_pool2d(binary, kernel_size=kernel_size, stride=1, padding=int(radius))
+
+
+def _ascr_erode_mask(mask: torch.Tensor, radius: int) -> torch.Tensor:
+    binary = (mask > 0).to(dtype=mask.dtype)
+    if radius <= 0:
+        return binary
+    kernel_size = int(radius) * 2 + 1
+    return -F.max_pool2d(-binary, kernel_size=kernel_size, stride=1, padding=int(radius))
+
+
+def _ascr_core_boundary_regions(
+    core_mask: torch.Tensor,
+    *,
+    core_erode: int,
+    boundary_guard_width: int,
+    eps: float = 1e-6,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    binary_core = (core_mask > eps).to(dtype=core_mask.dtype)
+    eroded = _ascr_erode_mask(binary_core, int(core_erode))
+    if float(eroded.sum().detach().cpu()) <= eps:
+        target_binary = binary_core
+    else:
+        target_binary = eroded
+    target_core = core_mask * target_binary
+    dilated = _ascr_dilate_mask(binary_core, int(boundary_guard_width))
+    if int(boundary_guard_width) > 0:
+        inner = _ascr_erode_mask(binary_core, 1)
+    else:
+        inner = binary_core
+    boundary_guard = (dilated - inner).clamp(0.0, 1.0)
+    return target_core, boundary_guard
+
+
+def _ascr_soft_update_mask(
+    core_mask: torch.Tensor,
+    *,
+    width: int,
+    floor: float,
+    power: float,
+    eps: float = 1e-6,
+) -> torch.Tensor:
+    binary_core = (core_mask > eps).to(dtype=core_mask.dtype)
+    if int(width) <= 0 or float(floor) >= 1.0:
+        return binary_core
+    if float(binary_core.sum().detach().cpu()) <= eps:
+        return torch.zeros_like(binary_core)
+
+    levels = torch.zeros_like(binary_core)
+    for radius in range(1, int(width) + 1):
+        levels = levels + _ascr_erode_mask(binary_core, radius)
+
+    max_level = levels.amax(dim=(2, 3), keepdim=True)
+    if float(max_level.max().detach().cpu()) <= eps:
+        return binary_core
+
+    floor_value = min(max(float(floor), 0.0), 1.0)
+    power_value = max(float(power), eps)
+    normalized = (levels / max_level.clamp_min(eps)).clamp(0.0, 1.0)
+    weights = floor_value + (1.0 - floor_value) * (normalized**power_value)
+    return (weights * binary_core).clamp(0.0, 1.0)
+
+
+def _ascr_boundary_blend_mask(
+    core_mask: torch.Tensor,
+    boundary_mask: torch.Tensor,
+    *,
+    blend_weight: float,
+    distance_width: int = 0,
+    distance_power: float = 1.0,
+    eps: float = 1e-6,
+) -> torch.Tensor:
+    weight = min(max(float(blend_weight), 0.0), 1.0)
+    if weight <= 0:
+        return torch.zeros_like(core_mask)
+    boundary = (boundary_mask > eps).to(dtype=core_mask.dtype)
+    if int(distance_width) <= 0:
+        return (boundary * weight).clamp(0.0, 1.0)
+
+    binary_core = (core_mask > eps).to(dtype=core_mask.dtype)
+    if float(binary_core.sum().detach().cpu()) <= eps:
+        return boundary
+
+    width = max(int(distance_width), 1)
+    survival = torch.zeros_like(binary_core)
+    for radius in range(1, width + 1):
+        survival = survival + _ascr_erode_mask(binary_core, radius)
+
+    distance_fraction = (survival / float(width)).clamp(0.0, 1.0)
+    power_value = max(float(distance_power), eps)
+    core_blend = weight * ((1.0 - distance_fraction).clamp(0.0, 1.0) ** power_value)
+    core_blend = core_blend * binary_core
+    outer_guard = boundary * (1.0 - binary_core)
+    return torch.maximum(core_blend, outer_guard).clamp(0.0, 1.0)
+
+
+def _ascr_effective_topk_fraction(
+    lesion_area: float,
+    *,
+    base_fraction: float,
+    adaptive: bool,
+    small_area_threshold: float,
+    large_area_threshold: float,
+    small_fraction: float,
+    medium_fraction: float,
+    large_fraction: float,
+) -> float:
+    if not bool(adaptive):
+        return float(base_fraction)
+    area = float(lesion_area)
+    if area < float(small_area_threshold):
+        return float(small_fraction)
+    if area < float(large_area_threshold):
+        return float(medium_fraction)
+    return float(large_fraction)
+
+
+def _ascr_boundary_trajectory_lock_canvas(
+    core_crops: torch.Tensor,
+    *,
+    top_left: list[tuple[int, int]],
+    canvas_shape: torch.Size,
+    width: int,
+    weight: float,
+    distance_width: int = 0,
+    distance_power: float = 1.0,
+    eps: float = 1e-6,
+) -> torch.Tensor:
+    lock_weight = min(max(float(weight), 0.0), 1.0)
+    if int(width) <= 0 or lock_weight <= 0:
+        return torch.zeros(canvas_shape, device=core_crops.device, dtype=core_crops.dtype)
+
+    canvas = torch.zeros(canvas_shape, device=core_crops.device, dtype=core_crops.dtype)
+    for item, (top, left) in enumerate(top_left):
+        patch_size = core_crops.shape[-1]
+        bottom = top + patch_size
+        right = left + patch_size
+        core = (core_crops[item : item + 1] > 0).to(dtype=core_crops.dtype)
+        dilated = _ascr_dilate_mask(core, int(width))
+        outer_guard = (dilated - core).clamp(0.0, 1.0) * lock_weight
+        if int(distance_width) > 0 and float(core.sum().detach().cpu()) > eps:
+            blend = _ascr_boundary_blend_mask(
+                core,
+                torch.zeros_like(core),
+                blend_weight=lock_weight,
+                distance_width=int(distance_width),
+                distance_power=float(distance_power),
+                eps=eps,
+            )
+            lock_crop = torch.maximum(outer_guard, blend)
+        else:
+            lock_crop = outer_guard
+        canvas[item : item + 1, :, top:bottom, left:right] = torch.maximum(
+            canvas[item : item + 1, :, top:bottom, left:right],
+            lock_crop,
+        )
+    return canvas.clamp(0.0, 1.0)
+
+
 def _ascr_topk_params(
     active_count: int,
     *,
@@ -148,10 +312,33 @@ def _ascr_score_rectify(
     hf_weight: float,
     sparse_boost: float,
     dc_weight: float,
+    x0_target_weight: float = 0.0,
+    calibrated_x0_weight: float = 0.0,
+    contrast_weight: float = 0.0,
+    contrast_target: float | None = None,
+    boundary_preserve_weight: float = 0.0,
+    core_erode: int = 0,
+    boundary_guard_width: int = 0,
+    boundary_blend: float = 0.0,
+    boundary_blend_distance_width: int = 0,
+    boundary_blend_distance_power: float = 1.0,
+    soft_update_width: int = 0,
+    soft_update_floor: float = 1.0,
+    soft_update_power: float = 1.0,
+    edge_preserve_weight: float = 0.0,
+    edge_laplacian_weight: float = 0.0,
+    dark_halo_weight: float = 0.0,
+    dark_halo_margin: float = 0.0,
     topk_fraction: float = 0.05,
     topk_min_pixels: int = 8,
     topk_max_pixels: int = 64,
     topk_temperature: float = 0.05,
+    adaptive_topk: bool = False,
+    topk_small_area_threshold: float = 100.0,
+    topk_large_area_threshold: float = 400.0,
+    topk_small_fraction: float = 0.10,
+    topk_medium_fraction: float = 0.05,
+    topk_large_fraction: float = 0.03,
     count_weight: float = 0.25,
     eps: float = 1e-6,
 ) -> torch.Tensor:
@@ -164,22 +351,43 @@ def _ascr_score_rectify(
         local_target = local_pred.detach().clone()
         guide = guide_mask.detach().clone()
         core = core_mask.detach().clone()
-        active = guide > eps
+        target_core, boundary_guard = _ascr_core_boundary_regions(
+            core,
+            core_erode=int(core_erode),
+            boundary_guard_width=int(boundary_guard_width),
+            eps=eps,
+        )
+        target_guide = guide * (target_core > eps).to(dtype=guide.dtype)
+        core_binary = (core > eps).to(dtype=core.dtype)
+        inner_boundary_guard = boundary_guard * core_binary
+        active = ((target_guide + inner_boundary_guard) > eps)
+        effective_topk_fraction = _ascr_effective_topk_fraction(
+            float((target_core > eps).sum().detach().cpu()),
+            base_fraction=float(topk_fraction),
+            adaptive=bool(adaptive_topk),
+            small_area_threshold=float(topk_small_area_threshold),
+            large_area_threshold=float(topk_large_area_threshold),
+            small_fraction=float(topk_small_fraction),
+            medium_fraction=float(topk_medium_fraction),
+            large_fraction=float(topk_large_fraction),
+        )
 
+        original = global_crop.detach().clone()
         guided = global_crop.detach().clone().requires_grad_(True)
 
         local_hf = _high_pass(local_target)
         guided_hf = _high_pass(guided)
-        guided_response = _ascr_positive_response(guided_hf) * guide
-        local_response = _ascr_positive_response(local_hf) * guide
+        guided_response = _ascr_positive_response(guided_hf) * target_guide
+        local_response = _ascr_positive_response(local_hf) * target_guide
         if float(local_response.amax().detach().cpu()) <= eps:
             hf_loss = torch.zeros((), device=guided.device, dtype=guided.dtype)
             count_loss = torch.zeros((), device=guided.device, dtype=guided.dtype)
+            x0_target_loss = torch.zeros((), device=guided.device, dtype=guided.dtype)
         else:
             sparse_weight, threshold = _ascr_soft_topk_weights(
                 local_response,
-                guide,
-                topk_fraction=topk_fraction,
+                target_guide,
+                topk_fraction=effective_topk_fraction,
                 topk_min_pixels=topk_min_pixels,
                 topk_max_pixels=topk_max_pixels,
                 temperature=topk_temperature,
@@ -193,39 +401,92 @@ def _ascr_score_rectify(
             hf_loss = (
                 (sparse_weight * (guided_response - local_response)) ** 2
             ).sum() / sparse_denom
+            x0_target_loss = (
+                (sparse_weight * (guided - local_target)) ** 2
+            ).sum() / sparse_denom
             guided_count = (
                 torch.sigmoid(
                     (guided_response - threshold.detach())
                     / max(float(topk_temperature), eps)
                 )
-                * guide
+                * target_guide
             ).sum()
             target_count = (
                 torch.sigmoid(
                     (local_response - threshold.detach())
                     / max(float(topk_temperature), eps)
                 )
-                * guide
+                * target_guide
             ).sum().detach().clamp_min(1.0)
             count_loss = ((guided_count - target_count) / target_count) ** 2
 
-        core_denom = core.sum().clamp_min(eps)
-        guided_core_mean = (guided * core).sum() / core_denom
-        local_core_mean = (local_target * core).sum().detach() / core_denom
+        core_denom = target_core.sum().clamp_min(eps)
+        guided_core_mean = (guided * target_core).sum() / core_denom
+        local_core_mean = (local_target * target_core).sum().detach() / core_denom
         dc_loss = (guided_core_mean - local_core_mean) ** 2
+        background = (1.0 - core_binary).detach()
+        background_denom = background.sum().clamp_min(eps)
+        guided_background_mean = (guided * background).sum() / background_denom
+        local_background_mean = (local_target * background).sum().detach() / background_denom
+        local_residual = (local_target - local_background_mean).detach()
+        calibrated_target = (guided_background_mean.detach() + local_residual).clamp(-1.0, 1.0)
+        calibrated_x0_loss = (
+            (target_core * (guided - calibrated_target)) ** 2
+        ).sum() / core_denom
+        guided_contrast = guided_core_mean - guided_background_mean
+        local_contrast = (local_core_mean - local_background_mean).detach()
+        if contrast_target is None:
+            target_contrast = local_contrast
+        else:
+            target_contrast = torch.as_tensor(
+                float(contrast_target),
+                device=guided.device,
+                dtype=guided.dtype,
+            )
+        contrast_loss = (guided_contrast - target_contrast) ** 2
+        boundary = torch.maximum(
+            (guide - core).clamp(0.0, 1.0),
+            inner_boundary_guard,
+        ).detach()
+        boundary_denom = boundary.sum().clamp_min(eps)
+        boundary_preserve_loss = (
+            (boundary * (guided - original)) ** 2
+        ).sum() / boundary_denom
+        edge_laplacian_loss = (
+            (boundary * (_high_pass(guided) - _high_pass(original))) ** 2
+        ).sum() / boundary_denom
+        dark_halo_loss = (
+            boundary
+            * F.relu(original - guided - float(dark_halo_margin))
+        ).square().sum() / boundary_denom
 
         loss = (
             float(hf_weight) * hf_loss
             + float(count_weight) * count_loss
             + float(dc_weight) * dc_loss
+            + float(x0_target_weight) * x0_target_loss
+            + float(calibrated_x0_weight) * calibrated_x0_loss
+            + float(contrast_weight) * contrast_loss
+            + float(boundary_preserve_weight) * boundary_preserve_loss
+            + float(edge_preserve_weight) * boundary_preserve_loss
+            + float(edge_laplacian_weight) * edge_laplacian_loss
+            + float(dark_halo_weight) * dark_halo_loss
         )
         (grad,) = torch.autograd.grad(loss, guided, allow_unused=False)
-        masked_grad = grad * active.to(dtype=grad.dtype)
-        active_grad = masked_grad[active]
+        raw_masked_grad = grad * active.to(dtype=grad.dtype)
+        active_grad = raw_masked_grad[active]
         if active_grad.numel() == 0:
             return global_crop
         grad_scale = active_grad.abs().mean().clamp_min(eps)
         guide_scale = guide.amax().clamp_min(eps)
+        soft_update = _ascr_soft_update_mask(
+            core_binary,
+            width=int(soft_update_width),
+            floor=float(soft_update_floor),
+            power=float(soft_update_power),
+            eps=eps,
+        )
+        masked_grad = raw_masked_grad * soft_update.to(dtype=grad.dtype)
 
     guided_step = guided.detach() - (
         float(step_size)
@@ -233,6 +494,16 @@ def _ascr_score_rectify(
         * masked_grad.detach()
         / grad_scale.detach()
     )
+    if float(boundary_blend) > 0:
+        blend = _ascr_boundary_blend_mask(
+            core_binary.detach(),
+            boundary.detach(),
+            blend_weight=float(boundary_blend),
+            distance_width=int(boundary_blend_distance_width),
+            distance_power=float(boundary_blend_distance_power),
+            eps=eps,
+        )
+        guided_step = guided_step * (1.0 - blend) + original.detach() * blend
     return guided_step.clamp(-1.0, 1.0)
 
 
@@ -313,6 +584,38 @@ def _rectified_ddpm_batch(
     ascr_hf_weight: float = 0.5,
     ascr_sparse_boost: float = 1.0,
     ascr_dc_weight: float = 1.0,
+    ascr_x0_target_weight: float = 0.0,
+    ascr_topk_fraction: float = 0.05,
+    ascr_topk_min_pixels: int = 8,
+    ascr_topk_max_pixels: int = 64,
+    ascr_topk_temperature: float = 0.05,
+    ascr_count_weight: float = 0.25,
+    ascr_calibrated_x0_weight: float = 0.0,
+    ascr_contrast_weight: float = 0.0,
+    ascr_contrast_target: float | None = None,
+    ascr_boundary_preserve_weight: float = 0.0,
+    ascr_core_erode: int = 0,
+    ascr_boundary_guard_width: int = 0,
+    ascr_boundary_blend: float = 0.0,
+    ascr_boundary_blend_distance_width: int = 0,
+    ascr_boundary_blend_distance_power: float = 1.0,
+    ascr_soft_update_width: int = 0,
+    ascr_soft_update_floor: float = 1.0,
+    ascr_soft_update_power: float = 1.0,
+    ascr_boundary_trajectory_lock_width: int = 0,
+    ascr_boundary_trajectory_lock_weight: float = 0.0,
+    ascr_boundary_trajectory_lock_distance_width: int = 0,
+    ascr_boundary_trajectory_lock_distance_power: float = 1.0,
+    ascr_edge_preserve_weight: float = 0.0,
+    ascr_edge_laplacian_weight: float = 0.0,
+    ascr_dark_halo_weight: float = 0.0,
+    ascr_dark_halo_margin: float = 0.0,
+    ascr_adaptive_topk: bool = False,
+    ascr_topk_small_area_threshold: float = 100.0,
+    ascr_topk_large_area_threshold: float = 400.0,
+    ascr_topk_small_fraction: float = 0.10,
+    ascr_topk_medium_fraction: float = 0.05,
+    ascr_topk_large_fraction: float = 0.03,
 ) -> torch.Tensor:
     device = backgrounds.device
     batch = backgrounds.shape[0]
@@ -324,6 +627,15 @@ def _rectified_ddpm_batch(
     sample = global_diffusion.q_sample(backgrounds, timestep, noise=background_noise)
     random_inside = torch.randn(sample.shape, device=device, generator=generator)
     sample = sample * (1.0 - support_canvases) + random_inside * support_canvases
+    boundary_lock_canvas = _ascr_boundary_trajectory_lock_canvas(
+        core_crops,
+        top_left=top_left,
+        canvas_shape=sample.shape,
+        width=int(ascr_boundary_trajectory_lock_width),
+        weight=float(ascr_boundary_trajectory_lock_weight),
+        distance_width=int(ascr_boundary_trajectory_lock_distance_width),
+        distance_power=float(ascr_boundary_trajectory_lock_distance_power),
+    )
 
     for step in reversed(range(total_steps)):
         t = torch.full((batch,), step, device=device, dtype=torch.long)
@@ -374,6 +686,34 @@ def _rectified_ddpm_batch(
                 hf_weight=ascr_hf_weight,
                 sparse_boost=ascr_sparse_boost,
                 dc_weight=ascr_dc_weight,
+                x0_target_weight=ascr_x0_target_weight,
+                topk_fraction=ascr_topk_fraction,
+                topk_min_pixels=ascr_topk_min_pixels,
+                topk_max_pixels=ascr_topk_max_pixels,
+                topk_temperature=ascr_topk_temperature,
+                adaptive_topk=ascr_adaptive_topk,
+                topk_small_area_threshold=ascr_topk_small_area_threshold,
+                topk_large_area_threshold=ascr_topk_large_area_threshold,
+                topk_small_fraction=ascr_topk_small_fraction,
+                topk_medium_fraction=ascr_topk_medium_fraction,
+                topk_large_fraction=ascr_topk_large_fraction,
+                count_weight=ascr_count_weight,
+                calibrated_x0_weight=ascr_calibrated_x0_weight,
+                contrast_weight=ascr_contrast_weight,
+                contrast_target=ascr_contrast_target,
+                boundary_preserve_weight=ascr_boundary_preserve_weight,
+                core_erode=ascr_core_erode,
+                boundary_guard_width=ascr_boundary_guard_width,
+                boundary_blend=ascr_boundary_blend,
+                boundary_blend_distance_width=ascr_boundary_blend_distance_width,
+                boundary_blend_distance_power=ascr_boundary_blend_distance_power,
+                soft_update_width=ascr_soft_update_width,
+                soft_update_floor=ascr_soft_update_floor,
+                soft_update_power=ascr_soft_update_power,
+                edge_preserve_weight=ascr_edge_preserve_weight,
+                edge_laplacian_weight=ascr_edge_laplacian_weight,
+                dark_halo_weight=ascr_dark_halo_weight,
+                dark_halo_margin=ascr_dark_halo_margin,
             )
             pred_x0[item : item + 1, :, top:bottom, left:right] = rectified
         pred_x0 = pred_x0.clamp(-1.0, 1.0)
@@ -395,6 +735,11 @@ def _rectified_ddpm_batch(
             )
         else:
             background_prev = backgrounds
+        if float(boundary_lock_canvas.max().detach().cpu()) > 0:
+            sample = (
+                sample * (1.0 - boundary_lock_canvas)
+                + background_prev * boundary_lock_canvas
+            )
         sample = sample * support_canvases + background_prev * (1.0 - support_canvases)
 
     return sample.clamp(-1.0, 1.0)

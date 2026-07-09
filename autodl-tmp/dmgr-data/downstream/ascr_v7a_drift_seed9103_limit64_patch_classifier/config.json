@@ -1,0 +1,36 @@
+{
+  "ascr_manifest": "/root/autodl-tmp/dmgr-data/synthetic/drift_manifests/ascr_v7a_unfiltered64_manifest.csv",
+  "batch_size": 64,
+  "copy_paste_manifest": "/root/autodl-tmp/dmgr-data/synthetic/clean_manifests/copy_n128_clean_manifest.csv",
+  "device": "cuda",
+  "device_resolved": "cuda",
+  "eval_batch_size": 256,
+  "extra_synthetic_manifest": [
+    "ascr_low_drift=/root/autodl-tmp/dmgr-data/synthetic/drift_manifests/ascr_v7a_low_drift64_manifest.csv",
+    "ascr_high_drift=/root/autodl-tmp/dmgr-data/synthetic/drift_manifests/ascr_v7a_high_drift64_manifest.csv"
+  ],
+  "global_manifest": "/root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv",
+  "image_size": 80,
+  "include_group": [
+    "real_only",
+    "simple_insert",
+    "ascr",
+    "ascr_low_drift",
+    "ascr_high_drift"
+  ],
+  "local_manifest": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv",
+  "log_every": 100,
+  "lr": 0.0003,
+  "no_train_augmentation": false,
+  "num_workers": 2,
+  "output_dir": "/root/autodl-tmp/dmgr-data/downstream/ascr_v7a_drift_seed9103_limit64_patch_classifier",
+  "random_contrast": 0.08,
+  "random_intensity_shift": 0.04,
+  "random_noise_std": 0.015,
+  "random_translate_px": 4,
+  "seed": 9103,
+  "simple_insert_manifest": "/root/autodl-tmp/dmgr-data/synthetic/clean_manifests/simple_n128_clean_manifest.csv",
+  "steps": 800,
+  "synthetic_limit": 64,
+  "weight_decay": 0.0001
+}

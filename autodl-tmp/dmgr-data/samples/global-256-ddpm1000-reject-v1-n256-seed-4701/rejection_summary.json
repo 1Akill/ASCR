@@ -1,0 +1,16 @@
+{
+  "accepted_count": 320,
+  "candidate_count": 320,
+  "output_dir": "/root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-reject-v1-n256-seed-4701",
+  "rejected_by_reason": {
+    "generated_duplicate_pair": 0,
+    "morphology_border_count_above_reference": 0,
+    "morphology_component_count_above_reference": 0,
+    "morphology_max_area_above_reference": 0,
+    "morphology_nearest_offset_above_reference": 0,
+    "training_nearest_neighbor_suspicious": 0
+  },
+  "rejected_count": 0,
+  "selected_count": 256,
+  "target_count": 256
+}

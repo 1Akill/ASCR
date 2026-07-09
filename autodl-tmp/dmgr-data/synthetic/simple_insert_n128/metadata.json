@@ -1,0 +1,12 @@
+{
+  "alpha_blur_sigma": 2.0,
+  "alpha_dilate": 4,
+  "background_count": 256,
+  "count": 128,
+  "local_count": 256,
+  "manifest": "/root/autodl-tmp/dmgr-data/synthetic/simple_insert_n128/manifest.csv",
+  "min_tissue_fraction": 0.7,
+  "mode": "simple_insert",
+  "seed": 9101,
+  "tissue_threshold": 5
+}

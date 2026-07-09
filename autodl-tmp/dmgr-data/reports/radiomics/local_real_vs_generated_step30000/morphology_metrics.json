@@ -1,0 +1,1237 @@
+{
+  "flags": {
+    "border_touching_count": 0,
+    "generated_zero_component_images": 0,
+    "large_blob_count": 26,
+    "low_circularity_count": 54,
+    "low_edge_count": 473,
+    "real_zero_component_images": 0
+  },
+  "generated": {
+    "component_summary": {
+      "count": 797,
+      "metrics": {
+        "area": {
+          "max": 211.0,
+          "mean": 5.19573400250941,
+          "p50": 2.0,
+          "p90": 9.0,
+          "p95": 16.199999999999932
+        },
+        "aspect_ratio": {
+          "max": 4.0,
+          "mean": 1.1166309875490685,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        },
+        "circularity": {
+          "max": 1.0,
+          "mean": 0.9462955109248307,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "edge_gradient": {
+          "max": 3.1294117647058823,
+          "mean": 0.2489106344888638,
+          "p50": 0.06467616667635545,
+          "p90": 0.6392272388869349,
+          "p95": 1.1608589494878716
+        },
+        "equivalent_diameter": {
+          "max": 16.39065416446578,
+          "mean": 1.9941943785683751,
+          "p50": 1.5957691216057308,
+          "p90": 3.385137501286538,
+          "p95": 4.541298633041887
+        },
+        "local_contrast": {
+          "max": 0.6549019607843137,
+          "mean": 0.05873250178364944,
+          "p50": 0.025490196078431393,
+          "p90": 0.20392156862745092,
+          "p95": 0.2784313725490195
+        },
+        "mean_intensity": {
+          "max": 0.9411764705882353,
+          "mean": 0.8246634432597193,
+          "p50": 0.8196078431372549,
+          "p90": 0.8341176470588234,
+          "p95": 0.8723473389355743
+        },
+        "peak_intensity": {
+          "max": 1.0,
+          "mean": 0.831515240977194,
+          "p50": 0.8196078431372549,
+          "p90": 0.8470588235294118,
+          "p95": 0.9074509803921563
+        }
+      }
+    },
+    "image_component_counts": [
+      {
+        "component_count": 797,
+        "group": "generated",
+        "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+        "max_area": 211,
+        "total_area": 4141
+      }
+    ],
+    "image_count": 1
+  },
+  "generated_vs_real": {
+    "generated_area_p95": 16.199999999999932,
+    "generated_over_real_area_p95": 0.7120879117749034,
+    "largest_area_ratio": 3.4032258059027054,
+    "real_area_p95": 22.75,
+    "real_circularity_reference": 1.0,
+    "real_edge_gradient_reference": 0.07434357039123543
+  },
+  "real": {
+    "component_summary": {
+      "count": 426,
+      "metrics": {
+        "area": {
+          "max": 62.0,
+          "mean": 5.406103286384977,
+          "p50": 2.0,
+          "p90": 12.0,
+          "p95": 22.75
+        },
+        "aspect_ratio": {
+          "max": 4.0,
+          "mean": 1.187613791913273,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.107142857142857
+        },
+        "circularity": {
+          "max": 1.0,
+          "mean": 0.956310064444306,
+          "p50": 1.0,
+          "p90": 1.0,
+          "p95": 1.0
+        },
+        "edge_gradient": {
+          "max": 3.6549019607843136,
+          "mean": 0.264056038272927,
+          "p50": 0.07434357039123543,
+          "p90": 0.656255399175059,
+          "p95": 0.9537975635116058
+        },
+        "equivalent_diameter": {
+          "max": 8.884866446580956,
+          "mean": 2.158064438343893,
+          "p50": 1.5957691216057308,
+          "p90": 3.9088200952233594,
+          "p95": 5.381779141954814
+        },
+        "local_contrast": {
+          "max": 0.7568627450980392,
+          "mean": 0.12147657184939702,
+          "p50": 0.03921568627450989,
+          "p90": 0.2941176470588236,
+          "p95": 0.6715686274509803
+        },
+        "mean_intensity": {
+          "max": 0.9254901960784314,
+          "mean": 0.6333799133046668,
+          "p50": 0.6470588235294118,
+          "p90": 0.8450980392156863,
+          "p95": 0.9176470588235294
+        },
+        "peak_intensity": {
+          "max": 1.0,
+          "mean": 0.6489919911626623,
+          "p50": 0.6588235294117647,
+          "p90": 0.8666666666666667,
+          "p95": 0.9176470588235294
+        }
+      }
+    },
+    "image_component_counts": [
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00085_RIGHT_CC_1_l000.png",
+        "max_area": 27,
+        "total_area": 41
+      },
+      {
+        "component_count": 10,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00085_RIGHT_MLO_1_l000.png",
+        "max_area": 29,
+        "total_area": 42
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_LEFT_CC_4_l000.png",
+        "max_area": 18,
+        "total_area": 26
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_LEFT_MLO_5_l000.png",
+        "max_area": 53,
+        "total_area": 58
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_CC_2_l000.png",
+        "max_area": 44,
+        "total_area": 56
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_3_l000.png",
+        "max_area": 62,
+        "total_area": 64
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_5_l000.png",
+        "max_area": 59,
+        "total_area": 59
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00112_RIGHT_MLO_6_l000.png",
+        "max_area": 44,
+        "total_area": 55
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00136_LEFT_CC_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 19,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00136_LEFT_MLO_2_l000.png",
+        "max_area": 3,
+        "total_area": 31
+      },
+      {
+        "component_count": 9,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00188_RIGHT_MLO_1_l000.png",
+        "max_area": 21,
+        "total_area": 61
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00188_RIGHT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00201_LEFT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00201_LEFT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00270_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_CC_1_l000.png",
+        "max_area": 4,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_CC_1_l001.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 11,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00322_LEFT_MLO_1_l001.png",
+        "max_area": 23,
+        "total_area": 52
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00346_RIGHT_MLO_1_l000.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 11,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00443_RIGHT_MLO_1_l000.png",
+        "max_area": 15,
+        "total_area": 48
+      },
+      {
+        "component_count": 12,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_CC_1_l000.png",
+        "max_area": 12,
+        "total_area": 40
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_MLO_1_l000.png",
+        "max_area": 4,
+        "total_area": 12
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_LEFT_MLO_1_l001.png",
+        "max_area": 7,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_CC_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_MLO_1_l000.png",
+        "max_area": 7,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00452_RIGHT_MLO_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_CC_1_l001.png",
+        "max_area": 6,
+        "total_area": 6
+      },
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00473_LEFT_MLO_1_l000.png",
+        "max_area": 51,
+        "total_area": 64
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00480_LEFT_CC_1_l000.png",
+        "max_area": 32,
+        "total_area": 57
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00510_LEFT_CC_2_l000.png",
+        "max_area": 31,
+        "total_area": 59
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00510_RIGHT_MLO_2_l000.png",
+        "max_area": 23,
+        "total_area": 24
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00559_RIGHT_MLO_2_l000.png",
+        "max_area": 37,
+        "total_area": 57
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00574_RIGHT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_2_l000.png",
+        "max_area": 1,
+        "total_area": 2
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_CC_2_l001.png",
+        "max_area": 3,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_MLO_2_l000.png",
+        "max_area": 7,
+        "total_area": 12
+      },
+      {
+        "component_count": 21,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00600_LEFT_MLO_2_l001.png",
+        "max_area": 15,
+        "total_area": 59
+      },
+      {
+        "component_count": 9,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00624_LEFT_CC_1_l000.png",
+        "max_area": 17,
+        "total_area": 41
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00624_LEFT_CC_1_l001.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 15,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00642_RIGHT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 16
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00642_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 8
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00767_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00767_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 10,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00799_LEFT_CC_1_l000.png",
+        "max_area": 16,
+        "total_area": 59
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00799_LEFT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 14
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00808_LEFT_MLO_1_l000.png",
+        "max_area": 24,
+        "total_area": 41
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00812_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00812_LEFT_MLO_1_l001.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 7,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00882_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 16
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00882_LEFT_CC_1_l001.png",
+        "max_area": 4,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 15,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00925_RIGHT_MLO_1_l001.png",
+        "max_area": 11,
+        "total_area": 44
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_CC_1_l000.png",
+        "max_area": 3,
+        "total_area": 6
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_MLO_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 17,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00967_RIGHT_MLO_1_l001.png",
+        "max_area": 21,
+        "total_area": 51
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_CC_1_l000.png",
+        "max_area": 50,
+        "total_area": 62
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_MLO_1_l000.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_00992_RIGHT_MLO_1_l001.png",
+        "max_area": 41,
+        "total_area": 52
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01053_LEFT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 13,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01053_LEFT_MLO_1_l000.png",
+        "max_area": 13,
+        "total_area": 43
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01065_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01094_RIGHT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01094_RIGHT_CC_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01135_RIGHT_CC_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_CC_1_l000.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 6,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_CC_1_l001.png",
+        "max_area": 38,
+        "total_area": 50
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_MLO_1_l000.png",
+        "max_area": 4,
+        "total_area": 4
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01139_RIGHT_MLO_1_l001.png",
+        "max_area": 1,
+        "total_area": 1
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_CC_1_l000.png",
+        "max_area": 12,
+        "total_area": 13
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01184_LEFT_MLO_1_l001.png",
+        "max_area": 2,
+        "total_area": 3
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01249_LEFT_MLO_1_l000.png",
+        "max_area": 6,
+        "total_area": 8
+      },
+      {
+        "component_count": 22,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_LEFT_CC_1_l000.png",
+        "max_area": 9,
+        "total_area": 57
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_1_l000.png",
+        "max_area": 21,
+        "total_area": 21
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_1_l001.png",
+        "max_area": 3,
+        "total_area": 3
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_2_l000.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_CC_2_l001.png",
+        "max_area": 4,
+        "total_area": 5
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_1_l000.png",
+        "max_area": 48,
+        "total_area": 61
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_2_l000.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01276_RIGHT_MLO_2_l001.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01297_LEFT_CC_2_l000.png",
+        "max_area": 15,
+        "total_area": 45
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_CC_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_CC_1_l001.png",
+        "max_area": 8,
+        "total_area": 14
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_MLO_1_l000.png",
+        "max_area": 2,
+        "total_area": 2
+      },
+      {
+        "component_count": 12,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01313_LEFT_MLO_1_l001.png",
+        "max_area": 7,
+        "total_area": 33
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01334_RIGHT_MLO_1_l000.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01337_LEFT_MLO_1_l000.png",
+        "max_area": 53,
+        "total_area": 62
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01462_LEFT_CC_1_l000.png",
+        "max_area": 10,
+        "total_area": 12
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01505_RIGHT_MLO_1_l000.png",
+        "max_area": 9,
+        "total_area": 9
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01537_RIGHT_CC_1_l000.png",
+        "max_area": 8,
+        "total_area": 8
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01537_RIGHT_CC_1_l001.png",
+        "max_area": 5,
+        "total_area": 5
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01545_RIGHT_CC_1_l000.png",
+        "max_area": 22,
+        "total_area": 40
+      },
+      {
+        "component_count": 2,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01545_RIGHT_MLO_1_l000.png",
+        "max_area": 24,
+        "total_area": 40
+      },
+      {
+        "component_count": 8,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_01574_RIGHT_MLO_1_l000.png",
+        "max_area": 5,
+        "total_area": 18
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02232_LEFT_CC_1_l000.png",
+        "max_area": 40,
+        "total_area": 50
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02232_LEFT_MLO_1_l000.png",
+        "max_area": 10,
+        "total_area": 10
+      },
+      {
+        "component_count": 3,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02313_LEFT_CC_1_l000.png",
+        "max_area": 7,
+        "total_area": 17
+      },
+      {
+        "component_count": 4,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02313_LEFT_CC_1_l001.png",
+        "max_area": 22,
+        "total_area": 36
+      },
+      {
+        "component_count": 1,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02424_RIGHT_CC_1_l000.png",
+        "max_area": 7,
+        "total_area": 7
+      },
+      {
+        "component_count": 5,
+        "group": "real",
+        "image_path": "/root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/local/val/images/train_P_02424_RIGHT_CC_1_l001.png",
+        "max_area": 31,
+        "total_area": 57
+      }
+    ],
+    "image_count": 106
+  },
+  "top_generated_components": [
+    {
+      "area": 211,
+      "aspect_ratio": 1.875,
+      "bbox": [
+        669,
+        1120,
+        30,
+        16
+      ],
+      "circularity": 0.06042355033681289,
+      "component_index": 680,
+      "edge_gradient": 0.13576966923762415,
+      "equivalent_diameter": 16.39065416446578,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.050980392156862675,
+      "mean_intensity": 0.8241241520304804,
+      "peak_intensity": 0.8509803921568627,
+      "touches_border": false
+    },
+    {
+      "area": 201,
+      "aspect_ratio": 0.7916666666666666,
+      "bbox": [
+        480,
+        766,
+        19,
+        24
+      ],
+      "circularity": 0.1401093718368423,
+      "component_index": 426,
+      "edge_gradient": 0.07445312812044139,
+      "equivalent_diameter": 15.99753570059363,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.04313725490196074,
+      "mean_intensity": 0.8238415764315676,
+      "peak_intensity": 0.8431372549019608,
+      "touches_border": false
+    },
+    {
+      "area": 111,
+      "aspect_ratio": 1.0,
+      "bbox": [
+        354,
+        450,
+        20,
+        20
+      ],
+      "circularity": 0.11430351237986404,
+      "component_index": 209,
+      "edge_gradient": 0.05272986488056005,
+      "equivalent_diameter": 11.888212206450685,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.039215686274509776,
+      "mean_intensity": 0.8211623388093976,
+      "peak_intensity": 0.8431372549019608,
+      "touches_border": false
+    },
+    {
+      "area": 103,
+      "aspect_ratio": 0.875,
+      "bbox": [
+        626,
+        1007,
+        14,
+        16
+      ],
+      "circularity": 0.16774759720068944,
+      "component_index": 538,
+      "edge_gradient": 0.12328563437550649,
+      "equivalent_diameter": 11.451797811161432,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.03529411764705881,
+      "mean_intensity": 0.8218922520464493,
+      "peak_intensity": 0.8352941176470589,
+      "touches_border": false
+    },
+    {
+      "area": 98,
+      "aspect_ratio": 0.9444444444444444,
+      "bbox": [
+        617,
+        988,
+        17,
+        18
+      ],
+      "circularity": 0.0819186791590619,
+      "component_index": 518,
+      "edge_gradient": 0.05909681683446981,
+      "equivalent_diameter": 11.170383851240114,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.04705882352941171,
+      "mean_intensity": 0.8220888355342136,
+      "peak_intensity": 0.8470588235294118,
+      "touches_border": false
+    },
+    {
+      "area": 97,
+      "aspect_ratio": 0.7142857142857143,
+      "bbox": [
+        1125,
+        294,
+        15,
+        21
+      ],
+      "circularity": 0.11970124345807799,
+      "component_index": 117,
+      "edge_gradient": 0.06010222617487233,
+      "equivalent_diameter": 11.11324596323283,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.039215686274509776,
+      "mean_intensity": 0.8223569840307257,
+      "peak_intensity": 0.8431372549019608,
+      "touches_border": false
+    },
+    {
+      "area": 96,
+      "aspect_ratio": 1.4166666666666667,
+      "bbox": [
+        187,
+        1040,
+        17,
+        12
+      ],
+      "circularity": 0.1526031127297546,
+      "component_index": 569,
+      "edge_gradient": 0.12906244464683012,
+      "equivalent_diameter": 11.055812783082736,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.04705882352941171,
+      "mean_intensity": 0.8246732026143792,
+      "peak_intensity": 0.8470588235294118,
+      "touches_border": false
+    },
+    {
+      "area": 92,
+      "aspect_ratio": 1.125,
+      "bbox": [
+        240,
+        132,
+        18,
+        16
+      ],
+      "circularity": 0.1156504941935533,
+      "component_index": 67,
+      "edge_gradient": 0.12284779225640349,
+      "equivalent_diameter": 10.823032759612019,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.050980392156862675,
+      "mean_intensity": 0.8231457800511507,
+      "peak_intensity": 0.8549019607843137,
+      "touches_border": false
+    },
+    {
+      "area": 89,
+      "aspect_ratio": 2.25,
+      "bbox": [
+        493,
+        720,
+        27,
+        12
+      ],
+      "circularity": 0.10114526744936407,
+      "component_index": 294,
+      "edge_gradient": 0.2906197903864587,
+      "equivalent_diameter": 10.645107772184812,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.06274509803921569,
+      "mean_intensity": 0.8226040978189029,
+      "peak_intensity": 0.8666666666666667,
+      "touches_border": false
+    },
+    {
+      "area": 87,
+      "aspect_ratio": 1.1538461538461537,
+      "bbox": [
+        705,
+        1120,
+        15,
+        13
+      ],
+      "circularity": 0.22131600918493086,
+      "component_index": 683,
+      "edge_gradient": 0.3502180865214783,
+      "equivalent_diameter": 10.524820207108489,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.796078431372549,
+      "local_contrast": 0.0745098039215687,
+      "mean_intensity": 0.8257831868379533,
+      "peak_intensity": 0.8705882352941177,
+      "touches_border": false
+    },
+    {
+      "area": 66,
+      "aspect_ratio": 1.1428571428571428,
+      "bbox": [
+        496,
+        728,
+        16,
+        14
+      ],
+      "circularity": 0.1893436990007238,
+      "component_index": 316,
+      "edge_gradient": 0.050940917714870776,
+      "equivalent_diameter": 9.166995688475081,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.03137254901960784,
+      "mean_intensity": 0.8204396910279261,
+      "peak_intensity": 0.8352941176470589,
+      "touches_border": false
+    },
+    {
+      "area": 65,
+      "aspect_ratio": 1.0833333333333333,
+      "bbox": [
+        177,
+        1072,
+        13,
+        12
+      ],
+      "circularity": 0.2384580614328604,
+      "component_index": 597,
+      "edge_gradient": 0.061694131079206634,
+      "equivalent_diameter": 9.09728368293446,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.04313725490196074,
+      "mean_intensity": 0.8246153846153845,
+      "peak_intensity": 0.8431372549019608,
+      "touches_border": false
+    },
+    {
+      "area": 49,
+      "aspect_ratio": 0.6666666666666666,
+      "bbox": [
+        240,
+        148,
+        8,
+        12
+      ],
+      "circularity": 0.44464338765021855,
+      "component_index": 85,
+      "edge_gradient": 0.2645665423470219,
+      "equivalent_diameter": 7.898654169668588,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.796078431372549,
+      "local_contrast": 0.04313725490196085,
+      "mean_intensity": 0.8244897959183671,
+      "peak_intensity": 0.8392156862745098,
+      "touches_border": false
+    },
+    {
+      "area": 46,
+      "aspect_ratio": 0.3684210526315789,
+      "bbox": [
+        553,
+        734,
+        7,
+        19
+      ],
+      "circularity": 0.1560128165271046,
+      "component_index": 344,
+      "edge_gradient": 0.17625045862124827,
+      "equivalent_diameter": 7.653039857325812,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.8,
+      "local_contrast": 0.039215686274509776,
+      "mean_intensity": 0.8202046035805626,
+      "peak_intensity": 0.8392156862745098,
+      "touches_border": false
+    },
+    {
+      "area": 45,
+      "aspect_ratio": 0.4375,
+      "bbox": [
+        240,
+        82,
+        7,
+        16
+      ],
+      "circularity": 0.23677545652768434,
+      "component_index": 16,
+      "edge_gradient": 0.43114647041852583,
+      "equivalent_diameter": 7.569397566060481,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.803921568627451,
+      "local_contrast": 0.03137254901960784,
+      "mean_intensity": 0.8226579520697167,
+      "peak_intensity": 0.8352941176470589,
+      "touches_border": false
+    },
+    {
+      "area": 41,
+      "aspect_ratio": 0.7272727272727273,
+      "bbox": [
+        484,
+        723,
+        8,
+        11
+      ],
+      "circularity": 0.3309566043524046,
+      "component_index": 302,
+      "edge_gradient": 0.06787800843121652,
+      "equivalent_diameter": 7.225151993843567,
+      "group": "generated",
+      "image_path": "/root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000/grid.png",
+      "local_background_median": 0.807843137254902,
+      "local_contrast": 0.039215686274509776,
+      "mean_intensity": 0.8244858919177427,
+      "peak_intensity": 0.8470588235294118,
+      "touches_border": false
+    }
+  ]
+}

@@ -10,7 +10,6 @@ try:
     from scripts import _bootstrap  # noqa: F401
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import _bootstrap  # noqa: F401
-from dmgr_medical.sampling import sample_checkpoint
 
 
 def parse_args() -> argparse.Namespace:
@@ -31,6 +30,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    from dmgr_medical.sampling import sample_checkpoint
+
     metadata = sample_checkpoint(
         checkpoint=args.checkpoint,
         output_dir=args.output_dir,

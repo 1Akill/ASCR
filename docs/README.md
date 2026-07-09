@@ -10,9 +10,6 @@ Start here:
 4. `research_positioning_v1/baseline_and_sota_plan.md`
 5. `research_positioning_v1/architecture_innovation_plan.md`
 
-Supporting summary:
-
-- `research_positioning_v1/claude_response.md`
-
 The `.ipynb_checkpoints` directories under this tree are disposable and should not be treated as source of truth.
 
+Experiment results are no longer summarized in this directory. Use `../EXPERIMENT_LOG.md` as the canonical merged experiment log.

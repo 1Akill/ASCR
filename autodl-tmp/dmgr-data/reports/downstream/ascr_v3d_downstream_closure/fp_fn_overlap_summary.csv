@@ -1,0 +1,4 @@
+synthetic_limit,real_only_fp,simple_insert_fp,ascr_fp,ascr_only_vs_simple_fp,simple_only_vs_ascr_fp,common_ascr_simple_fp,real_only_fn,simple_insert_fn,ascr_fn,ascr_only_vs_simple_fn,simple_only_vs_ascr_fn,common_ascr_simple_fn
+32,15,20,18,0,2,18,10,0,4,4,0,0
+64,15,14,17,3,0,14,10,0,4,4,0,0
+128,15,14,16,5,3,11,10,15,14,7,8,7

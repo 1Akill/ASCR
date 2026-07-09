@@ -1,8 +1,14 @@
 # DMGR CBIS-DDSM 总实验记录
 
-更新时间：2026-06-28
+更新时间：2026-07-09
 
 说明：这份记录用于在删除旧实验目录后仍能保留完整实验脉络。因此本文尽量不依赖文件路径，而是直接记录实验设置、关键指标、筛选理由和最终结论。模型用“分支 + step + 采样器”的方式标识。
+
+2026-07-09 文档整理说明：
+
+- 本文件现在也是 ASCR / downstream quick-test 的唯一实验主记录。
+- 以下旧文档已并入本文件并计划移除：`claude_response.md`、`DMGR/docs/ascr_generation_experiment_log.md`、`DMGR/docs/ascr_smoke_verdict.md`。
+- `docs/research_positioning_v1/` 保留为研究定位和论文规划文档，不再承担实验结果汇总职责。
 
 ---
 
@@ -1444,3 +1450,137 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 
 - 生成分支已定版。
 - 后续主要工作是论文写作、表格整理和补充实验的轻量确认，而不是继续扩大量级实验。
+
+---
+
+## 模块 26：ASCR 轨迹校正实验合并记录
+
+### 26.1 阶段背景
+
+本模块合并以下三份阶段文档中的有效结论：
+
+- 2026-07-05 ASCR smoke verdict
+- 2026-07-05 ASCR quick summary
+- 2026-07-07 ASCR generation experiment log
+
+这三份文档原本分别记录：
+
+- 最早期 ASCR smoke 是否值得继续；
+- boundary-blend / contrast-constrained v3D 变体的阶段性总结；
+- x0 target 引入后的生成侧系统排查。
+
+为避免多份文档相互覆盖，本模块只保留最终仍有参考价值的实验脉络和结论。
+
+### 26.2 早期 smoke 结论
+
+最早一轮 ASCR smoke 只回答一个问题：
+
+> 相对当前 `legacy_blend` 路线，ASCR 是否已经达到值得继续推进的门槛？
+
+结论是否定的。
+
+关键现象：
+
+- 修复最初 scaling bug 后，ASCR 不再出现灾难性崩塌。
+- 但无论是 `Fix 0`、`Fix 1/2` 还是后续 `DC-fix`，都没有同时守住 broad lesion contrast 和 sparse peak response。
+- `DC-fix` 虽然提升了 `topk_response_sum` 和 `lesion_highpass_abs_mean`，也保持 `outside_mae = 0`，但 `lesion_background_contrast` 仍明显低于预设硬门槛。
+
+因此早期 smoke 的正式判断是：
+
+- 不进入 downstream；
+- 不把当时的 ASCR 版本视为已验证方法；
+- 继续实验时只能围绕“如何避免 contrast collapse”做窄范围迭代。
+
+### 26.3 生成侧排查与 x0 target 结果
+
+在 Global 50k / Local 30k 检查点可用后，ASCR 进入生成侧专项排查。
+
+这一轮的两个实现性修复：
+
+1. 生成目录可以和真实 manifest metadata 正确对齐。
+2. ASCR 新增 direct Local-to-Global `x0` target loss。
+
+同时暴露了 top-k 相关控制项，用于约束 sparse bright response。
+
+核心实验结论：
+
+- 单纯增大 `dc_weight`、调整 `step_size` 或切换到 late schedule，不能根治 calcification signal 偏弱问题。
+- simple insert 的上界 sanity check 证明：Local 生成池本身可以提供可见病灶信号，问题主要出在 trajectory rectification 阶段。
+- 引入 `x0 target` 后，ASCR 的 broad contrast 和 peak contrast 都明显优于旧 mainline。
+- `x0 target weight` 不是越大越好；`w5` 明显优于 `w10` 和 `w20`。
+
+该轮正式 n=128 候选为：
+
+`ascr_core_topk_x0target_w5_n128`
+
+其意义是：
+
+- 相对旧 ASCR mainline，contrast 和 peak contrast 明显改善；
+- `outside_mae = 0`，且未检出 repetition / memorization；
+- 仍未超过 simple insert 的 broad contrast 上界。
+
+因此这一阶段的稳妥结论是：
+
+- `x0 target w5` 是当时最合理的 ASCR 生成候选；
+- 它证明了 ASCR 不是完全不可救；
+- 但它还不足以单独支撑“生成侧已成熟”的结论。
+
+### 26.4 v3D boundary-blend 变体与 downstream quick-test
+
+后续版本进一步从“纯梯度优化”转为“梯度优化 + 显式约束”的混合模式，并加入：
+
+- `late` lambda schedule
+- 中等强度 `ascr_dc_weight`
+- `ascr_x0_target_weight`
+- `ascr_calibrated_x0_weight`
+- contrast target constraint
+- boundary blend 与 boundary guard
+- `ring_width = 0`
+
+这一版文档中记为 `ASCR v3D boundary-blend variant`。
+
+其核心结论需要分成生成侧和下游侧两部分看。
+
+生成侧：
+
+- contrast 相比更早的纯梯度 ASCR 版本有明显提升；
+- `outside_mae = 0` 保持稳定；
+- boundary 指标优于之前多个失败变体；
+- 但生成侧 contrast 仍显著低于最早 smoke 中对 broad lesion signal 的理想门槛。
+
+下游 quick-test（3-seed frozen detector）：
+
+- `ASCR v3D` 的 low-FP mean 和 overall CPM 略高于 `real_only`；
+- 相对 `simple_insert`，在 `0.25` 和 `0.5 FP/image` 上增益最明显；
+- `1.0 FP/image` 基本持平；
+- `2.0 FP/image` 以后无稳定优势。
+
+因此该版本最合理的解释不是“全谱最优”，而是：
+
+- ASCR 的收益主要集中在 low-FP 区间；
+- 这是一个可能对高精度检测更有价值的机制结果；
+- 但必须配合统计检验和 test split 复核，否则不能写成稳健主结论。
+
+### 26.5 当前 ASCR 总结论
+
+截至 2026-07-09，ASCR 相关实验可以收敛为以下判断：
+
+1. 最早期 ASCR smoke 是失败的，但失败主要暴露了实现缺陷和 contrast-collapse 风险，不是可直接引用的最终否定结论。
+2. `x0 target` 的引入是关键改进，它证明 trajectory rectification 仍有优化空间。
+3. `v3D` / boundary-blend 路线在 downstream low-FP 区间表现出正增益，但生成侧 contrast 仍偏弱。
+4. 现阶段 ASCR 更适合被表述为“部分成功、方向成立但证据尚未闭环”的候选机制，而不是已经定版的最终方法。
+
+### 26.6 ASCR 后续硬门槛
+
+如果后续继续沿 ASCR 主线推进，必须优先补齐：
+
+1. test split 上的独立验证；
+2. per-seed breakdown 与 paired statistical test；
+3. simple insert 对照在同一 protocol 下的生成侧与 downstream 复核；
+4. 对 low-FP gain 与高 FP 区间回落的机制解释。
+
+在这些证据补齐前，本项目更稳的公开结论仍然是：
+
+- `simple_insert` 是当前 strongest practical baseline；
+- `mixed_67simple_33v3_nms0_2_lightcc` 是当前主结果；
+- ASCR 是值得保留的研究分支，但还不是唯一主线结论。

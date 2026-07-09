@@ -14,8 +14,8 @@ except ModuleNotFoundError:  # pragma: no cover - direct script execution
 
 from dmgr_medical.composition import (
     SUPPORTED_COMPOSITION_MODES,
-    _source_records,
     compose_dataset,
+    generated_source_records,
 )
 
 
@@ -48,13 +48,13 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    background_records = _source_records(
+    background_records = generated_source_records(
         directory=args.background_dir,
         manifest=args.background_manifest,
         kind=args.background_kind,
         split=args.background_split,
     )
-    local_records = _source_records(
+    local_records = generated_source_records(
         directory=args.local_dir,
         manifest=args.local_manifest,
         kind=args.local_kind,

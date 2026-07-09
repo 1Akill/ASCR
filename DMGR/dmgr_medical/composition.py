@@ -137,6 +137,39 @@ def source_records(
     raise ValueError("A directory or manifest source is required")
 
 
+def generated_source_records(
+    *,
+    directory: Path | None,
+    manifest: Path | None,
+    kind: str,
+    split: str,
+) -> list[dict[str, Any]]:
+    if directory is None:
+        return source_records(
+            directory=None,
+            manifest=manifest,
+            kind=kind,
+            split=split,
+        )
+    records = source_records(
+        directory=directory,
+        manifest=None,
+        kind=kind,
+        split=split,
+    )
+    if manifest is None:
+        return records
+    metadata_records = source_records(
+        directory=None,
+        manifest=manifest,
+        kind=kind,
+        split=split,
+    )
+    for index, record in enumerate(records):
+        record["metadata"] = metadata_records[index % len(metadata_records)]["metadata"]
+    return records
+
+
 def _composite_clinical_metadata(
     *,
     background_metadata: dict[str, str],
@@ -479,6 +512,7 @@ _sha256 = file_sha256
 _read_gray = read_gray
 _save_gray = save_gray
 _source_records = source_records
+_generated_source_records = generated_source_records
 _lesion_mask = lesion_mask
 _soft_alpha = soft_alpha
 _valid_insert_locations = valid_insert_locations

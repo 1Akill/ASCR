@@ -1,0 +1,12 @@
+{
+  "alpha_blur_sigma": 2.0,
+  "alpha_dilate": 4,
+  "background_count": 256,
+  "count": 16,
+  "local_count": 256,
+  "manifest": "/root/autodl-tmp/dmgr-data/rectified-smoke-step50k30k/simple_insert_n16/manifest.csv",
+  "min_tissue_fraction": 0.7,
+  "mode": "simple_insert",
+  "seed": 9101,
+  "tissue_threshold": 5
+}
