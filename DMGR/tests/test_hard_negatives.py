@@ -15,6 +15,7 @@ from dmgr_medical.evaluation.hard_negatives import (
     grid_coordinates,
     select_fixed_multicrop,
     select_hard_negatives,
+    select_top_hard_negative,
 )
 from dmgr_medical.evaluation.froc import SmallPatchCNN
 from scripts.build_hard_negative_manifests import build_manifests
@@ -146,6 +147,26 @@ def test_hard_negative_selection_uses_score_then_candidate_index() -> None:
     assert selected["selection_rank"].tolist() == [1, 2, 3, 4]
 
 
+def test_top_hard_negative_returns_one_tie_broken_row_per_source() -> None:
+    scored = pd.DataFrame(
+        [
+            {
+                "source_patch_id": source,
+                "candidate_index": index,
+                "sample_id": f"{source}-{index}",
+                "ensemble_probability": 0.9 if index in (3, 4) else float(index) / 100,
+            }
+            for source in ("a", "b")
+            for index in range(16)
+        ]
+    )
+
+    selected = select_top_hard_negative(scored)
+
+    assert selected.groupby("source_patch_id").size().to_dict() == {"a": 1, "b": 1}
+    assert selected["candidate_index"].tolist() == [3, 3]
+
+
 class _ConstantModel(nn.Module):
     def __init__(self, logit: float) -> None:
         super().__init__()
@@ -209,5 +230,6 @@ def test_build_manifests_writes_scored_and_selected_outputs(tmp_path: Path) -> N
     assert len(pd.read_csv(output / "candidates_scored.csv")) == 16
     assert len(pd.read_csv(output / "fixed_multicrop_manifest.csv")) == 4
     assert len(pd.read_csv(output / "hard_negative_manifest.csv")) == 4
+    assert len(pd.read_csv(output / "hard_negative_top1_manifest.csv")) == 1
     assert (output / "score_summary.csv").is_file()
     assert (output / "config.json").is_file()

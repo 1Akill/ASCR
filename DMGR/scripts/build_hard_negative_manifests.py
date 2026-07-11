@@ -24,6 +24,7 @@ from dmgr_medical.evaluation.hard_negatives import (
     ensemble_probabilities,
     select_fixed_multicrop,
     select_hard_negatives,
+    select_top_hard_negative,
 )
 
 
@@ -81,6 +82,7 @@ def build_manifests(
     scored["ensemble_probability"] = scores
     fixed = select_fixed_multicrop(scored)
     hard = select_hard_negatives(scored)
+    top1 = select_top_hard_negative(scored)
     summary = scored.groupby("source_patch_id")["ensemble_probability"].agg(
         ["min", "mean", "max", "std"]
     ).reset_index()
@@ -89,6 +91,7 @@ def build_manifests(
     scored.to_csv(output_dir / "candidates_scored.csv", index=False)
     fixed.to_csv(output_dir / "fixed_multicrop_manifest.csv", index=False)
     hard.to_csv(output_dir / "hard_negative_manifest.csv", index=False)
+    top1.to_csv(output_dir / "hard_negative_top1_manifest.csv", index=False)
     summary.to_csv(output_dir / "score_summary.csv", index=False)
     (output_dir / "config.json").write_text(
         json.dumps(
@@ -101,6 +104,7 @@ def build_manifests(
                 "device_resolved": str(device),
                 "candidate_count": len(scored),
                 "source_count": int(scored["source_patch_id"].nunique()),
+                "top1_count": len(top1),
             },
             indent=2,
             sort_keys=True,

@@ -112,3 +112,7 @@ def select_hard_negatives(scored: pd.DataFrame, per_image: int = 4) -> pd.DataFr
     selected = ordered.groupby("source_patch_id", sort=False).head(per_image).copy()
     selected["selection_rank"] = selected.groupby("source_patch_id").cumcount() + 1
     return selected.reset_index(drop=True)
+
+
+def select_top_hard_negative(scored: pd.DataFrame) -> pd.DataFrame:
+    return select_hard_negatives(scored, per_image=1)
