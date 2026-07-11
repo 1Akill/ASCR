@@ -164,3 +164,27 @@ def patient_bootstrap(
         replicates.append(float(statistic(pd.concat(pieces, ignore_index=True))))
     lower, upper = np.percentile(np.asarray(replicates), [2.5, 97.5])
     return estimate, float(lower), float(upper)
+
+
+def patient_mean_bootstrap(
+    frame: pd.DataFrame,
+    value_column: str,
+    *,
+    samples: int = 2000,
+    seed: int = 20260711,
+) -> tuple[float, float, float]:
+    if "patient_id" not in frame or value_column not in frame:
+        raise ValueError("patient_id and value column are required")
+    valid = frame["patient_id"].notna() & frame["patient_id"].astype(str).str.strip().ne("")
+    if not bool(valid.all()):
+        raise ValueError("patient_id values must be non-empty")
+    if samples <= 0:
+        raise ValueError("samples must be positive")
+    grouped = frame.groupby(frame["patient_id"].astype(str), sort=False)[value_column].agg(["sum", "count"])
+    sums = grouped["sum"].to_numpy(dtype=np.float64)
+    counts = grouped["count"].to_numpy(dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(grouped), size=(samples, len(grouped)))
+    replicates = sums[draws].sum(axis=1) / counts[draws].sum(axis=1)
+    lower, upper = np.percentile(replicates, [2.5, 97.5])
+    return float(frame[value_column].mean()), float(lower), float(upper)

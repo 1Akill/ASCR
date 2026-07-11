@@ -10,10 +10,11 @@ import pandas as pd
 from dmgr_medical.evaluation.seed_instability import (
     factor_deltas,
     patient_bootstrap,
+    patient_mean_bootstrap,
     seed_matrix,
 )
 from scripts.run_seed_instability_matrix import build_training_command, run_matrix
-from scripts.analyze_seed_instability import build_froc_metric_table
+from scripts.analyze_seed_instability import _largest_factor_range, build_froc_metric_table
 
 
 def _runner_args(tmp_path: Path, *, dry_run: bool = False) -> Namespace:
@@ -178,6 +179,31 @@ def test_patient_bootstrap_rejects_missing_patient_ids() -> None:
         patient_bootstrap(frame, "detected", lambda sample: float(sample["detected"].mean()))
 
 
+def test_vectorized_patient_mean_bootstrap_matches_generic_result() -> None:
+    frame = pd.DataFrame(
+        {
+            "patient_id": ["a", "a", "b", "c", "c", "c"],
+            "detected": [1.0, 0.0, 1.0, 0.0, 0.0, 1.0],
+        }
+    )
+    generic = patient_bootstrap(
+        frame,
+        "detected",
+        lambda sample: float(sample["detected"].mean()),
+        samples=200,
+        seed=20260711,
+    )
+
+    vectorized = patient_mean_bootstrap(
+        frame,
+        "detected",
+        samples=200,
+        seed=20260711,
+    )
+
+    np.testing.assert_allclose(vectorized, generic)
+
+
 def test_build_froc_metric_table_separates_cpm_and_false_positives() -> None:
     frame = pd.DataFrame(
         [
@@ -195,3 +221,18 @@ def test_build_froc_metric_table_separates_cpm_and_false_positives() -> None:
     assert np.isclose(result.loc[0, "cpm__inbreast_positive"], 0.4)
     assert np.isclose(result.loc[0, "fp_per_image__inbreast_normal"], 2.0)
     assert np.isclose(result.loc[0, "fp_per_image__real_global_val_normal"], 0.3)
+
+
+def test_largest_factor_range_includes_reference_level() -> None:
+    deltas = pd.DataFrame(
+        [
+            {"group": "ascr", "metric": "cpm", "factor": "crop", "delta_from_reference": -0.36},
+            {"group": "ascr", "metric": "cpm", "factor": "crop", "delta_from_reference": -0.21},
+            {"group": "ascr", "metric": "cpm", "factor": "sampler", "delta_from_reference": -0.34},
+            {"group": "ascr", "metric": "cpm", "factor": "sampler", "delta_from_reference": -0.12},
+        ]
+    )
+
+    result = _largest_factor_range(deltas, "cpm")
+
+    assert result == ("crop", 0.36)

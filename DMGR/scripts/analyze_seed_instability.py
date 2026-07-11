@@ -15,7 +15,7 @@ try:
 except ModuleNotFoundError:  # pragma: no cover
     import _bootstrap  # noqa: F401
 
-from dmgr_medical.evaluation.seed_instability import factor_deltas, patient_bootstrap
+from dmgr_medical.evaluation.seed_instability import factor_deltas, patient_mean_bootstrap
 
 
 def build_froc_metric_table(frame: pd.DataFrame) -> pd.DataFrame:
@@ -91,10 +91,9 @@ def bootstrap_intervals(details: pd.DataFrame, samples: int) -> pd.DataFrame:
         if not valid_patient:
             rows.append({**base, "metric": "cpm", "bootstrap_status": "missing_patient_id"})
             continue
-        estimate, lower, upper = patient_bootstrap(
+        estimate, lower, upper = patient_mean_bootstrap(
             selected,
             "detected",
-            lambda sample: float(sample["detected"].mean()),
             samples=samples,
         )
         rows.append({
@@ -106,10 +105,9 @@ def bootstrap_intervals(details: pd.DataFrame, samples: int) -> pd.DataFrame:
             "bootstrap_status": "ok",
         })
         if "nonlesion_fp" in selected:
-            estimate, lower, upper = patient_bootstrap(
+            estimate, lower, upper = patient_mean_bootstrap(
                 selected,
                 "nonlesion_fp",
-                lambda sample: float(sample["nonlesion_fp"].mean()),
                 samples=samples,
             )
             rows.append({
@@ -145,7 +143,9 @@ def _largest_factor_range(deltas: pd.DataFrame, metric: str) -> tuple[str, float
     selected = deltas[(deltas["group"] == "ascr") & (deltas["metric"] == metric)]
     if selected.empty:
         return None
-    ranges = selected.groupby("factor")["delta_from_reference"].agg(lambda values: float(values.max() - values.min()))
+    ranges = selected.groupby("factor")["delta_from_reference"].agg(
+        lambda values: float(max(0.0, values.max()) - min(0.0, values.min()))
+    )
     factor = str(ranges.idxmax())
     return factor, float(ranges.loc[factor])
 
