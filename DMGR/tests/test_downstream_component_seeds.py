@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 from PIL import Image
 
@@ -12,6 +13,7 @@ from scripts.train_downstream_patch_classifier import (
     PatchClassificationDataset,
     Record,
     _global_negative_records,
+    _negative_records_from_manifest,
     resolve_component_seeds,
 )
 
@@ -107,3 +109,71 @@ def test_validation_negative_crop_is_seed_invariant(tmp_path: Path) -> None:
 
     assert (first[0].crop_top, first[0].crop_left) == (88, 88)
     assert (second[0].crop_top, second[0].crop_left) == (88, 88)
+
+
+def _negative_manifest(path: Path) -> pd.DataFrame:
+    frame = pd.DataFrame(
+        [
+            {
+                "sample_id": "neg-a-0",
+                "source_patch_id": "train-a",
+                "patient_id": "patient-a",
+                "image_path": "a.png",
+                "split": "train",
+                "crop_top": 12,
+                "crop_left": 18,
+                "crop_size": 80,
+                "height": 256,
+                "width": 256,
+            }
+        ]
+    )
+    frame.to_csv(path, index=False)
+    return frame
+
+
+def test_negative_manifest_loads_exact_crop_coordinates(tmp_path: Path) -> None:
+    manifest = tmp_path / "negative.csv"
+    _negative_manifest(manifest)
+
+    records = _negative_records_from_manifest(
+        manifest,
+        image_size=80,
+        validation_patch_ids={"val-a"},
+        validation_patient_ids={"patient-v"},
+    )
+
+    assert len(records) == 1
+    assert records[0].sample_id == "neg-a-0"
+    assert (records[0].crop_top, records[0].crop_left, records[0].crop_size) == (12, 18, 80)
+    assert records[0].source == "real_global_train_normal_crop_manifest"
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        (lambda frame: pd.concat([frame, frame], ignore_index=True), "unique"),
+        (lambda frame: frame.drop(columns=["crop_top"]), "missing"),
+        (lambda frame: frame.assign(crop_left=200), "bounds"),
+        (lambda frame: frame.assign(crop_size=64), "crop size"),
+        (lambda frame: frame.assign(split="val"), "split=train"),
+        (lambda frame: frame.assign(source_patch_id="val-a"), "validation"),
+        (lambda frame: frame.assign(patient_id="patient-v"), "validation"),
+    ],
+)
+def test_negative_manifest_rejects_invalid_or_leaking_rows(
+    tmp_path: Path,
+    mutation,
+    message: str,
+) -> None:
+    manifest = tmp_path / "negative.csv"
+    frame = _negative_manifest(manifest)
+    mutation(frame).to_csv(manifest, index=False)
+
+    with pytest.raises(ValueError, match=message):
+        _negative_records_from_manifest(
+            manifest,
+            image_size=80,
+            validation_patch_ids={"val-a"},
+            validation_patient_ids={"patient-v"},
+        )

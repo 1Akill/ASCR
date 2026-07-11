@@ -111,6 +111,77 @@ def _global_negative_records(
     return records
 
 
+def _negative_records_from_manifest(
+    path: Path,
+    *,
+    image_size: int,
+    validation_patch_ids: set[str],
+    validation_patient_ids: set[str],
+) -> list[Record]:
+    frame = pd.read_csv(path)
+    required = {
+        "sample_id",
+        "source_patch_id",
+        "patient_id",
+        "image_path",
+        "split",
+        "crop_top",
+        "crop_left",
+        "crop_size",
+        "height",
+        "width",
+    }
+    if missing := required - set(frame.columns):
+        raise ValueError(f"negative crop manifest missing columns: {sorted(missing)}")
+    if frame.empty:
+        raise ValueError("negative crop manifest is empty")
+    if frame["sample_id"].duplicated().any():
+        raise ValueError("negative crop manifest sample IDs must be unique")
+    if not bool(frame["split"].eq("train").all()):
+        raise ValueError("negative crop manifest rows must use split=train")
+    if not bool(frame["crop_size"].astype(int).eq(image_size).all()):
+        raise ValueError("negative crop manifest crop size must match image_size")
+    top = frame["crop_top"].astype(int)
+    left = frame["crop_left"].astype(int)
+    size = frame["crop_size"].astype(int)
+    height = frame["height"].astype(int)
+    width = frame["width"].astype(int)
+    in_bounds = (top >= 0) & (left >= 0) & (top + size <= height) & (left + size <= width)
+    if not bool(in_bounds.all()):
+        raise ValueError("negative crop manifest contains out-of-bounds crops")
+    source_ids = set(frame["source_patch_id"].astype(str))
+    patient_ids = {
+        value for value in frame["patient_id"].dropna().astype(str) if value and value != "nan"
+    }
+    if source_ids & validation_patch_ids or patient_ids & validation_patient_ids:
+        raise ValueError("negative crop manifest overlaps validation records")
+    records: list[Record] = []
+    for _, row in frame.iterrows():
+        image_path = Path(str(row["image_path"]))
+        if not image_path.is_absolute():
+            image_path = (path.parent / image_path).resolve()
+        records.append(
+            Record(
+                image_path=str(image_path),
+                label=0,
+                source="real_global_train_normal_crop_manifest",
+                crop_top=int(row["crop_top"]),
+                crop_left=int(row["crop_left"]),
+                crop_size=int(row["crop_size"]),
+                sample_id=str(row["sample_id"]),
+            )
+        )
+    return records
+
+
+def _manifest_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _synthetic_positive_records(
     manifest: Path,
     *,
@@ -590,6 +661,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sampler-seed", type=int)
     parser.add_argument("--augmentation-seed", type=int)
     parser.add_argument("--negative-crop-seed", type=int)
+    parser.add_argument("--negative-crop-manifest", type=Path)
     parser.add_argument("--steps", type=int, default=800)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--eval-batch-size", type=int, default=256)
@@ -615,6 +687,11 @@ def resolve_component_seeds(args: argparse.Namespace) -> argparse.Namespace:
 
 def main() -> None:
     args = resolve_component_seeds(parse_args())
+    args.negative_crop_manifest_sha256 = (
+        _manifest_sha256(args.negative_crop_manifest)
+        if args.negative_crop_manifest is not None
+        else None
+    )
     if args.device == "auto":
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
@@ -626,13 +703,31 @@ def main() -> None:
 
     real_train_pos = _local_records(args.local_manifest, "train", source="real_local_train")
     real_val_pos = _local_records(args.local_manifest, "val", source="real_local_val")
-    real_train_neg = _global_negative_records(
-        args.global_manifest,
-        "train",
-        image_size=args.image_size,
-        seed=args.negative_crop_seed,
-        source="real_global_train_normal_crop",
-    )
+    global_frame = pd.read_csv(args.global_manifest)
+    validation_global = global_frame[
+        global_frame["kind"].eq("global") & global_frame["split"].eq("val")
+    ]
+    validation_patch_ids = set(validation_global["patch_id"].astype(str))
+    validation_patient_ids = {
+        value
+        for value in validation_global.get("patient_id", pd.Series(dtype=str)).dropna().astype(str)
+        if value and value != "nan"
+    }
+    if args.negative_crop_manifest is None:
+        real_train_neg = _global_negative_records(
+            args.global_manifest,
+            "train",
+            image_size=args.image_size,
+            seed=args.negative_crop_seed,
+            source="real_global_train_normal_crop",
+        )
+    else:
+        real_train_neg = _negative_records_from_manifest(
+            args.negative_crop_manifest,
+            image_size=args.image_size,
+            validation_patch_ids=validation_patch_ids,
+            validation_patient_ids=validation_patient_ids,
+        )
     real_val_neg = _global_negative_records(
         args.global_manifest,
         "val",
