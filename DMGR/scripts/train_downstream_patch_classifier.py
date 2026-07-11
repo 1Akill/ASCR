@@ -411,7 +411,7 @@ def _train_group(
     output_dir: Path,
     device: torch.device,
 ) -> dict[str, object]:
-    _seed_everything(args.seed)
+    _seed_everything(args.model_seed)
     group_dir = output_dir / group_name
     group_dir.mkdir(parents=True, exist_ok=True)
     _write_records(group_dir / "train_records.csv", train_records)
@@ -421,7 +421,7 @@ def _train_group(
         train_records,
         image_size=args.image_size,
         train=True,
-        seed=args.seed,
+        seed=args.augmentation_seed,
         random_horizontal_flip=not args.no_train_augmentation,
         random_translate_px=0 if args.no_train_augmentation else args.random_translate_px,
         random_intensity_shift=0.0 if args.no_train_augmentation else args.random_intensity_shift,
@@ -432,7 +432,7 @@ def _train_group(
         val_records,
         image_size=args.image_size,
         train=False,
-        seed=args.seed,
+        seed=args.augmentation_seed,
         random_horizontal_flip=False,
         random_translate_px=0,
         random_intensity_shift=0.0,
@@ -443,7 +443,7 @@ def _train_group(
         _class_weights(train_records),
         num_samples=args.steps * args.batch_size,
         replacement=True,
-        generator=torch.Generator().manual_seed(args.seed),
+        generator=torch.Generator().manual_seed(args.sampler_seed),
     )
     train_loader = DataLoader(
         train_dataset,
@@ -586,6 +586,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--image-size", type=int, default=80)
     parser.add_argument("--synthetic-limit", type=int, default=256)
     parser.add_argument("--seed", type=int, default=9101)
+    parser.add_argument("--model-seed", type=int)
+    parser.add_argument("--sampler-seed", type=int)
+    parser.add_argument("--augmentation-seed", type=int)
+    parser.add_argument("--negative-crop-seed", type=int)
     parser.add_argument("--steps", type=int, default=800)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--eval-batch-size", type=int, default=256)
@@ -602,13 +606,20 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def resolve_component_seeds(args: argparse.Namespace) -> argparse.Namespace:
+    for name in ("model_seed", "sampler_seed", "augmentation_seed", "negative_crop_seed"):
+        if getattr(args, name) is None:
+            setattr(args, name, int(args.seed))
+    return args
+
+
 def main() -> None:
-    args = parse_args()
+    args = resolve_component_seeds(parse_args())
     if args.device == "auto":
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
         device = torch.device(args.device)
-    _seed_everything(args.seed)
+    _seed_everything(args.model_seed)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with (args.output_dir / "config.json").open("w") as handle:
         json.dump({**vars(args), "device_resolved": str(device)}, handle, indent=2, default=str, sort_keys=True)
@@ -619,7 +630,7 @@ def main() -> None:
         args.global_manifest,
         "train",
         image_size=args.image_size,
-        seed=args.seed,
+        seed=args.negative_crop_seed,
         source="real_global_train_normal_crop",
     )
     real_val_neg = _global_negative_records(
