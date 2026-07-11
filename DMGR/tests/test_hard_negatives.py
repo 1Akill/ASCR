@@ -75,6 +75,18 @@ def test_build_candidate_frame_has_sixteen_stable_candidates_per_source(tmp_path
     assert all(Path(path).is_absolute() for path in first["image_path"])
 
 
+def test_build_candidate_frame_filters_unrelated_manifest_rows(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.csv"
+    _write_global_manifest(manifest)
+    frame = pd.read_csv(manifest)
+    unrelated = frame.iloc[[0]].assign(patch_id="validation-local", kind="local", split="val")
+    pd.concat([frame, unrelated], ignore_index=True).to_csv(manifest, index=False)
+
+    candidates = build_candidate_frame(manifest)
+
+    assert set(candidates["source_patch_id"]) == {"normal-a", "normal-b"}
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -91,7 +103,7 @@ def test_build_candidate_frame_rejects_non_training_normal_rows(
     _write_global_manifest(manifest)
     frame = pd.read_csv(manifest)
     for key, value in change.items():
-        frame.loc[0, key] = value
+        frame.loc[:, key] = value
     frame.to_csv(manifest, index=False)
 
     with pytest.raises(ValueError, match="training-normal global"):

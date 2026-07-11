@@ -43,8 +43,9 @@ def build_candidate_frame(global_manifest: Path, crop_size: int = 80) -> pd.Data
         & frame["split"].eq("train")
         & frame["foreground_pixels"].fillna(0).eq(0)
     )
-    if not bool(valid.all()):
-        raise ValueError("manifest must contain only training-normal global rows")
+    frame = frame[valid].copy()
+    if frame.empty:
+        raise ValueError("manifest contains no training-normal global rows")
     if frame["patch_id"].duplicated().any():
         raise ValueError("global manifest contains duplicate patch_id values")
     rows: list[dict[str, object]] = []
