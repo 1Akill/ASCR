@@ -2,6 +2,7 @@ DMGR/.git.bak/
 .git.bak/
 
 .claude/settings.local.json
+.worktrees/
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
 __pycache__/
