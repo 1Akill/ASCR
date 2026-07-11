@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import cv2
@@ -199,12 +200,12 @@ def _load_model(model_path: Path, device: torch.device) -> nn.Module:
 
 
 def _seed_from_run_dir(run_dir: Path) -> int:
-    if "seed" not in run_dir.name:
-        return -1
-    try:
-        return int(run_dir.name.split("seed", 1)[1].split("-", 1)[0])
-    except ValueError:
-        return -1
+    matches = re.findall(r"seed(\d+)", run_dir.name)
+    return int(matches[-1]) if matches else -1
+
+
+def _run_identity(run_dir: Path) -> dict[str, object]:
+    return {"run_name": run_dir.name, "seed": _seed_from_run_dir(run_dir)}
 
 
 def _mask_hit(box: np.ndarray, mask: np.ndarray) -> bool:
@@ -408,7 +409,7 @@ def main() -> None:
     detail_rows: list[dict[str, object]] = []
     component_cache: dict[tuple[str, str, int, int], np.ndarray] = {}
     for run_dir in args.run_dir:
-        seed = _seed_from_run_dir(run_dir)
+        identity = _run_identity(run_dir)
         for group in groups:
             model_path = run_dir / group / "model.pt"
             if not model_path.is_file():
@@ -444,7 +445,7 @@ def main() -> None:
                 normal = _normal_metrics(normal_candidates, threshold)
                 rows.append(
                     {
-                        "seed": seed,
+                        **identity,
                         "group": group,
                         "fp_target": float(target),
                         "dataset": "real_global_val_normal",
@@ -456,7 +457,7 @@ def main() -> None:
                     positive = _positive_metrics(positive_candidates, threshold)
                     rows.append(
                         {
-                            "seed": seed,
+                            **identity,
                             "group": group,
                             "fp_target": float(target),
                             "dataset": dataset_name,
@@ -471,7 +472,7 @@ def main() -> None:
                     ):
                         detail_rows.append(
                             {
-                                "seed": seed,
+                                **identity,
                                 "group": group,
                                 "fp_target": float(target),
                                 "dataset": dataset_name,
@@ -494,7 +495,7 @@ def main() -> None:
             stratified_source[column] = stratified_source[column].fillna("missing")
             stratified = (
                 stratified_source.groupby(
-                    ["group", "fp_target", "dataset", column],
+                    ["run_name", "group", "fp_target", "dataset", column],
                     sort=False,
                 )[["detected", "any_positive", "nonlesion_fp"]]
                 .agg(["mean", "std", "count"])
@@ -508,10 +509,10 @@ def main() -> None:
     metric_columns = [
         col
         for col in frame.columns
-        if col not in {"seed", "group", "fp_target", "dataset", "dataset_type"}
+        if col not in {"run_name", "seed", "group", "fp_target", "dataset", "dataset_type"}
     ]
     summary = (
-        frame.groupby(["group", "fp_target", "dataset", "dataset_type"], sort=False)[metric_columns]
+        frame.groupby(["run_name", "group", "fp_target", "dataset", "dataset_type"], sort=False)[metric_columns]
         .agg(["mean", "std"])
         .reset_index()
     )
@@ -542,8 +543,8 @@ def main() -> None:
     ].copy()
     normal = summary[
         (summary["dataset_type"] == "normal")
-    ][["group", "fp_target", "fp_per_image_mean", "fp_per_image_std", "image_fp_rate_mean"]]
-    selected = selected.merge(normal, on=["group", "fp_target"], suffixes=("", "_normal"))
+    ][["run_name", "group", "fp_target", "fp_per_image_mean", "fp_per_image_std", "image_fp_rate_mean"]]
+    selected = selected.merge(normal, on=["run_name", "group", "fp_target"], suffixes=("", "_normal"))
     with (args.output_dir / "report.md").open("w") as handle:
         handle.write("# FROC Fixed-FP v1\n\n")
         handle.write(
@@ -570,7 +571,7 @@ def main() -> None:
                     (assessment_source["dataset"] == main_dataset)
                     & (assessment_source["assessment"].astype(str) == "4")
                 ]
-                .groupby(["group", "fp_target"], sort=False)[
+                .groupby(["run_name", "group", "fp_target"], sort=False)[
                     ["detected", "any_positive", "nonlesion_fp"]
                 ]
                 .agg(["mean", "std", "count"])
@@ -588,7 +589,7 @@ def main() -> None:
                         "image_fp_rate_mean": "image_fp_rate_mean_normal",
                     }
                 )
-                assessment4 = assessment4.merge(normal4, on=["group", "fp_target"])
+                assessment4 = assessment4.merge(normal4, on=["run_name", "group", "fp_target"])
                 handle.write("\n## Assessment 4 Positives\n\n")
                 handle.write("| Group | FP target | Count | Realized FP/image | Sensitivity | Non-lesion FP/image |\n")
                 handle.write("| --- | ---: | ---: | ---: | ---: | ---: |\n")
