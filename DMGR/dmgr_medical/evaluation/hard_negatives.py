@@ -6,6 +6,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
+from torch import nn
+
+
+@torch.no_grad()
+def ensemble_probabilities(models: list[nn.Module], batch: torch.Tensor) -> np.ndarray:
+    if not models:
+        raise ValueError("ensemble requires at least one model")
+    probabilities = [torch.sigmoid(model(batch)) for model in models]
+    return torch.stack(probabilities).mean(dim=0).detach().cpu().numpy()
 
 
 def grid_coordinates(

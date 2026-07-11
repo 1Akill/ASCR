@@ -4,13 +4,20 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+import numpy as np
+import torch
+from torch import nn
+from PIL import Image
 
 from dmgr_medical.evaluation.hard_negatives import (
     build_candidate_frame,
+    ensemble_probabilities,
     grid_coordinates,
     select_fixed_multicrop,
     select_hard_negatives,
 )
+from dmgr_medical.evaluation.froc import SmallPatchCNN
+from scripts.build_hard_negative_manifests import build_manifests
 
 
 def test_grid_coordinates_cover_four_by_four_grid() -> None:
@@ -125,3 +132,70 @@ def test_hard_negative_selection_uses_score_then_candidate_index() -> None:
 
     assert selected["candidate_index"].tolist() == [2, 3, 4, 5]
     assert selected["selection_rank"].tolist() == [1, 2, 3, 4]
+
+
+class _ConstantModel(nn.Module):
+    def __init__(self, logit: float) -> None:
+        super().__init__()
+        self.logit = float(logit)
+
+    def forward(self, batch: torch.Tensor) -> torch.Tensor:
+        return torch.full((len(batch),), self.logit, device=batch.device)
+
+
+def test_ensemble_probabilities_average_model_probabilities() -> None:
+    batch = torch.zeros((3, 1, 80, 80))
+
+    probabilities = ensemble_probabilities(
+        [_ConstantModel(0.0), _ConstantModel(float(np.log(3.0)))],
+        batch,
+    )
+
+    np.testing.assert_allclose(probabilities, [0.625, 0.625, 0.625])
+
+
+def test_build_manifests_writes_scored_and_selected_outputs(tmp_path: Path) -> None:
+    image_dir = tmp_path / "images"
+    image_dir.mkdir()
+    Image.fromarray(np.arange(256 * 256, dtype=np.uint8).reshape(256, 256)).save(image_dir / "a.png")
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame(
+        [
+            {
+                "patch_id": "normal-a",
+                "kind": "global",
+                "split": "train",
+                "patient_id": "patient-a",
+                "image_path": "images/a.png",
+                "height": 256,
+                "width": 256,
+                "foreground_pixels": 0,
+            }
+        ]
+    ).to_csv(manifest, index=False)
+    model_paths = []
+    for seed in (1, 2, 3):
+        path = tmp_path / f"model-{seed}.pt"
+        torch.save(
+            {
+                "model_state_dict": SmallPatchCNN().state_dict(),
+                "metrics": {"group": "real_only"},
+            },
+            path,
+        )
+        model_paths.append(path)
+    output = tmp_path / "output"
+
+    build_manifests(
+        global_manifest=manifest,
+        model_paths=model_paths,
+        output_dir=output,
+        batch_size=8,
+        device=torch.device("cpu"),
+    )
+
+    assert len(pd.read_csv(output / "candidates_scored.csv")) == 16
+    assert len(pd.read_csv(output / "fixed_multicrop_manifest.csv")) == 4
+    assert len(pd.read_csv(output / "hard_negative_manifest.csv")) == 4
+    assert (output / "score_summary.csv").is_file()
+    assert (output / "config.json").is_file()
