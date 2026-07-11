@@ -3,6 +3,13 @@ from __future__ import annotations
 from argparse import Namespace
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
+from scripts.analyze_mixed_hard_negative_experiment import (
+    build_per_seed_metrics,
+    paired_deltas,
+)
 from scripts.run_mixed_hard_negative_experiment import (
     build_experiment_matrix,
     build_training_command,
@@ -69,3 +76,35 @@ def test_mixed_runner_resumes_and_dry_run_has_no_side_effects(tmp_path: Path) ->
     run_experiment(dry, runner=lambda command, check: dry_calls.append(command))
     assert dry_calls == []
     assert not dry.output_root.exists()
+
+
+def test_ratio_analysis_pairs_each_intervention_with_hard_zero_seed() -> None:
+    matrix_rows = []
+    froc_rows = []
+    cpm = {
+        (9201, "hard_0"): 0.40,
+        (9201, "hard_25"): 0.45,
+        (9201, "hard_50"): 0.42,
+        (9202, "hard_0"): 0.30,
+        (9202, "hard_25"): 0.38,
+        (9202, "hard_50"): 0.28,
+    }
+    for (seed, condition), value in cpm.items():
+        run_name = f"ascr_{condition}-seed{seed}-patch-classifier"
+        matrix_rows.append({"run_name": run_name, "condition": condition, "model_seed": seed})
+        for target in (0.25, 0.5, 1.0, 2.0, 4.0):
+            froc_rows.extend(
+                [
+                    {"run_name": run_name, "group": "ascr", "dataset": "inbreast_positive", "dataset_type": "positive", "fp_target": target, "sensitivity": value},
+                    {"run_name": run_name, "group": "ascr", "dataset": "real_lesion_val", "dataset_type": "positive", "fp_target": target, "sensitivity": 0.5},
+                    {"run_name": run_name, "group": "ascr", "dataset": "inbreast_normal", "dataset_type": "positive", "fp_target": target, "nonlesion_fp_per_image": 3.0},
+                ]
+            )
+
+    per_seed = build_per_seed_metrics(pd.DataFrame(froc_rows), pd.DataFrame(matrix_rows))
+    deltas = paired_deltas(per_seed)
+
+    hard25 = deltas[deltas["condition"] == "hard_25"].sort_values("model_seed")
+    hard50 = deltas[deltas["condition"] == "hard_50"].sort_values("model_seed")
+    np.testing.assert_allclose(hard25["delta_inbreast_cpm"], [0.05, 0.08])
+    np.testing.assert_allclose(hard50["delta_inbreast_cpm"], [0.02, -0.02])
