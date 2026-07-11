@@ -117,6 +117,7 @@ def _negative_records_from_manifest(
     image_size: int,
     validation_patch_ids: set[str],
     validation_patient_ids: set[str],
+    source: str = "real_global_train_normal_crop_manifest",
 ) -> list[Record]:
     frame = pd.read_csv(path)
     required = {
@@ -164,7 +165,7 @@ def _negative_records_from_manifest(
             Record(
                 image_path=str(image_path),
                 label=0,
-                source="real_global_train_normal_crop_manifest",
+                source=source,
                 crop_top=int(row["crop_top"]),
                 crop_left=int(row["crop_left"]),
                 crop_size=int(row["crop_size"]),
@@ -574,20 +575,48 @@ def _train_group(
         random_contrast=0.0,
         random_noise_std=0.0,
     )
-    sampler = WeightedRandomSampler(
-        _class_weights(train_records),
-        num_samples=args.steps * args.batch_size,
-        replacement=True,
-        generator=torch.Generator().manual_seed(args.sampler_seed),
-    )
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=args.batch_size,
-        sampler=sampler,
-        num_workers=args.num_workers,
-        pin_memory=device.type == "cuda",
-        drop_last=True,
-    )
+    if args.hard_negative_fraction is None:
+        sampler = WeightedRandomSampler(
+            _class_weights(train_records),
+            num_samples=args.steps * args.batch_size,
+            replacement=True,
+            generator=torch.Generator().manual_seed(args.sampler_seed),
+        )
+        train_loader = DataLoader(
+            train_dataset,
+            batch_size=args.batch_size,
+            sampler=sampler,
+            num_workers=args.num_workers,
+            pin_memory=device.type == "cuda",
+            drop_last=True,
+        )
+    else:
+        positive_indices = [index for index, record in enumerate(train_records) if record.label == 1]
+        hard_indices = [
+            index
+            for index, record in enumerate(train_records)
+            if record.source == "real_global_train_hard_negative"
+        ]
+        ordinary_indices = [
+            index
+            for index, record in enumerate(train_records)
+            if record.label == 0 and record.source != "real_global_train_hard_negative"
+        ]
+        batch_sampler = FixedRatioBatchSampler(
+            positive_indices,
+            ordinary_indices,
+            hard_indices,
+            batch_size=args.batch_size,
+            hard_fraction=args.hard_negative_fraction,
+            steps=args.steps,
+            seed=args.sampler_seed,
+        )
+        train_loader = DataLoader(
+            train_dataset,
+            batch_sampler=batch_sampler,
+            num_workers=args.num_workers,
+            pin_memory=device.type == "cuda",
+        )
     val_loader = DataLoader(
         val_dataset,
         batch_size=args.eval_batch_size,
@@ -631,6 +660,9 @@ def _train_group(
         "train_negative": int(len(train_records) - sum(record.label for record in train_records)),
         "train_synthetic_positive": int(
             sum(record.label == 1 and record.source.startswith("synthetic_") for record in train_records)
+        ),
+        "train_hard_negative": int(
+            sum(record.source == "real_global_train_hard_negative" for record in train_records)
         ),
         "val_count": len(val_records),
         "val_positive": int(sum(record.label for record in val_records)),
@@ -726,6 +758,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--augmentation-seed", type=int)
     parser.add_argument("--negative-crop-seed", type=int)
     parser.add_argument("--negative-crop-manifest", type=Path)
+    parser.add_argument("--hard-negative-manifest", type=Path)
+    parser.add_argument("--hard-negative-fraction", type=float)
     parser.add_argument("--steps", type=int, default=800)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--eval-batch-size", type=int, default=256)
@@ -749,11 +783,29 @@ def resolve_component_seeds(args: argparse.Namespace) -> argparse.Namespace:
     return args
 
 
+def validate_hard_negative_args(args: argparse.Namespace) -> None:
+    fraction = args.hard_negative_fraction
+    if fraction is None:
+        if args.hard_negative_manifest is not None:
+            raise ValueError("hard-negative manifest requires --hard-negative-fraction")
+        return
+    if fraction not in {0.0, 0.25, 0.5}:
+        raise ValueError("hard-negative fraction must be one of 0, 0.25, or 0.5")
+    if fraction > 0 and args.hard_negative_manifest is None:
+        raise ValueError("positive hard-negative fraction requires a hard-negative manifest")
+
+
 def main() -> None:
     args = resolve_component_seeds(parse_args())
+    validate_hard_negative_args(args)
     args.negative_crop_manifest_sha256 = (
         _manifest_sha256(args.negative_crop_manifest)
         if args.negative_crop_manifest is not None
+        else None
+    )
+    args.hard_negative_manifest_sha256 = (
+        _manifest_sha256(args.hard_negative_manifest)
+        if args.hard_negative_manifest is not None
         else None
     )
     if args.device == "auto":
@@ -792,6 +844,20 @@ def main() -> None:
             validation_patch_ids=validation_patch_ids,
             validation_patient_ids=validation_patient_ids,
         )
+    hard_train_neg: list[Record] = []
+    if args.hard_negative_manifest is not None:
+        hard_train_neg = _negative_records_from_manifest(
+            args.hard_negative_manifest,
+            image_size=args.image_size,
+            validation_patch_ids=validation_patch_ids,
+            validation_patient_ids=validation_patient_ids,
+            source="real_global_train_hard_negative",
+        )
+        overlap = {record.sample_id for record in real_train_neg} & {
+            record.sample_id for record in hard_train_neg
+        }
+        if overlap:
+            raise ValueError(f"ordinary and hard-negative sample IDs overlap: {sorted(overlap)[:5]}")
     real_val_neg = _global_negative_records(
         args.global_manifest,
         "val",
@@ -837,7 +903,7 @@ def main() -> None:
 
     results: list[dict[str, object]] = []
     for group_name, synthetic_pos in synthetic_groups.items():
-        train_records = real_train_pos + synthetic_pos + real_train_neg
+        train_records = real_train_pos + synthetic_pos + real_train_neg + hard_train_neg
         result = _train_group(
             group_name=group_name,
             train_records=train_records,

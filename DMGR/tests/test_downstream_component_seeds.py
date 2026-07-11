@@ -15,6 +15,7 @@ from scripts.train_downstream_patch_classifier import (
     _global_negative_records,
     _negative_records_from_manifest,
     resolve_component_seeds,
+    validate_hard_negative_args,
 )
 
 
@@ -147,6 +148,34 @@ def test_negative_manifest_loads_exact_crop_coordinates(tmp_path: Path) -> None:
     assert records[0].sample_id == "neg-a-0"
     assert (records[0].crop_top, records[0].crop_left, records[0].crop_size) == (12, 18, 80)
     assert records[0].source == "real_global_train_normal_crop_manifest"
+
+
+def test_negative_manifest_accepts_explicit_hard_source(tmp_path: Path) -> None:
+    manifest = tmp_path / "negative.csv"
+    _negative_manifest(manifest)
+
+    records = _negative_records_from_manifest(
+        manifest,
+        image_size=80,
+        validation_patch_ids=set(),
+        validation_patient_ids=set(),
+        source="real_global_train_hard_negative",
+    )
+
+    assert records[0].source == "real_global_train_hard_negative"
+
+
+def test_positive_hard_fraction_requires_manifest() -> None:
+    args = Namespace(hard_negative_fraction=0.25, hard_negative_manifest=None)
+
+    with pytest.raises(ValueError, match="requires"):
+        validate_hard_negative_args(args)
+
+
+def test_hard_fraction_zero_is_valid_without_manifest() -> None:
+    args = Namespace(hard_negative_fraction=0.0, hard_negative_manifest=None)
+
+    validate_hard_negative_args(args)
 
 
 @pytest.mark.parametrize(
