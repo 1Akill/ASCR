@@ -3,6 +3,14 @@ from __future__ import annotations
 from argparse import Namespace
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+import pytest
+
+from scripts.analyze_hard_negative_experiment import (
+    build_per_seed_metrics,
+    paired_deltas,
+)
 from scripts.run_hard_negative_experiment import (
     build_experiment_matrix,
     build_training_command,
@@ -81,3 +89,48 @@ def test_experiment_dry_run_has_no_side_effects(tmp_path: Path) -> None:
 
     assert calls == []
     assert not args.output_root.exists()
+
+
+def _analysis_fixture() -> tuple[pd.DataFrame, pd.DataFrame]:
+    matrix_rows = []
+    metric_rows = []
+    values = {
+        (9201, "ascr_single_crop"): (0.40, 0.50, 4.0),
+        (9201, "ascr_fixed_multicrop"): (0.45, 0.51, 3.8),
+        (9201, "ascr_hard_negative"): (0.50, 0.50, 3.5),
+        (9202, "ascr_single_crop"): (0.30, 0.48, 4.2),
+        (9202, "ascr_fixed_multicrop"): (0.32, 0.49, 4.0),
+        (9202, "ascr_hard_negative"): (0.42, 0.47, 3.7),
+    }
+    for (seed, condition), (external, cbis, normal_fp) in values.items():
+        run_name = f"{condition}-seed{seed}-patch-classifier"
+        matrix_rows.append({"run_name": run_name, "condition": condition, "model_seed": seed})
+        for target in (0.25, 0.5, 1.0, 2.0, 4.0):
+            metric_rows.extend(
+                [
+                    {"run_name": run_name, "group": "ascr", "dataset": "inbreast_positive", "dataset_type": "positive", "fp_target": target, "sensitivity": external},
+                    {"run_name": run_name, "group": "ascr", "dataset": "real_lesion_val", "dataset_type": "positive", "fp_target": target, "sensitivity": cbis},
+                    {"run_name": run_name, "group": "ascr", "dataset": "inbreast_normal", "dataset_type": "positive", "fp_target": target, "nonlesion_fp_per_image": normal_fp},
+                ]
+            )
+    return pd.DataFrame(metric_rows), pd.DataFrame(matrix_rows)
+
+
+def test_analysis_pairs_conditions_within_same_model_seed() -> None:
+    froc, matrix = _analysis_fixture()
+
+    per_seed = build_per_seed_metrics(froc, matrix)
+    deltas = paired_deltas(per_seed)
+
+    hard = deltas[deltas["condition"] == "ascr_hard_negative"].sort_values("model_seed")
+    np.testing.assert_allclose(hard["delta_inbreast_cpm"], [0.10, 0.12])
+    np.testing.assert_allclose(hard["delta_inbreast_fp_per_image"], [-0.5, -0.5])
+
+
+def test_analysis_rejects_missing_seed_condition_cell() -> None:
+    froc, matrix = _analysis_fixture()
+    matrix = matrix.iloc[:-1]
+    froc = froc[froc["run_name"].isin(matrix["run_name"])]
+
+    with pytest.raises(ValueError, match="complete condition"):
+        build_per_seed_metrics(froc, matrix)
