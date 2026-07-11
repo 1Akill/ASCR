@@ -4,9 +4,16 @@ from argparse import Namespace
 from pathlib import Path
 
 import pytest
+import numpy as np
+import pandas as pd
 
-from dmgr_medical.evaluation.seed_instability import seed_matrix
+from dmgr_medical.evaluation.seed_instability import (
+    factor_deltas,
+    patient_bootstrap,
+    seed_matrix,
+)
 from scripts.run_seed_instability_matrix import build_training_command, run_matrix
+from scripts.analyze_seed_instability import build_froc_metric_table
 
 
 def _runner_args(tmp_path: Path, *, dry_run: bool = False) -> Namespace:
@@ -90,3 +97,101 @@ def test_run_matrix_dry_run_does_not_launch_or_create_output(tmp_path: Path) -> 
 
     assert calls == []
     assert not args.output_root.exists()
+
+
+def test_factor_deltas_pair_methods_within_configuration() -> None:
+    metrics = pd.DataFrame(
+        [
+            {"run_name": "reference", "group": "ascr", "cpm": 0.50},
+            {"run_name": "reference", "group": "simple_insert", "cpm": 0.40},
+            {"run_name": "model-9102", "group": "ascr", "cpm": 0.35},
+            {"run_name": "model-9102", "group": "simple_insert", "cpm": 0.38},
+        ]
+    )
+    matrix = pd.DataFrame(
+        [
+            {"run_name": "reference", "name": "reference", "factor": "reference", "level": 9101},
+            {"run_name": "model-9102", "name": "model-9102", "factor": "model", "level": 9102},
+        ]
+    )
+
+    result = factor_deltas(metrics, matrix)
+
+    ascr = result[(result.group == "ascr") & (result.configuration == "model-9102")].iloc[0]
+    simple = result[(result.group == "simple_insert") & (result.configuration == "model-9102")].iloc[0]
+    assert np.isclose(ascr.delta_from_reference, -0.15)
+    assert np.isclose(simple.delta_from_reference, -0.02)
+    assert np.isclose(ascr.method_specific_delta, -0.13)
+    assert np.isclose(simple.method_specific_delta, -0.13)
+
+
+def test_factor_deltas_reject_missing_method_pair() -> None:
+    metrics = pd.DataFrame(
+        [
+            {"run_name": "reference", "group": "ascr", "cpm": 0.50},
+            {"run_name": "reference", "group": "simple_insert", "cpm": 0.40},
+            {"run_name": "model-9102", "group": "ascr", "cpm": 0.35},
+        ]
+    )
+    matrix = pd.DataFrame(
+        [
+            {"run_name": "reference", "name": "reference", "factor": "reference", "level": 9101},
+            {"run_name": "model-9102", "name": "model-9102", "factor": "model", "level": 9102},
+        ]
+    )
+
+    with pytest.raises(ValueError, match="missing method pairs"):
+        factor_deltas(metrics, matrix)
+
+
+def test_patient_bootstrap_is_deterministic_and_patient_level() -> None:
+    frame = pd.DataFrame(
+        {
+            "patient_id": ["a", "a", "b", "b", "c", "c"],
+            "detected": [1, 1, 0, 0, 1, 0],
+        }
+    )
+
+    first = patient_bootstrap(
+        frame,
+        "detected",
+        lambda sample: float(sample.groupby("patient_id")["detected"].mean().mean()),
+        samples=200,
+        seed=20260711,
+    )
+    second = patient_bootstrap(
+        frame,
+        "detected",
+        lambda sample: float(sample.groupby("patient_id")["detected"].mean().mean()),
+        samples=200,
+        seed=20260711,
+    )
+
+    assert first == second
+    assert first[1] <= first[0] <= first[2]
+
+
+def test_patient_bootstrap_rejects_missing_patient_ids() -> None:
+    frame = pd.DataFrame({"patient_id": ["", ""], "detected": [1, 0]})
+
+    with pytest.raises(ValueError, match="patient_id"):
+        patient_bootstrap(frame, "detected", lambda sample: float(sample["detected"].mean()))
+
+
+def test_build_froc_metric_table_separates_cpm_and_false_positives() -> None:
+    frame = pd.DataFrame(
+        [
+            {"run_name": "r", "group": "ascr", "dataset": "inbreast_positive", "dataset_type": "positive", "fp_target": 0.25, "sensitivity": 0.2},
+            {"run_name": "r", "group": "ascr", "dataset": "inbreast_positive", "dataset_type": "positive", "fp_target": 0.50, "sensitivity": 0.6},
+            {"run_name": "r", "group": "ascr", "dataset": "inbreast_normal", "dataset_type": "positive", "fp_target": 0.25, "sensitivity": 0.0, "nonlesion_fp_per_image": 1.5},
+            {"run_name": "r", "group": "ascr", "dataset": "inbreast_normal", "dataset_type": "positive", "fp_target": 0.50, "sensitivity": 0.0, "nonlesion_fp_per_image": 2.5},
+            {"run_name": "r", "group": "ascr", "dataset": "real_global_val_normal", "dataset_type": "normal", "fp_target": 0.25, "fp_per_image": 0.2},
+            {"run_name": "r", "group": "ascr", "dataset": "real_global_val_normal", "dataset_type": "normal", "fp_target": 0.50, "fp_per_image": 0.4},
+        ]
+    )
+
+    result = build_froc_metric_table(frame)
+
+    assert np.isclose(result.loc[0, "cpm__inbreast_positive"], 0.4)
+    assert np.isclose(result.loc[0, "fp_per_image__inbreast_normal"], 2.0)
+    assert np.isclose(result.loc[0, "fp_per_image__real_global_val_normal"], 0.3)
