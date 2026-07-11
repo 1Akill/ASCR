@@ -81,6 +81,46 @@ def test_augmentation_seed_changes_tensor_without_changing_record(tmp_path: Path
     assert not torch.equal(first["image"], second["image"])
 
 
+def test_gamma_one_preserves_legacy_tensor(tmp_path: Path) -> None:
+    image_path = tmp_path / "gradient.png"
+    Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)
+    record = Record(str(image_path), 1, "real", 0, 0, 80, "sample")
+    common = dict(
+        records=[record], image_size=80, train=True, seed=9101,
+        random_horizontal_flip=False, random_translate_px=0,
+        random_intensity_shift=0.0, random_contrast=0.0, random_noise_std=0.0,
+    )
+
+    legacy = PatchClassificationDataset(**common)[0]["image"]
+    gamma_one = PatchClassificationDataset(
+        **common, random_gamma_min=1.0, random_gamma_max=1.0
+    )[0]["image"]
+
+    assert torch.equal(legacy, gamma_one)
+
+
+def test_nontrivial_gamma_is_deterministic_and_changes_tensor(tmp_path: Path) -> None:
+    image_path = tmp_path / "gradient.png"
+    Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)
+    record = Record(str(image_path), 1, "real", 0, 0, 80, "sample")
+    common = dict(
+        records=[record], image_size=80, train=True, seed=9101,
+        random_horizontal_flip=False, random_translate_px=0,
+        random_intensity_shift=0.0, random_contrast=0.0, random_noise_std=0.0,
+    )
+
+    baseline = PatchClassificationDataset(**common)[0]["image"]
+    first = PatchClassificationDataset(
+        **common, random_gamma_min=0.7, random_gamma_max=1.4
+    )[0]["image"]
+    repeated = PatchClassificationDataset(
+        **common, random_gamma_min=0.7, random_gamma_max=1.4
+    )[0]["image"]
+
+    assert torch.equal(first, repeated)
+    assert not torch.equal(first, baseline)
+
+
 def test_negative_crop_seed_changes_train_crops_but_not_sample_ids(tmp_path: Path) -> None:
     manifest = tmp_path / "manifest.csv"
     pd.DataFrame(

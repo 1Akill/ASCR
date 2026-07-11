@@ -236,6 +236,8 @@ class PatchClassificationDataset(Dataset):
         random_intensity_shift: float = 0.04,
         random_contrast: float = 0.08,
         random_noise_std: float = 0.015,
+        random_gamma_min: float = 1.0,
+        random_gamma_max: float = 1.0,
     ) -> None:
         if not records:
             raise ValueError("records must not be empty")
@@ -248,6 +250,10 @@ class PatchClassificationDataset(Dataset):
         self.random_intensity_shift = float(random_intensity_shift)
         self.random_contrast = float(random_contrast)
         self.random_noise_std = float(random_noise_std)
+        self.random_gamma_min = float(random_gamma_min)
+        self.random_gamma_max = float(random_gamma_max)
+        if self.random_gamma_min <= 0 or self.random_gamma_max < self.random_gamma_min:
+            raise ValueError("gamma bounds must be positive and ordered")
 
     def __len__(self) -> int:
         return len(self.records)
@@ -293,6 +299,13 @@ class PatchClassificationDataset(Dataset):
             dx = int(torch.randint(-pad, pad + 1, (), generator=generator).item())
             tensor = torch.nn.functional.pad(tensor, (pad, pad, pad, pad), mode="reflect")
             tensor = tensor[:, pad + dy : pad + dy + height, pad + dx : pad + dx + width]
+        if self.random_gamma_min != 1.0 or self.random_gamma_max != 1.0:
+            unit = torch.rand((), generator=generator).item()
+            log_gamma = math.log(self.random_gamma_min) + unit * (
+                math.log(self.random_gamma_max) - math.log(self.random_gamma_min)
+            )
+            gamma = math.exp(log_gamma)
+            tensor = ((tensor + 1.0) * 0.5).clamp_(0.0, 1.0).pow_(gamma).mul_(2.0).sub_(1.0)
         if self.random_contrast > 0:
             factor = 1.0 + float(
                 (torch.rand((), generator=generator).item() * 2.0 - 1.0) * self.random_contrast
@@ -563,6 +576,8 @@ def _train_group(
         random_intensity_shift=0.0 if args.no_train_augmentation else args.random_intensity_shift,
         random_contrast=0.0 if args.no_train_augmentation else args.random_contrast,
         random_noise_std=0.0 if args.no_train_augmentation else args.random_noise_std,
+        random_gamma_min=1.0 if args.no_train_augmentation else args.random_gamma_min,
+        random_gamma_max=1.0 if args.no_train_augmentation else args.random_gamma_max,
     )
     val_dataset = PatchClassificationDataset(
         val_records,
@@ -574,6 +589,8 @@ def _train_group(
         random_intensity_shift=0.0,
         random_contrast=0.0,
         random_noise_std=0.0,
+        random_gamma_min=1.0,
+        random_gamma_max=1.0,
     )
     if args.hard_negative_fraction is None:
         sampler = WeightedRandomSampler(
@@ -773,6 +790,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--random-intensity-shift", type=float, default=0.04)
     parser.add_argument("--random-contrast", type=float, default=0.08)
     parser.add_argument("--random-noise-std", type=float, default=0.015)
+    parser.add_argument("--random-gamma-min", type=float, default=1.0)
+    parser.add_argument("--random-gamma-max", type=float, default=1.0)
     return parser.parse_args()
 
 
