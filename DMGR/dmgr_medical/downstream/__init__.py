@@ -12,11 +12,16 @@ from .records import (
 )
 from .datasets import PatchClassificationDataset
 from .samplers import FixedRatioBatchSampler
+from .metrics import classification_metrics, evaluate
+from .trainer import train_group
 
 __all__ = [
     "Record",
     "PatchClassificationDataset",
     "FixedRatioBatchSampler",
+    "classification_metrics",
+    "evaluate",
+    "train_group",
     "global_negative_records",
     "local_records",
     "manifest_sha256",

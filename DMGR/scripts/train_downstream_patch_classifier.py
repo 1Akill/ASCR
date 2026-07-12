@@ -10,25 +10,18 @@ synthetic positive crops added to the same real training set.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-import random
-from dataclasses import asdict
 from pathlib import Path
-from typing import Iterable
 
-import numpy as np
 import pandas as pd
 import torch
-from torch import nn
-from torch.utils.data import DataLoader, WeightedRandomSampler
 
 try:
     from scripts import _bootstrap  # noqa: F401
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import _bootstrap  # noqa: F401
 
-from dmgr_medical.patch_models import MODEL_ARCHITECTURES, build_patch_model
+from dmgr_medical.patch_models import MODEL_ARCHITECTURES
 from dmgr_medical.downstream.records import (
     Record,
     global_negative_records as _global_negative_records,
@@ -41,292 +34,19 @@ from dmgr_medical.downstream.records import (
 )
 from dmgr_medical.downstream.datasets import PatchClassificationDataset
 from dmgr_medical.downstream.samplers import FixedRatioBatchSampler
-
-
-def _seed_everything(seed: int) -> None:
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
-    torch.backends.cudnn.benchmark = False
-    torch.backends.cudnn.deterministic = True
-
-
-def _auc(labels: np.ndarray, scores: np.ndarray) -> float:
-    labels = labels.astype(np.int64)
-    positives = int(labels.sum())
-    negatives = int(len(labels) - positives)
-    if positives == 0 or negatives == 0:
-        return float("nan")
-    order = np.argsort(scores)
-    ranks = np.empty_like(order, dtype=np.float64)
-    ranks[order] = np.arange(1, len(scores) + 1, dtype=np.float64)
-    pos_rank_sum = float(ranks[labels == 1].sum())
-    return (pos_rank_sum - positives * (positives + 1) / 2.0) / (positives * negatives)
-
-
-def _average_precision(labels: np.ndarray, scores: np.ndarray) -> float:
-    labels = labels.astype(np.int64)
-    positives = int(labels.sum())
-    if positives == 0:
-        return float("nan")
-    order = np.argsort(-scores)
-    sorted_labels = labels[order]
-    tp = np.cumsum(sorted_labels == 1)
-    precision = tp / (np.arange(len(labels)) + 1)
-    return float((precision * (sorted_labels == 1)).sum() / positives)
-
-
-def _sensitivity_at_fpr(labels: np.ndarray, scores: np.ndarray, max_fpr: float) -> float:
-    thresholds = np.r_[np.inf, np.sort(np.unique(scores))[::-1], -np.inf]
-    positives = max(1, int(labels.sum()))
-    negatives = max(1, int(len(labels) - labels.sum()))
-    best = 0.0
-    for threshold in thresholds:
-        pred = scores >= threshold
-        tp = int(((pred == 1) & (labels == 1)).sum())
-        fp = int(((pred == 1) & (labels == 0)).sum())
-        fpr = fp / negatives
-        if fpr <= max_fpr:
-            best = max(best, tp / positives)
-    return float(best)
-
-
-def _metrics(labels: np.ndarray, scores: np.ndarray) -> dict[str, float]:
-    pred = scores >= 0.5
-    positives = max(1, int(labels.sum()))
-    negatives = max(1, int(len(labels) - labels.sum()))
-    tp = int(((pred == 1) & (labels == 1)).sum())
-    fp = int(((pred == 1) & (labels == 0)).sum())
-    tn = int(((pred == 0) & (labels == 0)).sum())
-    fn = int(((pred == 0) & (labels == 1)).sum())
-    recall = tp / positives
-    fpr = fp / negatives
-    specificity = tn / negatives
-    precision = tp / max(1, tp + fp)
-    accuracy = (tp + tn) / len(labels)
-    return {
-        "val_auc": float(_auc(labels, scores)),
-        "val_average_precision": float(_average_precision(labels, scores)),
-        "val_accuracy_at_0_5": float(accuracy),
-        "val_balanced_accuracy_at_0_5": float((recall + specificity) / 2.0),
-        "val_recall_at_0_5": float(recall),
-        "val_specificity_at_0_5": float(specificity),
-        "val_precision_at_0_5": float(precision),
-        "val_fpr_at_0_5": float(fpr),
-        "val_normal_patch_fp_rate_at_0_5": float(fpr),
-        "val_sensitivity_at_fpr_1pct": _sensitivity_at_fpr(labels, scores, 0.01),
-        "val_sensitivity_at_fpr_5pct": _sensitivity_at_fpr(labels, scores, 0.05),
-        "val_sensitivity_at_fpr_10pct": _sensitivity_at_fpr(labels, scores, 0.10),
-        "val_positive_mean_prob": float(scores[labels == 1].mean()),
-        "val_negative_mean_prob": float(scores[labels == 0].mean()),
-        "val_tp_at_0_5": float(tp),
-        "val_fp_at_0_5": float(fp),
-        "val_tn_at_0_5": float(tn),
-        "val_fn_at_0_5": float(fn),
-    }
-
-
-@torch.no_grad()
-def _evaluate(model: nn.Module, loader: DataLoader, device: torch.device) -> tuple[dict[str, float], list[dict[str, object]]]:
-    model.eval()
-    labels: list[np.ndarray] = []
-    scores: list[np.ndarray] = []
-    rows: list[dict[str, object]] = []
-    for batch in loader:
-        image = batch["image"].to(device)
-        label = batch["label"].cpu().numpy().astype(np.int64)
-        score = torch.sigmoid(model(image)).detach().cpu().numpy()
-        labels.append(label)
-        scores.append(score)
-        for sample_id, source, y, p in zip(batch["sample_id"], batch["source"], label, score, strict=True):
-            rows.append(
-                {
-                    "sample_id": str(sample_id),
-                    "source": str(source),
-                    "label": int(y),
-                    "probability": float(p),
-                }
-            )
-    label_array = np.concatenate(labels)
-    score_array = np.concatenate(scores)
-    return _metrics(label_array, score_array), rows
-
-
-def _class_weights(records: list[Record]) -> torch.Tensor:
-    labels = np.asarray([record.label for record in records], dtype=np.int64)
-    counts = np.bincount(labels, minlength=2).astype(np.float64)
-    weights = np.asarray([1.0 / max(1.0, counts[label]) for label in labels], dtype=np.float64)
-    weights /= weights.mean()
-    return torch.as_tensor(weights, dtype=torch.double)
-
-
-def _write_records(path: Path, records: Iterable[Record]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    records = list(records)
-    with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(asdict(records[0]).keys()))
-        writer.writeheader()
-        for record in records:
-            writer.writerow(asdict(record))
-
-
-def _train_group(
-    *,
-    group_name: str,
-    train_records: list[Record],
-    val_records: list[Record],
-    args: argparse.Namespace,
-    output_dir: Path,
-    device: torch.device,
-) -> dict[str, object]:
-    _seed_everything(args.model_seed)
-    group_dir = output_dir / group_name
-    group_dir.mkdir(parents=True, exist_ok=True)
-    _write_records(group_dir / "train_records.csv", train_records)
-    _write_records(group_dir / "val_records.csv", val_records)
-
-    train_dataset = PatchClassificationDataset(
-        train_records,
-        image_size=args.image_size,
-        train=True,
-        seed=args.augmentation_seed,
-        random_horizontal_flip=not args.no_train_augmentation,
-        random_translate_px=0 if args.no_train_augmentation else args.random_translate_px,
-        random_intensity_shift=0.0 if args.no_train_augmentation else args.random_intensity_shift,
-        random_contrast=0.0 if args.no_train_augmentation else args.random_contrast,
-        random_noise_std=0.0 if args.no_train_augmentation else args.random_noise_std,
-        random_gamma_min=1.0 if args.no_train_augmentation else args.random_gamma_min,
-        random_gamma_max=1.0 if args.no_train_augmentation else args.random_gamma_max,
-        photometric_probability=0.0 if args.no_train_augmentation else args.photometric_probability,
-        negative_photometric_scale=args.negative_photometric_scale,
-    )
-    val_dataset = PatchClassificationDataset(
-        val_records,
-        image_size=args.image_size,
-        train=False,
-        seed=args.augmentation_seed,
-        random_horizontal_flip=False,
-        random_translate_px=0,
-        random_intensity_shift=0.0,
-        random_contrast=0.0,
-        random_noise_std=0.0,
-        random_gamma_min=1.0,
-        random_gamma_max=1.0,
-        photometric_probability=0.0,
-        negative_photometric_scale=1.0,
-    )
-    if args.hard_negative_fraction is None:
-        sampler = WeightedRandomSampler(
-            _class_weights(train_records),
-            num_samples=args.steps * args.batch_size,
-            replacement=True,
-            generator=torch.Generator().manual_seed(args.sampler_seed),
-        )
-        train_loader = DataLoader(
-            train_dataset,
-            batch_size=args.batch_size,
-            sampler=sampler,
-            num_workers=args.num_workers,
-            pin_memory=device.type == "cuda",
-            drop_last=True,
-        )
-    else:
-        positive_indices = [index for index, record in enumerate(train_records) if record.label == 1]
-        hard_indices = [
-            index
-            for index, record in enumerate(train_records)
-            if record.source == "real_global_train_hard_negative"
-        ]
-        ordinary_indices = [
-            index
-            for index, record in enumerate(train_records)
-            if record.label == 0 and record.source != "real_global_train_hard_negative"
-        ]
-        batch_sampler = FixedRatioBatchSampler(
-            positive_indices,
-            ordinary_indices,
-            hard_indices,
-            batch_size=args.batch_size,
-            hard_fraction=args.hard_negative_fraction,
-            steps=args.steps,
-            seed=args.sampler_seed,
-        )
-        train_loader = DataLoader(
-            train_dataset,
-            batch_sampler=batch_sampler,
-            num_workers=args.num_workers,
-            pin_memory=device.type == "cuda",
-        )
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=args.eval_batch_size,
-        shuffle=False,
-        num_workers=args.num_workers,
-        pin_memory=device.type == "cuda",
-    )
-    model = build_patch_model(args.model_arch).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
-    criterion = nn.BCEWithLogitsLoss()
-
-    history: list[dict[str, float]] = []
-    iterator = iter(train_loader)
-    model.train()
-    for step in range(1, args.steps + 1):
-        batch = next(iterator)
-        image = batch["image"].to(device, non_blocking=True)
-        label = batch["label"].to(device, non_blocking=True)
-        optimizer.zero_grad(set_to_none=True)
-        logits = model(image)
-        loss = criterion(logits, label)
-        loss.backward()
-        optimizer.step()
-        if step == 1 or step % args.log_every == 0 or step == args.steps:
-            with torch.no_grad():
-                prob = torch.sigmoid(logits)
-                pred = prob >= 0.5
-                acc = (pred.float() == label).float().mean()
-            history.append(
-                {
-                    "step": float(step),
-                    "train_loss": float(loss.detach().cpu().item()),
-                    "train_batch_accuracy": float(acc.detach().cpu().item()),
-                }
-            )
-
-    metrics, prediction_rows = _evaluate(model, val_loader, device)
-    train_counts = {
-        "train_count": len(train_records),
-        "train_positive": int(sum(record.label for record in train_records)),
-        "train_negative": int(len(train_records) - sum(record.label for record in train_records)),
-        "train_synthetic_positive": int(
-            sum(record.label == 1 and record.source.startswith("synthetic_") for record in train_records)
-        ),
-        "train_hard_negative": int(
-            sum(record.source == "real_global_train_hard_negative" for record in train_records)
-        ),
-        "val_count": len(val_records),
-        "val_positive": int(sum(record.label for record in val_records)),
-        "val_negative": int(len(val_records) - sum(record.label for record in val_records)),
-    }
-    result = {
-        "group": group_name,
-        **train_counts,
-        **metrics,
-    }
-    with (group_dir / "metrics.json").open("w") as handle:
-        json.dump(result, handle, indent=2, sort_keys=True)
-    pd.DataFrame(history).to_csv(group_dir / "train_history.csv", index=False)
-    pd.DataFrame(prediction_rows).to_csv(group_dir / "val_predictions.csv", index=False)
-    torch.save(
-        {
-            "model_state_dict": model.state_dict(),
-            "args": vars(args),
-            "metrics": result,
-        },
-        group_dir / "model.pt",
-    )
-    return result
+from dmgr_medical.downstream.metrics import (
+    auc as _auc,
+    average_precision as _average_precision,
+    classification_metrics as _metrics,
+    evaluate as _evaluate,
+    sensitivity_at_fpr as _sensitivity_at_fpr,
+)
+from dmgr_medical.downstream.trainer import (
+    class_weights as _class_weights,
+    seed_everything as _seed_everything,
+    train_group as _train_group,
+    write_records as _write_records,
+)
 
 
 def _report(results: list[dict[str, object]], output_dir: Path, args: argparse.Namespace) -> None:
