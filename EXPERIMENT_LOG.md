@@ -1584,3 +1584,42 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 - `simple_insert` 是当前 strongest practical baseline；
 - `mixed_67simple_33v3_nms0_2_lightcc` 是当前主结果；
 - ASCR 是值得保留的研究分支，但还不是唯一主线结论。
+
+### 26.7 下游分类器 seed 不稳定性归因（2026-07-11）
+
+为定位 INbreast 外部 CPM 的大幅 seed 波动，将原本耦合的随机性拆为四项：模型初始化、weighted sampler、在线增强和真实训练阴性 patch 裁剪位置。以 9101 为 reference，每次只切换一个因素到 9102 或 9103；ASCR 与 simple insert 配对训练，共 9 个配置、18 个 800-step 模型。所有外部阈值仍只由 CBIS 验证正常样本确定。
+
+主要结果：
+
+- ASCR 的 INbreast CPM 在受控配置中为 0.2069–0.5755，CBIS CPM 为 0.5219–0.6579，说明外部域明显放大了下游随机性。
+- 对 ASCR 而言，真实训练阴性 patch 的裁剪位置造成最大的外部 CPM span（0.3613）和 INbreast 正常 FP/image span（3.4701）。
+- sampler 也会造成明显波动：相对 reference，ASCR 外部 CPM 在 sampler-9102 下下降 0.3402，在 sampler-9103 下下降 0.1162。
+- 模型初始化对 ASCR 和 simple insert 均有较大影响，说明一部分波动来自共同的下游分类器，而不是 ASCR 生成机制本身。
+- simple insert 在全部受控配置上的 INbreast CPM 范围为 0.2363–0.8005，整体波动不小于 ASCR。因此不能把外部不稳定性整体表述为 ASCR 特有缺陷。
+- negative-crop 干预对 ASCR 更不利：ASCR 相对 reference 下降 0.3613/0.2137，而 simple insert 分别变化 −0.1358/+0.0936。这是当前最明确的 ASCR 特异敏感性线索。
+- 单因素配置没有复现原始全 seed-9103 的 ASCR CPM 0.7676，说明该极值更可能来自多个随机源的交互，而非一个单独因素。
+
+当前结论：
+
+1. 外部 seed 波动的主要可控来源是训练阴性裁剪与 batch sampler，模型初始化次之。
+2. 波动大部分是小样本下游分类器与外部域偏移共同造成的，不足以直接否定 ASCR。
+3. ASCR 对训练阴性背景选择更敏感，这可能解释其外部性能不稳定，后续应固定阴性 crop 集合或扩大每个病例的阴性采样覆盖。
+4. 本实验复用同一个 ASCR 合成 manifest，没有检验 ASCR generator seed 的稳定性。
+
+## 2026-07-12 — Corrected Copy-Paste and SPADE Baseline
+
+- Root cause of the old Copy-Paste/Simple Insert equality: both modes used the same soft-alpha composition branch.
+- Corrected Copy-Paste uses the hard lesion mask; Simple Insert retains the prior soft-alpha behavior. The regenerated 128 paired outputs are 0/128 pixel-identical.
+- Corrected Copy-Paste (5 seeds): INbreast CPM 0.6295 +/- 0.0639, CBIS CPM 0.5840 +/- 0.0304, INbreast FP/image 4.7674 +/- 0.9756.
+- SPADE was trained only on 445 CBIS local/train patches for 10,000 steps. Inference reused the fixed 128 background/location/mask conditions and preserved all pixels outside the dilated lesion support exactly.
+- SPADE (5 seeds): INbreast CPM 0.5852 +/- 0.0484, CBIS CPM 0.6044 +/- 0.0147, INbreast FP/image 3.9278 +/- 0.4875.
+- ASCR versus SPADE: +0.0682 INbreast CPM (5/5, paired p=0.0374), +0.0253 CBIS CPM (5/5, p=0.0403), and +1.2482 FP/image (ASCR higher; p=0.0015).
+- Interpretation: ASCR significantly improves sensitivity over SPADE on both datasets, while SPADE provides significantly better external false-positive control.
+
+## 2026-07-12 — Mask-conditioned DDPM Inpainting Baseline
+
+- Trained only on 445 CBIS local/train patches for 30,000 steps with 200 diffusion steps and EMA weights; no CBIS validation or INbreast tuning.
+- Generated 128/128 fixed-condition samples. Pixels outside the dilated lesion support were preserved exactly; mean absolute signal change inside support was 10.20 gray levels.
+- Five-seed downstream result: INbreast CPM 0.6056 +/- 0.0828, CBIS CPM 0.5838 +/- 0.0240, INbreast FP/image 4.5485 +/- 0.9991.
+- ASCR versus DDPM: +0.0478 INbreast CPM (4/5 ASCR wins, paired p=0.2191), +0.0459 CBIS CPM (4/5 ASCR wins, p=0.0468), and +0.6276 FP/image (p=0.1449).
+- The implemented task-matched U-Net has 0.89M parameters, so this establishes a controlled pixel-DDPM baseline, not a claim against a large foundation diffusion model.

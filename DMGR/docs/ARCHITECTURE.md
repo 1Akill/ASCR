@@ -1,0 +1,59 @@
+# Project Architecture
+
+This document defines the intended boundaries of the DMGR medical workspace.
+It is the first reference for deciding where new code belongs.
+
+## Source Of Truth
+
+- `dmgr_medical/`: reusable data, generation, training, and evaluation code.
+- `scripts/`: thin CLIs and bounded experiment runners.
+- `confs/`: versioned configuration for repeatable mainline runs.
+- `experiments/registry.csv`: status and canonical artifact locations for experiments.
+- external data root: datasets, checkpoints, generated images, and reports.
+
+Do not infer result validity from a directory name alone. The experiment
+registry distinguishes canonical, exploratory, negative, and invalid runs.
+
+## Package Boundaries
+
+```text
+dmgr_medical/
+├── data/                    # CBIS manifests, datasets, and patch extraction
+├── evaluation/              # FROC, quality, leakage, and diagnostic metrics
+├── ascr.py                  # ASCR mechanism
+├── ascr_pipeline.py         # ASCR orchestration
+├── composition.py           # Simple insert, copy-paste, and composition primitives
+├── ddpm_inpainting.py       # Mask-conditioned DDPM baseline
+├── spade_baseline.py        # Mask-conditioned SPADE baseline
+├── patch_models.py          # Downstream detector backbone factory
+├── signal_calibration.py    # CBIS-train-only lesion signal calibration
+├── sampling.py              # Diffusion sampling helpers
+└── training.py              # Shared diffusion training helpers
+```
+
+Reusable logic belongs in the package. A script may parse arguments, call
+package functions, write artifacts, and print a summary; it should not become
+a second implementation of a model or metric.
+
+## Supported Evaluation Protocol
+
+The canonical downstream comparison uses:
+
+- patient-separated CBIS validation data for threshold calibration;
+- INbreast only as an external evaluation cohort;
+- FP/image targets `0.25, 0.5, 1, 2, 4`;
+- CPM as the mean sensitivity across those five targets;
+- identical downstream seeds and training protocol for paired method comparisons.
+
+Results that use INbreast for selection or tune positive and negative samples
+with different augmentation strength are not canonical.
+
+## Current Technical Debt
+
+`scripts/train_downstream_patch_classifier.py` still owns record construction,
+augmentation, sampling, training, and serialization. New features should avoid
+expanding it further. A future refactor should extract these pieces under
+`dmgr_medical/downstream/` while preserving checkpoint compatibility.
+
+The experiment runner scripts are retained for reproducibility. New one-off
+runners should be added only when a configuration file cannot express the run.

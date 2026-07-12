@@ -26,6 +26,13 @@ from PIL import Image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
+try:
+    from scripts import _bootstrap  # noqa: F401
+except ModuleNotFoundError:  # pragma: no cover - direct script execution
+    import _bootstrap  # noqa: F401
+
+from dmgr_medical.patch_models import MODEL_ARCHITECTURES, build_patch_model
+
 
 @dataclass(frozen=True)
 class Record:
@@ -71,6 +78,32 @@ def _local_records(manifest: Path, split: str, *, source: str) -> list[Record]:
     return records
 
 
+def _oversampled_positive_records(
+    records: list[Record], *, limit: int, seed: int
+) -> list[Record]:
+    if not records:
+        raise ValueError("positive records must not be empty")
+    generator = torch.Generator().manual_seed(seed)
+    result: list[Record] = []
+    while len(result) < limit:
+        for index in torch.randperm(len(records), generator=generator).tolist():
+            original = records[index]
+            result.append(
+                Record(
+                    image_path=original.image_path,
+                    label=1,
+                    source="real_positive_oversample",
+                    crop_top=original.crop_top,
+                    crop_left=original.crop_left,
+                    crop_size=original.crop_size,
+                    sample_id=f"oversample_{len(result):05d}_{original.sample_id}",
+                )
+            )
+            if len(result) == limit:
+                break
+    return result
+
+
 def _global_negative_records(
     manifest: Path,
     split: str,
@@ -109,6 +142,78 @@ def _global_negative_records(
             )
         )
     return records
+
+
+def _negative_records_from_manifest(
+    path: Path,
+    *,
+    image_size: int,
+    validation_patch_ids: set[str],
+    validation_patient_ids: set[str],
+    source: str = "real_global_train_normal_crop_manifest",
+) -> list[Record]:
+    frame = pd.read_csv(path)
+    required = {
+        "sample_id",
+        "source_patch_id",
+        "patient_id",
+        "image_path",
+        "split",
+        "crop_top",
+        "crop_left",
+        "crop_size",
+        "height",
+        "width",
+    }
+    if missing := required - set(frame.columns):
+        raise ValueError(f"negative crop manifest missing columns: {sorted(missing)}")
+    if frame.empty:
+        raise ValueError("negative crop manifest is empty")
+    if frame["sample_id"].duplicated().any():
+        raise ValueError("negative crop manifest sample IDs must be unique")
+    if not bool(frame["split"].eq("train").all()):
+        raise ValueError("negative crop manifest rows must use split=train")
+    if not bool(frame["crop_size"].astype(int).eq(image_size).all()):
+        raise ValueError("negative crop manifest crop size must match image_size")
+    top = frame["crop_top"].astype(int)
+    left = frame["crop_left"].astype(int)
+    size = frame["crop_size"].astype(int)
+    height = frame["height"].astype(int)
+    width = frame["width"].astype(int)
+    in_bounds = (top >= 0) & (left >= 0) & (top + size <= height) & (left + size <= width)
+    if not bool(in_bounds.all()):
+        raise ValueError("negative crop manifest contains out-of-bounds crops")
+    source_ids = set(frame["source_patch_id"].astype(str))
+    patient_ids = {
+        value for value in frame["patient_id"].dropna().astype(str) if value and value != "nan"
+    }
+    if source_ids & validation_patch_ids or patient_ids & validation_patient_ids:
+        raise ValueError("negative crop manifest overlaps validation records")
+    records: list[Record] = []
+    for _, row in frame.iterrows():
+        image_path = Path(str(row["image_path"]))
+        if not image_path.is_absolute():
+            image_path = (path.parent / image_path).resolve()
+        records.append(
+            Record(
+                image_path=str(image_path),
+                label=0,
+                source=source,
+                crop_top=int(row["crop_top"]),
+                crop_left=int(row["crop_left"]),
+                crop_size=int(row["crop_size"]),
+                sample_id=str(row["sample_id"]),
+            )
+        )
+    return records
+
+
+def _manifest_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _synthetic_positive_records(
@@ -164,6 +269,10 @@ class PatchClassificationDataset(Dataset):
         random_intensity_shift: float = 0.04,
         random_contrast: float = 0.08,
         random_noise_std: float = 0.015,
+        random_gamma_min: float = 1.0,
+        random_gamma_max: float = 1.0,
+        photometric_probability: float = 1.0,
+        negative_photometric_scale: float = 1.0,
     ) -> None:
         if not records:
             raise ValueError("records must not be empty")
@@ -176,6 +285,16 @@ class PatchClassificationDataset(Dataset):
         self.random_intensity_shift = float(random_intensity_shift)
         self.random_contrast = float(random_contrast)
         self.random_noise_std = float(random_noise_std)
+        self.random_gamma_min = float(random_gamma_min)
+        self.random_gamma_max = float(random_gamma_max)
+        self.photometric_probability = float(photometric_probability)
+        self.negative_photometric_scale = float(negative_photometric_scale)
+        if self.random_gamma_min <= 0 or self.random_gamma_max < self.random_gamma_min:
+            raise ValueError("gamma bounds must be positive and ordered")
+        if not 0.0 <= self.photometric_probability <= 1.0:
+            raise ValueError("photometric_probability must be between 0 and 1")
+        if not 0.0 <= self.negative_photometric_scale <= 1.0:
+            raise ValueError("negative_photometric_scale must be between 0 and 1")
 
     def __len__(self) -> int:
         return len(self.records)
@@ -207,7 +326,7 @@ class PatchClassificationDataset(Dataset):
             array = np.asarray(crop, dtype=np.float32).copy()
         return torch.from_numpy(array).unsqueeze(0).div_(127.5).sub_(1.0)
 
-    def _augment(self, tensor: torch.Tensor, index: int) -> torch.Tensor:
+    def _augment(self, tensor: torch.Tensor, index: int, label: int) -> torch.Tensor:
         if not self.train:
             return tensor
         generator = torch.Generator()
@@ -221,24 +340,44 @@ class PatchClassificationDataset(Dataset):
             dx = int(torch.randint(-pad, pad + 1, (), generator=generator).item())
             tensor = torch.nn.functional.pad(tensor, (pad, pad, pad, pad), mode="reflect")
             tensor = tensor[:, pad + dy : pad + dy + height, pad + dx : pad + dx + width]
-        if self.random_contrast > 0:
+        apply_photometric = self.photometric_probability > 0.0
+        if 0.0 < self.photometric_probability < 1.0:
+            apply_photometric = (
+                torch.rand((), generator=generator).item() < self.photometric_probability
+            )
+        scale = self.negative_photometric_scale if label == 0 else 1.0
+        gamma_min = math.exp(math.log(self.random_gamma_min) * scale)
+        gamma_max = math.exp(math.log(self.random_gamma_max) * scale)
+        contrast = self.random_contrast * scale
+        intensity_shift = self.random_intensity_shift * scale
+        noise_std = self.random_noise_std * scale
+        if apply_photometric and (
+            gamma_min != 1.0 or gamma_max != 1.0
+        ):
+            unit = torch.rand((), generator=generator).item()
+            log_gamma = math.log(gamma_min) + unit * (
+                math.log(gamma_max) - math.log(gamma_min)
+            )
+            gamma = math.exp(log_gamma)
+            tensor = ((tensor + 1.0) * 0.5).clamp_(0.0, 1.0).pow_(gamma).mul_(2.0).sub_(1.0)
+        if apply_photometric and contrast > 0:
             factor = 1.0 + float(
-                (torch.rand((), generator=generator).item() * 2.0 - 1.0) * self.random_contrast
+                (torch.rand((), generator=generator).item() * 2.0 - 1.0) * contrast
             )
             tensor = tensor * factor
-        if self.random_intensity_shift > 0:
+        if apply_photometric and intensity_shift > 0:
             shift = float(
                 (torch.rand((), generator=generator).item() * 2.0 - 1.0)
-                * self.random_intensity_shift
+                * intensity_shift
             )
             tensor = tensor + shift
-        if self.random_noise_std > 0:
-            tensor = tensor + torch.randn(tensor.shape, generator=generator) * self.random_noise_std
+        if apply_photometric and noise_std > 0:
+            tensor = tensor + torch.randn(tensor.shape, generator=generator) * noise_std
         return tensor.clamp_(-1.0, 1.0)
 
     def __getitem__(self, index: int) -> dict[str, object]:
         record = self.records[index]
-        image = self._augment(self._load_crop(record), index)
+        image = self._augment(self._load_crop(record), index, record.label)
         return {
             "image": image,
             "label": torch.tensor(float(record.label), dtype=torch.float32),
@@ -247,31 +386,68 @@ class PatchClassificationDataset(Dataset):
         }
 
 
-class SmallPatchCNN(nn.Module):
-    def __init__(self) -> None:
-        super().__init__()
-        self.features = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(32),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(32, 64, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(64),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(64, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(128, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.AdaptiveAvgPool2d(1),
-        )
-        self.classifier = nn.Linear(128, 1)
+class FixedRatioBatchSampler:
+    def __init__(
+        self,
+        positive_indices: list[int],
+        ordinary_negative_indices: list[int],
+        hard_negative_indices: list[int],
+        *,
+        batch_size: int,
+        hard_fraction: float,
+        steps: int,
+        seed: int,
+    ) -> None:
+        if not positive_indices or not ordinary_negative_indices:
+            raise ValueError("positive and ordinary-negative pools must be non-empty")
+        if hard_fraction not in {0.0, 0.25, 0.5}:
+            raise ValueError("hard_fraction must be one of 0, 0.25, or 0.5")
+        if hard_fraction > 0 and not hard_negative_indices:
+            raise ValueError("positive hard_fraction requires a non-empty hard-negative pool")
+        if batch_size <= 0 or batch_size % 2:
+            raise ValueError("batch_size must be a positive even number")
+        if steps <= 0:
+            raise ValueError("steps must be positive")
+        negative_count = batch_size // 2
+        hard_count = negative_count * hard_fraction
+        if not float(hard_count).is_integer():
+            raise ValueError("batch size cannot express the requested hard-negative fraction")
+        pools = [set(positive_indices), set(ordinary_negative_indices), set(hard_negative_indices)]
+        if pools[0] & pools[1] or pools[0] & pools[2] or pools[1] & pools[2]:
+            raise ValueError("sampler index pools must not overlap")
+        self.positive_indices = list(positive_indices)
+        self.ordinary_negative_indices = list(ordinary_negative_indices)
+        self.hard_negative_indices = list(hard_negative_indices)
+        self.batch_size = int(batch_size)
+        self.hard_count = int(hard_count)
+        self.ordinary_count = negative_count - self.hard_count
+        self.positive_count = batch_size // 2
+        self.steps = int(steps)
+        self.seed = int(seed)
 
-    def forward(self, image: torch.Tensor) -> torch.Tensor:
-        return self.classifier(self.features(image).flatten(1)).squeeze(1)
+    def __len__(self) -> int:
+        return self.steps
+
+    @staticmethod
+    def _draw(pool: list[int], count: int, generator: torch.Generator) -> list[int]:
+        if count == 0:
+            return []
+        positions = torch.randint(len(pool), (count,), generator=generator).tolist()
+        return [pool[position] for position in positions]
+
+    def __iter__(self):
+        positive_generator = torch.Generator().manual_seed(self.seed)
+        ordinary_generator = torch.Generator().manual_seed(self.seed + 1)
+        hard_generator = torch.Generator().manual_seed(self.seed + 2)
+        shuffle_generator = torch.Generator().manual_seed(self.seed + 3)
+        for _ in range(self.steps):
+            batch = [
+                *self._draw(self.positive_indices, self.positive_count, positive_generator),
+                *self._draw(self.ordinary_negative_indices, self.ordinary_count, ordinary_generator),
+                *self._draw(self.hard_negative_indices, self.hard_count, hard_generator),
+            ]
+            permutation = torch.randperm(len(batch), generator=shuffle_generator).tolist()
+            yield [batch[index] for index in permutation]
 
 
 def _seed_everything(seed: int) -> None:
@@ -411,7 +587,7 @@ def _train_group(
     output_dir: Path,
     device: torch.device,
 ) -> dict[str, object]:
-    _seed_everything(args.seed)
+    _seed_everything(args.model_seed)
     group_dir = output_dir / group_name
     group_dir.mkdir(parents=True, exist_ok=True)
     _write_records(group_dir / "train_records.csv", train_records)
@@ -421,38 +597,74 @@ def _train_group(
         train_records,
         image_size=args.image_size,
         train=True,
-        seed=args.seed,
+        seed=args.augmentation_seed,
         random_horizontal_flip=not args.no_train_augmentation,
         random_translate_px=0 if args.no_train_augmentation else args.random_translate_px,
         random_intensity_shift=0.0 if args.no_train_augmentation else args.random_intensity_shift,
         random_contrast=0.0 if args.no_train_augmentation else args.random_contrast,
         random_noise_std=0.0 if args.no_train_augmentation else args.random_noise_std,
+        random_gamma_min=1.0 if args.no_train_augmentation else args.random_gamma_min,
+        random_gamma_max=1.0 if args.no_train_augmentation else args.random_gamma_max,
+        photometric_probability=0.0 if args.no_train_augmentation else args.photometric_probability,
+        negative_photometric_scale=args.negative_photometric_scale,
     )
     val_dataset = PatchClassificationDataset(
         val_records,
         image_size=args.image_size,
         train=False,
-        seed=args.seed,
+        seed=args.augmentation_seed,
         random_horizontal_flip=False,
         random_translate_px=0,
         random_intensity_shift=0.0,
         random_contrast=0.0,
         random_noise_std=0.0,
+        random_gamma_min=1.0,
+        random_gamma_max=1.0,
+        photometric_probability=0.0,
+        negative_photometric_scale=1.0,
     )
-    sampler = WeightedRandomSampler(
-        _class_weights(train_records),
-        num_samples=args.steps * args.batch_size,
-        replacement=True,
-        generator=torch.Generator().manual_seed(args.seed),
-    )
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=args.batch_size,
-        sampler=sampler,
-        num_workers=args.num_workers,
-        pin_memory=device.type == "cuda",
-        drop_last=True,
-    )
+    if args.hard_negative_fraction is None:
+        sampler = WeightedRandomSampler(
+            _class_weights(train_records),
+            num_samples=args.steps * args.batch_size,
+            replacement=True,
+            generator=torch.Generator().manual_seed(args.sampler_seed),
+        )
+        train_loader = DataLoader(
+            train_dataset,
+            batch_size=args.batch_size,
+            sampler=sampler,
+            num_workers=args.num_workers,
+            pin_memory=device.type == "cuda",
+            drop_last=True,
+        )
+    else:
+        positive_indices = [index for index, record in enumerate(train_records) if record.label == 1]
+        hard_indices = [
+            index
+            for index, record in enumerate(train_records)
+            if record.source == "real_global_train_hard_negative"
+        ]
+        ordinary_indices = [
+            index
+            for index, record in enumerate(train_records)
+            if record.label == 0 and record.source != "real_global_train_hard_negative"
+        ]
+        batch_sampler = FixedRatioBatchSampler(
+            positive_indices,
+            ordinary_indices,
+            hard_indices,
+            batch_size=args.batch_size,
+            hard_fraction=args.hard_negative_fraction,
+            steps=args.steps,
+            seed=args.sampler_seed,
+        )
+        train_loader = DataLoader(
+            train_dataset,
+            batch_sampler=batch_sampler,
+            num_workers=args.num_workers,
+            pin_memory=device.type == "cuda",
+        )
     val_loader = DataLoader(
         val_dataset,
         batch_size=args.eval_batch_size,
@@ -460,7 +672,7 @@ def _train_group(
         num_workers=args.num_workers,
         pin_memory=device.type == "cuda",
     )
-    model = SmallPatchCNN().to(device)
+    model = build_patch_model(args.model_arch).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     criterion = nn.BCEWithLogitsLoss()
 
@@ -496,6 +708,9 @@ def _train_group(
         "train_negative": int(len(train_records) - sum(record.label for record in train_records)),
         "train_synthetic_positive": int(
             sum(record.label == 1 and record.source.startswith("synthetic_") for record in train_records)
+        ),
+        "train_hard_negative": int(
+            sum(record.source == "real_global_train_hard_negative" for record in train_records)
         ),
         "val_count": len(val_records),
         "val_positive": int(sum(record.label for record in val_records)),
@@ -584,8 +799,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--image-size", type=int, default=80)
+    parser.add_argument("--model-arch", choices=sorted(MODEL_ARCHITECTURES), default="small_cnn")
     parser.add_argument("--synthetic-limit", type=int, default=256)
     parser.add_argument("--seed", type=int, default=9101)
+    parser.add_argument("--model-seed", type=int)
+    parser.add_argument("--sampler-seed", type=int)
+    parser.add_argument("--augmentation-seed", type=int)
+    parser.add_argument("--negative-crop-seed", type=int)
+    parser.add_argument("--negative-crop-manifest", type=Path)
+    parser.add_argument("--hard-negative-manifest", type=Path)
+    parser.add_argument("--hard-negative-fraction", type=float)
     parser.add_argument("--steps", type=int, default=800)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--eval-batch-size", type=int, default=256)
@@ -599,29 +822,95 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--random-intensity-shift", type=float, default=0.04)
     parser.add_argument("--random-contrast", type=float, default=0.08)
     parser.add_argument("--random-noise-std", type=float, default=0.015)
+    parser.add_argument("--random-gamma-min", type=float, default=1.0)
+    parser.add_argument("--random-gamma-max", type=float, default=1.0)
+    parser.add_argument("--photometric-probability", type=float, default=1.0)
+    parser.add_argument("--negative-photometric-scale", type=float, default=1.0)
     return parser.parse_args()
 
 
+def resolve_component_seeds(args: argparse.Namespace) -> argparse.Namespace:
+    for name in ("model_seed", "sampler_seed", "augmentation_seed", "negative_crop_seed"):
+        if getattr(args, name) is None:
+            setattr(args, name, int(args.seed))
+    return args
+
+
+def validate_hard_negative_args(args: argparse.Namespace) -> None:
+    fraction = args.hard_negative_fraction
+    if fraction is None:
+        if args.hard_negative_manifest is not None:
+            raise ValueError("hard-negative manifest requires --hard-negative-fraction")
+        return
+    if fraction not in {0.0, 0.25, 0.5}:
+        raise ValueError("hard-negative fraction must be one of 0, 0.25, or 0.5")
+    if fraction > 0 and args.hard_negative_manifest is None:
+        raise ValueError("positive hard-negative fraction requires a hard-negative manifest")
+
+
 def main() -> None:
-    args = parse_args()
+    args = resolve_component_seeds(parse_args())
+    validate_hard_negative_args(args)
+    args.negative_crop_manifest_sha256 = (
+        _manifest_sha256(args.negative_crop_manifest)
+        if args.negative_crop_manifest is not None
+        else None
+    )
+    args.hard_negative_manifest_sha256 = (
+        _manifest_sha256(args.hard_negative_manifest)
+        if args.hard_negative_manifest is not None
+        else None
+    )
     if args.device == "auto":
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
         device = torch.device(args.device)
-    _seed_everything(args.seed)
+    _seed_everything(args.model_seed)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with (args.output_dir / "config.json").open("w") as handle:
         json.dump({**vars(args), "device_resolved": str(device)}, handle, indent=2, default=str, sort_keys=True)
 
     real_train_pos = _local_records(args.local_manifest, "train", source="real_local_train")
     real_val_pos = _local_records(args.local_manifest, "val", source="real_local_val")
-    real_train_neg = _global_negative_records(
-        args.global_manifest,
-        "train",
-        image_size=args.image_size,
-        seed=args.seed,
-        source="real_global_train_normal_crop",
-    )
+    global_frame = pd.read_csv(args.global_manifest)
+    validation_global = global_frame[
+        global_frame["kind"].eq("global") & global_frame["split"].eq("val")
+    ]
+    validation_patch_ids = set(validation_global["patch_id"].astype(str))
+    validation_patient_ids = {
+        value
+        for value in validation_global.get("patient_id", pd.Series(dtype=str)).dropna().astype(str)
+        if value and value != "nan"
+    }
+    if args.negative_crop_manifest is None:
+        real_train_neg = _global_negative_records(
+            args.global_manifest,
+            "train",
+            image_size=args.image_size,
+            seed=args.negative_crop_seed,
+            source="real_global_train_normal_crop",
+        )
+    else:
+        real_train_neg = _negative_records_from_manifest(
+            args.negative_crop_manifest,
+            image_size=args.image_size,
+            validation_patch_ids=validation_patch_ids,
+            validation_patient_ids=validation_patient_ids,
+        )
+    hard_train_neg: list[Record] = []
+    if args.hard_negative_manifest is not None:
+        hard_train_neg = _negative_records_from_manifest(
+            args.hard_negative_manifest,
+            image_size=args.image_size,
+            validation_patch_ids=validation_patch_ids,
+            validation_patient_ids=validation_patient_ids,
+            source="real_global_train_hard_negative",
+        )
+        overlap = {record.sample_id for record in real_train_neg} & {
+            record.sample_id for record in hard_train_neg
+        }
+        if overlap:
+            raise ValueError(f"ordinary and hard-negative sample IDs overlap: {sorted(overlap)[:5]}")
     real_val_neg = _global_negative_records(
         args.global_manifest,
         "val",
@@ -632,6 +921,9 @@ def main() -> None:
     val_records = real_val_pos + real_val_neg
     synthetic_groups = {
         "real_only": [],
+        "real_only_oversampled": _oversampled_positive_records(
+            real_train_pos, limit=args.synthetic_limit, seed=args.seed
+        ),
         "copy_paste": _synthetic_positive_records(
             args.copy_paste_manifest,
             source="synthetic_copy_paste",
@@ -667,7 +959,7 @@ def main() -> None:
 
     results: list[dict[str, object]] = []
     for group_name, synthetic_pos in synthetic_groups.items():
-        train_records = real_train_pos + synthetic_pos + real_train_neg
+        train_records = real_train_pos + synthetic_pos + real_train_neg + hard_train_neg
         result = _train_group(
             group_name=group_name,
             train_records=train_records,
