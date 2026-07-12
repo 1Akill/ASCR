@@ -19,6 +19,7 @@ registry distinguishes canonical, exploratory, negative, and invalid runs.
 ```text
 dmgr_medical/
 ├── data/                    # CBIS manifests, datasets, and patch extraction
+├── downstream/              # Patch-detector records, datasets, training, and reports
 ├── evaluation/              # FROC, quality, leakage, and diagnostic metrics
 ├── ascr.py                  # ASCR mechanism
 ├── ascr_pipeline.py         # ASCR orchestration
@@ -50,10 +51,26 @@ with different augmentation strength are not canonical.
 
 ## Current Technical Debt
 
-`scripts/train_downstream_patch_classifier.py` still owns record construction,
-augmentation, sampling, training, and serialization. New features should avoid
-expanding it further. A future refactor should extract these pieces under
-`dmgr_medical/downstream/` while preserving checkpoint compatibility.
+Downstream patch training is now split by responsibility:
+
+```text
+dmgr_medical/downstream/
+├── config.py                # CLI schema and argument validation
+├── records.py               # Manifest readers and immutable patch records
+├── datasets.py              # Image loading and deterministic augmentation
+├── samplers.py              # Controlled positive/negative batch sampling
+├── metrics.py               # Patch-classification validation metrics
+├── trainer.py               # Single-group training and checkpoint writing
+├── experiment.py            # Comparable augmentation-group construction
+└── reporting.py             # CSV and Markdown summaries
+```
+
+`scripts/train_downstream_patch_classifier.py` is a compatibility CLI. Keep
+new reusable behavior in the package and preserve its existing arguments,
+checkpoint keys, and artifact filenames.
 
 The experiment runner scripts are retained for reproducibility. New one-off
 runners should be added only when a configuration file cannot express the run.
+
+The next major cleanup target is the inconsistent manifest and provenance
+schema across ASCR, SPADE, DDPM, and Poisson generation workflows.

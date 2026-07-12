@@ -105,7 +105,9 @@ merged into `../EXPERIMENT_LOG.md`.
 - `scripts/compose_synthetic_dataset.py`: build copy-paste, simple insert, and mask-inpaint baselines.
 - `scripts/evaluate_composites.py`: measure boundary artifacts, lesion signal, repetition, and memorization.
 - `scripts/train_downstream_patch_classifier.py`: downstream patch classifier with
-  Small CNN, ResNet-18, DenseNet-121, EfficientNet-B0, and ConvNeXt-Tiny backbones.
+  Small CNN, ResNet-18, DenseNet-121, EfficientNet-B0, and ConvNeXt-Tiny
+  backbones. It is a compatibility CLI over the reusable
+  `dmgr_medical/downstream/` package.
 - `dmgr_medical/evaluation/generation.py` and `scripts/evaluate_generation.py`: generated patch quality screening.
 - `dmgr_medical/evaluation/froc.py` and `scripts/evaluate_froc.py`: real lesion-level FROC with fixed FP/image targets.
 - `dmgr_medical/evaluation/weak_detection.py` and `scripts/evaluate_weak_detection.py`: weak detector evaluation.

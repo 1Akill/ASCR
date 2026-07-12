@@ -21,7 +21,9 @@ The wrappers are grouped by use, not by history.
 - `reject_generated_samples.py`: filter generated samples with nearest-neighbor and duplicate rejection.
 - `evaluate_generation.py`: wrapper for `dmgr_medical.evaluation.generation`.
 - `evaluate_composites.py`: evaluate composed Global-Local synthetic samples.
-- `train_downstream_patch_classifier.py`: train downstream patch classifiers and augmentation groups.
+- `train_downstream_patch_classifier.py`: compatibility CLI for downstream
+  patch classifiers and augmentation groups; reusable implementation lives in
+  `dmgr_medical/downstream/`.
 - `evaluate_froc.py`: wrapper for `dmgr_medical.evaluation.froc`.
 
 ## Generative Baselines
@@ -64,4 +66,6 @@ Check `../experiments/registry.csv` before running them.
 ## Notes
 
 - The current research positioning lives in `../docs/research_positioning_v1/`.
+- Downstream training responsibilities and compatibility guarantees are
+  documented in `../docs/ARCHITECTURE.md`.
 - Script classification may change as the mainline changes, but the wrappers stay in this directory.
