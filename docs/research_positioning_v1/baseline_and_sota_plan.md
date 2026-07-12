@@ -1,5 +1,7 @@
 # Baseline / SOTA 对比计划 + 结果充分性判据（Task 4 & 5）
 
+> 历史快照（2026-07-04）：基线需求表不再表示当前完成度。修正版 Copy-Paste、Poisson、SPADE 和 mask-conditioned DDPM 已完成；旧 Copy-Paste v1 已判无效。以 `../../DMGR/experiments/registry.csv` 为准。
+
 日期：2026-07-04
 状态：本文件列出**必须对比的 baseline / SOTA**，并回答"指标大概要达到什么程度才有说服力"。所有判据基于现有 322 val 例 + 326 test 例、3 seed、patch-CNN 检测器的前提，若换更大数据集或真检测器则需重估。
 

@@ -1,5 +1,7 @@
 # 架构创新方案（Task 6）
 
+> 历史设计快照（2026-07-04）：本文描述候选机制与证伪路线，不表示这些机制均已实现或被当前结果支持。当前代码结构见 `../../DMGR/docs/ARCHITECTURE.md`，实验判决见 registry 与主实验日志。
+
 日期：2026-07-04
 状态：设计文档，未实现。除非明确批准，不写代码、不跑实验。
 前置结论依据：`innovation_audit.md`、`critical_review_memo_v1.md`、`sample_global_local_rectified.py:363-477`。

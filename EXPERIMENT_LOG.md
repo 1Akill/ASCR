@@ -1,6 +1,6 @@
 # DMGR CBIS-DDSM 总实验记录
 
-更新时间：2026-07-09
+更新时间：2026-07-12
 
 说明：这份记录用于在删除旧实验目录后仍能保留完整实验脉络。因此本文尽量不依赖文件路径，而是直接记录实验设置、关键指标、筛选理由和最终结论。模型用“分支 + step + 采样器”的方式标识。
 
@@ -9,6 +9,43 @@
 - 本文件现在也是 ASCR / downstream quick-test 的唯一实验主记录。
 - 以下旧文档已并入本文件并计划移除：`claude_response.md`、`DMGR/docs/ascr_generation_experiment_log.md`、`DMGR/docs/ascr_smoke_verdict.md`。
 - `docs/research_positioning_v1/` 保留为研究定位和论文规划文档，不再承担实验结果汇总职责。
+
+---
+
+## 2026-07-12 当前状态摘要
+
+本节优先于下方按时间累积的历史“当前判断”。旧模块保留实验演进过程，其中的“下一步”“当前最佳”和“仍缺”不一定仍然成立。
+
+### 已完成的核心比较
+
+Small CNN 主协议已经用五个下游初始化 seed 比较八种方法：Real-only、Real-only positive oversampling、Simple Insert、修正版 Copy-Paste v2、Poisson Blending、SPADE、mask-conditioned DDPM Inpainting 和 ASCR。
+
+同时完成 ResNet-18、DenseNet-121、EfficientNet-B0 与 ConvNeXt-Tiny 骨干诊断。实验有效性和 artifact 路径以 `DMGR/experiments/registry.csv` 为准。
+
+### 当前主结果
+
+| 方法 | INbreast CPM | CBIS CPM | INbreast FP/image |
+| --- | ---: | ---: | ---: |
+| ASCR | 0.6534 ± 0.0801 | **0.6297 ± 0.0175** | 5.1761 ± 0.6957 |
+| Real-only | **0.6558 ± 0.0895** | 0.5672 ± 0.0298 | 4.3480 ± 1.2357 |
+| Real-only Oversampled | 0.6420 ± 0.0913 | 0.5932 ± 0.0075 | 4.6198 ± 1.1021 |
+| Simple Insert | 0.6413 ± 0.1046 | 0.5850 ± 0.0434 | 4.8289 ± 1.2662 |
+| Copy-Paste v2 | 0.6295 ± 0.0639 | 0.5840 ± 0.0304 | 4.7674 ± 0.9756 |
+| Poisson Blending | 0.6191 ± 0.0337 | 0.5849 ± 0.0224 | 4.3118 ± 0.4330 |
+| SPADE | 0.5852 ± 0.0484 | 0.6044 ± 0.0147 | **3.9278 ± 0.4875** |
+| DDPM Inpainting | 0.6056 ± 0.0828 | 0.5838 ± 0.0240 | 4.5485 ± 0.9991 |
+
+### 当前结论边界
+
+- 可支持：ASCR 在 Small CNN 的 CBIS CPM 上取得八种方法中的最高均值，并显著超过多项传统和生成式基线。
+- 可支持：ASCR 的 INbreast CPM 与最佳 Real-only 基本持平，表现出较好的双域敏感度平衡。
+- 必须同时报告：ASCR 的外部正常图像误报较高；SPADE 和 Poisson 更保守。
+- 不可支持：ASCR 显著提高外部 CPM，或对所有检测器骨干都一致领先。
+- 无效结果：Copy-Paste v1 与 Simple Insert 数据重复；`gray_positive_strong_v1` 使用类别依赖增强形成捷径。二者不得作为正面证据。
+
+### 当前项目定位
+
+当前最稳妥的论文定位不是“大型基础扩散模型 SOTA”，而是任务匹配的乳腺微钙化合成增强研究：ASCR 提供较强的 CBIS 检出能力和双域敏感度平衡，代价是更高误报和有限的跨骨干一致性。
 
 ---
 

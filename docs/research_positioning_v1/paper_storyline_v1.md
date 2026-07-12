@@ -1,5 +1,7 @@
 # paper_storyline_v1 — 可写进开题/论文/实验计划的主线版本
 
+> 历史论文规划快照（2026-07-04）：其中“当前缺失”和候选题目尚未按后续实验重写，不能直接作为当前论文正文。最新可支持的主张见 registry 与主实验日志顶部摘要。
+
 日期：2026-07-04
 定位：这份文件把前四份审计（innovation_audit / downstream_task_and_metrics / baseline_and_sota_plan / architecture_innovation_plan）收敛成一条可执行的论文主线。用直白语言写，不写空话。
 
