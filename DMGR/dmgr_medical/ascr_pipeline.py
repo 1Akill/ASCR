@@ -38,6 +38,18 @@ from dmgr_medical.stratification import CLINICAL_METADATA_COLUMNS
 EVAL_BOUNDARY_WIDTH = 5
 
 
+def _ascr_config_hash(config: dict[str, Any]) -> str:
+    """Return a stable fingerprint for the generation configuration."""
+    payload = json.dumps(config, default=str, sort_keys=True, separators=(",", ":"))
+    return __import__("hashlib").sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _pair_id(background_path: Path, sample_id: str) -> str:
+    """Identify one composite/background intervention pair deterministically."""
+    payload = f"{background_path.resolve()}:{sample_id}".encode("utf-8")
+    return __import__("hashlib").sha256(payload).hexdigest()
+
+
 def _trajectory_clinical_metadata(
     *,
     background_metadata: dict[str, str],
@@ -160,6 +172,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     if args.batch_size <= 0:
         raise ValueError("batch_size must be positive")
     output_dir = Path(args.output_dir)
+    ascr_config_hash = _ascr_config_hash(vars(args))
     if output_dir.exists() and not args.overwrite:
         raise FileExistsError(f"Output directory already exists: {output_dir}")
     if output_dir.exists():
@@ -370,6 +383,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             manifest_rows.append(
                 {
                     "sample_id": Path(filename).stem,
+                    "pair_id": _pair_id(Path(row["background_path"]), Path(filename).stem),
+                    "ascr_config_hash": ascr_config_hash,
                     "mode": f"trajectory_x0_{args.injection_mode}",
                     "seed": args.seed,
                     "image_path": str(image_path.resolve()),
@@ -389,6 +404,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     "bbox_width": bbox_values[2],
                     "bbox_height": bbox_values[3],
                     "image_sha256": file_sha256(image_path),
+                    "background_sha256": file_sha256(Path(row["background_path"])),
                     "mask_sha256": file_sha256(mask_path),
                     "injection_mode": args.injection_mode,
                     "anatomy_gate_gamma": args.anatomy_gate_gamma,
