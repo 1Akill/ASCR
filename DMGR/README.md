@@ -21,6 +21,7 @@ DMGR/
 ├── guided_diffusion/              # Diffusion and UNet implementation
 ├── scripts/                       # CLI entry points for preprocessing, sampling, evaluation
 ├── confs/                         # Training configs
+├── experiments/                   # Canonical experiment registry and status
 ├── docs/                          # Planning docs and a small number of retained local notes
 ├── tests/                         # Unit and CLI tests
 ├── requirements-medical.txt
@@ -62,7 +63,8 @@ example:
 python -m dmgr_medical.evaluation.generation --help
 ```
 
-See `scripts/README.md` for a grouped index of the available entry points.
+See `docs/ARCHITECTURE.md` for module boundaries, `scripts/README.md` for a
+grouped CLI index, and `experiments/registry.csv` before reusing any result.
 
 ## CBIS-DDSM Preprocessing
 
@@ -102,7 +104,8 @@ merged into `../EXPERIMENT_LOG.md`.
 - `scripts/reject_generated_samples.py`: nearest-neighbor, duplicate, and morphology-aware rejection.
 - `scripts/compose_synthetic_dataset.py`: build copy-paste, simple insert, and mask-inpaint baselines.
 - `scripts/evaluate_composites.py`: measure boundary artifacts, lesion signal, repetition, and memorization.
-- `scripts/train_downstream_patch_classifier.py`: fixed small-CNN downstream classifier.
+- `scripts/train_downstream_patch_classifier.py`: downstream patch classifier with
+  Small CNN, ResNet-18, DenseNet-121, EfficientNet-B0, and ConvNeXt-Tiny backbones.
 - `dmgr_medical/evaluation/generation.py` and `scripts/evaluate_generation.py`: generated patch quality screening.
 - `dmgr_medical/evaluation/froc.py` and `scripts/evaluate_froc.py`: real lesion-level FROC with fixed FP/image targets.
 - `dmgr_medical/evaluation/weak_detection.py` and `scripts/evaluate_weak_detection.py`: weak detector evaluation.

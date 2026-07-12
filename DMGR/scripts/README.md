@@ -8,7 +8,7 @@ The canonical implementations now live under `dmgr_medical/`, especially
 
 The wrappers are grouped by use, not by history.
 
-## Mainline Entry Points
+## Stable Mainline Entry Points
 
 - `build_cbis_manifest.py`: build the UID-resolved CBIS-DDSM calcification manifest.
 - `generate_cbis_patches.py`: generate raw grayscale global anatomy and local lesion training patches.
@@ -21,8 +21,34 @@ The wrappers are grouped by use, not by history.
 - `reject_generated_samples.py`: filter generated samples with nearest-neighbor and duplicate rejection.
 - `evaluate_generation.py`: wrapper for `dmgr_medical.evaluation.generation`.
 - `evaluate_composites.py`: evaluate composed Global-Local synthetic samples.
-- `train_downstream_patch_classifier.py`: run the fixed downstream patch-classification sanity experiment.
+- `train_downstream_patch_classifier.py`: train downstream patch classifiers and augmentation groups.
 - `evaluate_froc.py`: wrapper for `dmgr_medical.evaluation.froc`.
+
+## Generative Baselines
+
+- `train_spade_lesion_generator.py`: train the mask-conditioned SPADE baseline.
+- `generate_spade_dataset.py`: generate the fixed SPADE comparison set.
+- `train_ddpm_inpainting.py`: train the mask-conditioned pixel DDPM baseline.
+- `generate_ddpm_inpainting_dataset.py`: generate the fixed DDPM comparison set.
+- `build_poisson_blending.py`: build the Poisson blending comparison set.
+
+## Experiment Workflows
+
+These scripts reproduce bounded ablations. They are not new library APIs.
+Check `../experiments/registry.csv` before running them.
+
+- `run_seed_instability_matrix.py` / `analyze_seed_instability.py`
+- `run_hard_negative_experiment.py` / `analyze_hard_negative_experiment.py`
+- `run_mixed_hard_negative_experiment.py` / `analyze_mixed_hard_negative_experiment.py`
+- `run_signal_gray_experiment.py` / `analyze_signal_gray_experiment.py`
+- `run_gray_ablation_experiment.py`
+- `run_gray_shrink_experiment.py`
+
+## Data And Calibration Utilities
+
+- `build_hard_negative_manifests.py`: create deterministic multi-crop and hard-negative manifests.
+- `calibrate_ascr_signal.py`: calibrate ASCR lesion signal using CBIS-train statistics.
+- `stratify_synthetic_by_drift.py`: stratify synthetic samples for diagnostics.
 
 ## Analysis And Audits
 
