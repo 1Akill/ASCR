@@ -7,6 +7,7 @@ pandas>=2.2,<3
 scikit-image>=0.24,<1
 scikit-learn>=1.5,<2
 opencv-python-headless>=4.10,<5
+pydicom>=3,<4
 
 # Medical imaging models and experiment tooling
 monai>=1.4,<2
