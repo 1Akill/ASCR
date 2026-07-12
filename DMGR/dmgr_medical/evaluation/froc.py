@@ -15,32 +15,7 @@ import torch
 from PIL import Image
 from torch import nn
 
-
-class SmallPatchCNN(nn.Module):
-    def __init__(self) -> None:
-        super().__init__()
-        self.features = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(32),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(32, 64, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(64),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(64, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(128, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.AdaptiveAvgPool2d(1),
-        )
-        self.classifier = nn.Linear(128, 1)
-
-    def forward(self, image: torch.Tensor) -> torch.Tensor:
-        return self.classifier(self.features(image).flatten(1)).squeeze(1)
+from dmgr_medical.patch_models import SmallPatchCNN, build_patch_model
 
 
 def _read_gray(path: Path) -> np.ndarray:
@@ -193,7 +168,8 @@ def _positive_manifest(spec: str) -> tuple[str, Path]:
 
 def _load_model(model_path: Path, device: torch.device) -> nn.Module:
     checkpoint = torch.load(model_path, map_location=device, weights_only=False)
-    model = SmallPatchCNN().to(device)
+    architecture = checkpoint.get("args", {}).get("model_arch", "small_cnn")
+    model = build_patch_model(architecture).to(device)
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
     return model

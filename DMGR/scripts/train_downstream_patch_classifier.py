@@ -26,6 +26,13 @@ from PIL import Image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
+try:
+    from scripts import _bootstrap  # noqa: F401
+except ModuleNotFoundError:  # pragma: no cover - direct script execution
+    import _bootstrap  # noqa: F401
+
+from dmgr_medical.patch_models import MODEL_ARCHITECTURES, build_patch_model
+
 
 @dataclass(frozen=True)
 class Record:
@@ -69,6 +76,32 @@ def _local_records(manifest: Path, split: str, *, source: str) -> list[Record]:
             )
         )
     return records
+
+
+def _oversampled_positive_records(
+    records: list[Record], *, limit: int, seed: int
+) -> list[Record]:
+    if not records:
+        raise ValueError("positive records must not be empty")
+    generator = torch.Generator().manual_seed(seed)
+    result: list[Record] = []
+    while len(result) < limit:
+        for index in torch.randperm(len(records), generator=generator).tolist():
+            original = records[index]
+            result.append(
+                Record(
+                    image_path=original.image_path,
+                    label=1,
+                    source="real_positive_oversample",
+                    crop_top=original.crop_top,
+                    crop_left=original.crop_left,
+                    crop_size=original.crop_size,
+                    sample_id=f"oversample_{len(result):05d}_{original.sample_id}",
+                )
+            )
+            if len(result) == limit:
+                break
+    return result
 
 
 def _global_negative_records(
@@ -238,6 +271,8 @@ class PatchClassificationDataset(Dataset):
         random_noise_std: float = 0.015,
         random_gamma_min: float = 1.0,
         random_gamma_max: float = 1.0,
+        photometric_probability: float = 1.0,
+        negative_photometric_scale: float = 1.0,
     ) -> None:
         if not records:
             raise ValueError("records must not be empty")
@@ -252,8 +287,14 @@ class PatchClassificationDataset(Dataset):
         self.random_noise_std = float(random_noise_std)
         self.random_gamma_min = float(random_gamma_min)
         self.random_gamma_max = float(random_gamma_max)
+        self.photometric_probability = float(photometric_probability)
+        self.negative_photometric_scale = float(negative_photometric_scale)
         if self.random_gamma_min <= 0 or self.random_gamma_max < self.random_gamma_min:
             raise ValueError("gamma bounds must be positive and ordered")
+        if not 0.0 <= self.photometric_probability <= 1.0:
+            raise ValueError("photometric_probability must be between 0 and 1")
+        if not 0.0 <= self.negative_photometric_scale <= 1.0:
+            raise ValueError("negative_photometric_scale must be between 0 and 1")
 
     def __len__(self) -> int:
         return len(self.records)
@@ -285,7 +326,7 @@ class PatchClassificationDataset(Dataset):
             array = np.asarray(crop, dtype=np.float32).copy()
         return torch.from_numpy(array).unsqueeze(0).div_(127.5).sub_(1.0)
 
-    def _augment(self, tensor: torch.Tensor, index: int) -> torch.Tensor:
+    def _augment(self, tensor: torch.Tensor, index: int, label: int) -> torch.Tensor:
         if not self.train:
             return tensor
         generator = torch.Generator()
@@ -299,31 +340,44 @@ class PatchClassificationDataset(Dataset):
             dx = int(torch.randint(-pad, pad + 1, (), generator=generator).item())
             tensor = torch.nn.functional.pad(tensor, (pad, pad, pad, pad), mode="reflect")
             tensor = tensor[:, pad + dy : pad + dy + height, pad + dx : pad + dx + width]
-        if self.random_gamma_min != 1.0 or self.random_gamma_max != 1.0:
+        apply_photometric = self.photometric_probability > 0.0
+        if 0.0 < self.photometric_probability < 1.0:
+            apply_photometric = (
+                torch.rand((), generator=generator).item() < self.photometric_probability
+            )
+        scale = self.negative_photometric_scale if label == 0 else 1.0
+        gamma_min = math.exp(math.log(self.random_gamma_min) * scale)
+        gamma_max = math.exp(math.log(self.random_gamma_max) * scale)
+        contrast = self.random_contrast * scale
+        intensity_shift = self.random_intensity_shift * scale
+        noise_std = self.random_noise_std * scale
+        if apply_photometric and (
+            gamma_min != 1.0 or gamma_max != 1.0
+        ):
             unit = torch.rand((), generator=generator).item()
-            log_gamma = math.log(self.random_gamma_min) + unit * (
-                math.log(self.random_gamma_max) - math.log(self.random_gamma_min)
+            log_gamma = math.log(gamma_min) + unit * (
+                math.log(gamma_max) - math.log(gamma_min)
             )
             gamma = math.exp(log_gamma)
             tensor = ((tensor + 1.0) * 0.5).clamp_(0.0, 1.0).pow_(gamma).mul_(2.0).sub_(1.0)
-        if self.random_contrast > 0:
+        if apply_photometric and contrast > 0:
             factor = 1.0 + float(
-                (torch.rand((), generator=generator).item() * 2.0 - 1.0) * self.random_contrast
+                (torch.rand((), generator=generator).item() * 2.0 - 1.0) * contrast
             )
             tensor = tensor * factor
-        if self.random_intensity_shift > 0:
+        if apply_photometric and intensity_shift > 0:
             shift = float(
                 (torch.rand((), generator=generator).item() * 2.0 - 1.0)
-                * self.random_intensity_shift
+                * intensity_shift
             )
             tensor = tensor + shift
-        if self.random_noise_std > 0:
-            tensor = tensor + torch.randn(tensor.shape, generator=generator) * self.random_noise_std
+        if apply_photometric and noise_std > 0:
+            tensor = tensor + torch.randn(tensor.shape, generator=generator) * noise_std
         return tensor.clamp_(-1.0, 1.0)
 
     def __getitem__(self, index: int) -> dict[str, object]:
         record = self.records[index]
-        image = self._augment(self._load_crop(record), index)
+        image = self._augment(self._load_crop(record), index, record.label)
         return {
             "image": image,
             "label": torch.tensor(float(record.label), dtype=torch.float32),
@@ -394,33 +448,6 @@ class FixedRatioBatchSampler:
             ]
             permutation = torch.randperm(len(batch), generator=shuffle_generator).tolist()
             yield [batch[index] for index in permutation]
-
-
-class SmallPatchCNN(nn.Module):
-    def __init__(self) -> None:
-        super().__init__()
-        self.features = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(32),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(32, 64, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(64),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(64, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.MaxPool2d(2),
-            nn.Conv2d(128, 128, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(inplace=True),
-            nn.AdaptiveAvgPool2d(1),
-        )
-        self.classifier = nn.Linear(128, 1)
-
-    def forward(self, image: torch.Tensor) -> torch.Tensor:
-        return self.classifier(self.features(image).flatten(1)).squeeze(1)
 
 
 def _seed_everything(seed: int) -> None:
@@ -578,6 +605,8 @@ def _train_group(
         random_noise_std=0.0 if args.no_train_augmentation else args.random_noise_std,
         random_gamma_min=1.0 if args.no_train_augmentation else args.random_gamma_min,
         random_gamma_max=1.0 if args.no_train_augmentation else args.random_gamma_max,
+        photometric_probability=0.0 if args.no_train_augmentation else args.photometric_probability,
+        negative_photometric_scale=args.negative_photometric_scale,
     )
     val_dataset = PatchClassificationDataset(
         val_records,
@@ -591,6 +620,8 @@ def _train_group(
         random_noise_std=0.0,
         random_gamma_min=1.0,
         random_gamma_max=1.0,
+        photometric_probability=0.0,
+        negative_photometric_scale=1.0,
     )
     if args.hard_negative_fraction is None:
         sampler = WeightedRandomSampler(
@@ -641,7 +672,7 @@ def _train_group(
         num_workers=args.num_workers,
         pin_memory=device.type == "cuda",
     )
-    model = SmallPatchCNN().to(device)
+    model = build_patch_model(args.model_arch).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     criterion = nn.BCEWithLogitsLoss()
 
@@ -768,6 +799,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--image-size", type=int, default=80)
+    parser.add_argument("--model-arch", choices=sorted(MODEL_ARCHITECTURES), default="small_cnn")
     parser.add_argument("--synthetic-limit", type=int, default=256)
     parser.add_argument("--seed", type=int, default=9101)
     parser.add_argument("--model-seed", type=int)
@@ -792,6 +824,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--random-noise-std", type=float, default=0.015)
     parser.add_argument("--random-gamma-min", type=float, default=1.0)
     parser.add_argument("--random-gamma-max", type=float, default=1.0)
+    parser.add_argument("--photometric-probability", type=float, default=1.0)
+    parser.add_argument("--negative-photometric-scale", type=float, default=1.0)
     return parser.parse_args()
 
 
@@ -887,6 +921,9 @@ def main() -> None:
     val_records = real_val_pos + real_val_neg
     synthetic_groups = {
         "real_only": [],
+        "real_only_oversampled": _oversampled_positive_records(
+            real_train_pos, limit=args.synthetic_limit, seed=args.seed
+        ),
         "copy_paste": _synthetic_positive_records(
             args.copy_paste_manifest,
             source="synthetic_copy_paste",

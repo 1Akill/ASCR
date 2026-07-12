@@ -14,9 +14,22 @@ from scripts.train_downstream_patch_classifier import (
     Record,
     _global_negative_records,
     _negative_records_from_manifest,
+    _oversampled_positive_records,
     resolve_component_seeds,
     validate_hard_negative_args,
 )
+
+
+def test_oversampled_positive_records_repeat_real_images_with_unique_ids(tmp_path: Path) -> None:
+    records = [
+        Record(str(tmp_path / "a.png"), 1, "real", 0, 0, 80, "a"),
+        Record(str(tmp_path / "b.png"), 1, "real", 0, 0, 80, "b"),
+    ]
+    repeated = _oversampled_positive_records(records, limit=5, seed=9101)
+    assert len(repeated) == 5
+    assert {record.image_path for record in repeated} <= {record.image_path for record in records}
+    assert len({record.sample_id for record in repeated}) == 5
+    assert all(record.source == "real_positive_oversample" for record in repeated)
 
 
 def test_component_seeds_inherit_legacy_seed() -> None:
@@ -119,6 +132,66 @@ def test_nontrivial_gamma_is_deterministic_and_changes_tensor(tmp_path: Path) ->
 
     assert torch.equal(first, repeated)
     assert not torch.equal(first, baseline)
+
+
+def test_zero_photometric_probability_disables_gray_transforms(tmp_path: Path) -> None:
+    image_path = tmp_path / "gradient.png"
+    Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)
+    record = Record(str(image_path), 1, "real", 0, 0, 80, "sample")
+    common = dict(
+        records=[record], image_size=80, train=True, seed=9101,
+        random_horizontal_flip=False, random_translate_px=0,
+    )
+    baseline = PatchClassificationDataset(
+        **common, random_intensity_shift=0.0, random_contrast=0.0,
+        random_noise_std=0.0,
+    )[0]["image"]
+    disabled = PatchClassificationDataset(
+        **common, random_intensity_shift=0.1, random_contrast=0.2,
+        random_noise_std=0.03, random_gamma_min=0.7, random_gamma_max=1.4,
+        photometric_probability=0.0,
+    )[0]["image"]
+    assert torch.equal(disabled, baseline)
+
+
+def test_photometric_probability_must_be_a_probability(tmp_path: Path) -> None:
+    image_path = tmp_path / "image.png"
+    Image.fromarray(np.zeros((80, 80), dtype=np.uint8)).save(image_path)
+    record = Record(str(image_path), 1, "real", 0, 0, 80, "sample")
+    with pytest.raises(ValueError, match="photometric_probability"):
+        PatchClassificationDataset(
+            [record], image_size=80, train=True, seed=1,
+            photometric_probability=1.1,
+        )
+
+
+def test_negative_photometric_scale_only_weakens_negative_records(tmp_path: Path) -> None:
+    image_path = tmp_path / "gradient.png"
+    Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)
+    positive = Record(str(image_path), 1, "positive", 0, 0, 80, "positive")
+    negative = Record(str(image_path), 0, "negative", 0, 0, 80, "negative")
+    common = dict(
+        image_size=80, train=True, seed=9101, random_horizontal_flip=False,
+        random_translate_px=0, random_intensity_shift=0.1, random_contrast=0.2,
+        random_noise_std=0.03, random_gamma_min=0.7, random_gamma_max=1.4,
+    )
+    full = PatchClassificationDataset([positive, negative], **common)
+    asymmetric = PatchClassificationDataset(
+        [positive, negative], negative_photometric_scale=0.5, **common
+    )
+    assert torch.equal(full[0]["image"], asymmetric[0]["image"])
+    assert not torch.equal(full[1]["image"], asymmetric[1]["image"])
+
+
+def test_negative_photometric_scale_must_be_bounded(tmp_path: Path) -> None:
+    image_path = tmp_path / "image.png"
+    Image.fromarray(np.zeros((80, 80), dtype=np.uint8)).save(image_path)
+    record = Record(str(image_path), 0, "negative", 0, 0, 80, "negative")
+    with pytest.raises(ValueError, match="negative_photometric_scale"):
+        PatchClassificationDataset(
+            [record], image_size=80, train=True, seed=1,
+            negative_photometric_scale=-0.1,
+        )
 
 
 def test_negative_crop_seed_changes_train_crops_but_not_sample_ids(tmp_path: Path) -> None:

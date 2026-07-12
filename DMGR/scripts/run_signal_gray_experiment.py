@@ -29,6 +29,7 @@ def build_experiment_matrix() -> list[ExperimentRun]:
         "ascr_baseline",
         "ascr_signal_calibrated",
         "ascr_calibrated_gray_robust",
+        "ascr_baseline_mild_gray_robust",
     )
     return [ExperimentRun(condition, seed) for seed in range(9201, 9206) for condition in conditions]
 
@@ -37,7 +38,7 @@ def build_training_command(run: ExperimentRun, args: argparse.Namespace) -> list
     trainer = Path(__file__).with_name("train_downstream_patch_classifier.py")
     manifest = (
         args.baseline_ascr_manifest
-        if run.condition == "ascr_baseline"
+        if run.condition in {"ascr_baseline", "ascr_baseline_mild_gray_robust"}
         else args.calibrated_ascr_manifest
     )
     command = [
@@ -67,6 +68,16 @@ def build_training_command(run: ExperimentRun, args: argparse.Namespace) -> list
                 "--random-noise-std", "0.03",
                 "--random-gamma-min", "0.7",
                 "--random-gamma-max", "1.4",
+            ]
+        )
+    if run.condition == "ascr_baseline_mild_gray_robust":
+        command.extend(
+            [
+                "--random-contrast", "0.1",
+                "--random-intensity-shift", "0.05",
+                "--random-noise-std", "0.015",
+                "--random-gamma-min", "0.85",
+                "--random-gamma-max", "1.2",
             ]
         )
     return command

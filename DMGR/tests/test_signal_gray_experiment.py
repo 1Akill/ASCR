@@ -29,11 +29,12 @@ def _args(tmp_path: Path, *, dry_run: bool = False) -> Namespace:
     )
 
 
-def test_matrix_routes_three_conditions_over_five_seeds(tmp_path: Path) -> None:
+def test_matrix_routes_four_conditions_over_five_seeds(tmp_path: Path) -> None:
     matrix = build_experiment_matrix()
-    assert len(matrix) == 15
+    assert len(matrix) == 20
     assert {item.condition for item in matrix} == {
-        "ascr_baseline", "ascr_signal_calibrated", "ascr_calibrated_gray_robust"
+        "ascr_baseline", "ascr_signal_calibrated", "ascr_calibrated_gray_robust",
+        "ascr_baseline_mild_gray_robust",
     }
     assert {item.model_seed for item in matrix} == set(range(9201, 9206))
     args = _args(tmp_path)
@@ -43,6 +44,13 @@ def test_matrix_routes_three_conditions_over_five_seeds(tmp_path: Path) -> None:
     assert "--random-gamma-min 0.7" in commands["ascr_calibrated_gray_robust"]
     assert "--random-gamma-max 1.4" in commands["ascr_calibrated_gray_robust"]
     assert "--random-contrast 0.2" in commands["ascr_calibrated_gray_robust"]
+    mild = commands["ascr_baseline_mild_gray_robust"]
+    assert str(args.baseline_ascr_manifest) in mild
+    assert "--random-contrast 0.1" in mild
+    assert "--random-intensity-shift 0.05" in mild
+    assert "--random-noise-std 0.015" in mild
+    assert "--random-gamma-min 0.85" in mild
+    assert "--random-gamma-max 1.2" in mild
 
 
 def test_runner_resumes_and_dry_run_is_side_effect_free(tmp_path: Path) -> None:
@@ -53,7 +61,7 @@ def test_runner_resumes_and_dry_run_is_side_effect_free(tmp_path: Path) -> None:
     checkpoint.touch()
     calls: list[list[str]] = []
     run_experiment(args, runner=lambda command, check: calls.append(command))
-    assert len(calls) == 14
+    assert len(calls) == 19
     dry = _args(tmp_path / "dry", dry_run=True)
     run_experiment(dry, runner=lambda command, check: None)
     assert not dry.output_root.exists()
