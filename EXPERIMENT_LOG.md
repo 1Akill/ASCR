@@ -1605,3 +1605,21 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 2. 波动大部分是小样本下游分类器与外部域偏移共同造成的，不足以直接否定 ASCR。
 3. ASCR 对训练阴性背景选择更敏感，这可能解释其外部性能不稳定，后续应固定阴性 crop 集合或扩大每个病例的阴性采样覆盖。
 4. 本实验复用同一个 ASCR 合成 manifest，没有检验 ASCR generator seed 的稳定性。
+
+## 2026-07-12 — Corrected Copy-Paste and SPADE Baseline
+
+- Root cause of the old Copy-Paste/Simple Insert equality: both modes used the same soft-alpha composition branch.
+- Corrected Copy-Paste uses the hard lesion mask; Simple Insert retains the prior soft-alpha behavior. The regenerated 128 paired outputs are 0/128 pixel-identical.
+- Corrected Copy-Paste (5 seeds): INbreast CPM 0.6295 +/- 0.0639, CBIS CPM 0.5840 +/- 0.0304, INbreast FP/image 4.7674 +/- 0.9756.
+- SPADE was trained only on 445 CBIS local/train patches for 10,000 steps. Inference reused the fixed 128 background/location/mask conditions and preserved all pixels outside the dilated lesion support exactly.
+- SPADE (5 seeds): INbreast CPM 0.5852 +/- 0.0484, CBIS CPM 0.6044 +/- 0.0147, INbreast FP/image 3.9278 +/- 0.4875.
+- ASCR versus SPADE: +0.0682 INbreast CPM (5/5, paired p=0.0374), +0.0253 CBIS CPM (5/5, p=0.0403), and +1.2482 FP/image (ASCR higher; p=0.0015).
+- Interpretation: ASCR significantly improves sensitivity over SPADE on both datasets, while SPADE provides significantly better external false-positive control.
+
+## 2026-07-12 — Mask-conditioned DDPM Inpainting Baseline
+
+- Trained only on 445 CBIS local/train patches for 30,000 steps with 200 diffusion steps and EMA weights; no CBIS validation or INbreast tuning.
+- Generated 128/128 fixed-condition samples. Pixels outside the dilated lesion support were preserved exactly; mean absolute signal change inside support was 10.20 gray levels.
+- Five-seed downstream result: INbreast CPM 0.6056 +/- 0.0828, CBIS CPM 0.5838 +/- 0.0240, INbreast FP/image 4.5485 +/- 0.9991.
+- ASCR versus DDPM: +0.0478 INbreast CPM (4/5 ASCR wins, paired p=0.2191), +0.0459 CBIS CPM (4/5 ASCR wins, p=0.0468), and +0.6276 FP/image (p=0.1449).
+- The implemented task-matched U-Net has 0.89M parameters, so this establishes a controlled pixel-DDPM baseline, not a claim against a large foundation diffusion model.
