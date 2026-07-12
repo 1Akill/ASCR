@@ -141,6 +141,27 @@ def _nms(boxes: np.ndarray, scores: np.ndarray, iou_threshold: float) -> np.ndar
 
 
 @torch.no_grad()
+def _score_candidate_grid(
+    model: nn.Module,
+    image: np.ndarray,
+    *,
+    crop_size: int,
+    stride: int,
+    batch_size: int,
+    device: torch.device,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Score every sliding-window candidate before image-dependent filtering."""
+    tensors, boxes = _window_batch(image, crop_size=crop_size, stride=stride)
+    scores: list[np.ndarray] = []
+    model.eval()
+    for start in range(0, len(tensors), batch_size):
+        batch = tensors[start : start + batch_size].to(device)
+        scores.append(model(batch).detach().cpu().numpy())
+    logits = np.concatenate(scores)
+    return boxes, logits
+
+
+@torch.no_grad()
 def _predict_candidates(
     model: nn.Module,
     image: np.ndarray,
@@ -154,13 +175,15 @@ def _predict_candidates(
     component_cache: dict[tuple[str, str, int, int], np.ndarray] | None,
     device: torch.device,
 ) -> tuple[np.ndarray, np.ndarray]:
-    tensors, boxes = _window_batch(image, crop_size=crop_size, stride=stride)
-    scores: list[np.ndarray] = []
-    model.eval()
-    for start in range(0, len(tensors), batch_size):
-        batch = tensors[start : start + batch_size].to(device)
-        scores.append(torch.sigmoid(model(batch)).detach().cpu().numpy())
-    score_array = np.concatenate(scores)
+    boxes, logits = _score_candidate_grid(
+        model,
+        image,
+        crop_size=crop_size,
+        stride=stride,
+        batch_size=batch_size,
+        device=device,
+    )
+    score_array = 1.0 / (1.0 + np.exp(-logits))
     cache_key = (component_filter, image_key, int(crop_size), int(stride))
     if component_cache is not None and cache_key in component_cache:
         component_keep = component_cache[cache_key]
