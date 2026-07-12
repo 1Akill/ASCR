@@ -341,7 +341,10 @@ def _compose(
 
     simple_region = region * (1.0 - alpha3) + adjusted_local * alpha3
 
-    if mode in {"copy_paste", "simple_insert"}:
+    if mode == "copy_paste":
+        hard_alpha = lesion.astype(np.float32)
+        composed_region = region * (1.0 - hard_alpha) + adjusted_local * hard_alpha
+    elif mode == "simple_insert":
         composed_region = simple_region
     elif mode == "mask_inpaint_baseline":
         composed_region = _mask_inpaint_baseline_region(
