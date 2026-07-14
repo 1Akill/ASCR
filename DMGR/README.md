@@ -1,5 +1,7 @@
 # DMGR Medical Implementation Workspace
 
+当前项目任务、正式结果、失败实验和唯一下一步见 [`../CURRENT_STATUS.md`](../CURRENT_STATUS.md)。不要从单个输出目录或历史计划推断当前结论。
+
 This repository contains the CBIS-DDSM implementation code used by the current
 research mainline.
 

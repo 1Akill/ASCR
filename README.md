@@ -1,5 +1,7 @@
 # Workspace Index
 
+当前项目状态只看 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。该文件优先于历史实验日志、研究定位快照和单个实验报告。
+
 This workspace now has a clear split:
 
 - `docs/research_positioning_v1/`: canonical research positioning, task framing, and baseline plans.
@@ -9,11 +11,9 @@ This workspace now has a clear split:
 
 Read these first:
 
-1. `docs/research_positioning_v1/paper_storyline_v1.md`
-2. `docs/research_positioning_v1/innovation_audit.md`
-3. `docs/research_positioning_v1/downstream_task_and_metrics.md`
-4. `docs/research_positioning_v1/baseline_and_sota_plan.md`
-5. `docs/research_positioning_v1/architecture_innovation_plan.md`
-6. `EXPERIMENT_LOG.md`
+1. `CURRENT_STATUS.md`
+2. `DMGR/experiments/registry.csv`
+3. `EXPERIMENT_LOG.md`
+4. `docs/research_positioning_v1/paper_storyline_v1.md`
 
 Implementation code and scripts remain in `DMGR/`.

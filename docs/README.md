@@ -1,5 +1,7 @@
 # Research Positioning V1
 
+当前实验事实、正式主张和唯一下一步以 [`../CURRENT_STATUS.md`](../CURRENT_STATUS.md) 为准。本目录是研究定位与论文规划材料，不是当前状态源。
+
 This directory is the canonical research mainline for the current project.
 
 Start here:
