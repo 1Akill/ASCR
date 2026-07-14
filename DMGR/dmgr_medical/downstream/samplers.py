@@ -11,8 +11,8 @@ class FixedRatioBatchSampler:
         steps: int, seed: int) -> None:
         if not positive_indices or not ordinary_negative_indices:
             raise ValueError("positive and ordinary-negative pools must be non-empty")
-        if hard_fraction not in {0.0, 0.25, 0.5}:
-            raise ValueError("hard_fraction must be one of 0, 0.25, or 0.5")
+        if not 0.0 <= hard_fraction <= 1.0:
+            raise ValueError("hard_fraction must be between 0 and 1")
         if hard_fraction > 0 and not hard_negative_indices:
             raise ValueError("positive hard_fraction requires a non-empty hard-negative pool")
         if batch_size <= 0 or batch_size % 2:

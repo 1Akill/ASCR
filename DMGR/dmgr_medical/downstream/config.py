@@ -69,7 +69,7 @@ def validate_hard_negative_args(args: argparse.Namespace) -> None:
         if args.hard_negative_manifest is not None:
             raise ValueError("hard-negative manifest requires --hard-negative-fraction")
         return
-    if fraction not in {0.0, 0.25, 0.5}:
-        raise ValueError("hard-negative fraction must be one of 0, 0.25, or 0.5")
+    if not 0.0 <= fraction <= 1.0:
+        raise ValueError("hard-negative fraction must be between 0 and 1")
     if fraction > 0 and args.hard_negative_manifest is None:
         raise ValueError("positive hard-negative fraction requires a hard-negative manifest")

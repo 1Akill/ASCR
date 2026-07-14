@@ -7,7 +7,7 @@ from scripts.train_downstream_patch_classifier import FixedRatioBatchSampler
 
 @pytest.mark.parametrize(
     ("fraction", "ordinary_count", "hard_count"),
-    [(0.0, 32, 0), (0.25, 24, 8), (0.5, 16, 16)],
+    [(0.0, 32, 0), (0.03125, 31, 1), (0.25, 24, 8), (0.5, 16, 16)],
 )
 def test_fixed_ratio_sampler_emits_exact_pool_allocations(
     fraction: float,
@@ -62,7 +62,8 @@ def test_fixed_ratio_sampler_is_deterministic_by_seed() -> None:
         {"ordinary_negative_indices": []},
         {"hard_negative_indices": [], "hard_fraction": 0.25},
         {"hard_fraction": 0.1},
-        {"hard_fraction": 0.75},
+        {"hard_fraction": -0.25},
+        {"hard_fraction": 1.25},
         {"batch_size": 63},
     ],
 )

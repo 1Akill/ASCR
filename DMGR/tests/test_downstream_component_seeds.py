@@ -291,6 +291,15 @@ def test_hard_fraction_zero_is_valid_without_manifest() -> None:
     validate_hard_negative_args(args)
 
 
+def test_low_positive_hard_fraction_is_valid_with_manifest(tmp_path: Path) -> None:
+    args = Namespace(
+        hard_negative_fraction=0.03125,
+        hard_negative_manifest=tmp_path / "hard.csv",
+    )
+
+    validate_hard_negative_args(args)
+
+
 @pytest.mark.parametrize(
     ("mutation", "message"),
     [
