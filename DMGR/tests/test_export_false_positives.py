@@ -10,6 +10,7 @@ from dmgr_medical.evaluation.export_false_positives import (
     annotation_template,
     export_false_positives,
     prepare_output_dir,
+    select_normal_manifest,
     validate_normal_manifest,
 )
 
@@ -28,6 +29,36 @@ def test_validate_normal_manifest_locks_kind_split_count_and_size_columns() -> N
     validate_normal_manifest(frame, expected_images=2)
     with pytest.raises(ValueError, match="expected 3"):
         validate_normal_manifest(frame, expected_images=3)
+
+
+def test_validate_normal_manifest_accepts_explicit_training_split() -> None:
+    frame = pd.DataFrame(
+        {
+            "kind": ["global"],
+            "split": ["train"],
+            "height": [256],
+            "width": [256],
+            "image_path": ["train.png"],
+        }
+    )
+
+    validate_normal_manifest(frame, expected_images=1, expected_split="train")
+    with pytest.raises(ValueError, match="split=test"):
+        validate_normal_manifest(frame, expected_images=1, expected_split="test")
+
+
+def test_select_normal_manifest_filters_mixed_clinical_manifest() -> None:
+    frame = pd.DataFrame(
+        {
+            "kind": ["global", "global", "local"],
+            "split": ["train", "val", "train"],
+            "patch_id": ["keep", "wrong-split", "wrong-kind"],
+        }
+    )
+
+    selected = select_normal_manifest(frame, split="train")
+
+    assert selected["patch_id"].tolist() == ["keep"]
 
 
 def test_prepare_output_dir_rejects_existing_files_without_overwrite(

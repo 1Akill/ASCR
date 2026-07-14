@@ -43,7 +43,24 @@ VISUAL_CATEGORIES = [
 ]
 
 
-def validate_normal_manifest(frame: pd.DataFrame, *, expected_images: int) -> None:
+def select_normal_manifest(frame: pd.DataFrame, *, split: str) -> pd.DataFrame:
+    """Select lesion-free global rows for one locked data split."""
+    required = {"kind", "split"}
+    missing = required - set(frame.columns)
+    if missing:
+        raise ValueError(f"Normal manifest missing columns: {sorted(missing)}")
+    return frame[
+        frame["kind"].astype(str).eq("global")
+        & frame["split"].astype(str).eq(str(split))
+    ].copy()
+
+
+def validate_normal_manifest(
+    frame: pd.DataFrame,
+    *,
+    expected_images: int,
+    expected_split: str = "test",
+) -> None:
     """Validate the frozen lesion-free 256x256 test-patch manifest."""
     required = {"kind", "split", "height", "width", "image_path"}
     missing = required - set(frame.columns)
@@ -55,8 +72,10 @@ def validate_normal_manifest(frame: pd.DataFrame, *, expected_images: int) -> No
         )
     if set(frame["kind"].astype(str)) != {"global"}:
         raise ValueError("Normal manifest must contain only kind=global")
-    if set(frame["split"].astype(str)) != {"test"}:
-        raise ValueError("Normal manifest must contain only split=test")
+    if set(frame["split"].astype(str)) != {str(expected_split)}:
+        raise ValueError(
+            f"Normal manifest must contain only split={expected_split}"
+        )
     if not ((frame["height"] == 256) & (frame["width"] == 256)).all():
         raise ValueError("Normal manifest must contain only 256x256 patches")
 
@@ -279,11 +298,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--normal-manifest", type=Path, required=True)
     parser.add_argument("--threshold-metrics", type=Path, required=True)
-    parser.add_argument("--reference-results", type=Path, required=True)
+    parser.add_argument("--reference-results", type=Path)
     parser.add_argument("--run-dir", type=Path, action="append", required=True)
     parser.add_argument("--seed", type=int, action="append", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--expected-images", type=int, default=1136)
+    parser.add_argument("--normal-split", choices=("train", "test"), default="test")
     parser.add_argument("--fp-target", type=float, default=1.0)
     parser.add_argument("--crop-size", type=int, default=80)
     parser.add_argument("--stride", type=int, default=32)
@@ -312,8 +332,15 @@ def main() -> None:
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is not available")
 
-    manifest = pd.read_csv(args.normal_manifest)
-    validate_normal_manifest(manifest, expected_images=args.expected_images)
+    manifest = select_normal_manifest(
+        pd.read_csv(args.normal_manifest),
+        split=args.normal_split,
+    )
+    validate_normal_manifest(
+        manifest,
+        expected_images=args.expected_images,
+        expected_split=args.normal_split,
+    )
     thresholds = load_locked_thresholds(
         pd.read_csv(args.threshold_metrics),
         seeds=seeds,
@@ -370,20 +397,25 @@ def main() -> None:
         component_filter=args.component_filter,
         review_limit=args.review_limit,
     )
-    reference = pd.read_csv(args.reference_results)
-    reproduction = check_fp_reproduction(
-        candidates,
-        reference,
-        normal_images=args.expected_images,
-        tolerance=1e-6,
-    )
     seed_stats = pd.read_csv(args.output_dir / "false_positive_summary_by_seed.csv")
-    reproduction = reproduction.merge(
-        seed_stats.drop(columns=["candidate_count"]),
-        on="seed",
-        how="left",
-    )
-    reproduction.to_csv(
+    if args.reference_results is not None:
+        reference = pd.read_csv(args.reference_results)
+        final_summary = check_fp_reproduction(
+            candidates,
+            reference,
+            normal_images=args.expected_images,
+            tolerance=1e-6,
+        ).merge(
+            seed_stats.drop(columns=["candidate_count"]),
+            on="seed",
+            how="left",
+        )
+    else:
+        final_summary = seed_stats.copy()
+        final_summary["fp_per_image"] = (
+            final_summary["candidate_count"] / int(args.expected_images)
+        )
+    final_summary.to_csv(
         args.output_dir / "false_positive_summary_by_seed.csv",
         index=False,
     )
@@ -393,9 +425,12 @@ def main() -> None:
         {
             "normal_manifest": str(args.normal_manifest),
             "threshold_metrics": str(args.threshold_metrics),
-            "reference_results": str(args.reference_results),
+            "reference_results": (
+                str(args.reference_results) if args.reference_results is not None else None
+            ),
             "run_dirs": [str(path) for path in args.run_dir],
             "expected_images": int(args.expected_images),
+            "normal_split": args.normal_split,
             "fp_target": float(args.fp_target),
             "batch_size": int(args.batch_size),
             "device_requested": args.device,
@@ -403,6 +438,7 @@ def main() -> None:
         }
     )
     config_path.write_text(json.dumps(config, indent=2, sort_keys=True) + "\n")
-    print("\nFP/image reproduction:")
-    print(reproduction.to_string(index=False))
+    heading = "FP/image reproduction" if args.reference_results is not None else "Mining summary"
+    print(f"\n{heading}:")
+    print(final_summary.to_string(index=False))
     print(f"\nSaved artifacts: {args.output_dir}")
