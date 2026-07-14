@@ -12,6 +12,7 @@ The wrappers are grouped by use, not by history.
 
 - `build_cbis_manifest.py`: build the UID-resolved CBIS-DDSM calcification manifest.
 - `generate_cbis_patches.py`: generate raw grayscale global anatomy and local lesion training patches.
+- `export_fixed_threshold_false_positives.py`: export ASCR false positives at locked validation thresholds from lesion-free 256x256 test patches; its FP/image unit is one evaluated patch, not one full mammogram.
 - `build_real_lesion_level_patches.py`: build real 256x256 lesion-level patches from the manifest.
 - `train_diffusion.py`: train a single-channel Global or Local diffusion branch.
 - `sample_medical.py`: generate reproducible grayscale medical-image samples from EMA weights.
