@@ -178,7 +178,11 @@ ASCR 的外部 CPM 与最佳 Real-only 基本持平，但误报更高。不能�
 | 当前唯一状态页 | `/root/code/CURRENT_STATUS.md` |
 | 完整历史实验日志 | `/root/code/EXPERIMENT_LOG.md` |
 | 实验有效性注册表 | `/root/code/DMGR/experiments/registry.csv` |
+| 实验产物统一清单 | `/root/code/DMGR/experiments/artifact_manifest.csv` |
+| 2026-07-14 归档映射 | `/root/code/DMGR/experiments/ARTIFACT_ARCHIVE_2026-07-14.md` |
 | 架构与评估协议 | `/root/code/DMGR/docs/ARCHITECTURE.md` |
+
+产物管理规则：`registry.csv` 判断实验结论是否有效；`artifact_manifest.csv` 关联报告、checkpoint、结论来源和保留状态。`/root/autodl-tmp/dmgr-data/archive/` 仅保存 smoke、quicktest、旧验证和已被替代产物，不得作为新论文主结果来源。
 
 ### Canonical 主结果
 

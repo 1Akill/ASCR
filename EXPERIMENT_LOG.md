@@ -12,6 +12,17 @@
 
 ---
 
+## 2026-07-14 实验产物整理
+
+- 新增 `DMGR/experiments/artifact_manifest.csv`，统一关联实验状态、报告、checkpoint、结论来源和保留策略。
+- 19 个旧验证、quicktest、单 seed 或已被替代的 FROC 报告目录移入 `/root/autodl-tmp/dmgr-data/archive/2026-07-14/reports/froc/`。
+- 5 组明确标记为 smoke 的 downstream checkpoint 和 39 个旧验证 checkpoint 分别移入日期归档。
+- Paired-ASCR smoke、早期 rectification smoke、smoke 报告和 notebook cache 已移入同一归档根目录。
+- 本次整理没有删除产物，没有移动 `CURRENT_STATUS.md` 或 `registry.csv` 指向的正式主产物，也没有改变任何实验结论。
+- 完整旧路径与归档规则见 `DMGR/experiments/ARTIFACT_ARCHIVE_2026-07-14.md`。
+
+---
+
 ## 2026-07-14 冻结测试与 AI 伪影 hard-negative 更新
 
 本节优先于 2026-07-12 摘要中的 CBIS 主结果。2026-07-12 表格保留为冻结测试前的历史主协议结果，不得用其中的 `0.6297` 替代下表的冻结测试结果。INbreast 与跨骨干判断仍来自原 canonical/supporting 实验，未被本次仅 CBIS 的冻结测试替代。
