@@ -46,6 +46,14 @@ Check `../experiments/registry.csv` before running them.
 - `run_signal_gray_experiment.py` / `analyze_signal_gray_experiment.py`
 - `run_gray_ablation_experiment.py`
 - `run_gray_shrink_experiment.py`
+- `run_paired_ascr_experiment.py`: generate Paired-ASCR ring counterfactuals and run the lambda-zero controlled comparison; only smoke and single-seed validation stages are allowed.
+- `evaluate_paired_ascr_gate.py`: compare the center configuration with canonical ASCR on CBIS validation and apply canonical ASCR's locked 1 FP/patch thresholds to all groups.
+- `run_paired_ascr_grid.py`: run the locked 3 x 3 x 4 hyperparameter grid over five seeds with resumable artifacts; it has no frozen-test or external-data arguments.
+- `evaluate_paired_ascr_grid.py`: cache candidate-level CBIS-validation evaluation for all 180 grid models, apply the canonical ASCR threshold, enforce the preregistered selection rule, and write a checkpoint-hashed selection lock.
+- `evaluate_locked_paired_ascr_frozen.py`: verify the selection lock and run the single authorized frozen CBIS evaluation, including canonical FROC and fixed-validation-threshold comparisons; it has no INbreast input.
+- `generate_paired_ascr_counterfactuals.py`: construct provenance-checked `x_base/x_low` pairs with ring-only PGD.
+- `train_paired_ascr.py`: train `paired_lambda0` and `paired_ascr` with synchronized augmentation and the attraction-margin loss.
+- `run_paired_ascr_bnlocked_diagnostic.py`: run the v2 two-condition diagnostic where the low counterfactual branch retains gradients but cannot update BatchNorm running statistics.
 
 ## Data And Calibration Utilities
 

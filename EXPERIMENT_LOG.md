@@ -1,6 +1,6 @@
 # DMGR CBIS-DDSM 总实验记录
 
-更新时间：2026-07-12
+更新时间：2026-07-14
 
 说明：这份记录用于在删除旧实验目录后仍能保留完整实验脉络。因此本文尽量不依赖文件路径，而是直接记录实验设置、关键指标、筛选理由和最终结论。模型用“分支 + step + 采样器”的方式标识。
 
@@ -9,6 +9,65 @@
 - 本文件现在也是 ASCR / downstream quick-test 的唯一实验主记录。
 - 以下旧文档已并入本文件并计划移除：`claude_response.md`、`DMGR/docs/ascr_generation_experiment_log.md`、`DMGR/docs/ascr_smoke_verdict.md`。
 - `docs/research_positioning_v1/` 保留为研究定位和论文规划文档，不再承担实验结果汇总职责。
+
+---
+
+## 2026-07-14 冻结测试与 AI 伪影 hard-negative 更新
+
+本节优先于 2026-07-12 摘要中的 CBIS 主结果。2026-07-12 表格保留为冻结测试前的历史主协议结果，不得用其中的 `0.6297` 替代下表的冻结测试结果。INbreast 与跨骨干判断仍来自原 canonical/supporting 实验，未被本次仅 CBIS 的冻结测试替代。
+
+### 冻结 CBIS 测试：当前论文主表
+
+所有方法使用相同的五个下游模型 seed（9201--9205）。阈值只由 CBIS 验证集正常块确定。CPM 是 0.25、0.5、1、2、4 FP/256×256 评估块处敏感度的均值。
+
+| 方法 | 冻结 CBIS CPM |
+| --- | ---: |
+| ASCR | **0.6061 ± 0.0159** |
+| SPADE | 0.5773 ± 0.0159 |
+| Real-only positive oversampling | 0.5633 ± 0.0102 |
+| Poisson Blending | 0.5567 ± 0.0266 |
+| Simple Insert | 0.5562 ± 0.0514 |
+| Copy-Paste v2 | 0.5539 ± 0.0328 |
+| DDPM Inpainting | 0.5482 ± 0.0360 |
+| Real-only | 0.5362 ± 0.0332 |
+
+ASCR 相对 Real-only 的配对均值差为 `+0.0699`，五个 seed 全部获胜，配对 t 检验 `p=0.0065`。这是当前最强的 CBIS 主结果。它不单独证明 INbreast 外部提升、跨骨干一致性或整张乳腺摄影图上的误报改善。
+
+### 固定原 ASCR 阈值的误报口径
+
+在每个 seed 的原 ASCR 验证阈值下，冻结 CBIS 测试敏感度为 `0.6485 ± 0.0343`，正常块 FP/评估块为 `0.9646 ± 0.0207`。这里的一个 image 是一个 256×256 评估块，不是完整乳腺摄影图；论文和图表必须写成 `FP per 256×256 evaluation patch`，不得省略单位。
+
+### AI 预标伪影负样本：两项负面结果
+
+第一项实验把来自 CBIS 训练患者的 19 个 AI 预标伪影块直接追加到普通负样本池。ASCR CPM 从 `0.6061 ± 0.0159` 降至 `0.5745 ± 0.0394`，配对差 `-0.0317`，95% CI `[-0.0662, 0.0029]`，未满足 `-0.02` 非劣界值。该做法还改变 WeightedRandomSampler 的普通负样本概率图，不能作为干净的因果对照，也不得扩展。
+
+第二项实验把普通负样本池固定，并比较每批 32 个普通负样本的 `hard0` 与 31 个普通负样本加 1 个 AI hard negative 的 `hard3p125`。`hard0` CPM 为 `0.5790 ± 0.0178`，`hard3p125` 为 `0.5741 ± 0.0317`；配对差 `-0.0049`，95% CI `[-0.0499, 0.0401]`，`p=0.7773`，2/5 seed 获胜。0.25 与 0.5 FP/块分别出现 `+0.0368` 和 `+0.0172` 的探索性信号，但整体 CPM 没有改善，非劣性也未成立。
+
+当前决定：停止扩展这两个配方，不做跨骨干实验。若重新开启 hard-negative 路线，必须先对更大的、仅来自训练患者的候选池完成人工复核，再只在验证集上选择 hard-negative 比例；冻结测试集不得用于比例选择。
+
+### Paired-ASCR v1 实现状态
+
+Paired-ASCR v1 已完成 ring-only 反事实生成、配对同步增强、Small CNN 空间特征提取、吸引边际损失和 `paired_lambda0` 受控基线，并通过 8 对样本、2 step 的 CPU smoke。8/8 配对在冻结 probe 下的病灶—环带余弦相似度均下降。
+
+中心配置 `epsilon=4/255`、`delta=0.05`、`lambda_pair=0.05` 已完成五个 seed 的 CBIS 验证评估。canonical ASCR、`paired_lambda0`、Paired-ASCR 的 CPM 分别为 `0.6297 +/- 0.0175`、`0.6659 +/- 0.0152`、`0.6733 +/- 0.0145`。Paired-ASCR 相对 canonical ASCR 的配对差为 `+0.0435`，95% CI `[+0.0190, +0.0681]`，5/5 seed 获胜，`p=0.0079`，通过 `-0.02` 非劣门槛。
+
+固定 canonical ASCR 在验证集 1 FP/块处的 seed-specific 阈值后，Paired-ASCR 正常 FP/块为 `1.0923`，比 canonical ASCR 的 `1.0000` 高 `+0.0923`；差值 95% CI 为 `[-0.2449, +0.4296]`，`p=0.4895`。因此中心配置支持“验证 CPM 提高”，但不支持“误报降低”。收益主要集中在重新校准阈值后的 2--4 FP/块区域。
+
+`paired_lambda0` 会让反事实图参与同批前向传播并影响 BatchNorm，不能替代普通 ASCR 正式基线；其用途仅是隔离 pair loss。当前决定是启动预注册的 36 配置、5 seed 验证网格，寻找保持 CPM 非劣且固定阈值 FP 更低的配置。Paired-ASCR 冻结测试和 INbreast 均未打开。
+
+锁定网格随后完成 180 个训练和验证任务。36/36 配置通过 `-0.02` CPM 非劣门槛。按预注册的“非劣、固定 canonical-ASCR 阈值 FP 最低、`|A|` 更大、lambda 更小、epsilon 更小”顺序，唯一候选为 `epsilon=2/255`、`delta=0.10`、`lambda_pair=0.50`。
+
+该候选验证 CPM 为 `0.6485 +/- 0.0355`，相对 canonical ASCR 差值 `+0.0188`，95% CI `[-0.0159, +0.0535]`，4/5 seed 获胜，`p=0.2075`。固定 canonical ASCR 在验证集 1 FP/块处的阈值后，候选正常 FP/块为 `0.9212`，相对 ASCR 为 `-0.0788`，但 95% CI `[-0.4981, +0.3404]`，`p=0.6292`；固定阈值敏感度同时下降 `-0.0747`。因此它是按锁定规则选出的 FP--敏感度权衡候选，不是已经确认的误报改善。
+
+候选五个 checkpoint 和全部选择输入已写入不可歧义的 SHA-256 selection lock。当前允许的下一步是对这个唯一候选进行一次冻结 CBIS 测试；不得再返回验证集改变参数、seed 或选择规则，也不得先看 INbreast 再决定是否报告冻结结果。截至本次记录，Paired-ASCR 冻结测试仍未执行。
+
+唯一锁定候选随后完成冻结 CBIS 测试。Paired-ASCR CPM 为 `0.6014 +/- 0.0438`，canonical ASCR 为 `0.6061 +/- 0.0159`；配对差 `-0.0048`，95% CI `[-0.0551, +0.0455]`，3/5 seed 获胜，`p=0.8047`。CI 下界低于 `-0.02`，所以冻结主终点未通过非劣检验，Paired-ASCR v1 记为有效负面结果。
+
+固定原 ASCR 验证阈值下，Paired-ASCR 正常 FP/块从 `0.9646` 降至 `0.8732`，差值 `-0.0914`，但 95% CI `[-0.4481, +0.2653]`、`p=0.5162`；敏感度同时从 `0.6485` 降至 `0.5761`。因此不能声称稳定降低误报。0.25 FP/块敏感度提高 `+0.0442`，5/5 seed 获胜，`p=0.000323`，但它只是探索性工作点信号，不能覆盖整体 CPM 非劣失败。当前决定：停止 Paired-ASCR v1，不重新调参，不重复冻结测试，不进入跨骨干确认。
+
+在不重新选型的前提下，同一锁定候选完成 INbreast 外部评估。阈值只由 CBIS 验证正常块确定。Paired-ASCR INbreast CPM 为 `0.7943 +/- 0.0305`，canonical ASCR 为 `0.6534 +/- 0.0801`；配对差 `+0.1409`，95% CI `[+0.0067, +0.2751]`，5/5 seed 获胜，`p=0.0435`。
+
+这一外部敏感度提升伴随显著误报上升。在 CBIS 4 FP/块操作点，INbreast 正常块 FP/块从 `7.9361 +/- 1.2809` 增至 `10.7773 +/- 0.9139`，配对差 `+2.8412`，95% CI `[+0.1175, +5.5649]`，5/5 seed 增加，`p=0.0443`。因此该结果只能支持“Paired-ASCR 改变了跨域敏感度--误报权衡”，不能支持外部误报控制改善，也不能推翻冻结 CBIS 主终点失败。Paired-ASCR v1 的总体登记仍为负面。
 
 ---
 
@@ -1660,3 +1719,12 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 - Five-seed downstream result: INbreast CPM 0.6056 +/- 0.0828, CBIS CPM 0.5838 +/- 0.0240, INbreast FP/image 4.5485 +/- 0.9991.
 - ASCR versus DDPM: +0.0478 INbreast CPM (4/5 ASCR wins, paired p=0.2191), +0.0459 CBIS CPM (4/5 ASCR wins, p=0.0468), and +0.6276 FP/image (p=0.1449).
 - The implemented task-matched U-Net has 0.89M parameters, so this establishes a controlled pixel-DDPM baseline, not a claim against a large foundation diffusion model.
+
+## 2026-07-14 — Paired-ASCR BN-locked v2 Mechanism Diagnostic
+
+- The low counterfactual branch was separated from the base forward pass. Its BatchNorm modules used stored statistics without updating running mean/variance, while autograd for the pair loss remained enabled.
+- The locked diagnostic used Small CNN, epsilon 4/255, delta 0.05, lambda 0.05, seeds 9201--9205, and CBIS train/validation only.
+- Canonical ASCR CPM was 0.6297. Lambda-zero BN-locked reached 0.6709; its paired difference from canonical ASCR was +0.0412 with 95% CI [+0.0141,+0.0683]. Therefore BatchNorm contamination was not the only reason the v1 lambda-zero control differed from canonical ASCR.
+- Paired-ASCR BN-locked reached CPM 0.6663. It exceeded canonical ASCR by +0.0366 with 95% CI [+0.0185,+0.0546], but differed from its lambda-zero control by -0.0046 with 95% CI [-0.0211,+0.0119]. The pair loss itself provided no confirmed benefit.
+- At the fixed canonical-ASCR validation threshold, normal FP per 256x256 evaluation patch increased from 1.0000 to 2.1815. The difference was heterogeneous and nonsignificant, but the experiment did not establish the required absence of a material FP increase.
+- Decision: negative mechanism result. Stop v2; do not run a full grid, cross-backbone study, frozen CBIS re-test, or INbreast re-test.

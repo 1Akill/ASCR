@@ -1,9 +1,34 @@
 # paper_storyline_v1 — 可写进开题/论文/实验计划的主线版本
 
-> 历史论文规划快照（2026-07-04）：其中“当前缺失”和候选题目尚未按后续实验重写，不能直接作为当前论文正文。最新可支持的主张见 registry 与主实验日志顶部摘要。
+> 历史论文规划快照（2026-07-04）：其中“当前缺失”和候选题目尚未按后续实验重写，不能直接作为当前论文正文。最新可支持的主张见 `current_paper_evidence_2026-07-14.md`、registry 与主实验日志顶部摘要。
 
 日期：2026-07-04
 定位：这份文件把前四份审计（innovation_audit / downstream_task_and_metrics / baseline_and_sota_plan / architecture_innovation_plan）收敛成一条可执行的论文主线。用直白语言写，不写空话。
+
+## 2026-07-14 当前优先主线
+
+本节覆盖下方 7 月 4 日的候选计划。下方 SMCR、A0-score、困难样本判决线和“尚无冻结测试”等内容只保留为历史设计，不代表当前论文状态。
+
+当前最可辩护的论文定位是：**在严格锁定的 lesion-level fixed-FP 协议下，系统比较微钙化合成增强方法，并证明 ASCR 在 Small CNN 的冻结 CBIS 测试上带来稳定检出收益，同时揭示误报控制、外部域和显式病灶--背景配对约束的边界。**
+
+主证据链：
+
+1. ASCR 在冻结 CBIS 上达到 `0.6061 ± 0.0159` CPM，Real-only 为 `0.5362 ± 0.0332`；配对差 `+0.0699`，5/5 seed 获胜，`p=0.0065`。
+2. 同一冻结协议包含 Real-only oversampling、Simple Insert、Poisson Blending、Copy-Paste v2、SPADE 和受控 DDPM Inpainting，避免只和弱基线比较。
+3. 固定原 ASCR 验证阈值后，测试敏感度为 `0.6485`，正常 FP 为 `0.9646/256×256 evaluation patch`。该单位不能表述为整幅乳腺摄影图的 FP/image。
+4. 跨骨干结果是诊断性证据，不能支持“检测器无关”的普遍优势。
+5. 两种 AI 伪影 hard-negative 方案均未提高整体 CPM；低 FP 区间信号只能作为探索性观察。
+6. Paired-ASCR v1 未通过冻结 CPM 非劣门槛。v2 锁定 low 分支 BatchNorm 后，pair loss 仍不优于 lambda-zero 对照，并且没有建立固定阈值误报控制。
+
+建议的论文贡献不超过三条：
+
+1. 在 patient-disjoint、五 seed、锁定阈值与冻结测试协议下，给出多类生成/增强方法的公平 lesion-level 检测比较。
+2. 证明 ASCR 在 Small CNN 冻结 CBIS 上相对无合成训练产生稳定 CPM 收益。
+3. 通过固定阈值、外部数据、hard-negative 和 Paired-ASCR 诊断，刻画增益的适用边界：更高重新校准敏感度不自动意味着更低误报或跨域、跨骨干普遍有效。
+
+推荐结果组织：主文放冻结 CBIS 方法比较、ASCR 对 Real-only 的逐 seed 差值和固定阈值结果；补充材料放跨骨干、INbreast、hard-negative、Paired-ASCR v1/v2 和所有 invalid/negative 审计说明。
+
+当前不应继续提出新的 Paired-ASCR 网格或重复使用已经看过的冻结 CBIS/INbreast。若论文仍需要独立外部确认，必须先锁定一个此前未用于选择的新数据集或新评估设计。
 
 ---
 
@@ -77,7 +102,7 @@ H3 是全篇的判决线：**如果收益不落在困难样本，领域适配 cl
 - 划分：patient-disjoint train / val / test。**必须启用现有但未用的 test split（326 cases）**，所有方法/超参选择只在 val，最终数字在 test 报一次。
 - mass 明确列 future work。
 
-（详见 downstream_task_and_metrics.md 任务2。）
+（历史设计依据见 `../../archive/research_positioning_2026-07-04/downstream_task_and_metrics.md` 任务2。）
 
 ---
 
@@ -87,7 +112,7 @@ H3 是全篇的判决线：**如果收益不落在困难样本，领域适配 cl
 - **并列主指标（判决线）：BI-RADS 4 子集 与 malignant 子集的同口径 average sensitivity。**
 - 辅指标：ΔOUT（mask 外保真，方法1/3的直接证据）、calc radiomics/HF 一致性（方法2的直接证据）、Rep/Mem（隐私，合成相对 copy-paste 的唯一硬优势）。
 
-必须升级现有 FROC 的三个弱点：加 IoU/centroid 命中判据、扩到 5 个 FP 点算 CPM、换 ≥1 个真检测器（见 baseline_and_sota_plan.md 任务3/4）。
+历史规划要求升级 FROC 的三个弱点：加 IoU/centroid 命中判据、扩到 5 个 FP 点算 CPM、换 ≥1 个真检测器（见 `../../archive/research_positioning_2026-07-04/baseline_and_sota_plan.md` 任务3/4）。完成状态以 `../../CURRENT_STATUS.md` 为准。
 
 ---
 
@@ -107,7 +132,7 @@ H3 是全篇的判决线：**如果收益不落在困难样本，领域适配 cl
 
 **来不及只讨论：** MedSyn / 乳腺专用 GAN 合成 / RoentGen 类文本条件模型（related work 讨论即可）。
 
-（完整清单与理由见 baseline_and_sota_plan.md。）
+（历史完整清单与理由见 `../../archive/research_positioning_2026-07-04/baseline_and_sota_plan.md`。）
 
 ---
 
@@ -135,7 +160,7 @@ H3 是全篇的判决线：**如果收益不落在困难样本，领域适配 cl
 - **中**：overall 与 simple insert 持平，但 BI-RADS 4 / malignant 稳健更高，且 ΔOUT/HF 一致性有清晰机制证据。→ 仍可作方法论文，主打困难样本 + 机制。
 - **弱/负**：overall 与困难样本都不显著超过 simple insert。→ 收缩为保底版本（负结果/警示研究 + 实用配方 + Rep/Mem 优势）。
 
-判据（见 baseline_and_sota_plan.md 任务5）：单 seed 提升一律不作数（本项目已被 hybrid 0.8478→0.7112 的崩塌证明 seed 敏感）；至少 5 seed；overall +0.04 且困难样本 ≥2×std 才算强。
+历史判据（见 `../../archive/research_positioning_2026-07-04/baseline_and_sota_plan.md` 任务5）：单 seed 提升一律不作数（本项目已被 hybrid 0.8478→0.7112 的崩塌证明 seed 敏感）；至少 5 seed；overall +0.04 且困难样本 ≥2×std 才算强。
 
 ---
 
