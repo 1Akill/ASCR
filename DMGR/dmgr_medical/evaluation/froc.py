@@ -556,7 +556,7 @@ def main() -> None:
         handle.write("| --- | ---: | ---: | ---: | ---: |\n")
         for _, row in selected.iterrows():
             handle.write(
-                f"| {row['group']} | {row['fp_target']:.1f} | "
+                f"| {row['group']} | {row['fp_target']:g} | "
                 f"{row['fp_per_image_mean_normal']:.4f} +/- {row['fp_per_image_std_normal']:.4f} | "
                 f"{row['image_fp_rate_mean_normal']:.4f} | "
                 f"{row['sensitivity_mean']:.4f} +/- {row['sensitivity_std']:.4f} |\n"
