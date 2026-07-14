@@ -6,9 +6,12 @@
 
 当前来源优先级：
 
-1. `../../DMGR/experiments/registry.csv`：实验有效性与 canonical/supporting/exploratory/negative/invalid 状态；
-2. `../../EXPERIMENT_LOG.md` 顶部摘要：最新科学结论；
-3. `../../DMGR/docs/ARCHITECTURE.md`：当前代码结构；
-4. 本目录正文：历史问题定义、审计逻辑与论文设计思路。
+1. `../../CURRENT_STATUS.md`：唯一当前状态页；
+2. `current_paper_evidence_2026-07-14.md`：论文证据与措辞边界；
+3. `../../DMGR/experiments/registry.csv`：逐实验有效性与产物路径；
+4. `../../EXPERIMENT_LOG.md`：完整时间线；
+5. `../../DMGR/docs/ARCHITECTURE.md`：当前代码结构。
 
-截至 2026-07-12，最稳妥的定位是：ASCR 在 Small CNN 的 CBIS CPM 上领先多种传统与生成式基线，并保持接近最佳的 INbreast CPM，但误报较高，且优势并非对所有检测器骨干都一致。
+2026-07-04 的 innovation audit、任务指标、baseline 计划和架构候选已移至 `../../archive/research_positioning_2026-07-04/`。本目录只保留当前论文证据和 storyline 草稿。
+
+当前结论不在本 README 重复维护，统一见 `../../CURRENT_STATUS.md`。

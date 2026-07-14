@@ -1,5 +1,7 @@
 # Baseline / SOTA 对比计划 + 结果充分性判据（Task 4 & 5）
 
+> 归档说明：本文件是 2026-07-04 的 baseline 规划，完成度和结果已被当前状态页及实验注册表取代。
+
 > 历史快照（2026-07-04）：基线需求表不再表示当前完成度。修正版 Copy-Paste、Poisson、SPADE 和 mask-conditioned DDPM 已完成；旧 Copy-Paste v1 已判无效。以 `../../DMGR/experiments/registry.csv` 为准。
 
 日期：2026-07-04
