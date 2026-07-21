@@ -49,6 +49,17 @@ def build_parser(description: str | None = None) -> argparse.ArgumentParser:
     parser.add_argument("--random-gamma-max", type=float, default=1.0)
     parser.add_argument("--photometric-probability", type=float, default=1.0)
     parser.add_argument("--negative-photometric-scale", type=float, default=1.0)
+    parser.add_argument("--fresh-augmentation-per-draw", action="store_true")
+    parser.add_argument("--fresh-negative-augmentation-per-draw", action="store_true")
+    parser.add_argument("--random-blur-sigma-min", type=float, default=0.0)
+    parser.add_argument("--random-blur-sigma-max", type=float, default=0.0)
+    parser.add_argument("--random-blur-probability", type=float, default=0.0)
+    parser.add_argument("--scanner-consistency-weight", type=float, default=0.0)
+    parser.add_argument("--scanner-consistency-margin", type=float, default=0.1)
+    parser.add_argument("--scanner-positive-consistency-multiplier", type=float, default=1.0)
+    parser.add_argument("--source-balanced-batches", action="store_true")
+    parser.add_argument("--synthetic-positive-per-batch", type=int, default=4)
+    parser.add_argument("--synthetic-loss-weight", type=float, default=1.0)
     return parser
 
 

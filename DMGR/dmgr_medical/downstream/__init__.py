@@ -11,7 +11,7 @@ from .records import (
     synthetic_positive_records,
 )
 from .datasets import PatchClassificationDataset
-from .samplers import FixedRatioBatchSampler
+from .samplers import DrawIndexedSampler, FixedRatioBatchSampler, SourceBalancedBatchSampler
 from .metrics import classification_metrics, evaluate
 from .trainer import train_group
 from .config import build_parser, parse_args, resolve_component_seeds, validate_hard_negative_args
@@ -21,7 +21,9 @@ from .reporting import write_report
 __all__ = [
     "Record",
     "PatchClassificationDataset",
+    "DrawIndexedSampler",
     "FixedRatioBatchSampler",
+    "SourceBalancedBatchSampler",
     "classification_metrics",
     "evaluate",
     "train_group",

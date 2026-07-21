@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.utils.data import Dataset
+from torch.nn import functional as F
 
 from .records import Record
 
@@ -21,6 +22,12 @@ class PatchClassificationDataset(Dataset):
         random_noise_std: float = 0.015, random_gamma_min: float = 1.0,
         random_gamma_max: float = 1.0, photometric_probability: float = 1.0,
         negative_photometric_scale: float = 1.0,
+        fresh_augmentation_per_draw: bool = False,
+        fresh_negative_augmentation_per_draw: bool = False,
+        return_clean_image: bool = False,
+        random_blur_sigma_min: float = 0.0,
+        random_blur_sigma_max: float = 0.0,
+        random_blur_probability: float = 0.0,
     ) -> None:
         if not records:
             raise ValueError("records must not be empty")
@@ -34,12 +41,38 @@ class PatchClassificationDataset(Dataset):
         self.random_gamma_min, self.random_gamma_max = float(random_gamma_min), float(random_gamma_max)
         self.photometric_probability = float(photometric_probability)
         self.negative_photometric_scale = float(negative_photometric_scale)
+        self.fresh_augmentation_per_draw = bool(fresh_augmentation_per_draw)
+        self.fresh_negative_augmentation_per_draw = bool(
+            fresh_negative_augmentation_per_draw
+        )
+        self.return_clean_image = bool(return_clean_image)
+        self.random_blur_sigma_min = float(random_blur_sigma_min)
+        self.random_blur_sigma_max = float(random_blur_sigma_max)
+        self.random_blur_probability = float(random_blur_probability)
         if self.random_gamma_min <= 0 or self.random_gamma_max < self.random_gamma_min:
             raise ValueError("gamma bounds must be positive and ordered")
         if not 0.0 <= self.photometric_probability <= 1.0:
             raise ValueError("photometric_probability must be between 0 and 1")
         if not 0.0 <= self.negative_photometric_scale <= 1.0:
             raise ValueError("negative_photometric_scale must be between 0 and 1")
+        if not 0.0 <= self.random_blur_probability <= 1.0:
+            raise ValueError("random_blur_probability must be between 0 and 1")
+        if (
+            self.random_blur_sigma_min < 0.0
+            or self.random_blur_sigma_max < self.random_blur_sigma_min
+        ):
+            raise ValueError("random blur sigma bounds must be non-negative and ordered")
+
+    @staticmethod
+    def _gaussian_blur(tensor: torch.Tensor, sigma: float) -> torch.Tensor:
+        if sigma <= 0.0:
+            return tensor
+        coordinates = torch.arange(-2, 3, dtype=tensor.dtype, device=tensor.device)
+        kernel_1d = torch.exp(-(coordinates.square()) / (2.0 * sigma * sigma))
+        kernel_1d = kernel_1d / kernel_1d.sum()
+        kernel = torch.outer(kernel_1d, kernel_1d).view(1, 1, 5, 5)
+        padded = F.pad(tensor.unsqueeze(0), (2, 2, 2, 2), mode="reflect")
+        return F.conv2d(padded, kernel).squeeze(0)
 
     def __len__(self) -> int:
         return len(self.records)
@@ -59,10 +92,26 @@ class PatchClassificationDataset(Dataset):
             array = np.asarray(crop, dtype=np.float32).copy()
         return torch.from_numpy(array).unsqueeze(0).div_(127.5).sub_(1.0)
 
-    def _augment(self, tensor: torch.Tensor, index: int, label: int) -> torch.Tensor:
+    def _augment(
+        self,
+        tensor: torch.Tensor,
+        index: int,
+        label: int,
+        draw_index: int | None = None,
+    ) -> torch.Tensor:
         if not self.train:
             return tensor
-        generator = torch.Generator().manual_seed(self.seed + index * 1009)
+        use_draw_index = self.fresh_augmentation_per_draw or (
+            self.fresh_negative_augmentation_per_draw and label == 0
+        )
+        draw_term = (
+            int(draw_index) * 9176
+            if use_draw_index and draw_index is not None
+            else 0
+        )
+        generator = torch.Generator().manual_seed(
+            self.seed + int(index) * 1009 + draw_term
+        )
         if self.random_horizontal_flip and torch.rand((), generator=generator).item() < 0.5:
             tensor = tensor.flip(-1)
         if self.random_translate_px > 0:
@@ -93,13 +142,36 @@ class PatchClassificationDataset(Dataset):
             tensor = tensor + shift
         if apply_photometric and noise_std > 0:
             tensor = tensor + torch.randn(tensor.shape, generator=generator) * noise_std
+        apply_blur = self.random_blur_probability > 0.0
+        if 0.0 < self.random_blur_probability < 1.0:
+            apply_blur = (
+                torch.rand((), generator=generator).item()
+                < self.random_blur_probability
+            )
+        if apply_blur and self.random_blur_sigma_max > 0.0:
+            unit = torch.rand((), generator=generator).item()
+            sigma = self.random_blur_sigma_min + unit * (
+                self.random_blur_sigma_max - self.random_blur_sigma_min
+            )
+            tensor = self._gaussian_blur(tensor, sigma)
         return tensor.clamp_(-1.0, 1.0)
 
-    def __getitem__(self, index: int) -> dict[str, object]:
-        record = self.records[index]
-        return {
-            "image": self._augment(self._load_crop(record), index, record.label),
+    def __getitem__(self, index: int | tuple[int, int]) -> dict[str, object]:
+        if isinstance(index, tuple):
+            record_index, draw_index = int(index[0]), int(index[1])
+        else:
+            record_index, draw_index = int(index), None
+        record = self.records[record_index]
+        clean_image = self._load_crop(record)
+        item = {
+            "image": self._augment(
+                clean_image.clone(), record_index, record.label, draw_index
+            ),
             "label": torch.tensor(float(record.label), dtype=torch.float32),
             "source": record.source,
             "sample_id": record.sample_id,
+            "draw_index": -1 if draw_index is None else draw_index,
         }
+        if self.return_clean_image:
+            item["clean_image"] = clean_image
+        return item

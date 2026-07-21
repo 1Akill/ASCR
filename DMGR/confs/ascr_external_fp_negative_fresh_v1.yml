@@ -1,0 +1,73 @@
+name: ascr_external_fp_negative_fresh_v1
+status: completed_no_candidate
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: refresh_negative_augmentation_without_perturbing_positive_lesion_texture
+parent_factorial: /root/code/DMGR/confs/ascr_external_fp_factorial_v2.yml
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-external-fp-negative-fresh-v1
+synthetic_manifest: /root/autodl-tmp/dmgr-data/ascr-rectification-diagnosis-v1/calibrated/rect_step_020/calibrated_manifest.csv
+positive_stress_manifest: /root/autodl-tmp/dmgr-data/lesion-level/real-256-val-v1/manifest.csv
+positive_stress_fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+
+candidates:
+  rect_step_020_legacy:
+    fresh_augmentation_per_draw: false
+    fresh_negative_augmentation_per_draw: false
+    source_balanced_batches: false
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+  rect_step_020_balance_only:
+    fresh_augmentation_per_draw: false
+    fresh_negative_augmentation_per_draw: false
+    source_balanced_batches: true
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+  rect_step_020_balance_negfresh:
+    fresh_augmentation_per_draw: false
+    fresh_negative_augmentation_per_draw: true
+    source_balanced_batches: true
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+
+diagnostic:
+  model_seed: 9201
+  steps: 800
+
+selection_gate:
+  reference: rect_step_020_legacy
+  maximum_cpm_drop: 0.01
+  require_worst_stress_fp_improvement: true
+  stress_fp_target: 1.0
+  maximum_worst_stress_cpm_drop: 0.01
+  recommendation_priority:
+    - highest_worst_stress_cpm
+    - highest_clean_cpm
+    - lowest_worst_stress_fp
+
+execution_policy:
+  selection_uses_cbis_validation_only: true
+  frozen_cbis_forbidden: true
+  inbreast_forbidden: true
+  only_balance_negfresh_can_advance: true
+  five_seed_only_after_joint_gate: true
+
+diagnostic_result:
+  seed: 9201
+  candidate: rect_step_020_balance_negfresh
+  cpm: 0.690824
+  delta_cpm_vs_legacy: 0.017418
+  worst_stress_fp: 4.632056
+  delta_worst_stress_fp_vs_legacy: -1.660282
+  worst_stress_cpm: 0.476516
+  delta_worst_stress_cpm_vs_legacy: 0.026128
+  joint_gate_passed: true
+  dominated_by_balance_only: true
+  advanced_to_five_seed: false
+  verdict: stop_negative_fresh_branch
+  per_seed_metrics:
+    path: /root/autodl-tmp/dmgr-data/ascr-external-fp-negative-fresh-v1/analysis/per_seed_metrics.csv
+    sha256: 1240ec413cc21764625f170c33f2c4718343623003e42a6e67528a2a18dbc47b
+  candidate_summary:
+    path: /root/autodl-tmp/dmgr-data/ascr-external-fp-negative-fresh-v1/analysis/candidate_summary.csv
+    sha256: 11f5943caae7f51bb6b4f1b490ebe4ec6406262181e28494a365fd3343c78f0f

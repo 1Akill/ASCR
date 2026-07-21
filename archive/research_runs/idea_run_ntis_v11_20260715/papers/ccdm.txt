@@ -1,0 +1,920 @@
+Training-Free Metrics for Synthetic Object Detection Data:
+A Proxy for Detector Performance
+Myeongseok Nam
+Donghoon Yeo
+Seungwook Kim
+GenGenAI, South Korea
+Abstract
+With the recent advent of image generative models, syn-
+thetic data are increasingly being used to supplement lim-
+ited real datasets for training computer vision models.
+However, not all synthetic datasets improve performance
+equally, and their effectiveness can only be assessed by
+training a downstream model, which is computationally ex-
+pensive and time-consuming. This problem is pronounced
+in the task of object detection, where the required annota-
+tions are much more dense due to bounding boxes. In this
+paper, we propose a pre-computable metric family, dubbed
+Conditional-Composition Domain Match (CCDM), which
+serves as a proxy for the relative utility of candidate syn-
+thetic training sets for downstream detection. Experiments
+on the VisDrone-DET dataset show that the CCDM met-
+ric families achieve a Spearman correlation of 1.0 with the
+downstream performance of YOLOv8, clearly outperform-
+ing existing metrics for synthetic image evaluation.
+1. Introduction
+Object detection is a fundamental task in computer vision,
+with architectures advancing from two-stage methods [13,
+14, 19, 43] to single-stage designs such as YOLO [40–
+42] and transformer-based models such as DETR [5] and
+RT-DETR [54]. Like all deep learning models, the ob-
+ject detection performance depends heavily on the training
+data [6, 29, 34, 48]. Although there are large-scale real ob-
+ject detection datasets such as COCO [31], data scarcity re-
+mains an issue in specialized domains, e.g., in cases where
+real data is hard to obtain from external sources, or for novel
+object categories or instances where real data do not exist
+at all yet [9, 18, 24, 28, 50]. Furthermore, even with the
+presence of real data, manually annotating object bounding
+boxes is an especially resource-intensive process. As a re-
+sult, recent studies have increasingly adopted synthetic data
+for object detection training since it provides automatic an-
+notations and controllable generation [10, 17, 46].
+However, it is unclear which characteristics of the syn-
+thetic data contribute to the improvement in object detec-
+tion performance [10, 46]. In current practices, verifying
+the efficacy of synthetic data requires training the actual
+downstream model to observe the performance improve-
+ment, a process that is computationally expensive and time-
+consuming. In this work, we ask - could there be a metric
+which could serve as a proxy for the relative utility of syn-
+thetic data for downstream detection? While FID and KID
+are widely used metrics to evaluate synthetic images against
+real image sets, they mainly serve to measure the alignment
+in feature space through statistics such as the mean and vari-
+ance [1, 21, 25, 45]. We observe that these existing metrics
+are frequently overly biased towards the appearance or the
+distribution of the feature space, and do not strongly corre-
+late with the downstream detection performance [25].
+Our analysis reveals that effective domain match for
+downstream object detection requires aligning candidate
+and target features stratum-by-stratum, where strata are
+defined by per-image metadata such as object count and
+bounding-box scale. As illustrated in Figure 1, classical
+feature-space metrics like FID and MMD perform only
+naive global alignment (Section 3) [16, 21]. Building on
+this observation, we propose Conditional-Composition Do-
+main Match (CCDM), a family of metrics that converts any
+classical feature-space distance into a composition-aware
+variant. CCDM stratifies images based on per-image meta-
+data, combining a within-stratum appearance term with
+a between-strata composition divergence. Unlike existing
+training-free metrics [1, 16, 21, 25], which are blind to
+per-image metadata, CCDM treats metadata as a first-
+class signal. We validate on VisDrone-DET [9], where
+CCDM-MMDCLIP ranks five candidate training sets (one
+real, four synthetic) in exact agreement with downstream
+YOLOv8 mAP (|ρ| = 1), outperforming classical baselines
+including FID, KID, and raw MMD (Section 5).
+Our contributions are summarized as follows:
+• We identify a systematic bias in classical training-free
+image-set metrics (FID, KID, MMD, SWD, and feature-
+1
+arXiv:2606.19817v1  [cs.CV]  18 Jun 2026
+
+
+Figure 1. Comparison of domain match metrics. (a) FID fits a single Gaussian to each set and compares global mean and covariance.
+(b) MMD compares the two distributions globally via pairwise kernel similarities. (c) Our CCDM stratifies images by per-image metadata
+(e.g., object count: solo, few, crowded), aligns features within each stratum, and measures the mismatch between the metadata compositions
+pr and ps via Jensen-Shannon divergence (JSD).
+space variants): they rank composition-shifted candidates
+as similar to the target, despite differing along metadata
+axes (object density, scale, class) that drive downstream
+detector mAP.
+• We propose Conditional-Composition Domain Match
+(CCDM), a family of metrics that converts any classical
+feature-space distance into a composition-aware variant
+by stratifying images on per-image metadata and com-
+bining a within-stratum appearance term with a between-
+strata composition divergence. CCDM requires no detec-
+tor training to compute.
+• We validate CCDM-MMDCLIP
+on VisDrone-DET,
+where it ranks five candidate training sets (one real, four
+synthetic) in exact agreement with downstream YOLOv8
+mAP (|ρ| = 1), outperforming classical baselines includ-
+ing FID, KID, and raw MMD.
+2. Related works
+2.1. Object detection
+Object detection is one of the most extensively studied
+tasks [56] in computer vision. Detection architectures have
+evolved from two-stage methods [13, 14, 43] to single-stage
+designs [32, 33] including the YOLO family [3, 40–42],
+and more recently to transformer-based models [36, 53, 55]
+such as DETR [5] and RT-DETR [54]. Across these ar-
+chitectures, detection performance depends on the train-
+ing data [48]. Benchmarks such as COCO [31] and Vis-
+Drone [9] have driven much of this progress, yet collecting
+and annotating data remains costly, therefore motivating the
+use of synthetic data for improved large-scale training [10].
+In this work, we use object detection as the downstream task
+to validate our metric, which evaluates the effectiveness of
+synthetic data without training.
+2.2. Synthetic datasets for computer vision
+Synthetic datasets have been adopted across a range of com-
+puter vision tasks, including object detection [10], semantic
+segmentation [44, 47], and autonomous driving [7, 11, 27].
+They provide automatic annotations and controllable gen-
+eration, which real-world datasets cannot offer, and serve
+as an alternative when real data is scarce or expensive to
+collect. Despite these benefits, synthetic data often exhibits
+a domain gap from real data [22, 46, 49], arising from
+differences in appearance, layout, and object distribution.
+This gap can degrade downstream performance, and adding
+synthetic data does not always guarantee performance im-
+provement [35, 37, 49]. Moreover, it is not trivial to iden-
+tify which characteristics of the synthetic data contribute
+to downstream model performance. In this work, we aim
+to determine the efficacy of synthetic data for downstream
+model training prior to the actual training of the downstream
+model, by proposing a novel family of metrics dubbed
+Conditional-Composition Domain Match (CCDM).
+2.3. Metrics for evaluating synthetic image quality
+The evaluation of synthetic image quality has been an active
+area of research [4, 21, 25, 45], with several metrics pro-
+posed to measure the similarity between real and generated
+image distributions. Fr´echet Inception Distance (FID) [21]
+compares the mean and covariance of Inception features un-
+der a Gaussian distribution assumption. Kernel Inception
+Distance (KID) [1] also operates on Inception features but
+replaces the Fr´echet distance with an unbiased MMD [15]
+estimator, reducing sample size sensitivity and mitigating
+the Gaussian distribution assumption. Recent metrics re-
+place Inception with foundation-model embeddings, which
+are trained on larger and more diverse data. CMMD [25]
+computes MMD over CLIP embeddings, while FCD com-
+putes the Fr´echet distance over CLIP features. Beyond
+such distribution-level metrics, image-level methods such
+as CLIP-Score [20] measure text-image alignment, and
+benchmarks such as GenEval [12] assess compositional
+generation through predefined test cases. These approaches
+evaluate the quality of individual generated images or the fi-
+delity of a generative model. Other approaches incorporate
+human preferences, such as PickScore [30], HPSv2 [51],
+and ImageReward [52], which are trained on large-scale hu-
+man preference data to align with human judgments of im-
+age quality. However, such existing metrics are not suitable
+2
+
+
+as a proxy for assessing the efficacy of synthetic datasets
+for downstream task performance [25]. To address this, we
+propose CCDM, a dataset-level metric that jointly captures
+compositional and feature-level domain alignment by con-
+sidering per-strata statistics.
+3. Bias in Classical Training-Free Metrics
+Classical training-free metrics for image-set comparison
+(FID [21], KID [1], MMD [16], and their feature-space vari-
+ants [25, 38, 39]) are commonly used as proxies for down-
+stream training utility. We observe that they fail in charac-
+terizable ways on compositionally-shifted candidates, mo-
+tivating the construction of Section 4.
+3.1. Cross-Domain Ranking Experiment
+We constructed a pool of 5,000-frame candidate banks
+drawn from two aerial-imagery datasets: VisDrone-DET [9]
+and UAVDT [8]. Three reference candidate classes an-
+chor the diagnostic: in-domain matched (VisDrone-DET
+banks with balanced composition), cross-domain matched
+(UAVDT banks with balanced composition, visually dis-
+tinct from VisDrone-DET), and in-domain collapsed (a
+VisDrone-DET bank with composition deliberately col-
+lapsed along dominant-class, sequence, or scale axes). Each
+candidate was scored by 8 classical training-free metrics
+against four canonical VisDrone-DET target subsets of sizes
+{10, 100, 1,000, 5,000}; for each metric we report the mean
+rank assigned to each reference class across the four tar-
+get sizes. An unbiased proxy for downstream training utility
+should rank the two matched classes ahead of the collapsed
+class, and the in-domain matched class ahead of the cross-
+domain matched class.
+3.2. Three Bias Buckets
+Table 1 shows the representative metrics grouped by bucket.
+Appearance-biased metrics. These metrics rank the in-
+domain collapsed candidate ahead of cross-domain matched
+candidates. The metric is effectively rewarding dataset iden-
+tity at the expense of composition match. All Fr´echet-style
+appearance distances and pairwise feature-space distances
+on CLIP and DINOv2 features fall here.
+Distribution-biased metrics. MMD-RBF variants and
+GWCLIP correctly demote the in-domain collapsed candi-
+date (rank around 13) below the cross-domain matched can-
+didate (rank around 5), but they over-promote the cross-
+domain matched candidate above the in-domain matched
+one. They react to the overall feature-distribution mis-
+match but remain insensitive to metadata-derived compo-
+sition shifts that do not register globally.
+Balanced metrics. Gromov-Wasserstein on DINOv2 fea-
+tures keeps the in-domain matched candidate ahead of
+Table 1. Mean rank (over four target sizes) assigned to three ref-
+erence candidate classes by eight representative classical met-
+rics on VisDrone-DET. Reference classes: In-domain matched =
+VisDrone-DET bank with balanced composition; Cross-domain
+matched = UAVDT bank with balanced composition; In-domain
+collapsed = VisDrone-DET bank with collapsed composition. A
+metric is appearance-biased if the in-domain collapsed candidate
+ranks ahead of the cross-domain matched candidate; distribution-
+biased if it demotes the in-domain collapsed candidate but ranks
+the cross-domain matched candidate ahead of the in-domain
+matched; balanced if the in-domain matched stays ahead of both.
+Metric
+In-domain
+matched
+Cross-domain
+matched
+In-domain
+collapsed
+Appearance-biased
+FID
+2.75
+12.50
+6.50
+KID
+2.50
+10.75
+6.75
+FCDCLIP
+2.75
+12.75
+6.50
+SWDCLIP
+3.00
+12.25
+6.00
+Distribution-biased
+MMD-RBFCLIP
+5.50
+5.25
+13.25
+MMD-RBF-multiscaleCLIP
+5.50
+5.25
+13.50
+GWCLIP
+6.75
+1.50
+10.75
+Balanced
+GWDINO
+5.00
+5.25
+13.25
+the cross-domain matched one, while demoting the in-
+domain collapsed candidate to rank 13.25. However, since
+in-domain matched candidates share both appearance and
+distribution with the target (drawn from the same dataset),
+they should rank well ahead of cross-domain alternatives.
+Even GWDINO, the closest balanced classical metric, fails to
+do this: its margin between the two is only 0.25 ranks.
+3.3. Polarity convention
+Our metrics fall into three polarity classes: distance / diver-
+gence (lower is closer), support / coverage (higher is closer),
+and metadata gap / penalty (lower is closer). Subsequent
+sections report signed Spearman ρ with the sign flipped
+per class so that +ρ always indicates agreement with the
+mAP-improving direction; −ρ flags a metric whose natural
+direction is anti-correlated with mAP (e.g., several Wasser-
+stein and Sinkhorn distances in Table 4, where greater dis-
+tance happens to track better mAP).
+4. Method
+The bias diagnostic of Section 3 establishes that no classical
+feature-space distance is properly balanced: every metric in
+the suite is appearance-biased, distribution-biased, or only
+marginally balanced. The appearance and distribution sig-
+nals these metrics carry remain useful; what is missing is
+composition awareness. The Conditional-Composition Do-
+main Match (CCDM) introduced below adds this missing
+piece by wrapping any feature-space distance with stratum
+3
+
+
+Figure 2. Generations from the four synthetic pools used in Section 5. Rows correspond to the four (checkpoint step k, guidance scale ω)
+settings of the FLUX.1-dev + LoRA [23]. Each column shows the same VisDrone-DET conditioning frame rendered by all four pools,
+so vertical comparisons isolate the effect of (k, ω) on appearance. Visually differences across pools are subtle (mild shifts in saturation,
+sharpness, and high-frequency noise), yet downstream YOLOv8m test mAP varies by 38% relative between the best and worst pool
+(Table 3). This gap motivates a training-free metric that scores composition rather than appearance.
+Figure 3. YOLOv8m test-dev mAP@0.5:0.95 against two
+training-free metrics for the five candidate training sets of Ta-
+ble 3. (a) FID is appearance-biased: the two ω = 1.0 synthetic
+pools score lower (closer) than the real training set, yet the real set
+yields the highest detector mAP by a wide margin. Signed Spear-
+man ρ = +0.200. (b) CCDM-MMDCLIP orders all five candi-
+dates in exact agreement with mAP, achieving signed Spearman
+ρ = +1.000. Marker shape encodes LoRA checkpoint step (k);
+color encodes guidance scale (ω).
+conditioning over per-image metadata, converting it into a
+composition-aware variant by construction.
+4.1. Problem setup
+Let C be a candidate synthetic training set and T a refer-
+ence target set from the deployment domain. Each image x
+carries a pretrained feature embedding ϕ(x) ∈Rd and per-
+image metadata µ(x): object count, mean bounding-box-
+area ratio, and dominant-class label. We seek a training-free
+scalar f(C, T ) whose ordering over candidate sets matches
+the downstream mAP of an object detector trained on C.
+4.2. Conditional-Composition Domain Match
+Stratum construction. Partition C and T
+into strata
+{Sk}K
+k=1 defined by binning per-image metadata. The de-
+fault policy (ccdm shared) uses object-count bins (solo:
+≤1, few: 2–5, crowded: ≥6) crossed with mean bounding-
+box-area-ratio bins (tiny: < 0.001, small: < 0.005, medium:
+< 0.02, large: ≥0.02), yielding up to K = 12 strata. A
+class-aware policy (ccdm classaware) refines the stratifica-
+tion by appending the dominant-class label, trading larger
+K and finer composition resolution for smaller per-stratum
+samples.
+Formula. Let Ck, Tk denote the subsets of C, T in stratum
+k, pC
+k = |Ck|/|C| and pT
+k = |Tk|/|T | the stratum-mass dis-
+tributions, and Dbase any feature-space distance from Sec-
+tion 3 (e.g., FID). CCDM combines a within-stratum ap-
+pearance term with a between-strata composition term,
+CCDM(C, T ) = Dcond + Dglobal · Dcomp,
+(1)
+where
+Dcond =
+X
+k∈K⋆
+pT
+k
+P
+j∈K⋆pT
+j Dbase
+ ϕ(Ck), ϕ(Tk)
+
+,
+Dglobal = Dbase
+ ϕ(C), ϕ(T )
+
+,
+Dcomp = JSD
+ pC ∥pT 
+,
+and K⋆is the set of strata with at least four samples in
+both Ck and Tk (Dcond falls back to Dglobal when K⋆is
+empty). The first term measures appearance match only
+within composition-matched strata; the second scales the
+4
+
+
+Table 2. Mean rank on the bias diagnostic of Section 3 for the
+closest-to-balanced classical metric (top row) and the three bal-
+anced CCDM variants. The CCDM wrapping of GW-CLIP widens
+the in-domain-matched vs cross-domain-matched margin by an or-
+der of magnitude.
+Metric
+In-dom.
+matched
+Cross-dom.
+matched
+In-dom.
+collapsed
+Margin
+GWDINO (classical)
+5.00
+5.25
+13.25
++0.25
+CCDM-GWCLIP
+3.00
+6.50
+8.50
++3.50
+CCDM-MMD-MultiscaleCLIP
+3.25
+4.00
+10.50
++0.75
+CCDM-MMDCLIP
+3.50
+4.00
+10.25
++0.50
+composition divergence by the global appearance distance
+so the two terms are commensurable across base metrics
+with different ranges.
+CCDM widens the bias-diagnostic margin. Re-running
+the bias diagnostic of Section 3 with the CCDM vari-
+ants confirms that the construction widens the in-domain
+matched vs cross-domain matched margin substantially.
+Table 2 compares the closest-to-balanced classical metric
+(GW-DINO, margin 0.25 ranks) against the three CCDM
+variants that satisfy the balanced criterion.
+The CCDM wrapping of GW-CLIP, classified as
+distribution-biased in the classical suite, achieves a 3.50-
+rank margin, an order of magnitude wider than the clos-
+est classical match (GW-DINO, +0.25). Two additional
+CCDM variants satisfy the balanced criterion. The class-
+aware variants append the dominant class to the stratum key,
+increasing the stratum count by a factor of C for C classes.
+This finer stratification can leave per-stratum samples too
+sparse for stable Dcond estimation; we evaluate both vari-
+ants empirically in Section 5.
+5. Experiments
+5.1. Setup
+We evaluate on VisDrone-DET [9] (6,471 train / 548 val
+/ 1,610 test-dev). Synthetic data comes from a FLUX.1-
+dev [2] model finetuned on the VisDrone-DET train set via
+LoRA [23] adapters. We render four generator pools by
+crossing two LoRA checkpoint steps (k = 1,000 and k =
+5,000) with two classifier-free guidance scales (ω = 1.0,
+matching training, and ω = 3.5, default for Flux.1-dev) as
+shown in Figure 2. Each pool contains 6,471 images con-
+ditioned on the real training frames, so the four pools share
+identical metadata distributions and differ only in appear-
+ance. The full real training split is included as a fifth candi-
+date to test generalization beyond synthetic-only inputs.
+YOLOv8m[26] is trained on each candidate under a
+recipe locked across runs (100 epochs, batch 16, imgsz
+1280, SGD, patience-10); only the training set varies. We
+report test-dev mAP@0.5:0.95 as our main evaluation met-
+ric. The metric’s reference target T is the val split (548 im-
+Table
+3.
+Test-dev
+mAP@0.5:0.95
+of
+YOLOv8m
+trained
+on
+each
+of
+the
+five
+candidate
+training
+sets,
+alongside
+CCDM-MMDCLIP(C, T )
+between
+each
+candidate
+C
+and
+the val target T . The metric correctly identifies the real oracle as
+closest to T and ranks the four synthetic pools in exact agreement
+with downstream mAP.
+Source
+Trained
+steps
+Inference
+ω
+Size
+Test mAP@.5:.95
+CCDM-MMDCLIP
+Real train set
+–
+–
+6,471
+0.271
+0.033
+Synthetic
+5,000
+1.0
+6,471
+0.180
+0.052
+1,000
+1.0
+6,471
+0.177
+0.065
+5,000
+3.5
+6,471
+0.141
+0.069
+1,000
+3.5
+6,471
+0.131
+0.071
+ages), disjoint from test set of the VisDrone-DET dataset to
+prevent data leakage.
+5.2. Ranking candidate training sets
+Table 3 reports per-candidate test-dev mAP and the value
+of CCDM-MMDCLIP (the CCDM-shared MMD on CLIP
+features from Section 4.2) against the validation set of
+VisDrone-DET. The real oracle outperforms every synthetic
+pool by at least 0.09 mAP, and the ω = 1.0 pools beat the
+ω = 3.5 ones by 0.04 or more. The headline metric assigns
+the real oracle the lowest distance (0.033) and orders the
+four synthetic pools in exact agreement with mAP, yielding
+ρ = +1.000 over all five candidates.
+Table 4 extends the analysis to classical training-free
+metrics from Section 3 and their CCDM variants, reporting
+signed Spearman ρ against the five-candidate mAP order-
+ing. Four patterns emerge.
+Appearance-biased metrics fail. None of the appearance-
+biased classical metrics, including FID and KID, achieves
+ρ > +0.8. FID drops to +0.2 because it assigns the real
+training split a higher distance to val than three of the four
+synthetic pools, the generator’s appearance match dominat-
+ing the feature-moment estimate.
+CCDM-shared recovers perfect ranking from MMD-
+RBF. All four CCDM-shared MMD-RBF variants achieve
+ρ = +1.000. The raw MMD-RBFCLIP ranks at +0.7;
+CCDM-shared wrapping lifts it to +1.0. The same base
+metric becomes a perfect ranker once metadata-stratum
+conditioning is applied. We illustrate this effect in compar-
+ison to FID [16] in Figure 3.
+CCDM-classaware underperforms CCDM-shared at
+this reference size. Adding dominant class to the stra-
+tum key drops MMD-RBFDINO from +1.0 to +0.6 and
+MMD-RBFCLIP from +1.0 to +0.9. With only 548 val im-
+ages across ten classes, the density×scale×class stratifica-
+tion (up to 120 nominal strata) leaves most strata below
+the four-sample minimum required by Dcond (Section 4.2);
+per-stratum distance estimates become noisier. The coarser
+5
+
+
+Figure 4. Qualitative YOLOv8m predictions on five VisDrone-DET test-dev frames (boxes colored by predicted class). Each row is a
+detector trained on a different synthetic pool of Table 3 (ascending test mAP, 0.131 →0.180). Frames are chosen from a scan over the
+densest 250 test-dev images as those that maximise the per-image mAP@0.5:0.95 gap between the best and worst pool while preserving
+monotonic ordering across all four pools. Detection density visibly increases row-by-row in every column, in agreement with the test-mAP
+ordering and with the ranking produced by CCDM-MMDCLIP (Figure 3).
+Table 4. Signed Spearman ρ between each metric (against the val
+target) and the test-dev mAP of the five candidates in Table 3. Po-
+larity is signed so that larger ρ always indicates better ranking Sec-
+tion 3.3. Metrics are grouped by the bias buckets of Section 3.
+Metric
+Classical
+CCDM-shared
+CCDM-classaware
+appearance-biased
+FID
++0.200
++0.200
++0.200
+KID
++0.500
++0.500
++0.600
+FCDCLIP
+−0.100
+−0.100
+−0.100
+DINO-FD
+−0.100
+−0.100
+−0.300
+SWDCLIP
++0.600
++0.100
++0.100
+SWDDINO
++0.800
++0.800
++0.800
+CMDCLIP
+−0.200
+−0.200
++0.300
+CMDDINO
++0.300
+−0.100
++0.300
+WassersteinCLIP
+−0.100
+−0.500
+−0.300
+WassersteinDINO
+−0.300
+−0.300
+−0.300
+distribution-biased
+MMD-RBFCLIP
++0.700
++1.000
++0.900
+MMD-RBFDINO
++0.900
++1.000
++0.600
+MMD-RBF-multiscaleCLIP
++0.900
++1.000
++0.900
+MMD-RBF-multiscaleDINO
++0.800
++1.000
++0.600
+GWCLIP
+−0.600
+−0.900
+−0.700
+closest-balanced classical
+GWDINO
+−0.900
+−0.800
+−0.800
+CCDM-shared (density×scale, twelve strata) is the more re-
+liable choice at this reference size.
+GWDINO inverts. GWDINO, identified as the closest-to-
+balanced classical metric in Section 3, reports ρ = −0.9,
+nearly the reverse of mAP. Its §3 “closest-balanced” classi-
+fication is a between-domain property and does not transfer
+to within-domain composition ranking.
+A training-free metric ranks five candidate training sets in
+perfect agreement with downstream YOLOv8 mAP. The
+strongest are the CCDM-shared MMD-RBF variants, pro-
+viding direct empirical support for the CCDM construction.
+The four independent CCDM-MMD variants on two feature
+spaces all agree.
+6. Conclusion
+In this work, we introduced Conditional-Composition Do-
+main Match (CCDM), a family of training-free metrics that
+ranks candidate synthetic training sets in agreement with
+downstream detection performance by stratifying images
+on per-image metadata and combining a within-stratum
+appearance term with a between-strata composition di-
+vergence. On VisDrone-DET, CCDM-MMDCLIP achieves
+perfect rank agreement with YOLOv8 mAP across five can-
+didate training sets, outperforming classical baselines in-
+cluding FID, KID, and raw MMD. Future directions in-
+clude extending the validation to additional detector archi-
+tectures (e.g., RT-DETR, two-stage detectors), larger bench-
+mark datasets (e.g.,COCO [31], LVIS [18]), and down-
+stream tasks beyond object detection, such as instance and
+panoptic segmentation, whose utility likewise depends on
+per-image composition rather than appearance alone.
+6
+
+
+References
+[1] Mikołaj Bi´nkowski, Danica J Sutherland, Michael Arbel, and
+Arthur Gretton. Demystifying mmd gans. arXiv preprint
+arXiv:1801.01401, 2018. 1, 2, 3
+[2] Black Forest Labs. FLUX.1. https://github.com/
+black-forest-labs/flux, 2024. 5
+[3] Alexey
+Bochkovskiy,
+Chien-Yao
+Wang,
+and
+Hong-
+Yuan Mark Liao.
+Yolov4: Optimal speed and accuracy
+of object detection. arXiv preprint arXiv:2004.10934, 2020.
+2
+[4] Ali Borji. Pros and cons of gan evaluation measures. Com-
+puter vision and image understanding, 179:41–65, 2019. 2
+[5] Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas
+Usunier, Alexander Kirillov, and Sergey Zagoruyko. End-to-
+end object detection with transformers. In European confer-
+ence on computer vision, pages 213–229. Springer, 2020. 1,
+2
+[6] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li,
+and Li Fei-Fei. Imagenet: A large-scale hierarchical image
+database. In 2009 IEEE conference on computer vision and
+pattern recognition, pages 248–255. Ieee, 2009. 1
+[7] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-
+nio Lopez, and Vladlen Koltun. Carla: An open urban driv-
+ing simulator. In Conference on robot learning, pages 1–16.
+PMLR, 2017. 2
+[8] Dawei Du, Yuankai Qi, Hongyang Yu, Yifan Yang, Kaiwen
+Duan, Guorong Li, Weigang Zhang, Qingming Huang, and
+Qi Tian. The unmanned aerial vehicle benchmark: Object
+detection and tracking. In Proceedings of the European con-
+ference on computer vision (ECCV), pages 370–386, 2018.
+3
+[9] Dawei Du, Pengfei Zhu, Longyin Wen, Xiao Bian, Haibin
+Lin, Qinghua Hu, Tao Peng, Jiayu Zheng, Xinyao Wang, Yue
+Zhang, et al. Visdrone-det2019: The vision meets drone ob-
+ject detection in image challenge results. In Proceedings of
+the IEEE/CVF international conference on computer vision
+workshops, pages 0–0, 2019. 1, 2, 3, 5
+[10] Chengjian Feng, Yujie Zhong, Zequn Jie, Weidi Xie, and Lin
+Ma. Instagen: Enhancing object detection by training on syn-
+thetic dataset. In Proceedings of the IEEE/CVF conference
+on computer vision and pattern recognition, pages 14121–
+14130, 2024. 1, 2
+[11] Adrien Gaidon, Qiao Wang, Yohann Cabon, and Eleonora
+Vig. Virtual worlds as proxy for multi-object tracking anal-
+ysis. In Proceedings of the IEEE conference on computer
+vision and pattern recognition, pages 4340–4349, 2016. 2
+[12] Dhruba Ghosh, Hannaneh Hajishirzi, and Ludwig Schmidt.
+Geneval: An object-focused framework for evaluating text-
+to-image alignment. Advances in Neural Information Pro-
+cessing Systems, 36:52132–52152, 2023. 2
+[13] Ross Girshick. Fast r-cnn. In Proceedings of the IEEE inter-
+national conference on computer vision, pages 1440–1448,
+2015. 1, 2
+[14] Ross Girshick, Jeff Donahue, Trevor Darrell, and Jitendra
+Malik. Rich feature hierarchies for accurate object detection
+and semantic segmentation. In Proceedings of the IEEE con-
+ference on computer vision and pattern recognition, pages
+580–587, 2014. 1, 2
+[15] Arthur Gretton, Karsten M. Borgwardt, Malte J. Rasch,
+Bernhard Sch¨olkopf, and Alexander Smola. A kernel two-
+sample test. Journal of Machine Learning Research, 13(25):
+723–773, 2012. 2
+[16] Arthur Gretton, Karsten M Borgwardt, Malte J Rasch, Bern-
+hard Sch¨olkopf, and Alexander Smola. A kernel two-sample
+test. The journal of machine learning research, 13(1):723–
+773, 2012. 1, 3, 5
+[17] Ankush Gupta, Andrea Vedaldi, and Andrew Zisserman.
+Synthetic data for text localisation in natural images. In Pro-
+ceedings of the IEEE conference on computer vision and pat-
+tern recognition, pages 2315–2324, 2016. 1
+[18] Agrim Gupta, Piotr Dollar, and Ross Girshick.
+Lvis: A
+dataset for large vocabulary instance segmentation. In Pro-
+ceedings of the IEEE/CVF conference on computer vision
+and pattern recognition, pages 5356–5364, 2019. 1, 6
+[19] Kaiming He, Georgia Gkioxari, Piotr Doll´ar, and Ross Gir-
+shick. Mask r-cnn. In Proceedings of the IEEE international
+conference on computer vision, pages 2961–2969, 2017. 1
+[20] Jack Hessel, Ari Holtzman, Maxwell Forbes, Ronan Le Bras,
+and Yejin Choi. Clipscore: A reference-free evaluation met-
+ric for image captioning. In Proceedings of the 2021 confer-
+ence on empirical methods in natural language processing,
+pages 7514–7528, 2021. 2
+[21] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner,
+Bernhard Nessler, and Sepp Hochreiter. Gans trained by a
+two time-scale update rule converge to a local nash equilib-
+rium. Advances in neural information processing systems,
+30, 2017. 1, 2, 3
+[22] Judy Hoffman, Eric Tzeng, Taesung Park, Jun-Yan Zhu,
+Phillip Isola, Kate Saenko, Alexei Efros, and Trevor Darrell.
+Cycada: Cycle-consistent adversarial domain adaptation. In
+International conference on machine learning, pages 1989–
+1998. Pmlr, 2018. 2
+[23] Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-
+Zhu, Yuanzhi Li, Shean Wang, Liang Wang, Weizhu Chen,
+et al. Lora: Low-rank adaptation of large language models.
+Iclr, 1(2):3, 2022. 4, 5
+[24] Ronghang Hu, Piotr Doll´ar, Kaiming He, Trevor Darrell, and
+Ross Girshick. Learning to segment every thing. In Proceed-
+ings of the IEEE conference on computer vision and pattern
+recognition, pages 4233–4241, 2018. 1
+[25] Sadeep Jayasumana, Srikumar Ramalingam, Andreas Veit,
+Daniel Glasner, Ayan Chakrabarti, and Sanjiv Kumar. Re-
+thinking fid: Towards a better evaluation metric for image
+generation. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pages 9307–9315,
+2024. 1, 2, 3
+[26] Glenn Jocher, Ayush Chaurasia, and Jing Qiu. Ultralytics
+yolov8, 2023. 5
+[27] Matthew Johnson-Roberson, Charles Barto, Rounak Mehta,
+Sharath Nittur Sridhar, Karl Rosaen, and Ram Vasudevan.
+Driving in the matrix: Can virtual worlds replace human-
+generated annotations for real world tasks? arXiv preprint
+arXiv:1610.01983, 2016. 2
+7
+
+
+[28] Bingyi Kang, Zhuang Liu, Xin Wang, Fisher Yu, Jiashi Feng,
+and Trevor Darrell.
+Few-shot object detection via feature
+reweighting. In Proceedings of the IEEE/CVF international
+conference on computer vision, pages 8420–8429, 2019. 1
+[29] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B
+Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec
+Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for
+neural language models. arXiv preprint arXiv:2001.08361,
+2020. 1
+[30] Yuval Kirstain, Adam Polyak, Uriel Singer, Shahbuland Ma-
+tiana, Joe Penna, and Omer Levy.
+Pick-a-pic: An open
+dataset of user preferences for text-to-image generation. Ad-
+vances in neural information processing systems, 36:36652–
+36663, 2023. 2
+[31] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays,
+Pietro Perona, Deva Ramanan, Piotr Doll´ar, and C Lawrence
+Zitnick. Microsoft coco: Common objects in context. In
+European conference on computer vision, pages 740–755.
+Springer, 2014. 1, 2, 6
+[32] Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and
+Piotr Doll´ar. Focal loss for dense object detection. In Pro-
+ceedings of the IEEE international conference on computer
+vision, pages 2980–2988, 2017. 2
+[33] Wei Liu, Dragomir Anguelov, Dumitru Erhan, Christian
+Szegedy, Scott Reed, Cheng-Yang Fu, and Alexander C
+Berg. Ssd: Single shot multibox detector. In European con-
+ference on computer vision, pages 21–37. Springer, 2016. 2
+[34] Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feicht-
+enhofer, Trevor Darrell, and Saining Xie. A convnet for the
+2020s. In Proceedings of the IEEE/CVF conference on com-
+puter vision and pattern recognition, pages 11976–11986,
+2022. 1
+[35] Nikolaus Mayer, Eddy Ilg, Philipp Fischer, Caner Hazir-
+bas, Daniel Cremers, Alexey Dosovitskiy, and Thomas Brox.
+What makes good synthetic training data for learning dis-
+parity and optical flow estimation? International Journal of
+Computer Vision, 126(9):942–960, 2018. 2
+[36] Depu Meng, Xiaokang Chen, Zejia Fan, Gang Zeng,
+Houqiang Li, Yuhui Yuan, Lei Sun, and Jingdong Wang.
+Conditional detr for fast training convergence. In Proceed-
+ings of the IEEE/CVF international conference on computer
+vision, pages 3651–3660, 2021. 2
+[37] Alejandro Newell and Jia Deng.
+How useful is self-
+supervised pretraining for visual tasks? In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 7345–7354, 2020. 2
+[38] Maxime Oquab, Timoth´ee Darcet, Th´eo Moutakanni, Huy
+Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez,
+Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al.
+Dinov2: Learning robust visual features without supervision.
+arXiv preprint arXiv:2304.07193, 2023. 3
+[39] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya
+Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,
+Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning
+transferable visual models from natural language supervi-
+sion. In International conference on machine learning, pages
+8748–8763. PmLR, 2021. 3
+[40] Joseph Redmon and Ali Farhadi. Yolo9000: better, faster,
+stronger. In Proceedings of the IEEE conference on computer
+vision and pattern recognition, pages 7263–7271, 2017. 1, 2
+[41] Joseph Redmon and Ali Farhadi. Yolov3: An incremental
+improvement. arXiv preprint arXiv:1804.02767, 2018.
+[42] Joseph Redmon, Santosh Divvala, Ross Girshick, and Ali
+Farhadi. You only look once: Unified, real-time object de-
+tection. In Proceedings of the IEEE conference on computer
+vision and pattern recognition, pages 779–788, 2016. 1, 2
+[43] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun.
+Faster r-cnn: Towards real-time object detection with region
+proposal networks. Advances in neural information process-
+ing systems, 28, 2015. 1, 2
+[44] Stephan R Richter, Vibhav Vineet, Stefan Roth, and Vladlen
+Koltun.
+Playing for data: Ground truth from computer
+games. In European conference on computer vision, pages
+102–118. Springer, 2016. 2
+[45] Tim Salimans, Ian Goodfellow, Wojciech Zaremba, Vicki
+Cheung, Alec Radford, and Xi Chen. Improved techniques
+for training gans. Advances in neural information processing
+systems, 29, 2016. 1, 2
+[46] Swami
+Sankaranarayanan,
+Yogesh
+Balaji,
+Arpit
+Jain,
+Ser Nam Lim, and Rama Chellappa. Learning from synthetic
+data: Addressing domain shift for semantic segmentation. In
+Proceedings of the IEEE conference on computer vision and
+pattern recognition, pages 3752–3761, 2018. 1, 2
+[47] Matteo Scucchia, Paula Arranz, Matteo Ferrara, and Davide
+Maltoni. From gaming to research: Gta v for synthetic data
+generation for robotics and navigations.
+In 2025 7th In-
+ternational Conference on Robotics and Computer Vision
+(ICRCV), pages 187–196. IEEE, 2025. 2
+[48] Chen Sun, Abhinav Shrivastava, Saurabh Singh, and Abhi-
+nav Gupta. Revisiting unreasonable effectiveness of data in
+deep learning era. In Proceedings of the IEEE international
+conference on computer vision, pages 843–852, 2017. 1, 2
+[49] Ruyu Wang, Sabrina Schmedding, and Marco F Huber. Im-
+proving the effectiveness of deep generative data. In Pro-
+ceedings of the IEEE/CVF Winter Conference on Applica-
+tions of Computer Vision, pages 4922–4932, 2024. 2
+[50] Xin Wang, Thomas E Huang, Trevor Darrell, Joseph E Gon-
+zalez, and Fisher Yu. Frustratingly simple few-shot object
+detection. arXiv preprint arXiv:2003.06957, 2020. 1
+[51] Xiaoshi Wu, Yiming Hao, Keqiang Sun, Yixiong Chen, Feng
+Zhu, Rui Zhao, and Hongsheng Li. Human preference score
+v2: A solid benchmark for evaluating human preferences of
+text-to-image synthesis. arXiv preprint arXiv:2306.09341,
+2023. 2
+[52] Jiazheng Xu, Xiao Liu, Yuchen Wu, Yuxuan Tong, Qinkai
+Li, Ming Ding, Jie Tang, and Yuxiao Dong.
+Imagere-
+ward: Learning and evaluating human preferences for text-
+to-image generation. Advances in Neural Information Pro-
+cessing Systems, 36:15903–15935, 2023. 2
+[53] Hao Zhang, Feng Li, Shilong Liu, Lei Zhang, Hang Su, Jun
+Zhu, Lionel M Ni, and Heung-Yeung Shum. Dino: Detr with
+improved denoising anchor boxes for end-to-end object de-
+tection. arXiv preprint arXiv:2203.03605, 2022. 2
+8
+
+
+[54] Yian Zhao, Wenyu Lv, Shangliang Xu, Jinman Wei,
+Guanzhong Wang, Qingqing Dang, Yi Liu, and Jie Chen. De-
+trs beat yolos on real-time object detection. In Proceedings
+of the IEEE/CVF conference on computer vision and pattern
+recognition, pages 16965–16974, 2024. 1, 2
+[55] Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang
+Wang, and Jifeng Dai. Deformable detr: Deformable trans-
+formers for end-to-end object detection.
+arXiv preprint
+arXiv:2010.04159, 2020. 2
+[56] Zhengxia Zou, Keyan Chen, Zhenwei Shi, Yuhong Guo, and
+Jieping Ye. Object detection in 20 years: A survey. Proceed-
+ings of the IEEE, 111(3):257–276, 2023. 2
+9

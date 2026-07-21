@@ -1,0 +1,15 @@
+% Requires: \usepackage{booktabs}
+\begin{table*}[t]
+\centering
+\caption{Validation-only confirmation of repaired ASCR on representative detector backbones. CPM is reported as mean $\pm$ s.d. across five matched model seeds. Confidence intervals and $P$ values refer to repaired ASCR minus the no-gradient trajectory.}
+\label{tab:repaired_ascr_backbones}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Backbone & Real-only & No gradient & Repaired ASCR & $\Delta$CPM & 95\% CI & $P$ value \\
+\midrule
+ResNet-18 & $0.7694 \pm 0.0477$ & $0.6564 \pm 0.1428$ & $0.7800 \pm 0.0254$ & $+0.1236$ & $[-0.0757,+0.3229]$ & 0.1602 \\
+ConvNeXt-Tiny & $0.5749 \pm 0.0423$ & $0.5915 \pm 0.0253$ & $0.5915 \pm 0.0237$ & $0.0000$ & $[-0.0547,+0.0547]$ & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,135 @@
+name: ascr_mechanism_ablation_v1
+status: ready_to_run
+evaluation_scope: validation_only
+description: >
+  Locked-pair ASCR mechanism ablation. This protocol may read CBIS train and
+  validation data only. Frozen CBIS test and INbreast are forbidden.
+
+execution_gate:
+  implementation_complete: true
+  pair_lock_required: true
+  signal_calibration_required: true
+  forbidden_path_tokens: [real-256-test, cbis_frozen_test, inbreast]
+
+inputs:
+  pair_reference: /root/autodl-tmp/dmgr-data/synthetic/ascr_signal_calibrated_v1/calibrated_manifest.csv
+  pair_reference_sha256: 363b83ebcb4c3fc3d89518675c368259bf7e4ccb396b743ce21b80896086bec8
+  canonical_ascr_manifest: /root/autodl-tmp/dmgr-data/synthetic/ascr_signal_calibrated_v1/calibrated_manifest.csv
+  global_checkpoint: /root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-candidate-n320-seed-4701/ema.pt
+  global_checkpoint_sha256: 552b0b36b8eda516489c87ec6c2073fd2114687f72080577a128315f702a54cc
+  local_checkpoint: /root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-candidate-n384-seed-4701-step-0030000/ema.pt
+  local_checkpoint_sha256: f154dafb37555069acea10a7f41e4f6317e49d91b140b4da54130aa636ee484b
+  global_manifest: /root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv
+  global_manifest_sha256: 0899cd15142fc23bad584d1efee89e7a20437d9691ac9b7fa283257614db8d2d
+  local_manifest: /root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  local_manifest_sha256: 4ff32fb469bbe29b95dfa7d392a5440d20ecb00a323d741fcca1c4d630627b00
+  copy_paste_manifest: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/copy_n128_clean_manifest.csv
+  copy_paste_manifest_sha256: 84f476225711cf75f7089f9c96cffc6e9504c137a9cdc73b28fca5fee98a669d
+  simple_insert_manifest: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/simple_n128_clean_manifest.csv
+  simple_insert_manifest_sha256: 47f5964ff785a42f4b2b5dc4f0cbd49f55dfc760105282f41857591b41097881
+  cbis_val_positive_manifest: /root/autodl-tmp/dmgr-data/lesion-level/real-256-val-v1/manifest.csv
+
+output_root: /root/autodl-tmp/dmgr-data/ascr-mechanism-ablation-v1
+count: 66
+generation_seed: 9101
+formal_groups: [single_local_repaint, local_posthoc, global_local_no_grad, ascr]
+generated_groups: [single_local_repaint, local_posthoc, global_local_no_grad]
+generation_negative_controls: [global_only_repaint]
+
+generation:
+  global_checkpoint: /root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-candidate-n320-seed-4701/ema.pt
+  local_checkpoint: /root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-candidate-n384-seed-4701-step-0030000/ema.pt
+  background_dir: /root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-reject-v1-n256-seed-4701
+  local_dir: /root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000
+  background_manifest: /root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv
+  background_kind: global
+  background_split: val
+  local_manifest: /root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  local_kind: local
+  local_split: val
+  pair_manifest: /root/autodl-tmp/dmgr-data/synthetic/ascr_signal_calibrated_v1/calibrated_manifest.csv
+  count: 66
+  batch_size: 8
+  seed: 9101
+  device: cuda:0
+  lambda_schedule: late
+  lambda_min: 0.0
+  lambda_max: 1.5
+  lambda_power: 0.7
+  lambda_switch_frac: 0.8
+  ring_width: 0
+  ring_alpha: 0.0
+  anatomy_gate_gamma: 0.0
+  anatomy_complexity_window: 9
+  anatomy_complexity_tissue_mask: 1
+  ascr_step_size: 0.4
+  ascr_hf_weight: 0.2
+  ascr_sparse_boost: 1.0
+  ascr_dc_weight: 3.0
+  ascr_x0_target_weight: 1.0
+  ascr_topk_fraction: 0.05
+  ascr_topk_min_pixels: 8
+  ascr_topk_max_pixels: 64
+  ascr_topk_temperature: 0.05
+  ascr_adaptive_topk: false
+  ascr_topk_small_area_threshold: 100.0
+  ascr_topk_large_area_threshold: 400.0
+  ascr_topk_small_fraction: 0.10
+  ascr_topk_medium_fraction: 0.05
+  ascr_topk_large_fraction: 0.03
+  ascr_count_weight: 0.1
+  ascr_calibrated_x0_weight: 1.0
+  ascr_contrast_weight: 4.0
+  ascr_contrast_target: 0.28
+  ascr_boundary_preserve_weight: 0.0
+  ascr_core_erode: 0
+  ascr_boundary_guard_width: 2
+  ascr_boundary_blend: 0.5
+  ascr_boundary_blend_distance_width: 2
+  ascr_boundary_blend_distance_power: 1.0
+  ascr_soft_update_width: 0
+  ascr_soft_update_floor: 1.0
+  ascr_soft_update_power: 1.0
+  ascr_boundary_trajectory_lock_width: 2
+  ascr_boundary_trajectory_lock_weight: 0.25
+  ascr_boundary_trajectory_lock_distance_width: 2
+  ascr_boundary_trajectory_lock_distance_power: 1.0
+  ascr_edge_preserve_weight: 0.0
+  ascr_edge_laplacian_weight: 0.0
+  ascr_dark_halo_weight: 0.0
+  ascr_dark_halo_margin: 0.0
+  tissue_threshold: 5
+  min_tissue_fraction: 0.7
+  max_location_attempts: 500
+  alpha_dilate: 4
+  alpha_blur_sigma: 2.0
+  overwrite: false
+
+downstream:
+  model_seeds: [9201, 9202, 9203, 9204, 9205]
+  sampler_seed: 9101
+  augmentation_seed: 9101
+  negative_crop_seed: 9101
+  synthetic_limit: 66
+  steps: 800
+  batch_size: 64
+  eval_batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.0001
+  random_translate_px: 4
+  random_intensity_shift: 0.1
+  random_contrast: 0.2
+  random_noise_std: 0.03
+  random_gamma_min: 0.7
+  random_gamma_max: 1.4
+  photometric_probability: 1.0
+  negative_photometric_scale: 1.0
+
+evaluation:
+  fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+  normal_split: val
+  crop_size: 80
+  stride: 32
+  nms_iou: 0.3
+  component_filter: light
+  main_dataset: cbis_val

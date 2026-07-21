@@ -1,0 +1,941 @@
+[
+ {
+  "title": "Automated Detection of Multiple Sclerosis Lesions on 7-tesla MRI Using U-net and Transformer-based Segmentation",
+  "paper_id": "arxiv:2604.00469v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Ultra-high field 7-tesla (7T) MRI improves visualization of multiple sclerosis (MS) white matter lesions (WML) but differs sufficiently in contrast and artifacts from 1.5-3T imaging - suggesting that widely used automated segmentation tools may not translate directly. We analyzed 7T FLAIR scans and generated reference WML masks from Lesion Segmentation Tool (LST) outputs followed by expert manual revision. As external comparators, we applied LST-LPA and the more recent LST-AI ensemble, both originally developed on lower-field data. We then trained 3D UNETR and SegFormer transformer-based models on 7T FLAIR at multiple resolutions (0.5x0.5x0.5^3, 1.0x1.0x1.0^3, and 1.5x1.5x2.0^3) and evaluated all methods using voxel-wise and lesion-wise metrics from the BraTS 2023 framework. On the held-ou"
+ },
+ {
+  "title": "Lesion-DDPM: Lesion-Enhanced 3D Diffusion for MS MRI Synthesis",
+  "paper_id": "arxiv:2606.15457v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "3D FLAIR MRI is widely recommended as one of the standard MRI sequences for brain imaging in multiple sclerosis (MS), but publicly available MS datasets remain relatively small and vary across scanners, acquisition protocols, and lesion patterns. This scarcity and variability hinder the development of robust neuroimaging machine learning models and are particularly challenging for generative models that aim to synthesize images while preserving small, sparse lesions. We propose Lesion-DDPM, a 3D conditional diffusion framework for lesion-aware FLAIR synthesis that incorporates multi-level anatomical mask injection together with a lesion-weighted reconstruction loss to emphasize lesion voxels while maintaining global brain structure. Using a curated subset of the MSLesSeg dataset, we compar"
+ },
+ {
+  "title": "Towards Improving Speaker Distance Estimation through Generative Impulse Response Augmentation",
+  "paper_id": "arxiv:2605.00721v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "The Room Acoustics and Speaker Distance Estimation (SDE) Challenge at ICASSP 2025 explores the effectiveness of augmented room impulse response (RIR) data for improving SDE model performance. This challenge at GenDARA involves generating RIRs to supplement sparse datasets and fine-tuning SDE models with the augmented data. We employ the open-source fast diffuse room impulse response generator (FastRIR) conditioned only on speaker and listener locations. We design a quality filter to ensure generated RIR alignment with challenge RIRs, and hyperparameter optimization is employed for model fine-tuning. Our approach reduces the mean absolute error (MAE) of the five positions from 1.66m to 0.6m for GWA rooms and from 2.18m to 0.69m for Treble rooms, with results demonstrating that the augmentat"
+ },
+ {
+  "title": "Context-Aware Counterfactual Data Augmentation for Gender Bias Mitigation in Language Models",
+  "paper_id": "arxiv:2602.09590v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "A challenge in mitigating social bias in fine-tuned language models (LMs) is the potential reduction in language modeling capability, which can harm downstream performance. Counterfactual data augmentation (CDA), a widely used method for fine-tuning, highlights this issue by generating synthetic data that may align poorly with real-world distributions or creating overly simplistic counterfactuals that ignore the social context of altered sensitive attributes (e.g., gender) in the pretraining corpus. To address these limitations, we propose a simple yet effective context-augmented CDA method, Context-CDA, which uses large LMs to enhance the diversity and contextual relevance of the debiasing corpus. By minimizing discrepancies between the debiasing corpus and pretraining data through augmen"
+ },
+ {
+  "title": "Counterfactual Modeling with Fine-Tuned LLMs for Health Intervention Design and Sensor Data Augmentation",
+  "paper_id": "arxiv:2601.14590v3",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Counterfactual explanations (CFEs) provide human-centric interpretability by identifying the minimal, actionable changes required to alter a machine learning model's prediction. Therefore, CFs can be used as (i) interventions for abnormality prevention and (ii) augmented data for training robust models. We conduct a comprehensive evaluation of CF generation using large language models (LLMs), including GPT-4 (zero-shot and few-shot) and two open-source models-BioMistral-7B and LLaMA-3.1-8B, in both pretrained and fine-tuned configurations. Using the multimodal AI-READI clinical dataset, we assess CFs across three dimensions: intervention quality, feature diversity, and augmentation effectiveness. Fine-tuned LLMs, particularly LLaMA-3.1-8B, produce CFs with high plausibility (up to 99%), st"
+ },
+ {
+  "title": "Counterfactual Residual Data Augmentation for Regression",
+  "paper_id": "arxiv:2606.28460v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Data-driven modeling in real-world regression tasks often suffers from limited training samples, high collection costs, and noisy observations. Inspired by the impact of data augmentation in vision and language, we propose a novel Counterfactual Residual Data Augmentation (CRDA) technique for tabular regression. Our key insight is that once a regressor has modeled the systematic component of the data, the remaining noise can be viewed as an invariant residual that remains stable under small perturbations of carefully selected features. We exploit this residual invariance to generate new, yet realistic, training samples, effectively expanding the dataset without requiring additional real data. Our method is model-agnostic and readily applicable to various types of regressors. In experiments"
+ },
+ {
+  "title": "Shape Over Intensity: Directional Topological Encoding for False Positive Reduction in Intracranial Aneurysm Detection",
+  "paper_id": "arxiv:2607.05317v2",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Automated detection of intracranial aneurysms (IAs) from CT angiography (CTA) is severely hindered by high false-positive rates. Convolutional neural networks (CNNs) rely on local pixel intensities, causing systematic confusion between saccular aneurysms and vascular bifurcations - a problem especially acute for small lesions (<3 mm), where detection sensitivity falls below 60%. We propose a plug-and-play, topology-aware false-positive reduction framework evaluating the Smooth Euler Characteristic Transform (SECT) - a directional representation encoding global 3D vascular geometry independently of intensity - against persistence-based summaries (Persistence Images and Landscapes), tested on a stratified subset of the RSNA 2025 dataset. SECT achieves an AUC of 0.943, substantially outperfor"
+ },
+ {
+  "title": "Optical Spectroscopy of the IR Source CPM 19 and Surrounding Objects",
+  "paper_id": "arxiv:2603.22462v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Optical spectra of the well-known infrared source CPM~19, which exhibited a strong decline in brightness during the period from 1984--1987 to 2000--2005, have been obtained for the first time. A strong and broad H$α$ emission line has been detected, along with the possible presence of [S II] emission. No traces of an absorption spectrum are observed. It is suggested that the optical component of CPM 19 is in the pre-main-sequence stage. Various explanations of the observed properties are considered; a plausible scenario is that CPM 19 may belong to the class of UX Ori-type stars with an unusually long eclipse duration, similar to that observed in V1184 Tau. Spectra of other nebulous objects in the vicinity of CPM 19, including the HH objects HH 940 and HH 941, have also been obtained and d"
+ },
+ {
+  "title": "QASecClaw: A Multi-Agent LLM Approach for False Positive Reduction in Static Application Security Testing",
+  "paper_id": "arxiv:2605.01885v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Static Application Security Testing tools help developers find security vulnerabilities before release, but they often produce many false positives. This increases manual review effort, reduces developer trust, and may cause real vulnerabilities to be ignored among noisy reports. We present QASecClaw, a multi agent approach that combines conventional Static Application Security Testing with coding specialized Large Language Model based contextual code review. A SAST engine first reports candidate vulnerabilities, and a Large Language Model based SAST Filter Agent then reviews each finding with source code context to decide whether it is likely to be a true positive or a false positive. QASecClaw is coordinated by a Mission Orchestrator and includes specialized agents for test planning, sec"
+ },
+ {
+  "title": "Characterizing and Mitigating False-Positive Bug Reports in the Linux Kernel",
+  "paper_id": "arxiv:2605.07678v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "False-positive bug reports represent a significant yet underexplored challenge in the development and maintenance of the Linux kernel. They occur when correct system behavior is mistakenly flagged as a defect, consuming developer effort without leading to actual code improvements. Such reports can mislead developers, waste debugging resources, and delay the resolution of real bugs. In this paper, we present the first comprehensive empirical study of false-positive bug reports in the Linux kernel. We manually construct a dataset of 2,006 bug reports comprising 1,509 genuine bugs and 497 false positives collected from Bugzilla and Syzkaller. Our analysis indicates that false positives demand effort comparable to real bugs, often requiring extended discussions and non-trivial closure time. Th"
+ },
+ {
+  "title": "Unitary Spreading for Robust LPI/AJ TRANSEC in CPM Systems",
+  "paper_id": "arxiv:2606.01455v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Adversarial feature extraction and blocking jamming threaten tactical CPM links. This paper presents a unitary spreading-based Transmission Security (TRANSEC) enhancement to obscure physical-layer signatures and improve anti-jamming (AJ) resilience. The enhancement can be used to augment existing techniques. The enhancement preserves the constant-envelope (0 dB PAPR) nature of CPM, ensuring compatibility with high-efficiency tactical amplifiers. Analysis of symbol distributions, spectra, and cyclostationary features demonstrates that the technique masks inherent signatures, preventing modulation classification. We leverage convex optimization to recover symbols under blocking jamming, reducing uncoded BER from 6.25% to 0.04%. Finally, we characterize the engineering trade-offs between secu"
+ },
+ {
+  "title": "5G NR-V2X Scheduling Approaches for CPM Variable Size Traffic",
+  "paper_id": "arxiv:2606.26746v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Collective perception messages (CPMs) introduce significant packet size variability due to dynamic object inclusion and periodic security overhead. While 5G NR-V2X Mode 2 typically employs semi-persistent scheduling (SPS) designed for periodic traffic with relatively stable packet sizes, the impact of realistic CPM-driven size fluctuations on distributed resource allocation remains insufficiently understood. This paper presents a comparative system-level evaluation of NR-V2X Mode 2 scheduling strategies under variable-size CPM traffic reconstructed from real-world perception datasets. We analyze dynamic scheduling and multiple SPS-based approaches, including padding-based allocation, aggressive size-driven reselection, and modulation and coding scheme (MCS) adaptation. Results show that pa"
+ },
+ {
+  "title": "MammoWise: Multi-Model Local RAG Pipeline for Mammography Report Generation",
+  "paper_id": "arxiv:2602.22462v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Screening mammography is high volume, time sensitive, and documentation heavy. Radiologists must translate subtle visual findings into consistent BI-RADS assessments, breast density categories, and structured narrative reports. While recent Vision Language Models (VLMs) enable image-to-text reporting, many rely on closed cloud systems or tightly coupled architectures that limit privacy, reproducibility, and adaptability. We present MammoWise, a local multi-model pipeline that transforms open source VLMs into mammogram report generators and multi-task classifiers. MammoWise supports any Ollama-hosted VLM and mammography dataset, and enables zero-shot, few-shot, and Chain-of-Thought prompting, with optional multimodal Retrieval Augmented Generation (RAG) using a vector database for case-spec"
+ },
+ {
+  "title": "Signed Compression Progress on a Sealed Audit is Goodhart-Resistant",
+  "paper_id": "arxiv:2606.11417v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Compression progress is a long-standing proposal for intrinsic motivation: reward an agent when its world model becomes better at predicting or compressing experience. The folk claim is that this reward is \"credible\" because it is paid only for learning. We make this precise and prove it. If intrinsic reward is the signed decrease of a fixed sealed-audit loss, r_t = E(theta_{t-1}) - E(theta_t), then cumulative reward telescopes exactly to endpoint audit improvement, so no policy can push reward up indefinitely while true audit performance stagnates or degrades. For finite audit panels the same result holds with a sharp false-positive budget: cumulative empirical reward is at most true audit improvement plus 2 Delta_n(F, delta), the uniform audit deviation of the model class. This is horizo"
+ },
+ {
+  "title": "Backbone-Conditional Behavior of Modality Gating in Multi-Modal Prostate MRI Segmentation: A 5-Fold Cross-Validation and Gate Mechanism Analysis",
+  "paper_id": "arxiv:2604.10702v4",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Robust segmentation of clinically significant prostate cancer (csPCa) on multi-parametric MRI must tolerate frequent degradation of its most informative diffusion sequences. Multi-modal fusion commonly employs learned modality gating under the assumption that gates implement per-sample modality quality routing -- rarely tested directly. We ask how gating behaves across backbone architectures. We systematically analyze modality-isolated gated fusion (MIGF) for csPCa segmentation on two backbones (nnU-Net and Mamba) using PI-CAI (n=1500), with cross-cohort validation on Prostate158 (n=158): a factorial ablation over gating, modality dropout, and deep supervision under 5-fold cross-validation (180 trained models), plus a gate-weight and counterfactual analysis of 30 trained gating models. Mod"
+ },
+ {
+  "title": "Recipe-Controlled Decoder Audit for Structural Knowledge-Graph Completion",
+  "paper_id": "arxiv:2606.14492v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "We present a recipe-controlled decoder audit (RCDA) for structural transductive knowledge-graph completion (KGC). The audit asks a simple reporting question: before attributing gains to an encoder or training recipe, what changes when the decoder is swapped under the same recipe? Using ComplEx and DistMult as the primary controlled pair, with targeted RotatE/TransE spot-checks, we evaluate seven benchmarks. On five standard KGs, ComplEx-vs-DistMult differences are modest but consistent under our recipe (+0.005 to +0.012 MRR), whereas CompGCN-style encoder effects vary more by dataset. On small KGs, decoder effects become the main diagnostic: Kinship shows a stable ComplEx advantage of +0.143 MRR (6 seeds), while UMLS favours ComplEx by +0.022 MRR in a clean 6-seed server rerun but reverses"
+ },
+ {
+  "title": "LLMography: Transforming Human-AI Conversations into Traceability, Oversight, and Auditability Indicators",
+  "paper_id": "arxiv:2606.29437v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "The growing use of Large Language Models (LLMs) in education, software engineering, academic writing, and technical documentation raises a key question: how can we evaluate not only AI-assisted outputs, but also the interaction process that produced them? Current debates often focus on detecting whether a final artifact was generated by AI, while overlooking the conversation history that reveals human direction, AI contribution, corrections, validation, and traceability.\n  This paper introduces LLMography, a framework for transforming Human-AI conversations into measurable indicators of provenance, human contribution, AI dependency, reproducibility, and auditability. By analogy with bibliography and webography, LLMography documents the dynamic trajectory of interaction between a human and "
+ },
+ {
+  "title": "Discovering Entity-Conditioned Lag Heterogeneity: A Lag-Gated Neural Audit Framework for Panel Time Series",
+  "paper_id": "arxiv:2605.21542v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Country-level temporal panels are widely used in empirical analysis. Researchers often need to audit how different entities respond to historical signals over different time horizons. Current approaches typically do not provide directly auditable entity-specific lag summaries. We formulate entity-conditioned heterogeneous lag discovery as a temporal panel mining task and propose AC-GATE, an Adaptive-Conditioning Encoder with a Scale-Invariant Lag Gate. It instantiates conditional Moderated Distributed Lag by using observable entity-level proxies to condition lag-weight distributions over historical observations, thereby making effective lags structural outputs of the model rather than post-hoc explanations. The evaluation is based on a layered audit protocol that separates predictive calib"
+ },
+ {
+  "title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+  "paper_id": "arxiv:2605.21404v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four clas"
+ },
+ {
+  "title": "Colour Contrast on the Web: A WCAG 2.1 Level AA Compliance Audit of Common Crawl's Top 500 Domains",
+  "paper_id": "arxiv:2602.24067v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "We present a large-scale automated audit of WCAG 2.1/2.2 Level AA colour contrast compliance across the 500 most frequently crawled registered domains in Common Crawl's CC-MAIN-2026-08 February 2026 crawl archive. Rather than conducting a live crawl, all page content was sourced from Common Crawl's open WARC archives, ensuring reproducibility and eliminating any load on target web servers. Our static CSS analysis of 240 homepages identified 4,327 unique foreground/background colour pairings, of which 1,771 (40.9%) failed to meet the 4.5:1 contrast ratio threshold for normal text. The median per-site pass rate was 62.7%, with 20.4% of sites achieving full compliance across all detected colour pairings. These findings suggest that colour contrast remains a widespread accessibility barrier on"
+ },
+ {
+  "title": "An Empirical Audit of Input Encoders for Multi-Channel Signal Transformers",
+  "paper_id": "arxiv:2606.04752v2",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Transformers consuming multi-channel scalar signals must embed $C$ simultaneous values into one $d_{\\text{model}}$-dimensional vector per time step. We audit eight input encoders -- a shared-scalar baseline, per-channel linear projections, an orthogonality regulariser, a nonlinear MLP, block-partitioned concatenation, channel-independent and channel-as-token architectures, and a projected positional encoding -- on a synthetic benchmark where channel identity is informative and on ETTh1, scored by next-step negative log-likelihood. The headline is practical near-equivalence within a wide \"top tier\": the standard per-channel linear projection matches every alternative up to small, statistically real but practically modest differences. A direct geometric probe attributes this to a spontaneous"
+ },
+ {
+  "title": "Do Multilingual VLMs Reason Equally? A Cross-Lingual Visual Reasoning Audit for Indian Languages",
+  "paper_id": "arxiv:2603.26742v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Vision-language models score well on mathematical, scientific, and spatial reasoning benchmarks, yet these evaluations are overwhelmingly English. I present the first cross-lingual visual reasoning audit for Indian languages. 980 questions from MathVista, ScienceQA, and MMMU are translated into Hindi, Tamil, Telugu, Bengali, Kannada, and Marathi using IndicTrans2, with Gemini 2.0 Flash cross-verification on 50 samples per language (inter-translator agreement 0.79-0.84). Eight VLMs, from 7B open-source models to GPT-4o, are evaluated across all seven languages, yielding 68,600 inference records that include text-only and chain-of-thought ablations. I find accuracy drops of 9.8-25 percentage points when switching from English to an Indian language, with Dravidian languages suffering up to 13"
+ },
+ {
+  "title": "MAM-CLIP: Vision-Language Pretraining on Mammography Atlases for BI-RADS Classification",
+  "paper_id": "arxiv:2605.19359v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Deep learning methods have demonstrated promising results in predicting BI-RADS scores from mammography images. However, the interpretation of these images can vary, leading to discrepancies even among radiologists. Given the inherent complexity of mammograms, training classification models solely on image labels often yields limited performance. To address this challenge, we curated 2313 mammogram images and their corresponding captions from two mammography atlases. Our proposed approach employs a multi-modal model that uses a pretrained PubMedBERT as the language component. By training this model on image-text pairs with contrastive learning, we enable the vision encoder to absorb the rich information contained in the captions, thereby improving its understanding of mammography findings."
+ },
+ {
+  "title": "Unsupervised Domain Adaptation for Calcification Classification in Mammography Across Multi-Site Datasets",
+  "paper_id": "arxiv:2607.06549v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Deep learning-based computer-aided diagnosis (CAD) systems have shown strong performance in breast cancer diagnosis, particularly for classification tasks in mammography. However, domain shifts across multi-site datasets remain a challenge, especially when models are applied to unseen domains. In this work, we proposed a calcification classification framework to improve malignant versus benign breast disease classification across multi-site mammography datasets. The framework consisted of two components: (1) an unsupervised domain adaptation module based on style transfer models (AdaIN and CycleGAN) to generate vendor-specific and technique-specific training samples without additional annotations, and (2) a supervised classification module using Swin Transformer V2 as the backbone. We eval"
+ },
+ {
+  "title": "Cross-Modal Clinical Knowledge Integration for Mammography Report Generation",
+  "paper_id": "arxiv:2605.31093v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Breast cancer is a major global health concern, and mammography screening plays a central role in early detection. The large volume of screening examinations creates a substantial workload for radiologists, making accurate and consistent report generation a critical clinical challenge. Existing automated mammography report generation methods primarily focus on direct visual-to-text mapping, while overlooking the structured clinical reasoning process followed by radiologists in real-world practice. To address this limitation, we propose MammoRG, a mammography report generation framework that explicitly simulates the clinical reporting workflow by following the BI-RADS guideline and incorporating prior clinical knowledge to produce diagnostic reports. Specifically, MammoRG adopts a two-stage"
+ },
+ {
+  "title": "MammoExpert: Benchmarking Chain-of-Thought Reasoning in Mammography Diagnosis",
+  "paper_id": "arxiv:2606.21119v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Mammography is an essential tool for breast cancer detection, with millions of examinations conducted annually. However, publicly available high-quality mammography datasets for AI development remain limited in both scale and annotation richness, particularly regarding pathological subtype coverage and structured diagnostic reasoning annotations. In this paper, we present MammoExpert, the first mammography dataset with Chain-of-Thought reasoning annotations across three diagnostic phases: (i) primal observation, (ii) factual assessment, and (iii) diagnostic synthesis. Comprising 2,379 mammography images covering 67 WHO-classified histopathology subtypes, each exam provides 42 radiographic features annotated by nine senior radiologists. We evaluate its performance on the breast lesion class"
+ },
+ {
+  "title": "Adversarial Fragility and Language Vulnerability in Clinical AI: A Systematic Audit of Diagnostic Collapse Under Imperceptible Perturbations and Cross-Lingual Drift in Low-Resource Healthcare Settings",
+  "paper_id": "arxiv:2605.16993v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Current clinical artificial intelligence (AI) systems are evaluated almost exclusively on clean, standardised, English-language inputs, conditions that do not reflect the realities of healthcare delivery in low-resource settings. This study presents the first systematic dual audit of two orthogonal safety vulnerabilities in clinical AI: adversarial image fragility and cross-lingual diagnostic drift. Using DenseNet121, the architecture underlying CheXNet, fine-tuned on the COVID-QU-Ex chest X-ray dataset (85,318 images; COVID-19, Non-COVID Pneumonia, Normal), we demonstrate that diagnostic accuracy collapses from 89.3% to 62.0% under a Fast Gradient Method (FGM) perturbation of epsilon=0.021, a magnitude imperceptible to the human eye. Standard defensive strategies including Gaussian smooth"
+ },
+ {
+  "title": "A Hybrid Architecture for Benign-Malignant Classification of Mammography ROIs",
+  "paper_id": "arxiv:2604.12437v1",
+  "venue": "arXiv",
+  "year": 2026,
+  "source": "arxiv",
+  "abstract": "Accurate characterization of suspicious breast lesions in mammography is important for early diagnosis and treatment planning. While Convolutional Neural Networks (CNNs) are effective at extracting local visual patterns, they are less suited to modeling long-range dependencies. Vision Transformers (ViTs) address this limitation through self-attention, but their quadratic computational cost can be prohibitive. This paper presents a hybrid architecture that combines EfficientNetV2-M for local feature extraction with Vision Mamba, a State Space Model (SSM), for efficient global context modeling. The proposed model performs binary classification of abnormality-centered mammography regions of interest (ROIs) from the CBIS-DDSM dataset into benign and malignant classes. By combining a strong CNN"
+ },
+ {
+  "title": "Neutrophils in glioblastoma: orchestrators of the tumor microenvironment and immune evasion",
+  "paper_id": "openalex:W7127376998",
+  "venue": "Molecular Biology Reports",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Glioblastoma (GBM) is the most aggressive primary brain tumor in adults and remains refractory to current therapies. Beyond profound immunosuppression, GBM is characterized by a complex tumor microenvironment (TME) in which neutrophils have emerged as critical yet understudied regulators of tumor progression and immune evasion. Tumor-associated neutrophils (TANs) display marked functional plasticity, acquiring pro-tumor or anti-tumor phenotypes depending on microenvironmental cues. GBM recruits and reprograms infiltrating neutrophils through chemokine-driven trafficking, hypoxia, and tumor-derived cytokines, promoting angiogenesis, glioma stem-like cell support, and immune suppression via vascular endothelial growth factor (VEGF), matrix metalloproteinase-9 release (MMP-9), arginase-1, and"
+ },
+ {
+  "title": "Sarcoidosis: Disease mechanisms, diagnostic pathway and treatment",
+  "paper_id": "openalex:W7127569962",
+  "venue": "Autoimmunity Reviews",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Sarcoidosis is an inflammatory granulomatous disease that affects people worldwide and can involve virtually any organ but most commonly the lungs and thoracic lymph nodes. The cause of sarcoidosis remains unknown, but occupational and environmental exposures, genetic background, and ethnicity are likely contributors to disease development. Recent immunological studies, including single-cell RNA sequencing and spatial transcriptomics, have increased our understanding of disease pathogenesis. Diagnosing sarcoidosis is often challenging due to the lack of a diagnostic gold standard and the remarkable variability in clinical presentation. Accordingly, the diagnosis requires the presence of compatible clinical and radiological features along with histopathological evidence of noncaseating gran"
+ },
+ {
+  "title": "The Future of Breast Cancer Treatment: From Conventional Wisdom to Nanotechnology-Enabled Precision",
+  "paper_id": "openalex:W7131210485",
+  "venue": "International Journal of Molecular Sciences",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Breast cancer remains a leading cause of mortality among women worldwide, presenting significant treatment challenges due to its aggressive nature and lack of targeted therapies. Traditional treatments, including surgery, radiation, and chemotherapy, have improved survival rates. However, limitations such as drug resistance and adverse side effects persist. Recent advancements in nanotechnology offer promising avenues for enhancing breast cancer treatment by improving drug delivery, increasing therapeutic efficacy, and minimizing systemic toxicity. This review explores breast cancer's pathophysiology and molecular mechanisms, evaluates current diagnostic and therapeutic strategies, and discusses emerging innovations in nanotechnology and integrative medicine. Recent studies have demonstrat"
+ },
+ {
+  "title": "Small Particles, Big Impact: Inorganic Nanotechnology for Glioblastoma",
+  "paper_id": "openalex:W7128029582",
+  "venue": "Molecules",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "BACKGROUND: Glioblastoma Multiforme (GBM) is one of the most aggressive primary brain tumors, with a median survival of only 15-17 months. Treatment failure is largely driven by the Blood-Brain Barrier (BBB), which restricts the delivery of most conventional therapeutics and shields invasive tumor regions from systemic drugs. APPROACH: This review highlights recent advances in inorganic nanoparticles designed to cross the BBB and target GBM. These platforms, including silica-, metal-, and carbon-based nanomaterials, enable multimodal applications such as tumor imaging, localized hyperthermia, and selective induction of cancer cell death. Functionalization with targeting ligands or surface modifications further enhances tumor penetration and therapeutic efficacy. OUTLOOK: Despite promising "
+ },
+ {
+  "title": "Intranasal vs. Device-Assisted Drug Delivery: Advantages and Limitations for the Delivery of Biopharmaceuticals to the CNS",
+  "paper_id": "openalex:W7154338197",
+  "venue": "Pharmaceutics",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "While the Blood-Brain Barrier (BBB) is essential for the protection and function of the Central Nervous System (CNS), it also represents a challenge for drug delivery in the treatment of CNS disorders due to its limited permeability and high expression of efflux transporters. Crossing the BBB becomes even more difficult when dealing with biomolecular therapeutics (e.g., monoclonal antibodies and Antisense Oligonucleotides) due to their hydrophilic nature and high molecular weight. Over the years, different strategies have been developed in order to maximize the ability of biopharmaceuticals to cross the BBB and be delivered to the CNS. Both non-invasive techniques, mainly consisting of developing innovative vectors or using non-conventional routes of administration (e.g., intranasal delive"
+ },
+ {
+  "title": "Spatial polarization of endothelial ICAM-1 governs T-cell exclusion in melanoma",
+  "paper_id": "openalex:W7140099488",
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "An immunosuppressive tumor microenvironment limits therapeutic efficacy and worsens prognosis in melanoma. Beyond T-cell abundance and function, effective tumor control also depends on whether T cells can access malignant cells within the tumor. Although emerging evidence supports that tumor vasculature facilitates immune evasion, the vascular mechanisms that govern intratumoral T-cell positioning remain poorly defined. Using RNA sequencing of endothelial cells isolated from tumor cores versus peripheries in a mouse melanoma model, we identified intercellular adhesion molecule 1 (ICAM-1) as a candidate regulator of T-cell localization. During tumor growth, T cells shifted from a balanced core-margin distribution to marked exclusion from the core, most prominently in T cell-inflamed tumors."
+ },
+ {
+  "title": "Evidence-Based Monitoring of Prodiplosis longifila in Foliage Crops: Damage, Economic Impact, Trapping Tools, and Population Dynamics",
+  "paper_id": "openalex:W7154451182",
+  "venue": "Neotropical Entomology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Prodiplosis longifila (Diptera: Cecidomyiidae) has recently emerged as a major threat in foliage production systems in Colombia; however, key aspects of its damage, population dynamics, and monitoring remain poorly understood. This study addresses these knowledge gaps by evaluating phenological stages, injury patterns, economic impact, and spatio-temporal population dynamics of P. longifila in the foliage crops Ruscus aculeatus and Cocculus laurifolius under open-field and greenhouse conditions in commercial production areas. Monitoring efficiency was assessed using traps of different colors and heights to optimize sampling protocols and improve understanding of adult behavior. Field data were complemented with spatio-temporal analyses to characterize dispersal patterns and aggregation pro"
+ },
+ {
+  "title": "INDICATORS OF RESPIRATORY MECHANICS IN PATIENTS WITH SEVERE COMMUNITY-ACQUIRED VIRAL-BACTERIAL AND PNEUMOCYSTIS PNEUMONIA AGAINST THE BACKGROUND OF SURFACTANT APPLICATION AND THE LUNG RECRUITMENT MANEUVER TECHNIQUE COMBINED WITH PRONE POSITIONING",
+  "paper_id": "openalex:W7164858273",
+  "venue": "",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "The aim of our study was to investigate the dynamics of respiratory mechanics indicators in patients with severe community- acquired pneumonia re- ceiving surfactant therapy combined with lung recruitment maneuvers and prone positioning. The study material comprised examination results from 69 patients with severe community- acquired viral- bacterial pneumonia and Pneumocystis pneumonia in the setting of HIV infection complicated by acute respiratory distress syndrome (ARDS). The article presents an optimized treatment protocol for improving out- comes in patients with severe community- acquired viral- bacterial pneumonia and Pneumocystis pneumonia associated with HIV infection and ARDS. Conclusions. Intensifi cation of the treatment protocol for patients with severe community- acquired vi"
+ },
+ {
+  "title": "Molecular phenotypes and spatial archetypes: A new framework for cancer-associated fibroblasts",
+  "paper_id": "openalex:W7165935107",
+  "venue": "Cancer Cell",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex"
+ },
+ {
+  "title": "Dissolved oxygen limitation and Pythium root rot in strawberry NFT systems: mechanisms, research gaps, and prospects for substrate-free production",
+  "paper_id": "openalex:W7161044439",
+  "venue": "Frontiers in Plant Science",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Strawberry ( Fragaria × ananassa Duch.) production faces growing pressure to reduce reliance on peat and coconut coir substrates, driven by documented life cycle liabilities including carbon losses from peat extraction and embodied transport emissions from coir. Nutrient film technique (NFT), a substrate-free recirculating hydroponic system, eliminates growing media entirely and reduces material inputs across successive crop cycles, making it an environmentally attractive candidate for controlled environment strawberry production. Despite early commercial adoption in Europe during the 1970s, NFT was largely abandoned for strawberry production by the 1980s following systematic failures whose physiological basis remains incompletely characterized. This review synthesizes evidence from hydrop"
+ },
+ {
+  "title": "Data Augmentation for Sequential Recommendation: A Survey",
+  "paper_id": "openalex:W4403767139",
+  "venue": "IEEE Transactions on Knowledge and Data Engineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Sequential recommendation (SR) has received much attention and made promising progress in the past few years due to its high alignment with real recommendation scenarios. It models users' preferences and behavior patterns from their historical behavior sequences and provides personalized recommendations. However, the widespread problem of data sparsity limits the performance of sequential recommendation models. To tackle this, data augmentation (DA) provides a feasible solution by improving the quantity, quality, or diversity of the training samples without the need for additional data collection. In this survey, we present a systematic and timely review of research efforts on data augmentation for sequential recommendation. We start by providing a clear formulation of the problem and task"
+ },
+ {
+  "title": "Counterfactual, Longitudinal, and Multimodal Explainable AI for MRI-Based Alzheimer’s Diagnosis: A Structured Review",
+  "paper_id": "openalex:W7161637841",
+  "venue": "Journal of dementia and Alzheimer's disease",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Background/Objectives: Alzheimer’s disease (AD) is a progressive neurodegenerative disorder for which MRI-based AI systems are increasingly used for diagnosis and prognosis. However, many published approaches remain misaligned with the requirements of trustworthy clinical use. Predicted risks are often poorly calibrated, explanations are frequently limited or non-actionable, guideline-aligned reporting is uncommon, and longitudinal prediction is inconsistently evaluated. In this paper, we conduct a PRISMA-guided structured review with scoping-style breadth of MRI-centric AI methods for AD diagnosis. This design supports a theme-based synthesis across heterogeneous study designs and is intended to summarize the current evidence base and derive practical design requirements for next-generati"
+ },
+ {
+  "title": "Toward Individual Fairness Without Centralized Data: Selective Counterfactual Consistency for Vertical Federated Learning",
+  "paper_id": "openalex:W7160912064",
+  "venue": "",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "When algorithmic decisions depend on data distributed across institutions, how can we ensure that an individual's outcome does not change arbitrarily based on a protected attribute? We study this question in vertical federated learning (VFL), where features are split across parties, sensitive attributes may be private, and proxies for protected characteristics can be scattered across institutional boundaries under strict privacy constraints. Our focus is on individual-level counterfactual stability, i.e., per-instance prediction consistency under protected-attribute interventions as formalized in the causal fairness literature, rather than group parity guarantees such as demographic parity or equalized odds. We propose SCC-VFL, a server-centric framework for enforcing selective counterfact"
+ },
+ {
+  "title": "Automation, augmentation, or dual AI strategies for superior product line performance: the functional subsidiarity challenge",
+  "paper_id": "openalex:W7124700580",
+  "venue": "International Journal of Production Economics",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "This study evaluates the effectiveness of AI strategy implementation within the solution delivery process of products by analyzing the associations between such strategies (i.e., automation, augmentation, and dual) and the market performance of product lines. The analysis uses a unique sample of 667 distinct product lines from 2023 and applies Kernel-based propensity score matching to ensure that AI-enhanced smart products are comparable to their non-AI-enhanced counterparts. The core findings reveal that, irrespective of their AI capacity, a product’s smart capabilities must align with the specific functional needs of the task at hand to optimize outcomes, a principle termed functional subsidiarity. The results show that neither automation nor augmentation alone has a significant impact o"
+ },
+ {
+  "title": "A bearing fault diagnosis method based on contrastive disentanglement for single-source domain generalization",
+  "paper_id": "openalex:W7130314128",
+  "venue": "Measurement Science and Technology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Changes in operating conditions cause distribution shifts in monitoring data. In practical engineering scenarios, collecting training data that cover all operating conditions is often infeasible, which limits fault diagnosis methods that rely on multi-source data or prior target-domain information. Under single-condition training, suppressing condition-related non-causal features and extracting causal representations shared across conditions remain key challenges for cross-condition diagnosis. To address this problem, a contrastive disentanglement single-source domain generalization network is proposed. First, a contrastive disentanglement framework is developed based on causal disentanglement theory and the bootstrap your own latent contrastive learning network. To achieve causal"
+ },
+ {
+  "title": "Bias in Large Language Models: Origin, Evaluation, and Mitigation",
+  "paper_id": "openalex:W4404570405",
+  "venue": "Electronics",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Large language models (LLMs) have revolutionized natural language processing, but their susceptibility to biases poses significant challenges. This comprehensive review examines the landscape of bias in LLMs, from its origins to current mitigation strategies. We categorize biases as intrinsic and extrinsic, analyzing their manifestations in various natural language processing (NLP) tasks. The review critically assesses a range of bias evaluation methods, including data-level, model-level, and output-level approaches, providing researchers with a robust toolkit for bias detection. We further explore mitigation strategies, categorizing them into pre-model, intra-model, and post-model techniques, highlighting their effectiveness and limitations. Ethical and legal implications of biased LLMs a"
+ },
+ {
+  "title": "Flooding spread of manipulated knowledge in LLM-based multi-agent communities",
+  "paper_id": "openalex:W4400601239",
+  "venue": "Science China Information Sciences",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex"
+ },
+ {
+  "title": "Discrete-Event Simulation Modeling Framework for Cancer Interventions and Population Health in R (DESCIPHR): An Open-Source Pipeline",
+  "paper_id": "openalex:W7125505000",
+  "venue": "PharmacoEconomics",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Simulation models inform health policy decisions by integrating data from multiple sources and forecasting outcomes when there is a lack of comprehensive evidence from empirical studies. Such models have long supported health policy for cancer, the first or second leading cause of death in over 100 countries. Discrete-event simulation (DES) and Bayesian calibration have gained traction in the field of decision science because they enable flexible modeling of complex health conditions and produce estimates of model parameters that reflect real-world disease epidemiology and data uncertainty given model constraints. This uncertainty is then propagated to model-generated outputs, enabling decision-makers to assess confidence in recommendations and estimate the value of collecting additional i"
+ },
+ {
+  "title": "A Survey on Retrieval-Augmented Text Generation for Large Language Models",
+  "paper_id": "openalex:W4394947112",
+  "venue": "ACM Computing Surveys",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Retrieval-Augmented Generation (RAG) merges information retrieval (IR) techniques with deep learning advancements to address the static limitations of large language models (LLMs) by enabling the dynamic integration of up-to-date external information. This methodology, focusing primarily on the text domain, provides a cost-effective solution to the generation of plausible but possibly incorrect responses by LLMs, thereby enhancing the accuracy and reliability of their outputs through the use of real-world data. As RAG grows in complexity and incorporates multiple concepts that can influence its performance, this article organizes the RAG paradigm into four categories: pre-retrieval, retrieval, post-retrieval, and generation, offering a detailed perspective from the retrieval viewpoint. It "
+ },
+ {
+  "title": "A Systematic Review of Contrastive Learning in Medical AI: Foundations, Biomedical Modalities, and Future Directions",
+  "paper_id": "openalex:W7127162665",
+  "venue": "Bioengineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Medical artificial intelligence (AI) systems depend heavily on high-quality data representations to support accurate prediction, diagnosis, and clinical decision-making. However, the availability of large, well-annotated medical datasets is often constrained by cost, privacy concerns, and the need for expert labeling, motivating growing interest in self-supervised representation learning. Among these approaches, contrastive learning has emerged as one of the most influential paradigms, driving major advances in representation learning across computer vision and natural language processing. This paper presents a comprehensive review of contrastive learning in medical AI, highlighting its theoretical foundations, methodological developments, and practical applications in medical imaging, ele"
+ },
+ {
+  "title": "DSCF: Dual-Source Counterfactual Fusion for High-Dimensional Combinatorial Interventions",
+  "paper_id": "openalex:W7137902866",
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Estimating counterfactual outcomes from observational data is critical for informed decision-making in domains such as personalized marketing, healthcare, and online platforms. In these contexts, decision processes frequently involve high-dimensional combinatorial interventions, including bundled channel allocation or product set recommendations. For such scenarios, both causal assessment of historical strategies and optimization of novel interventions necessitate models capable of extrapolating to intervention combinations that are underrepresented or entirely absent in observational data. Specifically, in digital marketing, companies often need to evaluate new combinations of channels or target emerging user segments that have not been previously exposed. This challenge is exacerbated by"
+ },
+ {
+  "title": "Neuro-Geometric Graph Transformers with Differentiable Radiographic Geometry for Spinal X-Ray Image Analysis",
+  "paper_id": "openalex:W7125985765",
+  "venue": "Journal of Imaging",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Radiographic imaging remains a cornerstone of diagnostic practice. However, accurate interpretation faces challenges from subtle visual signatures, anatomical variability, and inter-observer inconsistency. Conventional deep learning approaches, such as convolutional neural networks and vision transformers, deliver strong predictive performance but often lack anatomical grounding and interpretability, limiting their trustworthiness in imaging applications. To address these challenges, we present SpineNeuroSym, a neuro-geometric imaging framework that unifies geometry-aware learning and symbolic reasoning for explainable medical image analysis. The framework integrates weakly supervised keypoint and region-of-interest discovery, a dual-stream graph–transformer backbone, and a Differentiable "
+ },
+ {
+  "title": "Usable XAI: 10 Strategies Towards Exploiting Explainability in the LLM Era",
+  "paper_id": "openalex:W4392866835",
+  "venue": "ACM Transactions on Knowledge Discovery from Data",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Explainable AI (XAI) refers to techniques that provide human-understandable insights into the workings of AI models. Recently, the focus of XAI is being extended toward explaining Large Language Models (LLMs). This extension calls for a significant transformation in the XAI methodologies for two reasons. First, many existing XAI methods cannot be directly applied to LLMs due to their complexity and advanced capabilities. Second, as LLMs are increasingly deployed in diverse applications, the role of XAI shifts from merely opening the “black box” to actively enhancing the productivity and applicability of LLMs in real-world settings. Meanwhile, the conversation and generation abilities of LLMs can reciprocally enhance XAI. Therefore, in this paper, we introduce Usable XAI in the context of L"
+ },
+ {
+  "title": "Retrieval-augmented generation for natural language processing: a survey",
+  "paper_id": "openalex:W4402854593",
+  "venue": "Artificial Intelligence Review",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Large language models (LLMs) have achieved strong empirical performance in various fields, benefiting from their huge amount of parameters that store knowledge. However, LLMs still suffer from several key issues, such as hallucination problems, knowledge update issues, and lacking domain-specific expertise. The appearance of retrieval-augmented generation (RAG), which leverages an external knowledge base to augment LLMs, mitigates these limitations. This paper presents a systematic review of RAG techniques for natural language processing (NLP), with a focus on retrievers and retrieval fusions. We introduce a novel taxonomy of retrieval fusions, such as query-based, logits-based, latent, and parametric fusion, and provide structured comparisons across accessibility, efficiency, and use case"
+ },
+ {
+  "title": "LLM Explainability with Counterfactual Chains and Causal Graphs",
+  "paper_id": "openalex:W7163777756",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Causal graphs provide a high-level language for making mechanisms transparent. Recent work uses Large Language Models (LLMs) to recover causal graphs of external-world processes. Instead, in this paper, we use causal graphs to model LLM inference itself, providing stakeholders with a transparent view of how the model perceives and organizes high-level concepts to produce a prediction. We propose a four-phase method for constructing such graphs. Given a target LLM and a set of textual examples, our method discovers class-discriminative, human-interpretable concepts and maps each input to LLM-perceived concept states. We then introduce an MCMC-inspired counterfactual augmentation procedure that expands the sparse observational data through chains of counterfactuals. This enables stable causa"
+ },
+ {
+  "title": "Who's afraid of synthetic data? Hybrid approaches to deliver medical digital twins",
+  "paper_id": "openalex:W7124425316",
+  "venue": "Informatics in Medicine Unlocked",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Despite rapidly growing volumes of clinical data, precision medicine still faces a structural data deficit: most patients and rare disease variants are sparsely sampled, labels are noisy, and counterfactual outcomes for alternative treatments are fundamentally unobservable. This position paper argues that overcoming these limits will require hybrid systems that couple multiscale virtual tissue models, synthetic data generation, and AI/ML within risk-aware digital twin frameworks. Using a structured narrative synthesis of three literatures-synthetic health data, virtual tissues and medical digital twins, and hybrid mechanistic-AI architectures including numerical weather prediction-we develop a conceptual framework centered on a mechanistic core linked to AI via forward (mechanistic → synth"
+ },
+ {
+  "title": "CoCoGEC: Counterfactual Generation for Robust Grammatical Error Correction",
+  "paper_id": "openalex:W7165064089",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Grammatical error correction (GEC) systems are usually trained and evaluated on GEC benchmarks, but their performance often drops sharply once the surrounding context is slightly perturbed or extended. This indicates that the existing GEC models usually fail to understand the error patterns in the varying contexts. In this paper, we thoroughly investigate the counterfactuals for GEC tasks, where the subtle changes to the contexts could lead to the label flipping issue. We propose CoCoGEC, a counterfactual generation framework that creates copies of training instances with error-irrelevant contexts altered. Our framework systematically generates counterfactuals by (1) generating intra- and inter-sentence counterfactuals that maintain the error patterns as well as syntax of the original inst"
+ },
+ {
+  "title": "Counterfactual Transport Flows for Offline Conservative Trajectory Refinement",
+  "paper_id": "openalex:W7164233946",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Offline reinforcement learning (RL) offers a path to policy improvement from logged data alone, using historical returns or other measurable outcomes as world feedback. A key difficulty is improving observed behavior without extrapolating beyond what the offline data supports. We propose \\emph{counterfactual transport flows}, a source-conditioned trajectory refinement framework for offline decision-making guided by world feedback. Given a low-feedback candidate trajectory, we construct local preference pairs from offline data by retrieving nearby trajectories in latent trajectory space with higher task-specific feedback, and use them as weak supervision for conservative refinement. The framework learns instance-specific refinement directions: at inference time, a refinement strength parame"
+ },
+ {
+  "title": "Barriers to Counterfactual Credit Attribution for Autoregressive Models",
+  "paper_id": "openalex:W7160456740",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Generative AI disrupts the practice of giving credit to work that came before. Ideally, a generative model would give credit to any work on which its output depends in a significant way. \\emph{Counterfactual credit attribution} (CCA) is a technical condition formalizing this goal--a relaxation of differential privacy--recently introduced by Livni, Moran, Nissim, and Pabbaraju [2024] who studied it in the PAC learning setting. We initiate the study of CCA generative models. Specifically, we consider autoregressive models giving credit to a deployment-time dataset (e.g., a RAG database). We uncover barriers to two natural approaches to CCA autoregressive models. First, we show that imposing CCA on the underlying next-token predictor does not guarantee that the model is CCA: CCA does not comp"
+ },
+ {
+  "title": "Robust Counterfactual Inference in Markov Decision Processes",
+  "paper_id": "openalex:W4407765095",
+  "venue": "",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "This paper addresses a key limitation in existing counterfactual inference methods for Markov Decision Processes (MDPs). To make counterfactual distributions identifiable, existing approaches assume a specific causal model of the system; however, there are typically many causal models consistent with the observed and interventional distributions of an MDP, each yielding different counterfactual probabilities. Thus, relying on a single model can limit the validity and usefulness of counterfactual inference. We propose a novel non-parametric approach that computes tight bounds on counterfactual transition probabilities across all compatible causal models. Unlike previous methods that require solving prohibitively large optimisation problems, our approach provides closed-form expressions for "
+ },
+ {
+  "title": "Triage Score: A Counterfactual Risk Assessment Instrument",
+  "paper_id": "openalex:W7165817923",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Risk assessment instruments, also known as \"risk scores,\" are widely used in high-stakes decision-making settings such as medicine and the criminal justice system. A risk score predicts the likelihood of an undesired outcome if no intervention is made. Thus, a sufficiently high score is often interpreted as a recommendation to intervene. However, risk scores fail to account for what would happen if a decision-maker does intervene. This failure is problematic because effective decision making requires consideration of both or multiple potential outcomes. We propose \"triage scores,\" which are based on additive counterfactual utilities and include risk scores as a special case. Unlike risk scores, triage scores can incorporate counterfactual outcomes under alternative decisions, enabling deci"
+ },
+ {
+  "title": "Learning What's Real: Disentangling Signal and Measurement Artifacts in Multi-Sensor Data, with Applications to Astrophysics",
+  "paper_id": "openalex:W7154540604",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Data collected from the physical world is always a combination of multiple sources: an underlying signal from the physical process of interest and a signal from measurement-dependent artifacts from the sensor or instrument. This secondary signal acts as a confounding factor, limiting our ability to extract information about the physics underlying the phenomena we observe. Furthermore, it complicates the combination of observations in heterogeneous or multi-instrument settings. We propose a deep learning framework that leverages overlapping observations, a dual-encoder architecture, and a counterfactual generation objective to disentangle these factors of variation. The resulting representations explicitly separate intrinsic signals from sensor-specific distortions and noise, and can be use"
+ },
+ {
+  "title": "Conditioned pain modulation recruits the descending pain modulatory system to inhibit spinal activity",
+  "paper_id": "openalex:W7135027696",
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Conditioned pain modulation (CPM) is a phenomenon where the perception of pain is reduced in the presence of a second painful stimulus. In rodents, a similar phenomenon involves descending control pathways that rely on the brainstem to modulate spinal cord activity while in humans, descending mechanisms including the spinal cord remain elusive. In this study, we applied functional MRI to simultaneously record brain and spinal cord responses during CPM in healthy participants. CPM developed over time and was associated with reduced activity in key pain-related brain regions and the spinal cord dorsal horn. Conversely, regions involved in descending pain modulation showed increased activity during CPM. Functional connectivity analyses revealed reduced coupling during CPM between spi"
+ },
+ {
+  "title": "An uncertainty-aware 4D/5D digital-twin framework for cost estimation and probabilistic schedule control: field and benchmark validation from a Texas mid-rise project",
+  "paper_id": "openalex:W7164127450",
+  "venue": "Discover Civil Engineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Persistent cost and schedule overruns in building projects highlight the limitations of document-based estimating and deterministic Critical Path Method (CPM) scheduling under uncertainty and dynamic site conditions. This study proposes an uncertainty-aware 4D/5D digital-twin framework that integrates BIM with probabilistic schedule control and data-driven progress sensing. The main contribution is a Bayesian–Monte Carlo CPM forecasting approach supported by automated 5D cost integration and field-updated progress signals. The framework combines transformer-based NLP for cost-item classification (weighted F1 = 0.883), scan-to-BIM reconciliation using photogrammetry and LiDAR, and computer-vision-based activity recognition (micro-accuracy = 0.891). These inputs continuously update P₅₀ and P"
+ },
+ {
+  "title": "Hierarchical Reconciliation of Fifty-One Years of Highway–Rail Grade Crossing Data with Fuzzy and AI Methods",
+  "paper_id": "openalex:W7135081552",
+  "venue": "Preprints.org",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Highway–rail grade crossing (HRGC) safety research relies on federal incident and inventory datasets that span multiple decades. However, inconsistencies in geographic identifiers and incomplete reconstruction of crossing denominators can distort exposure-based rate metrics. This study develops, documents, and validates a reproducible nine-stage reconciliation pipeline applied to 51 years (1975–2025) of national HRGC incident data from the Federal Railroad Administration Form 57 and Form 71 datasets. The hierarchical pipeline integrated deterministic alignment and AI-assisted inference to produce an audited, geographically consistent dataset. The study formalizes four longitudinal county-level exposure metrics that quantify spatiotemporal risk. These metrics include accumulated incidents p"
+ },
+ {
+  "title": "Multimodal fusion on low-quality data: A comprehensive survey",
+  "paper_id": "openalex:W4396599905",
+  "venue": "Information Fusion",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex"
+ },
+ {
+  "title": "MorsEar: Toward Generalizable Low-Resource Covert Messaging via Earable based Inertial Sensing",
+  "paper_id": "openalex:W7153987009",
+  "venue": "",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Silent, eyes-free text entry remains challenging when speech and conventional touch input are impractical. Prior wearable systems often required custom sensors or limited users to a small vocabulary. We present MorsEar, an IMU-only earable framework that maps near-ear micro-gestures such as taps for dot/dash; slide/pull/circle for space/delete/send into character-level Morse, enabling unrestricted character composition while using a compact lexicon solely for lightweight on-device autocorrect. The result is a low-bandwidth, reduced-exposure communication channel that works eyes-free and voice-free in accessibility scenarios, silent zones, and constrained environments. MorsEar infers words using a physics-aware preprocessing stack and compact CNN feed a tempo-adaptive segmentation with roll"
+ },
+ {
+  "title": "CHAPTER 2. NEURO-SYMBOLIC CONSTRAINED REASONING: GROUNDING LLM-DRIVEN STATIC ANALYSIS IN DIFFERENTIABLE PROGRAM INVARIANTS FOR SECURE SDLC",
+  "paper_id": "openalex:W7167574011",
+  "venue": "Publishing House \"Education and Science\" s.r.o. eBooks",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "The increasing sophistication of cyber threats has elevated secure software development lifecycle (Secure SDLC) practices from a compliance checklist to a critical operational imperative.Organizations now embed security activities across all phases of software development, from requirements elicitation to deployment and maintenance [1].A cornerstone of Secure SDLC operations is Static Application Security Testing (SAST), which analyzes source code without execution to identify vulnerabilities such as injection flaws, buffer overflows, and insecure data flows.Traditional SAST tools, however, are predominantly rule-based scanners that match syntactic patterns against predefined vulnerability databases [2].While these tools provide deterministic outputs, they suffer from well-documented limit"
+ },
+ {
+  "title": "Benchmarking long-read RNA-seq across modalities, methods, and sequencing depth in iNeurons",
+  "paper_id": "openalex:W7149384994",
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Long-read RNA sequencing (lrRNA-seq) provides advantages for transcript discovery and quantification through the sequencing of full-length transcripts. Although recent benchmarks have evaluated long-read technologies and quantification tools, to the best of our knowledge, no study to date has jointly compared sequencing technology, quantification choice, and depth across both bulk and single-cell platforms. Here, we generate a matched dataset using NGN2-induced neurons derived from Fragile X syndrome and isogenic rescue lines, profiled with bulk and single-cell Illumina, Oxford Nanopore Technologies (ONT), and Pacific Biosciences (PB) Kinnex technologies. All platforms and technologies capture the expected FMR1 reactivation signal. We find that PB bulk under-detects and under-quan"
+ },
+ {
+  "title": "Mapping neurodegeneration with diffusion MRI: biomarkers, mechanisms, and clinical translation",
+  "paper_id": "openalex:W7135226161",
+  "venue": "Frontiers in Neurology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Neurodegenerative diseases share convergent mechanisms involving microstructural degeneration, neuroinflammation, vascular dysfunction, and impaired brain fluid homeostasis. The neurovascular unit (NVU) represents a critical interface where these processes interact, integrating neuronal, glial, vascular, and perivascular components that regulate metabolism, immune surveillance, and waste clearance. This review examines advanced diffusion MRI as a noninvasive framework to investigate NVU-related pathology, with a specific focus on tissue microstructure, water dynamics, and perivascular spaces (PVS). We summarize diffusion MRI techniques ranging from conventional diffusion tensor imaging to multi-compartment and biophysical models that probe neurite architecture, extracellular free water, an"
+ },
+ {
+  "title": "Sensitivity profiling reveals consistent drug responses across preclinical neuroblastoma models",
+  "paper_id": "openalex:W7131629318",
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Despite intensive treatment, overall survival for high-risk and relapse neuroblastoma patients remains below 50%. Even though comprehensive molecular profiling enables treatment stratification, druggable alterations have been identified for only a subset of patients. In vitro drug screening offers a complementary approach. Here, we compare the translational potential of three preclinical drug screening methods: ex vivo short-term, in vitro patient-derived organoid and in vivo patient-derived xenograft (PDX) drug testing. In total, 55 screens were performed from 38 neuroblastoma samples and five pediatric non-malignant samples, testing 77-224 drugs per screen. Ex vivo short-term drug screens achieved higher success rates than organoid screens (65% versus 23%) and shorter turnaround"
+ },
+ {
+  "title": "A comparative transcriptomic analysis of mouse demyelination models and multiple sclerosis lesions",
+  "paper_id": "openalex:W4408876365",
+  "venue": "Nature Communications",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Demyelinating diseases are debilitating conditions characterized by loss of the myelin sheaths, ultimately leading to neurodegeneration. Toxicity models are among the most commonly used mouse models to induce demyelination; however, it remains unclear whether different demyelination models elicit distinct glial responses, and how comparable these changes are to human diseases like Multiple Sclerosis (MS). To address this gap, we integrated new and published single cell transcriptomic data of the subcortical white matter from lysophosphatidylcholine (LPC) and cuprizone (CPZ) toxicity models, and compared them to an existing human MS dataset. We find that CPZ demyelination induces a distinct oligodendrocyte (OL) state, enriched for cell stress pathways and C dkn1a and Nupr1 expressi"
+ },
+ {
+  "title": "From polygenic risk to digital twins: the future of personalised cardiovascular medicine",
+  "paper_id": "openalex:W7128432325",
+  "venue": "Frontiers in Cardiovascular Medicine",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Cardiovascular disease (CVD) remains the leading cause of morbidity and mortality worldwide. Traditional risk assessment and treatment approaches often follow generalised strategies that inadequately capture individual variability in disease susceptibility, progression, and therapeutic response. Precision cardiology seeks to overcome these limitations by leveraging genomic, molecular, and computational innovations to enable more individualised care. Advances in polygenic risk scores have improved our ability to stratify cardiovascular risk at a population level, though challenges remain in ensuring clinical utility across diverse populations. Integrating multi-omics platforms, including transcriptomics, proteomics, and metabolomics, offers a more comprehensive understanding of CVD pathophy"
+ },
+ {
+  "title": "Digital Twin Brain simulation and manipulation of a functional brain network underlying mental illness",
+  "paper_id": "openalex:W7134931662",
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Linking synaptic-level perturbations to distributed brain-network dynamics remains a central challenge for understanding and treating mental illness. Although recent whole-brain models can reproduce individual brain activity patterns, they largely function as descriptive simulators rather than mechanistic, intervention-capable systems. Here we present an intervention-capable digital twin of the human brain, integrating individual neuroanatomy and task-evoked dynamics within a neuronal-scale framework. Individualised digital twin brains recapitulate a participant-specific compact cortico-subcortical network phenotype that captures transdiagnostic psychopathology across population and clinical cohorts. In silico modulation of excitatory and inhibitory synaptic conductance produces bidirectio"
+ },
+ {
+  "title": "Copy Number Variant Detection by NIPT: Biological Constraints and the Limits of Prenatal Genomic Inference",
+  "paper_id": "openalex:W7163341455",
+  "venue": "Genes",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "BACKGROUND: Non-invasive prenatal testing (NIPT) based on analysis of Cell-Free Fetal DNA has transformed screening for common aneuploidies and is increasingly extended to genome-wide detection of copy number variants (CNVs). However, CNV detection remains constrained by analytical limitations and biological signal complexity. METHODS: This review evaluates the analytical validity, biological constraints, and clinical interpretation challenges of CNV detection by NIPT, framing it as a probabilistic genomic inference rather than a direct measure of fetal copy number. RESULTS: Performance depends on sequencing depth, bin resolution, fetal fraction, guanine-cytosine correction, and reference modeling, leading to variable detection thresholds. The predominantly placental origin of cfDNA introd"
+ },
+ {
+  "title": "Cold Exposure Alleviates Colitis via Parallel Integration of Colonic Mucosal Regeneration and Ileal Antimicrobial Defense",
+  "paper_id": "openalex:W7134275108",
+  "venue": "Biomedicines",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Background: Inflammatory bowel disease (IBD) involves chronic intestinal inflammation, epithelial barrier disruption, and dysbiosis, with environmental factors playing a significant role in its pathogenesis. Previous work revealed that cold exposure alleviates colitis in mice; this study extends that finding by demonstrating that cold exposure enhances intestinal regeneration even in healthy mice, upregulating proliferation markers (Mki67, PCNA, Cyclin D1). Methods: Applying this pro-regenerative effect to a colitis model, we investigated the underlying mechanisms through multi-omics analysis, transmission electron microscopy (TEM), immunofluorescence, and pathological staining as well as 16S rRNA sequencing. Results: We found that cold exposure activates intestinal epithelial proliferatio"
+ },
+ {
+  "title": "Behavioral assessment of pain in rodents: advances from evoked responses to spontaneous states and multimodal approaches",
+  "paper_id": "openalex:W7128437530",
+  "venue": "Frontiers in Pain Research",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Pain is widely recognized as a leading global health problem that markedly diminishes quality of life. Although assessment lies at the core of pain medicine, robust quantification remains difficult. In preclinical research, commonly used behavioral assays often blur the distinction between spontaneous pain and stimulus-evoked responses. Here, we review recent advances, clarify the conceptual and operational boundaries between spontaneous and evoked pain, and provide a multidimensional comparison of major traditional behavioral paradigms. To address shortcomings in objectivity and reproducibility, we also summarize emerging evaluation strategies. Finally, leveraging bioinformatics and machine learning, we identify pain-associated metrics and propose building multimodal datasets and AI-drive"
+ },
+ {
+  "title": "Design, Implementation, and Evaluation of a Low-Complexity Yelp Siren Detector Based on Frequency Modulation Symmetry",
+  "paper_id": "openalex:W7124155664",
+  "venue": "Symmetry",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Robust detection of emergency vehicle sirens remains difficult due to modern soundproofing, competing audio, and variable traffic noise. Although many simulation-based studies have been reported, relatively few systems have been realized in hardware, and many proposed approaches rely on complex or artificial intelligence-based processing with limited interpretability. This work presents a physical implementation of a low-complexity yelp siren detector that leverages the symmetries of the yelp signal, together with its characterization under realistic conditions. The design is not based on conventional signal processing or machine learning pipelines. Instead, it uses a simple analog envelope-based principle with threshold-crossing rate analysis and a fixed comparator threshold. Its performa"
+ },
+ {
+  "title": "Single-cell epigenetic profiling reveals a tumor-intrinsic interferon response program in ccRCC tied to poor prognosis and <i>BAP1</i> loss",
+  "paper_id": "openalex:W7130718750",
+  "venue": "Science Advances",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Transcriptional programs in renal cell carcinoma (RCC) have been linked to tumor heterogeneity and clinical outcomes, but analogous efforts to define chromatin programs shaping disease biology have been limited. Here, we generated single-cell ATAC-seq profiles from patients with RCC and integrated them with three previously published datasets to identify chromatin programs in tumor cells. We identified an interferon response program enriched in BAP1 -mutant tumors, and, in bulk ATAC-seq cohorts with linked clinical data, this program was associated with poor prognosis. Mechanistic analyses in isogenic models suggested that BAP1 loss induces a tumor-intrinsic interferon response, with dysregulated endogenous retroviruses as a potential upstream trigger. We further characterized the BAP1 mut"
+ },
+ {
+  "title": "Solvable Tuple Patterns and Their Applications to Program Verification",
+  "paper_id": "openalex:W7162638102",
+  "venue": "Proceedings of the ACM on Programming Languages",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Despite the recent progress of automated program verification techniques, fully automated verification of programs manipulating recursive data structures remains a challenge. We introduce solvable tuple patterns (STPs) and conjunctive STPs (CSTPs), novel formalisms for expressing and inferring invariants between list-like recursive data structures. A distinguishing feature of STPs is that they can be efficiently inferred from only a small number of positive samples; no negative samples are required. After presenting properties and inference algorithms of STPs and CSTPs, we show how to incorporate the CSTP inference into a CHC (Constrained Horn Clauses) solver supporting list-like data structures, which serves as a uniform backend for automated program verification tools. A CHC solver incor"
+ },
+ {
+  "title": "Can Progressive Strength Training Counteract Frailty and Improve Short-Term Autonomic Compensatory Responses During Active Standing Orthostatic Stress? A Pilot Study",
+  "paper_id": "openalex:W7128062153",
+  "venue": "Preprints.org",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Background: Frailty is a multifactorial condition that significantly impacts older adults' health and independence, which can be mitigated through training. This study examined the effects of a 12-week progressive strength training (PST) program on frailty status and short-term autonomic compensatory responses during postural transitions. Methods: Eight older adults (60-79 years) classified as pre-frail or frail according to the frailty index (FI) participated in a 12-week PST program. Time and frequency-domain heart rate variability (HRV) in the supine position, cardiac parasympathetic modulation (CPM) determined from the HR 30:15 ratio (longest RR interval around the 30th heartbeat divided by the shortest RR interval around the 15th heartbeat after standing), and cardiac baroreceptor gai"
+ },
+ {
+  "title": "VANETGuard: A Scalable Lightweight Trust Management System for 5G-Enabled Smart Vehicular Networks",
+  "paper_id": "openalex:W7131658775",
+  "venue": "Preprints.org",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Vehicular Ad Hoc Networks (VANETs) are essential to intelligent transportation systems (ITS), enabling secure, real-time communication among vehicles and infrastructure. However, their decentralized and dynamic nature makes them vulnerable to threats such as Sybil attacks, message forgery, replay attacks, and Denial-of-Service (DoS). This paper presents VANETGuard, a lightweight scalable trust management system that enhances security and scalability in 5G-enabled smart vehicular networks. The proposed system integrates entropy-based anomaly detection, Bayesian inference for adaptive trust scoring, and a lightweight distributed ledger for decentralized, tamper-resistant trust storage. Large-scale simulations under realistic traffic and attack conditions demonstrate that VANETGuard achieves "
+ },
+ {
+  "title": "Physicochemical convergence in antibody CDR3-VH repertoires recognizing phosphorothioate-modified oligonucleotides backbone",
+  "paper_id": "openalex:W7162762683",
+  "venue": "Frontiers in Immunology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Introduction: The development of recombinant antibody binders against phosphorothioate-modified antisense oligonucleotides (PS-ASOs) remains challenging due to the highly polyanionic character and structural flexibility of the phosphorothioate backbone. Here, we applied a next-generation sequencing (NGS)-guided phage display strategy to determine whether selection against PS-modified ASOs induces reproducible repertoire remodeling and the emergence of shared CDR3 physicochemical signatures associated with PS-ASO recognition. Methods: Two independent two-round phage display biopanning strategies against biotinylated PS-ASO targets were coupled to targeted amplicon sequencing of VH and VL FR3-CDR3-FR4 regions on the Illumina MiSeq platform. CDR3 clonotypes were reconstructed using a dedicate"
+ },
+ {
+  "title": "Inspection of power line insulator using an enhanced faster region-convolutional neural network",
+  "paper_id": "openalex:W7161547722",
+  "venue": "Scientific Reports",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Inspection of power line insulators is crucial to the safe and reliable operation of power transmission networks. Manual inspection techniques are deficient in terms of efficiency, accuracy, availability, security, and cost. To overcome these problems, this article proposes an improved version, Enhanced Faster R-CNN I2D-Net, which uses faster region-based convolutional neural network (Faster R-CNN) with some quality of feature integration and attention-based features to achieve consistent insulator defects detection in complicated scenes. The suggested architecture is an integration of a residual network backbone (ResNet-50) which extracts features, a bidirectional feature pyramid network (BiFPN) which learns fusion weights to achieve adaptive multiscale fusion of features and receptive fi"
+ },
+ {
+  "title": "Improving Deep Learning Based Lung Nodule Classification Through Optimized Adaptive Intensity Correction",
+  "paper_id": "openalex:W7143409044",
+  "venue": "Bioengineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Lung cancer is one of the most common causes of death from cancer around the world, and catching it early through computed tomography (CT) scans can drastically improve survival. However, automated classification of pulmonary nodule candidates is hard because images do not all have the same intensity across scanners and protocols, resulting in inconsistent performance, more false positives (FP), and a ceiling on how much deep learning models work in an average clinic. In this work, we tackle this by introducing a preprocessing step that corrects intensity differences before feeding images into classification models. We use Contrast-Limited Adaptive Histogram Equalization (CLAHE), but with its key parameters tuned automatically via a modified version of the Covariance Matrix Adaptation Evol"
+ },
+ {
+  "title": "Explainable AI digital twin framework for early lung disease detection",
+  "paper_id": "openalex:W7147230972",
+  "venue": "Frontiers in Computer Science",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Introduction Digital twin technology creates virtual replicas of physical systems, enabling real-time monitoring and predictive analytics through continuous data synchronization. This study presents an explainable artificial intelligence-enhanced digital twin framework specifically designed for the early detection of chronic lung abnormalities in urban young adults aged 20–35 years. Methods Analysis of 4,247 patients from the Delhi metropolitan area revealed a 29.3% prevalence of structural lung damage, including bronchiectasis, emphysema, and fibrosis. The framework integrates multimodal physiological sensors, environmental pollution monitoring, and lifestyle data through advanced fusion algorithms. Mathematical modeling incorporates bronchial resistance R b = 2.34 ± 0.45 cmH 2 O/L/s, lun"
+ },
+ {
+  "title": "Artificial intelligence in radiology: a narrative review of current methods, clinical impact, and future directions",
+  "paper_id": "openalex:W7123703740",
+  "venue": "BMC Artificial Intelligence",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Abstract Objectives This review synthesizes current artificial intelligence (AI) methodologies and evaluates their clinical impact in diagnostic radiology. As AI tools increasingly enter clinical workflows, understanding their performance, limitations, and barriers to adoption is critical. Methods This review was conducted to provide a focused synthesis of recent advances in artificial intelligence (AI) as applied to diagnostic radiology. Relevant literature was identified through searches of PubMed, Scopus, and Google Scholar, covering publications from 2018 to 2025, using combinations of “artificial intelligence,” “machine learning,” “deep learning,” “radiology,” “medical imaging,” “workflow,” “ethics,” and “regulation.” Additional sources were located by screening reference lists of key"
+ },
+ {
+  "title": "Multimodal Wearable Biosensing Meets Multidomain AI: A Pathway to Decentralized Healthcare",
+  "paper_id": "openalex:W7128717978",
+  "venue": "Advanced Science",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Recent advances in multimodal wearable biosensing enable continuous, noninvasive or minimally invasive monitoring of physical, physiological, and biochemical states in daily life. In parallel, multidomain AI architectures are increasingly capable of fusing heterogeneous streams, creating new opportunities for scalable, patient-specific health analytics. Yet many sensor-AI systems remain narrow, tracking limited parameters, and often emphasize real-time signals while underutilizing longitudinal clinical context and structured medical knowledge that could strengthen clinical reasoning. Here, we propose a pathway to decentralized healthcare that unites multimodal wearable biosensing with multidomain AI. We review recent progress across wearable sensing modalities and summarize how multisensor"
+ },
+ {
+  "title": "Cancer workforce—a global crisis: a Lancet Oncology Commission",
+  "paper_id": "openalex:W7162937619",
+  "venue": "The Lancet Oncology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex"
+ },
+ {
+  "title": "MedOpenClaw and MedFlowBench: Auditing Medical Agents in Full-Study Workflows",
+  "paper_id": "openalex:W7142558191",
+  "venue": "ArXiv.org",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Currently, evaluating vision-language models (VLMs) in medical imaging tasks oversimplifies clinical reality by relying on pre-selected 2D images that demand significant manual labor to curate. This setup misses the core challenge of realworld diagnostics: a true clinical agent must actively navigate full 3D volumes across multiple sequences or modalities to gather evidence and ultimately support a final decision. To address this, we propose MEDOPENCLAW, an auditable runtime designed to let VLMs operate dynamically within standard medical tools or viewers (e.g., 3D Slicer). On top of this runtime, we introduce MEDFLOWBENCH, a full-study medical imaging benchmark covering multi-sequence brain MRI and lung CT/PET. It systematically evaluates medical agentic capabilities across viewer-only, t"
+ },
+ {
+  "title": "Machine learning in cancer imaging for enhanced precision in diagnosis and therapy",
+  "paper_id": "openalex:W7143319144",
+  "venue": "Discover Computing",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Machine learning (ML) is transforming cancer imaging by enhancing diagnosis, automating image analysis, and improving treatment planning. This review explores key ML applications, including tumor detection, radiomics, multi-modal imaging, and therapy monitoring. We discuss fundamental ML techniques, deep learning architectures, and data preprocessing strategies essential for medical imaging. ML-driven approaches have improved tumor segmentation, feature extraction, and computer-aided diagnosis across various cancer types. In cancer therapy, artificial intelligence (AI) aids radiotherapy planning, treatment response prediction, and real-time image-guided interventions. However, challenges such as data scarcity, model bias, and regulatory hurdles limit clinical adoption. Emerging solutions i"
+ },
+ {
+  "title": "Cohort-Anchored Foundation Models for Electronic Health Records: From Risk Scores to Auditable Peer Cohorts",
+  "paper_id": "openalex:W7165817692",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Foundation models have achieved remarkable performance across medical question answering, imaging, and electronic health record (EHR) tasks, yet reliable clinical deployment remains challenging due to limited interpretability, vulnerability to distribution shift, and weak alignment with clinician reasoning. We argue that these limitations arise because existing approaches prioritize representation learning while treating patient comparison as an emergent property rather than a primary source of clinical evidence. To address this gap, we propose CAFM, a Cohort-Anchored Foundation Model framework that elevates patient cohorts to a first-class object throughout the learning pipeline. The framework consists of four stages: deviation-aware data curation, cohort-conditioned pretraining, multimod"
+ },
+ {
+  "title": "Advances in image processing and pattern recognition in cancer detection, prediction, diagnosis, and prognosis",
+  "paper_id": "openalex:W4408220347",
+  "venue": "Eurasian Journal of Medicine and Oncology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Cancer remains a global health issue, with early detection, correct diagnosis, and exact prognosis playing critical roles in improving patient outcomes. Recent developments in image processing and pattern recognition have significantly enhanced cancer detection, prediction, diagnosis, and prognosis, bridging the gap between conventional radiological methods and state-of-the-art artificial intelligence (AI)-based analytics. The abstract provides an in-depth introduction of the concepts behind, developing methods, and practical applications of image processing and pattern recognition in oncology. Image preprocessing algorithms, tumor segmentation algorithms, feature extraction, and pattern recognition methods based on artificial intelligence such as machine learning and deep learning models "
+ },
+ {
+  "title": "Membership Inference for Contrastive Pre-training Models with Text-only PII Queries",
+  "paper_id": "openalex:W7139145369",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Contrastive pretraining models such as CLIP and CLAP, serve as the ubiquitous perceptual backbones for modern multimodal large models, yet their reliance on web-scale data raises growing concerns about memorizing Personally Identifiable Information (PII). Auditing such models via membership inference is challenging in practice: shadow-model MIAs are computationally prohibitive for large multimodal backbones, and existing multimodal auditing methods typically require querying the target with paired biometric inputs, thereby directly exposing sensitive biometric information to the target model. To bypass this critical limitation, we demonstrate a highly desirable capability for privacy auditing: multimodal memorization within these foundational encoders can be accurately inferred using exclu"
+ },
+ {
+  "title": "Hybrid deep learning framework for image restoration in Fso systems affected by log-normal fading",
+  "paper_id": "openalex:W7160543249",
+  "venue": "Scientific Reports",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Image degradation caused by noise and atmospheric fading poses a significant challenge to the reliability and performance of image transmission systems, particularly in Free Space Optical (FSO) communication employing high-order modulation schemes like Quadrature Amplitude Modulation (64-QAM). In such systems, log-normal fading is a result of atmospheric turbulence can severely degrade image quality, reducing the Peak Signal-to-Noise Ratio (PSNR) and impairing critical visual information. Traditional mitigation techniques such as Multiple-Input Multiple-Output (MIMO), spatial diversity, adaptive optics, and filtering methods (e.g., Gaussian and Wiener filters) offer partial improvements but often fall short in dynamic or nonlinear environments. To address these limitations, this paper prop"
+ },
+ {
+  "title": "Benign Share Benefit to Malignant: Balanced Mixing on Feature Space for Imbalanced Breast Cancer Classification",
+  "paper_id": "openalex:W7166698042",
+  "venue": "Bioengineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "A deep learning model with an imbalanced mammography dataset can bias models toward common benign BI-RADS categories and reduce recognition of less frequent malignant or high-risk categories. To address this issue, we propose B2M (Benign Share Benefit to Malignant), a model-agnostic framework for imbalance-aware multi-class BI-RADS classification in C-View mammography. B2M uses a two-phase training strategy that combines dual sampling with feature-space mixing. In Phase I, the model is trained with dual sampling, integrating instance-based and class-balanced sampling to increase minority-class representation while preserving majority-class diversity. In Phase II, the model is fine-tuned with feature-space mixing using samples from the two sampling streams. A soft-target regularization obje"
+ },
+ {
+  "title": "Recent Advances in AI and GenAI for Health Informatics",
+  "paper_id": "openalex:W7128909291",
+  "venue": "Healthcare",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "The emergence of large language models (LLMs) and generative artificial intelligence (GenAI) has marked a turning point in health informatics. AI has become a very helpful tool for health informatics applications, with numerous AI applications in health informatics being reported in the last years. The objective of this paper is to synthesize the common concerns and opportunities raised by recent popular reviews on AI and health informatics. The main methodological topics covered in this up-to-date review include traditional AI, GenAI, and LLMs. The literature search was conducted through the popular academic database Scopus, which covers over one hundred million records, including both computer science and healthcare. Among these popular reviews (measured by the number of citations that e"
+ },
+ {
+  "title": "Artificial Intelligence in Oncology: A Comprehensive Cross-Cancer Translational Readiness Analysis Across 18 Malignancies",
+  "paper_id": "openalex:W7160856365",
+  "venue": "Cancers",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "BACKGROUND: Artificial intelligence (AI) is reshaping oncology at every stage of the cancer care pathway, from population-level screening through molecular diagnosis, treatment planning, and post-treatment surveillance. Despite an exponential growth in AI oncology publications exceeding 5000 peer-reviewed studies annually, a critical and persistent gap separates demonstrated algorithmic performance from genuine patient benefit. Most published evidence derives from retrospective, single-institution studies conducted in curated dataset environments that systematically differ from real-world clinical deployment conditions. This comprehensive review examines the translational maturity of AI applications across 18 major malignancies, providing an evidence-stratified, cross-cancer assessment of "
+ },
+ {
+  "title": "Next-Generation Radiogenomics: Advanced Diagnostics for Early Breast Cancer Detection and Personalized Risk Stratification",
+  "paper_id": "openalex:W7154471110",
+  "venue": "International Journal of Drug Delivery Technology",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Breast cancer is the leading malignant disease in women globally, with 2.3 million new diagnoses and 685,000 deaths recorded annually. Clinical deployment of AI-based diagnostic tools has been impeded by model opacity, miscalibrated confidence, and unequal performance across patient subgroups. Methods: We propose TEDIN (Trustworthy Explainable Deep Intelligence Network), a multi-module framework that couples a ResNet-50 transfer learning backbone with Gradient-weighted Class Activation Mapping (Grad-CAM) for spatial explainability, Monte Carlo (MC) Dropout for epistemic uncertainty quantification, and equalized-odds post-processing for demographic fairness correction. TEDIN is evaluated on the CBIS-DDSM mammography dataset (2568 images) and BreakHis histopathology dataset (7909 images). Re"
+ },
+ {
+  "title": "Clinical AI in Radiology: Foundations, Trends, and Emerging Directions with Use Cases from Moffitt Cancer Center",
+  "paper_id": "openalex:W7128392754",
+  "venue": "Preprints.org",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Artificial intelligence (AI) is at the vanguard of transforming radiology in several ways, including augmenting diagnoses, improving workflows, and increasing operational efficiency. Several integration challenges, including concerns over privacy, clinical usability, and workflow compatibility, still remain. This review discusses the foundations and current trends of clinical AI in radiology to provide essential context for ongoing developments. We then outline four key use cases from the Moffitt Cancer Center: (1) local deployment of large language models (LLMs) for restructuring and streamlining radiology reports, improving clarity and consistency without relying on external resources; (2) multimodal AI frameworks combining CT images, clinical data, laboratory biomarkers, and LLM-extract"
+ },
+ {
+  "title": "Clinical AI in Radiology: Foundations, Trends, Applications, and Emerging Directions",
+  "paper_id": "openalex:W7135197543",
+  "venue": "Cancers",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Artificial intelligence (AI) is at the vanguard of transforming radiology in several ways, including augmenting diagnoses, improving workflows, and increasing operational efficiency. Several integration challenges, including concerns over privacy, clinical usability, and workflow compatibility, still remain. This review discusses the foundations and current trends of clinical AI in radiology to provide essential context for ongoing developments. To illustrate translational potential, we describe representative applications, including: (1) local deployment of large language models (LLMs) for restructuring and streamlining radiology reports, improving clarity and consistency without relying on external resources; (2) multimodal AI frameworks combining CT images, clinical data, laboratory bio"
+ },
+ {
+  "title": "XAI-Driven Mammogram Classification: A Comparative Study of SHAP and LIME in Deep Learning Models",
+  "paper_id": "openalex:W7147015811",
+  "venue": "International Journal of Advances in Signal and Image Sciences",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Breast cancer remains one of the leading causes of mortality among women worldwide, where early and accurate diagnosis plays a crucial role in improving survival rates. Mammography is the most widely used screening technique; however, its interpretation is often challenging due to subtle variations in tissue structures and high inter-observer variability among radiologists. In recent years, deep learning models, particularly Convolutional Neural Networks (CNNs), have demonstrated strong performance in automated mammogram classification. Despite their effectiveness, these models lack transparency, limiting their adoption in clinical decision-making due to their black-box nature. This study proposes an Explainable Artificial Intelligence (XAI)-driven framework for mammogram classification, f"
+ },
+ {
+  "title": "Explainable ensembles and transformer‑centric learning in vision and beyond: Methods, validation and deployment assurance",
+  "paper_id": "openalex:W7139057005",
+  "venue": "World Journal of Advanced Engineering Technology and Sciences",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Ensemble learning and transformer‑centric architectures now dominate vision and decision support, yet practitioners lack unified guidance on method selection, explainability and assurance. This title‑driven scoping review synthesises studies across healthcare, agriculture, cybersecurity, energy, finance and other sectors. Titles suggest a proliferation of ensemble techniques—from bagging, boosting and stacking to transformer‑based mixtures of experts—and increasing adoption of vision transformers (ViT, Swin, MaxViT) in imaging and multimodal tasks. The review infers a taxonomy of ensemble strategies, transformer backbones and fusion schemes, and surveys conceptual failure modes such as overfitting, spurious correlations and explanation instability. It characterises explainability families "
+ },
+ {
+  "title": "LLM-guided multimodal attention network for robust multiclass Parkinson’s disease diagnosis",
+  "paper_id": "openalex:W7133220949",
+  "venue": "Biomedizinische Technik/Biomedical Engineering",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "OBJECTIVES: Accurate identification of Parkinson's disease (PD), particularly during its prodromal stage, remains a major clinical challenge due to heterogeneous symptom presentation and overlapping neurological patterns. This study proposes an LLM-Guided Multimodal Attention Network (LLM-MAN) to improve PD staging by jointly modeling structural MRI and clinical/cognitive metadata. METHODS: We develop a unified multimodal framework that encodes structural MRI using a ResNet-18 backbone enhanced with Convolutional Block Attention Modules (CBAM) for discriminative neuroimaging feature extraction, and represents clinical/cognitive metadata using an LLM-based text encoder (pre-trained BERT) for contextualized semantic modeling. A Meta-Guided Cross-Attention (MGCA) module is introduced to align"
+ },
+ {
+  "title": "Vision-Language Models Encode Clinical Guidelines for Concept-Based Medical Reasoning",
+  "paper_id": "openalex:W7134992984",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Concept Bottleneck Models (CBMs) are a prominent framework for interpretable AI that map learned visual features to a set of meaningful concepts for task-specific downstream predictions. Their sequential structure enhances transparency by connecting model predictions to the underlying concepts that support them. In medical imaging, where transparency is essential, CBMs offer an appealing foundation for explainable model design. However, discrete concept representations often overlook broader clinical context such as diagnostic guidelines and expert heuristics, reducing reliability in complex cases. We propose MedCBR, a concept-based reasoning framework that integrates clinical guidelines with vision-language and reasoning models. Labeled clinical descriptors are transformed into guideline-"
+ },
+ {
+  "title": "An agentic multimodal AI framework for end-to-end breast cancer staging and biomarker profiling",
+  "paper_id": "openalex:W7125980046",
+  "venue": "Research Square",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex"
+ },
+ {
+  "title": "BreastGPT: A Multimodal Large Language Model for the Full Spectrum of Breast Cancer Clinical Routine",
+  "paper_id": "openalex:W7163720227",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Breast cancer remains a leading cause of cancer-related mortality among women. Its clinical management requires multimodal reasoning across a clinical workflow that spans \\textit{screening}, \\textit{diagnosis} and \\textit{treatment planning}, where each stage involves distinct imaging modalities, task objectives, and reasoning patterns. However, constrained by data scarcity and model versatility, existing medical MLLMs are typically evaluated on isolated modalities or narrow task families, limiting their ability to support workflow-level clinical reasoning. In this work, we first introduce \\textbf{BreastStage}, a workflow-aligned breast imaging instruction corpus comprising 1.86M instruction-following pairs curated from 17 sub-datasets across 5 imaging modalities and 136 task templates. It"
+ },
+ {
+  "title": "Repurposing Image Diffusion Models for Adversarial Synthetic Structured Data: A Case Study of Ground Truth Drift",
+  "paper_id": "openalex:W7160360559",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Public image diffusion models are now powerful enough that an attacker without the resources to train a tabular-specific generator may repurpose one off the shelf. This study tests that possibility directly. An unmodified Stable Diffusion U-Net is applied to the UCI Adult Income dataset by reshaping each row into a small single-channel pseudo-image. The architecture's inductive bias toward spatial locality makes feature placement a design variable, and several layouts are tested. However, this is only the beginning of the story, as this paper also draws two philosophical distinctions. One separates statistical from perceptual realism: whether synthetic content holds up to a machine's correlation audits or a human's sensory inspection. The other introduces synthetic evidence as a category a"
+ },
+ {
+  "title": "MediX-R1: Open Ended Medical Reinforcement Learning",
+  "paper_id": "openalex:W7131909789",
+  "venue": "arXiv (Cornell University)",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "We introduce MediX-R1, an open-ended Reinforcement Learning (RL) framework for medical multimodal large language models (MLLMs) that enables clinically grounded, free-form answers beyond multiple-choice formats. MediX-R1 fine-tunes a baseline vision-language backbone with Group Based RL and a composite reward tailored for medical reasoning: an LLM-based accuracy reward that judges semantic correctness with a strict YES/NO decision, a medical embedding-based semantic reward to capture paraphrases and terminology variants, and lightweight format and modality rewards that enforce interpretable reasoning and modality recognition. This multi-signal design provides stable, informative feedback for open-ended outputs where traditional verifiable or MCQ-only rewards fall short. To measure progress"
+ },
+ {
+  "title": "Lightweight and Explainable Neural Models for Multilingual Movie Script Certification",
+  "paper_id": "openalex:W7144150436",
+  "venue": "International Journal of Information Technology and Computer Science",
+  "year": 2026,
+  "semantic_recall": false,
+  "source": "openalex",
+  "abstract": "Automated film certification remains an underexplored regulatory challenge, requiring scalable yet transparent models capable of handling full-length multilingual scripts. This paper presents a unified framework that delivers lightweight, explainable, and calibrated neural classifiers for multilingual movie script certification in English, Hindi, and Marathi. Unlike prior studies that operate on short snippets or monolingual text, our approach models entire scripts through chunk-level transformer encoding, knowledge distillation, and file-level temperature calibration, coupled with explainability-guided rule mapping for interpretable decision refinement. The proposed pipeline systematically integrates six stages—baselines, teacher modeling, distillation, calibration, explainability, and ru"
+ }
+]

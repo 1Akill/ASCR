@@ -1,0 +1,77 @@
+name: ascr_external_fp_bilateral_consistency_v1
+status: completed_gate_failed
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: preserve_positive_evidence_and_suppress_negative_score_rise_under_scanner_perturbation
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-external-fp-bilateral-consistency-v1
+synthetic_manifest: /root/autodl-tmp/dmgr-data/ascr-rectification-diagnosis-v1/calibrated/rect_step_020/calibrated_manifest.csv
+positive_stress_manifest: /root/autodl-tmp/dmgr-data/lesion-level/real-256-val-v1/manifest.csv
+positive_stress_fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+
+candidates:
+  rect_step_020_legacy:
+    fresh_augmentation_per_draw: false
+    source_balanced_batches: false
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+  rect_step_020_balance_only:
+    fresh_augmentation_per_draw: false
+    source_balanced_batches: true
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+  rect_step_020_both:
+    fresh_augmentation_per_draw: true
+    source_balanced_batches: true
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+  rect_step_020_bilateral_consistency:
+    fresh_augmentation_per_draw: true
+    source_balanced_batches: true
+    synthetic_positive_per_batch: 4
+    synthetic_loss_weight: 1.0
+    scanner_consistency_weight: 0.25
+    scanner_consistency_margin: 0.10
+    random_blur_sigma_min: 0.20
+    random_blur_sigma_max: 0.60
+    random_blur_probability: 0.50
+
+diagnostic:
+  model_seed: 9201
+  steps: 800
+
+selection_gate:
+  reference: rect_step_020_legacy
+  maximum_cpm_drop: 0.01
+  require_worst_stress_fp_improvement: true
+  stress_fp_target: 1.0
+  maximum_worst_stress_cpm_drop: 0.01
+  maximum_mean_stress_cpm_drop: 0.01
+  recommendation_priority:
+    - highest_worst_stress_cpm
+    - highest_clean_cpm
+    - lowest_worst_stress_fp
+
+execution_policy:
+  selection_uses_cbis_validation_only: true
+  frozen_cbis_forbidden: true
+  inbreast_forbidden: true
+  no_weight_or_margin_grid: true
+  only_bilateral_consistency_can_advance: true
+  five_seed_only_after_joint_gate: true
+
+diagnostic_result:
+  seed: 9201
+  candidate: rect_step_020_bilateral_consistency
+  cpm: 0.693313
+  delta_cpm_vs_legacy: 0.019907
+  worst_stress_fp: 1.021169
+  delta_worst_stress_fp_vs_legacy: -5.271169
+  worst_stress_cpm: 0.494868
+  delta_worst_stress_cpm_vs_legacy: 0.044479
+  mean_stress_cpm: 0.616330
+  delta_mean_stress_cpm_vs_legacy: -0.035225
+  noise_stress_cpm: 0.494868
+  legacy_noise_stress_cpm: 0.799067
+  advanced_to_five_seed: false
+  verdict: stop_equal_weight_consistency_due_to_noise_positive_collapse

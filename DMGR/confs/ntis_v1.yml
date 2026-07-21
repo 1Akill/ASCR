@@ -1,0 +1,55 @@
+name: normal_tail_influence_selection_v1
+status: implementation_ready
+scope:
+  dataset: CBIS-DDSM
+  selection_data: train_only
+  candidate_source: canonical_ascr_v7a_clean_first_66
+  frozen_cbis_test_used: false
+  inbreast_used: false
+candidate:
+  manifest: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/ascr_v7a_n128_clean_manifest.csv
+  manifest_sha256: 6dfd9df2deab01228bca2999031d8613dc4cafee5840572b9e605a08dd42843f
+  limit: 66
+cross_fitting:
+  folds: 5
+  patient_disjoint: true
+  assignment_seed: 7319
+probe:
+  architecture: small_cnn
+  steps: 200
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  model_seed: 9201
+  sampler_seed: 9101
+  augmentation_seed: 9101
+influence:
+  approximation: first_order_classifier_gradient_cosine
+  parameters: classifier_weight_and_bias
+  favorable_sign: positive
+  lesion_objective: held_out_real_train_positive_margin_at_normal_90th_percentile
+  lesion_operating_point: held_out_normal_logit_quantile_0.90
+  normal_tail_objective: held_out_real_train_normal_bce_upper_cvar
+  normal_tail_fraction: 0.10
+  single_objective_control: held_out_clean_bce_gradient_cosine
+selection:
+  favorable_folds_required: 4
+  require_positive_mean_for_both_coordinates: true
+  minimum_selected: 16
+  minimum_mean_pairwise_fold_jaccard: 0.50
+controls:
+  - ascr_all
+  - ntis_pareto_safe
+  - random_count_matched
+  - clean_bce_count_matched
+  - shuffled_normal_tail
+stopping_rules:
+  - pareto_safe_count_below_16
+  - mean_pairwise_fold_jaccard_below_0.50
+  - ntis_not_better_than_count_matched_random_in_one_seed_diagnostic
+  - shuffled_normal_tail_preserves_the_putative_fp_benefit
+  - normal_tail_surrogate_direction_disagrees_with_cbis_validation_fixed_threshold_fp
+notes:
+  - Selection never reads CBIS validation, frozen CBIS test, or INbreast.
+  - The influence score is a local first-order approximation, not an exact influence function.
+  - Candidate clinical metadata are not used by selection; provenance must still be audited before publication.

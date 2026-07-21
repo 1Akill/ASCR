@@ -1,0 +1,190 @@
+{
+  "intake": {
+    "domain": "false-positive reduction for synthetic-augmentation-assisted mammography lesion detection",
+    "venue": "medical imaging / machine learning venue",
+    "time": "not specified",
+    "data": ["CBIS-DDSM", "INbreast", "five random seeds", "five detector backbones", "eight-method comparison"],
+    "compute": "1×A100 × 3 months (approximately 90 A100-days)",
+    "expertise": "empirical medical-image detection, augmentation, and cross-backbone evaluation",
+    "preference": "both",
+    "baseline": "ASCR with the current Small CNN (CBIS CPM 0.6297 ± 0.0175; INbreast CPM 0.6534 ± 0.0801; FP/image 5.1761 ± 0.6957)",
+    "limitation": "ASCR improves or preserves lesion sensitivity but produces the worst false-positive burden and does not transfer uniformly across detector backbones",
+    "contribution_type": "method",
+    "_inferred_fields": ["venue", "time", "expertise", "preference"]
+  },
+  "bottleneck_statement": "ASCR-enhanced training can raise lesion sensitivity while also making non-lesion structures sufficiently lesion-like to survive high-sensitivity detection, and the available objective and aggregate CPM measurements do not identify which augmentation-induced image property causes that coupling or whether it persists across backbones. This is the same structural failure exposed from two sides by arxiv:2606.29977v1, where residual false positives remain contrast-matched to true lesions across five architectures, and arxiv:2607.05317v2, where intensity-matched anatomical mimics require information beyond local appearance; mammography-specific boundary and density modeling in semanticscholar:021f95049a0cf365ff49a2c2347c54217055726a still leaves external generalization unresolved.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2606.29977v1",
+      "is_anchor": true,
+      "summary_and_residue": "The study separates residual false positives from model artifacts by showing that their raw imaging contrast matches true cancer across five prostate-MRI architectures, then tests a small frozen-backbone refinement head. It does not determine which training-data transformation creates or amplifies that contrast match, and its specificity gain is fold-conditional and saturates externally. [residue is abstract-level: anchor fulltext unfetchable]"
+    },
+    {
+      "paper_id": "arxiv:2607.05317v2",
+      "is_anchor": false,
+      "summary_and_residue": "The paper uses directional topological shape to separate aneurysms from intensity-matched vascular bifurcations after a high-sensitivity candidate generator. Its curated patch classifier is downstream of detection and does not establish whether the discriminative factor survives end-to-end training, full-cohort candidate distributions, or mammographic domain shift."
+    },
+    {
+      "paper_id": "semanticscholar:021f95049a0cf365ff49a2c2347c54217055726a",
+      "is_anchor": false,
+      "summary_and_residue": "CU-Net combines cross-scale attention, breast-density-aware weighting, and uncertain-boundary regression to reduce false positives in digital breast tomosynthesis. It does not isolate which cue causes false alarms, and its boundary/density treatment lacks external clinical and cross-detector evidence."
+    },
+    {
+      "paper_id": "semanticscholar:ea999f62ea71c955b46626967ef8fcda537bdf46",
+      "is_anchor": false,
+      "summary_and_residue": "The study labels endoscopic artifacts and compares five detectors under harmonized training to locate non-detection and spurious-prediction errors. Artifact supervision reduces non-lesion confusion but does not retain recall for subtle disease, and the evidence is single-center rather than augmentation-causal or externally validated."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier leaf identifies an augmentation-induced image property whose change predicts false-positive reduction while preserving true-lesion detections on both CBIS-DDSM and INbreast.",
+    "No retrieved frontier leaf shows that the sensitivity–false-positive separation remains non-inferior across detector backbones rather than depending on one architecture's feature geometry.",
+    "No retrieved paper tests whether local appearance similarity must remain the common basis for scoring both lesions and hard non-lesion candidates.",
+    "No retrieved frontier leaf distinguishes a causal ASCR effect from a dataset- or seed-specific association using paired interventions on the generated training examples."
+  ],
+  "method_lineage": {
+    "line": "high-sensitivity medical lesion detection with false-positive control under appearance-matched anatomical confounders",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "handcrafted candidate generation and feature-based false-positive reduction",
+        "move": "Form lesion detection as sensitive candidate proposal followed by classification from engineered intensity, texture, and shape descriptors.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Handcrafted descriptors fail when true lesions and normal anatomy share the chosen appearance statistics.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "CNN end-to-end lesion detectors with region proposals or dense prediction",
+        "move": "Replace engineered descriptors with learned local and multiscale image features while retaining high-sensitivity candidate scoring.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Learned local appearance still assigns high scores to lesion-like normal structures and can shift across sites.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "hard-negative mining and two-stage false-positive reduction",
+        "move": "Concentrate training or a second classifier on false candidates emitted by a sensitive first stage.",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "The second stage can inherit the same appearance confounder and overfit the mined candidate distribution.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "cross-domain augmentation and synthetic lesion generation",
+        "move": "Expand lesion variability in training data to improve sensitivity and external transfer.",
+        "parent": "n2",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "Generated variation can strengthen lesion-like cues in non-lesion contexts without revealing which cue couples recall to false alarms.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "multi-architecture contrast-matched false-positive analysis with lightweight refinement",
+        "move": "Show that residual false positives share raw imaging contrast with lesions across architectures and test frozen-backbone specificity refinement.",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2606.29977v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "The causal training-data variable behind contrast matching remains unidentified, and refinement gains are fold-conditional and externally saturated.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "directional topological false-positive filtering",
+        "move": "Add global directional shape information to distinguish intensity-matched lesions and anatomical mimics.",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2607.05317v2",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Evidence comes from curated downstream patches rather than end-to-end full-cohort detection or augmentation-causal cross-domain tests.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "density-aware multiscale fusion with uncertainty boundary modeling",
+        "move": "Use cross-scale correlation, breast density, and distributional boundaries to reduce ambiguous DBT mass detections.",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:021f95049a0cf365ff49a2c2347c54217055726a",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "The contribution of each causal cue and its external, cross-detector stability remain unresolved.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "explicit artifact-category supervision",
+        "move": "Label common false-positive sources so detectors can separate artifacts from pathology.",
+        "parent": "n2",
+        "provenance": "retrieved:semanticscholar:ea999f62ea71c955b46626967ef8fcda537bdf46",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Artifact separation does not recover subtle-lesion recall and lacks external validation.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "cost-sensitive learning and focal loss",
+        "move": "Reweight easy versus hard examples or false-positive versus false-negative errors in the training objective.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Loss weighting changes error emphasis but does not identify whether the same visual cause drives both true and false detections.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "domain-adversarial representation learning",
+        "move": "Suppress site-identifying information to improve transfer across acquisition domains.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Domain invariance does not guarantee separation of lesion sensitivity from anatomy-matched false positives.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Retrieved nodes are citable recent evidence. Parametric nodes are awareness-only ancestry or collateral families used to prevent regression, not hard novelty claims. The 2-4y synthetic-generation node has medium confidence because it sits just outside the retrieval window. Collateral checks covered cost-sensitive objectives, hard-negative mining, explicit structural priors, calibration/uncertainty, and domain-invariant learning; hard-negative mining and structural priors already occur on the ancestry/frontier, while the two distinct older representatives are recorded as collateral nodes."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 35,
+    "n_on_topic": 18,
+    "patterns": [
+      {"pattern_id": "architectural_operator_substitution", "count": 11, "share": 0.61, "saturation_band": "saturated"},
+      {"pattern_id": "heterogeneous_decomposition", "count": 8, "share": 0.44, "saturation_band": "mid_frequency"},
+      {"pattern_id": "controlled_diagnostic_design", "count": 5, "share": 0.28, "saturation_band": "mid_frequency"},
+      {"pattern_id": "decompose_and_delegate", "count": 3, "share": 0.17, "saturation_band": "mid_frequency"},
+      {"pattern_id": "structural_prior_encoding", "count": 2, "share": 0.11, "saturation_band": "mid_frequency"},
+      {"pattern_id": "targeted_self_supervised_objective", "count": 2, "share": 0.11, "saturation_band": "mid_frequency"},
+      {"pattern_id": "unify_into_shared_representation", "count": 2, "share": 0.11, "saturation_band": "mid_frequency"},
+      {"pattern_id": "relax_discrete_search_to_continuous", "count": 1, "share": 0.06, "saturation_band": "untested"}
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Architectural operator substitution is most used; its closest papers tend to improve a detector component without establishing which data property causally separates retained lesion sensitivity from false positives across domains and backbones."
+  },
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

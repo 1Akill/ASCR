@@ -1,0 +1,17 @@
+% Requires: \usepackage{booktabs}
+\begin{table*}[t]
+\centering
+\caption{Three-axis audit over 66 locked pairs. Lower MAE and edge MAE and higher SSIM indicate better anatomy preservation. Outside-support mean and maximum absolute errors were exactly zero for every method. HP-p95 shift is measured in standard deviations from real CBIS training lesions; values closer to zero indicate better agreement.}
+\label{tab:ascr_three_axis}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & BG MAE $\downarrow$ & Edge MAE $\downarrow$ & SSIM $\uparrow$ & Components & Area & Peak contrast & HP-p95 shift $\downarrow$ \\
+\midrule
+Single Local RePaint & 0.01914 & 0.05296 & 0.6842 & 1.303 & 5.970 & 0.1651 & 12.94 \\
+Local post-hoc & \textbf{0.00973} & \textbf{0.03404} & \textbf{0.8476} & 1.242 & 7.515 & 0.1647 & 11.69 \\
+Global+Local, no gradient & 0.01456 & 0.04201 & 0.8202 & 1.424 & 6.197 & 0.1305 & 10.01 \\
+\textbf{Repaired ASCR} & 0.01407 & 0.03844 & 0.8287 & 1.318 & 4.455 & 0.1113 & \textbf{8.95} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,18 @@
+% Requires: \usepackage{booktabs,amssymb}
+\begin{table}[t]
+\centering
+\caption{Clean mechanism ablation of repaired ASCR under the locked CBIS validation protocol. CPM is the mean sensitivity at 0.25, 0.5, 1, 2 and 4 false positives per 256$\times$256 evaluation patch. Values are mean $\pm$ s.d. across five model seeds.}
+\label{tab:ascr_repaired_ablation}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Method & Global & Local & Joint trajectory & Gradient rect. & CPM $\uparrow$ \\
+\midrule
+Single Local RePaint & -- & $\checkmark$ & -- & -- & $0.6223 \pm 0.0170$ \\
+Local post-hoc & -- & $\checkmark$ & -- & -- & $0.6351 \pm 0.0201$ \\
+Global+Local, no gradient & $\checkmark$ & $\checkmark$ & $\checkmark$ & -- & $0.6320 \pm 0.0132$ \\
+Original ASCR, step 0.40 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $0.6297 \pm 0.0175$ \\
+\textbf{Repaired ASCR, step 0.20} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\mathbf{0.6519 \pm 0.0151}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

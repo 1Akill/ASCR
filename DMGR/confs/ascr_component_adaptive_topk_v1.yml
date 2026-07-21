@@ -1,0 +1,67 @@
+name: ascr_component_adaptive_topk_v1
+status: ready_to_run
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: microcalcification_scale_adaptive_topk_rectification_screen
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-component-adaptive-topk-v1
+
+# The locked 66-pair lesion masks contain 1--58 active pixels.  The original
+# 100/400-pixel thresholds and 8-pixel floor therefore make adaptive top-k a
+# near-null intervention.  These bins operate at the observed microcalcification
+# scale while leaving every non-top-k ASCR setting fixed at repaired step=0.20.
+trace:
+  count: 16
+  timesteps: [199, 150, 100, 50, 10, 0]
+  overrides:
+    overwrite: true
+    ascr_step_size: 0.20
+    ascr_trust_region_enabled: false
+    ascr_adaptive_topk: true
+    ascr_topk_min_pixels: 1
+    ascr_topk_max_pixels: 16
+    ascr_topk_small_area_threshold: 5.0
+    ascr_topk_large_area_threshold: 13.0
+    ascr_topk_small_fraction: 1.0
+    ascr_topk_medium_fraction: 0.5
+    ascr_topk_large_fraction: 0.25
+
+screen:
+  count: 66
+  candidates:
+    rect_step_020:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_adaptive_topk: false
+    rect_component_adaptive_topk:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_adaptive_topk: true
+      ascr_topk_min_pixels: 1
+      ascr_topk_max_pixels: 16
+      ascr_topk_small_area_threshold: 5.0
+      ascr_topk_large_area_threshold: 13.0
+      ascr_topk_small_fraction: 1.0
+      ascr_topk_medium_fraction: 0.5
+      ascr_topk_large_fraction: 0.25
+
+quality_gate:
+  reference_group: global_local_no_grad
+  current_group: ascr
+  maximum_edge_mae_delta: 0.0005
+  minimum_ssim_delta: -0.002
+  maximum_background_mae_delta: 0.00015
+  require_exact_outside_support: true
+  require_highpass_shift_no_worse_than_current: true
+  minimum_signal_ratio_vs_no_grad: 0.8
+  maximum_signal_ratio_vs_no_grad: 1.2
+
+diagnostic_downstream:
+  model_seed: 9201
+  steps: 200
+
+confirmation:
+  candidate: rect_component_adaptive_topk
+  references: [rect_step_020, global_local_no_grad]

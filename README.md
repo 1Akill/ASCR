@@ -1,19 +1,19 @@
-# Workspace Index
+# DMGR / ASCR 工作区
 
-当前项目状态只看 [`CURRENT_STATUS.md`](CURRENT_STATUS.md)。该文件优先于历史实验日志、研究定位快照和单个实验报告。
+这是乳腺摄影微钙化合成增强与检测项目的工作区入口。
 
-This workspace now has a clear split:
+## 首先阅读
 
-- `docs/research_positioning_v1/`: canonical research positioning, task framing, and baseline plans.
-- `DMGR/`: implementation workspace for the CBIS-DDSM code path.
-- `archive/DMGR_legacy_20260705/`: archived PCB/demo assets that are no longer part of the active mainline.
-- `EXPERIMENT_LOG.md`: canonical merged experiment record, including Global/Local, composition, ASCR, and downstream summaries.
+1. [`CURRENT_STATUS.md`](CURRENT_STATUS.md)：唯一当前状态页，记录有效结果、停止路线和正在执行的工作。
+2. [`DMGR/experiments/registry.csv`](DMGR/experiments/registry.csv)：判断实验是 canonical、supporting、exploratory、negative 还是 invalid。
+3. [`docs/experiments/EXPERIMENT_LOG.md`](docs/experiments/EXPERIMENT_LOG.md)：Global、Local、ASCR 和下游实验的完整历史时间线。
+4. [`docs/README.md`](docs/README.md)：论文定位、实验报告、协议、工程文档、文献审计和论文表格的分类索引。
 
-Read these first:
+## 目录
 
-1. `CURRENT_STATUS.md`
-2. `DMGR/experiments/registry.csv`
-3. `EXPERIMENT_LOG.md`
-4. `docs/research_positioning_v1/paper_storyline_v1.md`
+- [`DMGR/`](DMGR/README.md)：模型、训练、评估、配置、测试及第三方 SOTA 适配代码。
+- [`docs/`](docs/README.md)：当前项目唯一的正式文档树。
+- [`archive/research_runs/`](archive/research_runs/README.md)：IdeaSpark、Paper-Search 和 Scoop-Check 的原始运行记录。
+- `archive/DMGR_legacy_20260705/`：已退出主线的早期 PCB/demo 资产。
 
-Implementation code and scripts remain in `DMGR/`.
+不要根据输出目录名或历史文档中的“当前最佳”判断实验有效性。发生冲突时，优先级为 `CURRENT_STATUS.md`、`registry.csv`、正式实验报告、历史实验日志。

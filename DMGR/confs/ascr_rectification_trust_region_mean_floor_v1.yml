@@ -1,0 +1,78 @@
+name: ascr_rectification_trust_region_mean_floor_v1
+status: ready_to_run
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: mean_floor_confidence_controlled_rectification_screen
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-rectification-trust-region-mean-floor-v1
+
+trace:
+  count: 16
+  timesteps: [199, 150, 100, 50, 10, 0]
+  overrides:
+    overwrite: true
+    ascr_step_size: 0.20
+    ascr_trust_region_enabled: true
+    ascr_trust_region_scale_mode: mean_floor
+    ascr_trust_region_scale_floor: 0.05
+    ascr_trust_region_mean_cap: 0.30
+    ascr_trust_region_max_cap: 0.50
+    ascr_confidence_schedule: late_cosine
+    ascr_confidence_start_frac: 0.80
+    ascr_confidence_full_frac: 0.98
+    ascr_confidence_floor: 0.50
+    ascr_agreement_threshold: 0.0
+    ascr_agreement_floor: 0.60
+
+screen:
+  count: 66
+  candidates:
+    rect_step_020:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+    rect_trust_meanfloor_cap:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: true
+      ascr_trust_region_scale_mode: mean_floor
+      ascr_trust_region_scale_floor: 0.05
+      ascr_trust_region_mean_cap: 0.30
+      ascr_trust_region_max_cap: 0.50
+      ascr_confidence_schedule: constant
+      ascr_confidence_floor: 1.0
+      ascr_agreement_threshold: 0.0
+      ascr_agreement_floor: 1.0
+    rect_trust_meanfloor_conf:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: true
+      ascr_trust_region_scale_mode: mean_floor
+      ascr_trust_region_scale_floor: 0.05
+      ascr_trust_region_mean_cap: 0.30
+      ascr_trust_region_max_cap: 0.50
+      ascr_confidence_schedule: late_cosine
+      ascr_confidence_start_frac: 0.80
+      ascr_confidence_full_frac: 0.98
+      ascr_confidence_floor: 0.50
+      ascr_agreement_threshold: 0.0
+      ascr_agreement_floor: 0.60
+
+quality_gate:
+  reference_group: global_local_no_grad
+  current_group: ascr
+  maximum_edge_mae_delta: 0.0005
+  minimum_ssim_delta: -0.002
+  maximum_background_mae_delta: 0.00015
+  require_exact_outside_support: true
+  require_highpass_shift_no_worse_than_current: true
+  minimum_signal_ratio_vs_no_grad: 0.8
+  maximum_signal_ratio_vs_no_grad: 1.2
+
+diagnostic_downstream:
+  model_seed: 9201
+  steps: 200
+
+confirmation:
+  candidate: rect_trust_meanfloor_cap
+  references: [rect_step_020, global_local_no_grad]

@@ -4,12 +4,14 @@ import torch
 
 import dmgr_medical.ascr as ascr_module
 from dmgr_medical.ascr import (
+    _ascr_connected_component_guides,
     _ascr_core_boundary_regions,
     _ascr_boundary_blend_mask,
     _ascr_boundary_trajectory_lock_canvas,
     _ascr_effective_topk_fraction,
     _ascr_soft_update_mask,
     _ascr_score_rectify,
+    _rectification_time_confidence,
     _rectified_ddpm_batch,
 )
 
@@ -54,6 +56,103 @@ class _FakeDiffusion:
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         zeros = torch.zeros_like(x_start)
         return x_start, zeros, zeros
+
+
+def test_rectification_time_confidence_late_cosine_is_monotonic() -> None:
+    values = [
+        _rectification_time_confidence(
+            timestep,
+            101,
+            schedule="late_cosine",
+            start_frac=0.40,
+            full_frac=0.80,
+            floor=0.25,
+        )
+        for timestep in (100, 60, 40, 20, 0)
+    ]
+
+    assert values[0] == 0.25
+    assert values[1] == 0.25
+    assert values[2] > values[1]
+    assert values[3] == 1.0
+    assert values[4] == 1.0
+
+
+def test_ascr_trust_region_caps_update_and_records_confidence() -> None:
+    global_crop = torch.zeros(1, 1, 8, 8)
+    local_pred = torch.full_like(global_crop, 0.8)
+    guide = torch.zeros_like(global_crop)
+    guide[:, :, 2:6, 2:6] = 1.0
+    diagnostics: dict[str, float] = {}
+
+    rectified = _ascr_score_rectify(
+        global_crop,
+        local_pred,
+        guide,
+        guide,
+        step_size=0.25,
+        hf_weight=0.0,
+        sparse_boost=0.0,
+        dc_weight=1.0,
+        count_weight=0.0,
+        trust_region_enabled=True,
+        trust_region_scale_quantile=0.75,
+        trust_region_scale_floor=0.05,
+        trust_region_mean_cap=0.05,
+        trust_region_max_cap=0.08,
+        time_confidence=0.5,
+        agreement_threshold=0.0,
+        agreement_floor=0.5,
+        diagnostics=diagnostics,
+    )
+
+    update = rectified[guide.bool()].abs()
+    assert float(update.mean()) <= 0.05 + 1e-6
+    assert float(update.max()) <= 0.08 + 1e-6
+    assert diagnostics["trust_region_enabled"] == 1.0
+    assert diagnostics["time_confidence"] == 0.5
+    assert diagnostics["agreement_confidence"] == 0.5
+    assert diagnostics["total_confidence"] == 0.25
+    assert diagnostics["mean_cap_scale"] <= 1.0
+
+
+def test_ascr_mean_floor_scale_preserves_legacy_update_without_caps() -> None:
+    global_crop = torch.zeros(1, 1, 8, 8)
+    local_pred = torch.full_like(global_crop, 0.8)
+    guide = torch.zeros_like(global_crop)
+    guide[:, :, 2:6, 2:6] = 1.0
+
+    legacy = _ascr_score_rectify(
+        global_crop,
+        local_pred,
+        guide,
+        guide,
+        step_size=0.20,
+        hf_weight=0.0,
+        sparse_boost=0.0,
+        dc_weight=1.0,
+        count_weight=0.0,
+    )
+    mean_floor = _ascr_score_rectify(
+        global_crop,
+        local_pred,
+        guide,
+        guide,
+        step_size=0.20,
+        hf_weight=0.0,
+        sparse_boost=0.0,
+        dc_weight=1.0,
+        count_weight=0.0,
+        trust_region_enabled=True,
+        trust_region_scale_mode="mean_floor",
+        trust_region_scale_floor=0.001,
+        trust_region_mean_cap=0.0,
+        trust_region_max_cap=0.0,
+        time_confidence=1.0,
+        agreement_floor=1.0,
+    )
+
+    assert torch.allclose(mean_floor, legacy)
 
 
 def test_ascr_score_rectify_preserves_global_dc_for_flat_local_target() -> None:
@@ -355,6 +454,149 @@ def test_ascr_effective_topk_fraction_can_follow_lesion_area() -> None:
         medium_fraction=0.05,
         large_fraction=0.03,
     ) == 0.07
+
+
+def test_ascr_connected_component_guides_keep_weak_components_separate() -> None:
+    core = torch.zeros(1, 1, 8, 8)
+    core[:, :, 1:3, 1:3] = 1.0
+    core[:, :, 6, 6] = 1.0
+    guide = core.clone()
+
+    components = _ascr_connected_component_guides(core, guide)
+
+    assert len(components) == 2
+    assert sorted(float(value.sum().item()) for value in components) == [1.0, 4.0]
+    assert torch.equal(torch.stack(components).sum(dim=0), guide)
+
+
+def test_ascr_componentwise_topk_reports_each_component() -> None:
+    global_crop = torch.zeros(1, 1, 8, 8)
+    local = torch.zeros_like(global_crop)
+    local[:, :, 1:3, 1:3] = 0.8
+    local[:, :, 6, 6] = 0.4
+    core = (local > 0).float()
+    diagnostics: dict[str, float] = {}
+
+    result = _ascr_score_rectify(
+        global_crop,
+        local,
+        core,
+        core,
+        step_size=0.2,
+        hf_weight=1.0,
+        sparse_boost=1.0,
+        dc_weight=0.0,
+        x0_target_weight=1.0,
+        count_weight=0.1,
+        componentwise_topk=True,
+        diagnostics=diagnostics,
+    )
+
+    assert diagnostics["component_guide_count"] == 2.0
+    assert not torch.equal(result, global_crop)
+
+
+def test_ascr_component_coverage_keeps_global_topk_and_tracks_components() -> None:
+    global_crop = torch.zeros(1, 1, 8, 8)
+    local = torch.zeros_like(global_crop)
+    local[:, :, 1:3, 1:3] = 0.8
+    local[:, :, 6, 6] = 0.3
+    core = (local > 0).float()
+    diagnostics: dict[str, float] = {}
+
+    _ascr_score_rectify(
+        global_crop,
+        local,
+        core,
+        core,
+        step_size=0.2,
+        hf_weight=0.2,
+        sparse_boost=1.0,
+        dc_weight=3.0,
+        x0_target_weight=1.0,
+        count_weight=0.1,
+        componentwise_topk=False,
+        component_coverage_weight=0.1,
+        diagnostics=diagnostics,
+    )
+
+    assert diagnostics["component_guide_count"] == 1.0
+    assert diagnostics["component_coverage_count"] == 2.0
+    assert diagnostics["weight_component_coverage"] == 0.1
+
+
+def test_ascr_missing_component_hinge_activates_only_below_presence_floor() -> None:
+    local = torch.zeros(1, 1, 8, 8)
+    local[:, :, 1:3, 1:3] = 0.8
+    local[:, :, 6, 6] = 0.5
+    core = (local > 0).float()
+    missing_diagnostics: dict[str, float] = {}
+    present_diagnostics: dict[str, float] = {}
+
+    _ascr_score_rectify(
+        torch.zeros_like(local),
+        local,
+        core,
+        core,
+        step_size=0.2,
+        hf_weight=0.0,
+        sparse_boost=1.0,
+        dc_weight=0.0,
+        x0_target_weight=0.0,
+        count_weight=0.0,
+        missing_component_weight=0.25,
+        missing_component_floor=0.8,
+        diagnostics=missing_diagnostics,
+    )
+    _ascr_score_rectify(
+        local.clone(),
+        local,
+        core,
+        core,
+        step_size=0.2,
+        hf_weight=0.0,
+        sparse_boost=1.0,
+        dc_weight=0.0,
+        x0_target_weight=0.0,
+        count_weight=0.0,
+        missing_component_weight=0.25,
+        missing_component_floor=0.8,
+        diagnostics=present_diagnostics,
+    )
+
+    assert missing_diagnostics["missing_component_total"] == 2.0
+    assert missing_diagnostics["missing_component_count"] == 2.0
+    assert missing_diagnostics["loss_missing_component"] > 0.0
+    assert present_diagnostics["missing_component_count"] == 0.0
+    assert present_diagnostics["loss_missing_component"] == 0.0
+
+
+def test_ascr_contrast_target_can_shrink_toward_clipped_local_prior() -> None:
+    global_crop = torch.zeros(1, 1, 8, 8)
+    local = torch.zeros_like(global_crop)
+    local[:, :, 3:5, 3:5] = 0.8
+    core = (local > 0).float()
+    diagnostics: dict[str, float] = {}
+
+    _ascr_score_rectify(
+        global_crop,
+        local,
+        core,
+        core,
+        step_size=0.2,
+        hf_weight=0.0,
+        sparse_boost=1.0,
+        dc_weight=0.0,
+        contrast_weight=1.0,
+        contrast_target=0.28,
+        contrast_conditioning_weight=0.5,
+        contrast_conditioning_min=0.238,
+        contrast_conditioning_max=0.498,
+        diagnostics=diagnostics,
+    )
+
+    assert abs(diagnostics["local_contrast"] - 0.8) < 1e-6
+    assert abs(diagnostics["target_contrast"] - 0.389) < 1e-6
 
 
 def test_ascr_boundary_trajectory_lock_canvas_can_use_distance_weights() -> None:
@@ -725,6 +967,13 @@ def test_rectified_ddpm_batch_forwards_topk_controls(monkeypatch) -> None:
         ascr_topk_min_pixels=2,
         ascr_topk_max_pixels=16,
         ascr_topk_temperature=0.03,
+        ascr_componentwise_topk=True,
+        ascr_component_coverage_weight=0.1,
+        ascr_missing_component_weight=0.25,
+        ascr_missing_component_floor=0.8,
+        ascr_contrast_conditioning_weight=0.5,
+        ascr_contrast_conditioning_min=0.238,
+        ascr_contrast_conditioning_max=0.498,
         ascr_adaptive_topk=True,
         ascr_topk_small_area_threshold=100,
         ascr_topk_large_area_threshold=400,
@@ -738,6 +987,13 @@ def test_rectified_ddpm_batch_forwards_topk_controls(monkeypatch) -> None:
     assert captured["topk_min_pixels"] == 2
     assert captured["topk_max_pixels"] == 16
     assert captured["topk_temperature"] == 0.03
+    assert captured["componentwise_topk"] is True
+    assert captured["component_coverage_weight"] == 0.1
+    assert captured["missing_component_weight"] == 0.25
+    assert captured["missing_component_floor"] == 0.8
+    assert captured["contrast_conditioning_weight"] == 0.5
+    assert captured["contrast_conditioning_min"] == 0.238
+    assert captured["contrast_conditioning_max"] == 0.498
     assert captured["adaptive_topk"] is True
     assert captured["topk_small_area_threshold"] == 100
     assert captured["topk_large_area_threshold"] == 400
@@ -745,6 +1001,66 @@ def test_rectified_ddpm_batch_forwards_topk_controls(monkeypatch) -> None:
     assert captured["topk_medium_fraction"] == 0.05
     assert captured["topk_large_fraction"] == 0.03
     assert captured["count_weight"] == 0.1
+
+
+def test_rectified_ddpm_batch_forwards_trust_region_controls(monkeypatch) -> None:
+    captured: dict[str, float | bool] = {}
+
+    def fake_rectify(global_crop, local_pred, guide_mask, core_mask, **kwargs):
+        captured.update(kwargs)
+        return global_crop
+
+    monkeypatch.setattr(ascr_module, "_ascr_score_rectify", fake_rectify)
+    backgrounds = torch.zeros(1, 1, 16, 16)
+    locals_x0 = torch.zeros(1, 1, 8, 8)
+    core = torch.zeros_like(locals_x0)
+    core[:, :, 3:5, 3:5] = 1.0
+    support = torch.zeros_like(backgrounds)
+    support[:, :, 4:12, 4:12] = 1.0
+
+    _rectified_ddpm_batch(
+        global_model=_ConstantModel(0.0),
+        local_model=_ConstantModel(0.8),
+        global_diffusion=_FakeDiffusion(pred_value=0.0, num_timesteps=5),
+        local_diffusion=_FakeDiffusion(pred_value=0.8, num_timesteps=5),
+        backgrounds=backgrounds,
+        locals_x0=locals_x0,
+        core_crops=core,
+        ring_crops=torch.zeros_like(locals_x0),
+        anatomy_rho_crops=torch.zeros_like(locals_x0),
+        support_canvases=support,
+        top_left=[(4, 4)],
+        seed=11,
+        anatomy_gate_gamma=0.0,
+        ring_alpha=0.0,
+        lambda_min=1.0,
+        lambda_max=1.0,
+        lambda_power=1.0,
+        lambda_schedule="constant",
+        lambda_switch_frac=0.7,
+        ascr_trust_region_enabled=True,
+        ascr_trust_region_scale_mode="mean_floor",
+        ascr_trust_region_scale_quantile=0.8,
+        ascr_trust_region_scale_floor=0.06,
+        ascr_trust_region_mean_cap=0.18,
+        ascr_trust_region_max_cap=0.32,
+        ascr_confidence_schedule="late_cosine",
+        ascr_confidence_start_frac=0.25,
+        ascr_confidence_full_frac=0.75,
+        ascr_confidence_floor=0.2,
+        ascr_agreement_threshold=0.1,
+        ascr_agreement_floor=0.3,
+    )
+
+    assert captured["trust_region_enabled"] is True
+    assert captured["trust_region_scale_mode"] == "mean_floor"
+    assert captured["trust_region_scale_quantile"] == 0.8
+    assert captured["trust_region_scale_floor"] == 0.06
+    assert captured["trust_region_mean_cap"] == 0.18
+    assert captured["trust_region_max_cap"] == 0.32
+    assert 0.2 <= float(captured["time_confidence"]) <= 1.0
+    assert captured["agreement_threshold"] == 0.1
+    assert captured["agreement_floor"] == 0.3
 
 
 def test_rectified_ddpm_batch_forwards_calibrated_target_controls(monkeypatch) -> None:

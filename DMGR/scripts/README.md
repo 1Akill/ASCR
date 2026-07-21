@@ -13,7 +13,10 @@ The wrappers are grouped by use, not by history.
 - `build_cbis_manifest.py`: build the UID-resolved CBIS-DDSM calcification manifest.
 - `generate_cbis_patches.py`: generate raw grayscale global anatomy and local lesion training patches.
 - `export_fixed_threshold_false_positives.py`: export ASCR false positives at locked validation thresholds from lesion-free 256x256 test patches; its FP/image unit is one evaluated patch, not one full mammogram.
+- `run_full_mammogram_evaluation.py`: staged audit, CBIS validation lock, frozen CBIS test, and INbreast evaluation using FP per complete mammogram; no model training is allowed.
 - `build_real_lesion_level_patches.py`: build real 256x256 lesion-level patches from the manifest.
+- `build_vindr_external_patches.py`: generate and hash-lock the pre-evaluation
+  VinDr 256x256 positive/normal external manifests; it does not run models.
 - `train_diffusion.py`: train a single-channel Global or Local diffusion branch.
 - `sample_medical.py`: generate reproducible grayscale medical-image samples from EMA weights.
 - `sample_global_local_rectified.py`: wrapper for `dmgr_medical.ascr_pipeline`.
@@ -67,6 +70,20 @@ Check `../experiments/registry.csv` before running them.
 - `diagnose_generation_readiness.py`: run no-GPU diagnostics before medical generation experiments.
 - `evaluate_weak_detection.py`: wrapper for `dmgr_medical.evaluation.weak_detection`.
 - `audit_split_leakage.py`: wrapper for `dmgr_medical.evaluation.split_leakage`.
+- `evaluate_ascr_final_generation_metrics.py`: compute FRDv1, descriptive CleanFID,
+  lesion IoU, component recall and mask spill on the locked 66-pair local-crop
+  protocol.
+- `bootstrap_frozen_cbis_by_patient.py`: resample frozen CBIS patients as intact
+  clusters and report conditional patient-bootstrap intervals for repaired ASCR
+  CPM differences.
+- `analyze_vindr_external.py`: validate the six-method locked VinDr transfer,
+  exclude duplicate directory aliases, compute paired statistics, and hash the
+  30 included checkpoints and evaluation inputs.
+- `bootstrap_vindr_by_study.py`: resample the 54 positive and 200 normal VinDr
+  studies as intact clusters for conditional CPM and normal-FP intervals.
+- `build_final_provenance_v2.py`: extend the immutable provenance v1 bundle by
+  hash with the frozen VinDr inputs, 30 checkpoints, raw evaluation, bootstrap,
+  reports, and implementation sources.
 
 ## Internal Helper
 
@@ -76,5 +93,5 @@ Check `../experiments/registry.csv` before running them.
 
 - The current research positioning lives in `../docs/research_positioning_v1/`.
 - Downstream training responsibilities and compatibility guarantees are
-  documented in `../docs/ARCHITECTURE.md`.
+  documented in `../../docs/engineering/ARCHITECTURE.md`.
 - Script classification may change as the mainline changes, but the wrappers stay in this directory.

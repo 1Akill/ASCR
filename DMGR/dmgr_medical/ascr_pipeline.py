@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pandas as pd
 import torch
 from PIL import Image
 
@@ -19,6 +20,7 @@ from dmgr_medical.ascr import (
     _anatomical_complexity_map,
     _boundary_ring,
     _rectified_ddpm_batch,
+    _local_repaint_batch,
     _soft_ring,
 )
 from dmgr_medical.composition import (
@@ -32,7 +34,10 @@ from dmgr_medical.composition import (
     soft_alpha,
     valid_insert_locations,
 )
-from dmgr_medical.stratification import CLINICAL_METADATA_COLUMNS
+from dmgr_medical.stratification import (
+    CLINICAL_METADATA_COLUMNS,
+    clinical_metadata_from_row,
+)
 
 
 EVAL_BOUNDARY_WIDTH = 5
@@ -143,6 +148,7 @@ def _prepare_records(
                 "background_path": background_path,
                 "local_path": local_path,
                 "background": background,
+                "region": region,
                 "adjusted_local": adjusted_local.astype(np.uint8),
                 "lesion": lesion,
                 "alpha": alpha.astype(np.float32),
@@ -160,9 +166,128 @@ def _prepare_records(
     return records
 
 
+def _manifest_path(value: object, manifest: Path) -> Path:
+    path = Path(str(value))
+    return path if path.is_absolute() else (manifest.parent / path).resolve()
+
+
+def _prepare_locked_records(
+    *,
+    pair_manifest: Path,
+    count: int,
+    anatomy_complexity_window: int,
+    anatomy_complexity_tissue_mask: bool,
+) -> list[dict[str, Any]]:
+    frame = pd.read_csv(pair_manifest)
+    required = {
+        "sample_id",
+        "background_path",
+        "local_path",
+        "mask_path",
+        "support_mask_path",
+        "top",
+        "left",
+        "patch_size",
+    }
+    if missing := required - set(frame.columns):
+        raise ValueError(f"pair manifest missing columns: {sorted(missing)}")
+    if len(frame) < count:
+        raise ValueError(
+            f"pair manifest has {len(frame)} rows but count={count} was requested"
+        )
+    records: list[dict[str, Any]] = []
+    for index, row in frame.head(count).iterrows():
+        background_path = _manifest_path(row["background_path"], pair_manifest)
+        local_path = _manifest_path(row["local_path"], pair_manifest)
+        background = read_gray(background_path)
+        local = read_gray(local_path)
+        top, left, size = int(row["top"]), int(row["left"]), int(row["patch_size"])
+        if local.shape != (size, size):
+            raise ValueError(f"locked Local patch size mismatch: {local_path}")
+        region = background[top : top + size, left : left + size]
+        if region.shape != (size, size):
+            raise ValueError(f"locked insertion is out of bounds: {row['sample_id']}")
+
+        mask_canvas = read_gray(_manifest_path(row["mask_path"], pair_manifest))
+        support_canvas = read_gray(
+            _manifest_path(row["support_mask_path"], pair_manifest)
+        )
+        lesion = mask_canvas[top : top + size, left : left + size] > 0
+        support = support_canvas[top : top + size, left : left + size] > 0
+        if not lesion.any() or not support.any():
+            raise ValueError(f"locked pair has an empty mask: {row['sample_id']}")
+        if not np.all(lesion <= support):
+            raise ValueError(f"lesion mask exceeds support: {row['sample_id']}")
+
+        if "alpha_mask_path" in frame.columns and pd.notna(row.get("alpha_mask_path")):
+            alpha_canvas = read_gray(
+                _manifest_path(row["alpha_mask_path"], pair_manifest)
+            )
+            alpha = (
+                alpha_canvas[top : top + size, left : left + size].astype(np.float32)
+                / 255.0
+            )
+        else:
+            alpha = support.astype(np.float32)
+        if (
+            "injection_ring_mask_path" in frame.columns
+            and pd.notna(row.get("injection_ring_mask_path"))
+        ):
+            ring_canvas = read_gray(
+                _manifest_path(row["injection_ring_mask_path"], pair_manifest)
+            )
+            injection_ring = (
+                ring_canvas[top : top + size, left : left + size].astype(np.float32)
+                / 255.0
+            )
+        else:
+            injection_ring = np.zeros((size, size), dtype=np.float32)
+        eval_ring = _boundary_ring(support, EVAL_BOUNDARY_WIDTH).astype(np.float32)
+
+        tissue_mask = background > 5 if anatomy_complexity_tissue_mask else None
+        anatomy_rho_full = _anatomical_complexity_map(
+            background,
+            tissue_mask=tissue_mask,
+            window_size=anatomy_complexity_window,
+        )
+        anatomy_rho = anatomy_rho_full[top : top + size, left : left + size]
+        adjusted_local = match_local_intensity(local, region, lesion)
+        metadata = clinical_metadata_from_row(row)
+        records.append(
+            {
+                "index": int(index),
+                "sample_id": str(row["sample_id"]),
+                "background_path": background_path,
+                "local_path": local_path,
+                "background": background,
+                "region": region,
+                "adjusted_local": adjusted_local.astype(np.uint8),
+                "lesion": lesion,
+                "alpha": alpha.astype(np.float32),
+                "core": lesion.astype(np.float32),
+                "ring": injection_ring.astype(np.float32),
+                "eval_ring": eval_ring,
+                "anatomy_rho": anatomy_rho.astype(np.float32),
+                "support": support,
+                "top": top,
+                "left": left,
+                "background_metadata": metadata,
+                "local_metadata": metadata,
+            }
+        )
+    return records
+
+
 def run(args: argparse.Namespace) -> dict[str, Any]:
-    if args.injection_mode != "ascr_score_rect":
-        raise ValueError("Only ascr_score_rect is supported")
+    supported_modes = {
+        "ascr_score_rect",
+        "global_local_no_grad",
+        "global_only_repaint",
+        "single_local_repaint",
+        "local_posthoc",
+    }
+    if args.injection_mode not in supported_modes:
+        raise ValueError(f"injection_mode must be one of {sorted(supported_modes)}")
     if args.anatomy_gate_gamma < 0:
         raise ValueError("anatomy_gate_gamma must be non-negative")
     if args.anatomy_complexity_window < 1:
@@ -171,6 +296,46 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("count must be positive")
     if args.batch_size <= 0:
         raise ValueError("batch_size must be positive")
+    trust_quantile = float(getattr(args, "ascr_trust_region_scale_quantile", 0.75))
+    if not 0.0 <= trust_quantile <= 1.0:
+        raise ValueError("ascr_trust_region_scale_quantile must be in [0, 1]")
+    trust_scale_mode = str(
+        getattr(args, "ascr_trust_region_scale_mode", "quantile")
+    )
+    if trust_scale_mode not in {"quantile", "mean_floor"}:
+        raise ValueError(
+            "ascr_trust_region_scale_mode must be quantile or mean_floor"
+        )
+    for name, default in (
+        ("ascr_confidence_start_frac", 0.80),
+        ("ascr_confidence_full_frac", 0.98),
+        ("ascr_confidence_floor", 0.25),
+        ("ascr_agreement_floor", 0.25),
+    ):
+        value = float(getattr(args, name, default))
+        if not 0.0 <= value <= 1.0:
+            raise ValueError(f"{name} must be in [0, 1]")
+    if (
+        str(getattr(args, "ascr_confidence_schedule", "constant")) == "late_cosine"
+        and float(getattr(args, "ascr_confidence_full_frac", 0.98))
+        <= float(getattr(args, "ascr_confidence_start_frac", 0.80))
+    ):
+        raise ValueError(
+            "ascr_confidence_full_frac must exceed ascr_confidence_start_frac"
+        )
+    for name, default in (
+        ("ascr_trust_region_scale_floor", 0.05),
+        ("ascr_trust_region_mean_cap", 0.20),
+        ("ascr_trust_region_max_cap", 0.35),
+        ("ascr_missing_component_weight", 0.0),
+    ):
+        if float(getattr(args, name, default)) < 0:
+            raise ValueError(f"{name} must be non-negative")
+    missing_component_floor = float(
+        getattr(args, "ascr_missing_component_floor", 0.6)
+    )
+    if not 0.0 <= missing_component_floor <= 1.0:
+        raise ValueError("ascr_missing_component_floor must be in [0, 1]")
     output_dir = Path(args.output_dir)
     ascr_config_hash = _ascr_config_hash(vars(args))
     if output_dir.exists() and not args.overwrite:
@@ -201,45 +366,64 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         directory.mkdir(parents=True, exist_ok=True)
 
     device = torch.device(args.device)
-    global_model, global_diffusion = build_ema_model(
-        load_ema_package(args.global_checkpoint),
-        device,
-        None,
-    )
-    local_model, local_diffusion = build_ema_model(
-        load_ema_package(args.local_checkpoint),
-        device,
-        None,
-    )
-    background_records = generated_source_records(
-        directory=args.background_dir,
-        manifest=args.background_manifest,
-        kind=args.background_kind,
-        split=args.background_split,
-    )
-    local_records = generated_source_records(
-        directory=args.local_dir,
-        manifest=args.local_manifest,
-        kind=args.local_kind,
-        split=args.local_split,
-    )
-    records = _prepare_records(
-        background_records=background_records,
-        local_records=local_records,
-        count=args.count,
-        seed=args.seed,
-        tissue_threshold=args.tissue_threshold,
-        min_tissue_fraction=args.min_tissue_fraction,
-        max_location_attempts=args.max_location_attempts,
-        alpha_dilate=args.alpha_dilate,
-        alpha_blur_sigma=args.alpha_blur_sigma,
-        ring_width=args.ring_width,
-        anatomy_complexity_window=args.anatomy_complexity_window,
-        anatomy_complexity_tissue_mask=bool(args.anatomy_complexity_tissue_mask),
-    )
+    global_model = global_diffusion = None
+    local_model = local_diffusion = None
+    if args.injection_mode in {
+        "ascr_score_rect",
+        "global_local_no_grad",
+        "global_only_repaint",
+    }:
+        global_model, global_diffusion = build_ema_model(
+            load_ema_package(args.global_checkpoint), device, None
+        )
+    if args.injection_mode in {
+        "ascr_score_rect",
+        "global_local_no_grad",
+        "single_local_repaint",
+    }:
+        local_model, local_diffusion = build_ema_model(
+            load_ema_package(args.local_checkpoint), device, None
+        )
+
+    pair_manifest = getattr(args, "pair_manifest", None)
+    if pair_manifest is not None:
+        records = _prepare_locked_records(
+            pair_manifest=Path(pair_manifest),
+            count=args.count,
+            anatomy_complexity_window=args.anatomy_complexity_window,
+            anatomy_complexity_tissue_mask=bool(args.anatomy_complexity_tissue_mask),
+        )
+    else:
+        background_records = generated_source_records(
+            directory=args.background_dir,
+            manifest=args.background_manifest,
+            kind=args.background_kind,
+            split=args.background_split,
+        )
+        local_records = generated_source_records(
+            directory=args.local_dir,
+            manifest=args.local_manifest,
+            kind=args.local_kind,
+            split=args.local_split,
+        )
+        records = _prepare_records(
+            background_records=background_records,
+            local_records=local_records,
+            count=args.count,
+            seed=args.seed,
+            tissue_threshold=args.tissue_threshold,
+            min_tissue_fraction=args.min_tissue_fraction,
+            max_location_attempts=args.max_location_attempts,
+            alpha_dilate=args.alpha_dilate,
+            alpha_blur_sigma=args.alpha_blur_sigma,
+            ring_width=args.ring_width,
+            anatomy_complexity_window=args.anatomy_complexity_window,
+            anatomy_complexity_tissue_mask=bool(args.anatomy_complexity_tissue_mask),
+        )
 
     manifest_rows: list[dict[str, Any]] = []
     image_paths: list[Path] = []
+    rectification_trace_rows: list[dict[str, Any]] = []
     for batch_start in range(0, len(records), args.batch_size):
         batch_records = records[batch_start : batch_start + args.batch_size]
         backgrounds = _to_tensor([row["background"] for row in batch_records], device)
@@ -256,19 +440,33 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             support_canvases_np.append(canvas)
         support_canvases = _mask_tensor(support_canvases_np, device)
         top_left = [(row["top"], row["left"]) for row in batch_records]
-        samples = _rectified_ddpm_batch(
-            global_model=global_model,
-            local_model=local_model,
-            global_diffusion=global_diffusion,
-            local_diffusion=local_diffusion,
-            backgrounds=backgrounds,
-            locals_x0=locals_x0,
-            core_crops=core_crops,
-            ring_crops=ring_crops,
-            anatomy_rho_crops=anatomy_rho_crops,
-            support_canvases=support_canvases,
-            top_left=top_left,
-            seed=args.seed + batch_start,
+        if args.injection_mode in {
+            "ascr_score_rect",
+            "global_local_no_grad",
+            "global_only_repaint",
+        }:
+            coupling_mode = {
+                "ascr_score_rect": "gradient_rectification",
+                "global_local_no_grad": "local_x0_blend",
+                "global_only_repaint": "global_only",
+            }[args.injection_mode]
+            batch_trace_rows: list[dict[str, Any]] = []
+            trace_timesteps = {
+                int(value) for value in getattr(args, "diagnostic_timesteps", [])
+            }
+            samples = _rectified_ddpm_batch(
+                global_model=global_model,
+                local_model=local_model,
+                global_diffusion=global_diffusion,
+                local_diffusion=local_diffusion,
+                backgrounds=backgrounds,
+                locals_x0=locals_x0,
+                core_crops=core_crops,
+                ring_crops=ring_crops,
+                anatomy_rho_crops=anatomy_rho_crops,
+                support_canvases=support_canvases,
+                top_left=top_left,
+                seed=args.seed + batch_start,
             anatomy_gate_gamma=args.anatomy_gate_gamma,
             ring_alpha=args.ring_alpha,
             lambda_min=args.lambda_min,
@@ -285,6 +483,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             ascr_topk_min_pixels=int(getattr(args, "ascr_topk_min_pixels", 8)),
             ascr_topk_max_pixels=int(getattr(args, "ascr_topk_max_pixels", 64)),
             ascr_topk_temperature=float(getattr(args, "ascr_topk_temperature", 0.05)),
+            ascr_componentwise_topk=bool(
+                getattr(args, "ascr_componentwise_topk", False)
+            ),
+            ascr_component_coverage_weight=float(
+                getattr(args, "ascr_component_coverage_weight", 0.0)
+            ),
+            ascr_missing_component_weight=float(
+                getattr(args, "ascr_missing_component_weight", 0.0)
+            ),
+            ascr_missing_component_floor=float(
+                getattr(args, "ascr_missing_component_floor", 0.6)
+            ),
             ascr_adaptive_topk=bool(getattr(args, "ascr_adaptive_topk", False)),
             ascr_topk_small_area_threshold=float(
                 getattr(args, "ascr_topk_small_area_threshold", 100.0)
@@ -302,11 +512,56 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 getattr(args, "ascr_topk_large_fraction", 0.03)
             ),
             ascr_count_weight=float(getattr(args, "ascr_count_weight", 0.25)),
+            ascr_trust_region_enabled=bool(
+                getattr(args, "ascr_trust_region_enabled", False)
+            ),
+            ascr_trust_region_scale_mode=str(
+                getattr(args, "ascr_trust_region_scale_mode", "quantile")
+            ),
+            ascr_trust_region_scale_quantile=float(
+                getattr(args, "ascr_trust_region_scale_quantile", 0.75)
+            ),
+            ascr_trust_region_scale_floor=float(
+                getattr(args, "ascr_trust_region_scale_floor", 0.05)
+            ),
+            ascr_trust_region_mean_cap=float(
+                getattr(args, "ascr_trust_region_mean_cap", 0.20)
+            ),
+            ascr_trust_region_max_cap=float(
+                getattr(args, "ascr_trust_region_max_cap", 0.35)
+            ),
+            ascr_confidence_schedule=str(
+                getattr(args, "ascr_confidence_schedule", "constant")
+            ),
+            ascr_confidence_start_frac=float(
+                getattr(args, "ascr_confidence_start_frac", 0.80)
+            ),
+            ascr_confidence_full_frac=float(
+                getattr(args, "ascr_confidence_full_frac", 0.98)
+            ),
+            ascr_confidence_floor=float(
+                getattr(args, "ascr_confidence_floor", 0.25)
+            ),
+            ascr_agreement_threshold=float(
+                getattr(args, "ascr_agreement_threshold", 0.0)
+            ),
+            ascr_agreement_floor=float(
+                getattr(args, "ascr_agreement_floor", 0.25)
+            ),
             ascr_calibrated_x0_weight=float(
                 getattr(args, "ascr_calibrated_x0_weight", 0.0)
             ),
             ascr_contrast_weight=float(getattr(args, "ascr_contrast_weight", 0.0)),
             ascr_contrast_target=getattr(args, "ascr_contrast_target", None),
+            ascr_contrast_conditioning_weight=float(
+                getattr(args, "ascr_contrast_conditioning_weight", 0.0)
+            ),
+            ascr_contrast_conditioning_min=getattr(
+                args, "ascr_contrast_conditioning_min", None
+            ),
+            ascr_contrast_conditioning_max=getattr(
+                args, "ascr_contrast_conditioning_max", None
+            ),
             ascr_boundary_preserve_weight=float(
                 getattr(args, "ascr_boundary_preserve_weight", 0.0)
             ),
@@ -342,11 +597,64 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             ),
             ascr_dark_halo_weight=float(getattr(args, "ascr_dark_halo_weight", 0.0)),
             ascr_dark_halo_margin=float(getattr(args, "ascr_dark_halo_margin", 0.0)),
-        )
-        pre_pixels = _to_uint8(samples)
+            ascr_step_schedule=str(getattr(args, "ascr_step_schedule", "constant")),
+            diagnostic_timesteps=trace_timesteps,
+            diagnostic_rows=batch_trace_rows,
+                coupling_mode=coupling_mode,
+            )
+            for diagnostic in batch_trace_rows:
+                item = int(diagnostic["batch_item"])
+                diagnostic["sample_id"] = str(
+                    batch_records[item].get(
+                        "sample_id", f"sample_{batch_records[item]['index']:05d}"
+                    )
+                )
+                diagnostic["sample_index"] = int(batch_records[item]["index"])
+                rectification_trace_rows.append(diagnostic)
+            pre_pixels = _to_uint8(samples)
+        elif args.injection_mode == "single_local_repaint":
+            background_crops = _to_tensor(
+                [row["region"] for row in batch_records], device
+            )
+            support_crops = _mask_tensor(
+                [row["support"].astype(np.float32) for row in batch_records],
+                device,
+            )
+            local_samples = _local_repaint_batch(
+                local_model=local_model,
+                local_diffusion=local_diffusion,
+                background_crops=background_crops,
+                support_masks=support_crops,
+                seed=args.seed + batch_start,
+            )
+            local_pixels = _to_uint8(local_samples)
+            full_images: list[np.ndarray] = []
+            for item, row in enumerate(batch_records):
+                full = row["background"].copy()
+                top, left = row["top"], row["left"]
+                size = row["adjusted_local"].shape[0]
+                crop = full[top : top + size, left : left + size]
+                crop[row["support"]] = local_pixels[item, 0][row["support"]]
+                full_images.append(full)
+            pre_pixels = np.stack(full_images)[:, None]
+        else:
+            full_images = []
+            for row in batch_records:
+                full = row["background"].astype(np.float32).copy()
+                top, left = row["top"], row["left"]
+                size = row["adjusted_local"].shape[0]
+                alpha = row["alpha"].astype(np.float32)
+                composed = (
+                    row["region"].astype(np.float32) * (1.0 - alpha)
+                    + row["adjusted_local"].astype(np.float32) * alpha
+                )
+                full[top : top + size, left : left + size] = composed
+                full_images.append(np.rint(full).clip(0, 255).astype(np.uint8))
+            pre_pixels = np.stack(full_images)[:, None]
         for item, row in enumerate(batch_records):
             index = row["index"]
-            filename = f"sample_{index:05d}.png"
+            sample_id = str(row.get("sample_id", f"sample_{index:05d}"))
+            filename = f"{sample_id}.png"
             image_path = images_dir / filename
             mask_path = masks_dir / filename
             support_path = support_dir / filename
@@ -382,8 +690,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             bbox_values = bbox(hard_canvas > 0)
             manifest_rows.append(
                 {
-                    "sample_id": Path(filename).stem,
-                    "pair_id": _pair_id(Path(row["background_path"]), Path(filename).stem),
+                    "sample_id": sample_id,
+                    "pair_id": _pair_id(Path(row["background_path"]), sample_id),
                     "ascr_config_hash": ascr_config_hash,
                     "mode": f"trajectory_x0_{args.injection_mode}",
                     "seed": args.seed,
@@ -427,6 +735,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     "ascr_topk_temperature": float(
                         getattr(args, "ascr_topk_temperature", 0.05)
                     ),
+                    "ascr_componentwise_topk": int(
+                        bool(getattr(args, "ascr_componentwise_topk", False))
+                    ),
+                    "ascr_component_coverage_weight": float(
+                        getattr(args, "ascr_component_coverage_weight", 0.0)
+                    ),
+                    "ascr_missing_component_weight": float(
+                        getattr(args, "ascr_missing_component_weight", 0.0)
+                    ),
+                    "ascr_missing_component_floor": float(
+                        getattr(args, "ascr_missing_component_floor", 0.6)
+                    ),
                     "ascr_adaptive_topk": int(
                         bool(getattr(args, "ascr_adaptive_topk", False))
                     ),
@@ -446,6 +766,42 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                         getattr(args, "ascr_topk_large_fraction", 0.03)
                     ),
                     "ascr_count_weight": float(getattr(args, "ascr_count_weight", 0.25)),
+                    "ascr_trust_region_enabled": int(
+                        bool(getattr(args, "ascr_trust_region_enabled", False))
+                    ),
+                    "ascr_trust_region_scale_mode": str(
+                        getattr(args, "ascr_trust_region_scale_mode", "quantile")
+                    ),
+                    "ascr_trust_region_scale_quantile": float(
+                        getattr(args, "ascr_trust_region_scale_quantile", 0.75)
+                    ),
+                    "ascr_trust_region_scale_floor": float(
+                        getattr(args, "ascr_trust_region_scale_floor", 0.05)
+                    ),
+                    "ascr_trust_region_mean_cap": float(
+                        getattr(args, "ascr_trust_region_mean_cap", 0.20)
+                    ),
+                    "ascr_trust_region_max_cap": float(
+                        getattr(args, "ascr_trust_region_max_cap", 0.35)
+                    ),
+                    "ascr_confidence_schedule": str(
+                        getattr(args, "ascr_confidence_schedule", "constant")
+                    ),
+                    "ascr_confidence_start_frac": float(
+                        getattr(args, "ascr_confidence_start_frac", 0.80)
+                    ),
+                    "ascr_confidence_full_frac": float(
+                        getattr(args, "ascr_confidence_full_frac", 0.98)
+                    ),
+                    "ascr_confidence_floor": float(
+                        getattr(args, "ascr_confidence_floor", 0.25)
+                    ),
+                    "ascr_agreement_threshold": float(
+                        getattr(args, "ascr_agreement_threshold", 0.0)
+                    ),
+                    "ascr_agreement_floor": float(
+                        getattr(args, "ascr_agreement_floor", 0.25)
+                    ),
                     "ascr_calibrated_x0_weight": float(
                         getattr(args, "ascr_calibrated_x0_weight", 0.0)
                     ),
@@ -453,6 +809,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                         getattr(args, "ascr_contrast_weight", 0.0)
                     ),
                     "ascr_contrast_target": getattr(args, "ascr_contrast_target", None),
+                    "ascr_contrast_conditioning_weight": float(
+                        getattr(args, "ascr_contrast_conditioning_weight", 0.0)
+                    ),
+                    "ascr_contrast_conditioning_min": getattr(
+                        args, "ascr_contrast_conditioning_min", None
+                    ),
+                    "ascr_contrast_conditioning_max": getattr(
+                        args, "ascr_contrast_conditioning_max", None
+                    ),
                     "ascr_boundary_preserve_weight": float(
                         getattr(args, "ascr_boundary_preserve_weight", 0.0)
                     ),
@@ -515,6 +880,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         writer.writeheader()
         writer.writerows(manifest_rows)
     _write_grid(image_paths, output_dir / "grid.png")
+    trace_path = output_dir / "rectification_trace.csv"
+    if rectification_trace_rows:
+        pd.DataFrame(rectification_trace_rows).to_csv(trace_path, index=False)
     metadata = {
         "mode": f"trajectory_x0_{args.injection_mode}",
         "count": args.count,
@@ -529,6 +897,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "background_kind": args.background_kind,
         "background_split": args.background_split,
         "local_manifest": str(args.local_manifest.resolve()) if args.local_manifest else "",
+        "pair_manifest": (
+            str(Path(pair_manifest).resolve()) if pair_manifest is not None else ""
+        ),
         "local_kind": args.local_kind,
         "local_split": args.local_split,
         "lambda_max": args.lambda_max,
@@ -543,6 +914,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "ring_width": args.ring_width,
         "ring_alpha": args.ring_alpha,
         "ascr_step_size": args.ascr_step_size,
+        "ascr_step_schedule": str(
+            getattr(args, "ascr_step_schedule", "constant")
+        ),
+        "diagnostic_timesteps": [
+            int(value) for value in getattr(args, "diagnostic_timesteps", [])
+        ],
+        "rectification_trace": (
+            str(trace_path.resolve()) if rectification_trace_rows else None
+        ),
         "ascr_hf_weight": args.ascr_hf_weight,
         "ascr_sparse_boost": args.ascr_sparse_boost,
         "ascr_dc_weight": args.ascr_dc_weight,
@@ -551,6 +931,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "ascr_topk_min_pixels": int(getattr(args, "ascr_topk_min_pixels", 8)),
         "ascr_topk_max_pixels": int(getattr(args, "ascr_topk_max_pixels", 64)),
         "ascr_topk_temperature": float(getattr(args, "ascr_topk_temperature", 0.05)),
+        "ascr_componentwise_topk": int(
+            bool(getattr(args, "ascr_componentwise_topk", False))
+        ),
+        "ascr_component_coverage_weight": float(
+            getattr(args, "ascr_component_coverage_weight", 0.0)
+        ),
+        "ascr_missing_component_weight": float(
+            getattr(args, "ascr_missing_component_weight", 0.0)
+        ),
+        "ascr_missing_component_floor": float(
+            getattr(args, "ascr_missing_component_floor", 0.6)
+        ),
         "ascr_adaptive_topk": int(bool(getattr(args, "ascr_adaptive_topk", False))),
         "ascr_topk_small_area_threshold": float(
             getattr(args, "ascr_topk_small_area_threshold", 100.0)
@@ -568,11 +960,56 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             getattr(args, "ascr_topk_large_fraction", 0.03)
         ),
         "ascr_count_weight": float(getattr(args, "ascr_count_weight", 0.25)),
+        "ascr_trust_region_enabled": int(
+            bool(getattr(args, "ascr_trust_region_enabled", False))
+        ),
+        "ascr_trust_region_scale_mode": str(
+            getattr(args, "ascr_trust_region_scale_mode", "quantile")
+        ),
+        "ascr_trust_region_scale_quantile": float(
+            getattr(args, "ascr_trust_region_scale_quantile", 0.75)
+        ),
+        "ascr_trust_region_scale_floor": float(
+            getattr(args, "ascr_trust_region_scale_floor", 0.05)
+        ),
+        "ascr_trust_region_mean_cap": float(
+            getattr(args, "ascr_trust_region_mean_cap", 0.20)
+        ),
+        "ascr_trust_region_max_cap": float(
+            getattr(args, "ascr_trust_region_max_cap", 0.35)
+        ),
+        "ascr_confidence_schedule": str(
+            getattr(args, "ascr_confidence_schedule", "constant")
+        ),
+        "ascr_confidence_start_frac": float(
+            getattr(args, "ascr_confidence_start_frac", 0.80)
+        ),
+        "ascr_confidence_full_frac": float(
+            getattr(args, "ascr_confidence_full_frac", 0.98)
+        ),
+        "ascr_confidence_floor": float(
+            getattr(args, "ascr_confidence_floor", 0.25)
+        ),
+        "ascr_agreement_threshold": float(
+            getattr(args, "ascr_agreement_threshold", 0.0)
+        ),
+        "ascr_agreement_floor": float(
+            getattr(args, "ascr_agreement_floor", 0.25)
+        ),
         "ascr_calibrated_x0_weight": float(
             getattr(args, "ascr_calibrated_x0_weight", 0.0)
         ),
         "ascr_contrast_weight": float(getattr(args, "ascr_contrast_weight", 0.0)),
         "ascr_contrast_target": getattr(args, "ascr_contrast_target", None),
+        "ascr_contrast_conditioning_weight": float(
+            getattr(args, "ascr_contrast_conditioning_weight", 0.0)
+        ),
+        "ascr_contrast_conditioning_min": getattr(
+            args, "ascr_contrast_conditioning_min", None
+        ),
+        "ascr_contrast_conditioning_max": getattr(
+            args, "ascr_contrast_conditioning_max", None
+        ),
         "ascr_boundary_preserve_weight": float(
             getattr(args, "ascr_boundary_preserve_weight", 0.0)
         ),
@@ -632,6 +1069,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--background-kind", default="global")
     parser.add_argument("--background-split", default="train")
     parser.add_argument("--local-manifest", type=Path)
+    parser.add_argument(
+        "--pair-manifest",
+        type=Path,
+        help="Lock background, Local source, masks, and insertion coordinates.",
+    )
     parser.add_argument("--local-kind", default="local")
     parser.add_argument("--local-split", default="train")
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -641,7 +1083,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument(
         "--injection-mode",
-        choices=("ascr_score_rect",),
+        choices=(
+            "ascr_score_rect",
+            "global_local_no_grad",
+            "global_only_repaint",
+            "single_local_repaint",
+            "local_posthoc",
+        ),
         default="ascr_score_rect",
     )
     parser.add_argument("--ring-width", type=int, default=2)
@@ -659,6 +1107,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--anatomy-complexity-window", type=int, default=9)
     parser.add_argument("--anatomy-complexity-tissue-mask", type=int, choices=(0, 1), default=1)
     parser.add_argument("--ascr-step-size", type=float, default=0.25)
+    parser.add_argument(
+        "--ascr-step-schedule",
+        choices=("constant", "late_linear_decay"),
+        default="constant",
+    )
+    parser.add_argument(
+        "--diagnostic-timestep",
+        dest="diagnostic_timesteps",
+        type=int,
+        action="append",
+        default=[],
+        help="Record rectification component gradients at this diffusion timestep.",
+    )
     parser.add_argument("--ascr-hf-weight", type=float, default=0.5)
     parser.add_argument("--ascr-sparse-boost", type=float, default=1.0)
     parser.add_argument("--ascr-dc-weight", type=float, default=1.0)
@@ -667,6 +1128,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ascr-topk-min-pixels", type=int, default=8)
     parser.add_argument("--ascr-topk-max-pixels", type=int, default=64)
     parser.add_argument("--ascr-topk-temperature", type=float, default=0.05)
+    parser.add_argument("--ascr-componentwise-topk", action="store_true")
+    parser.add_argument("--ascr-component-coverage-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-missing-component-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-missing-component-floor", type=float, default=0.6)
     parser.add_argument("--ascr-adaptive-topk", action="store_true")
     parser.add_argument("--ascr-topk-small-area-threshold", type=float, default=100.0)
     parser.add_argument("--ascr-topk-large-area-threshold", type=float, default=400.0)
@@ -674,9 +1139,32 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ascr-topk-medium-fraction", type=float, default=0.05)
     parser.add_argument("--ascr-topk-large-fraction", type=float, default=0.03)
     parser.add_argument("--ascr-count-weight", type=float, default=0.25)
+    parser.add_argument("--ascr-trust-region-enabled", action="store_true")
+    parser.add_argument(
+        "--ascr-trust-region-scale-mode",
+        choices=("quantile", "mean_floor"),
+        default="quantile",
+    )
+    parser.add_argument("--ascr-trust-region-scale-quantile", type=float, default=0.75)
+    parser.add_argument("--ascr-trust-region-scale-floor", type=float, default=0.05)
+    parser.add_argument("--ascr-trust-region-mean-cap", type=float, default=0.20)
+    parser.add_argument("--ascr-trust-region-max-cap", type=float, default=0.35)
+    parser.add_argument(
+        "--ascr-confidence-schedule",
+        choices=("constant", "late_cosine"),
+        default="constant",
+    )
+    parser.add_argument("--ascr-confidence-start-frac", type=float, default=0.80)
+    parser.add_argument("--ascr-confidence-full-frac", type=float, default=0.98)
+    parser.add_argument("--ascr-confidence-floor", type=float, default=0.25)
+    parser.add_argument("--ascr-agreement-threshold", type=float, default=0.0)
+    parser.add_argument("--ascr-agreement-floor", type=float, default=0.25)
     parser.add_argument("--ascr-calibrated-x0-weight", type=float, default=0.0)
     parser.add_argument("--ascr-contrast-weight", type=float, default=0.0)
     parser.add_argument("--ascr-contrast-target", type=float)
+    parser.add_argument("--ascr-contrast-conditioning-weight", type=float, default=0.0)
+    parser.add_argument("--ascr-contrast-conditioning-min", type=float)
+    parser.add_argument("--ascr-contrast-conditioning-max", type=float)
     parser.add_argument("--ascr-boundary-preserve-weight", type=float, default=0.0)
     parser.add_argument("--ascr-core-erode", type=int, default=0)
     parser.add_argument("--ascr-boundary-guard-width", type=int, default=0)

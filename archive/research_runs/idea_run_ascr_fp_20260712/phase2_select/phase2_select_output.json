@@ -1,0 +1,51 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf identifies an augmentation-induced image property whose change predicts false-positive reduction while preserving true-lesion detections on both CBIS-DDSM and INbreast.",
+      "chosen_pattern_id": "targeted_self_supervised_objective",
+      "anchor_alternates": [
+        "generative_process_redesign",
+        "heterogeneous_decomposition"
+      ],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This is the most load-bearing gap because a usable augmentation-induced property is required to turn ASCR's sensitivity–false-positive coupling into a method rather than another post hoc detector patch. targeted_self_supervised_objective can make that property the explicit training signal, while avoiding regression to hard-negative mining, generic loss reweighting, structural-prior patching, or domain-invariant learning already occupied in the lineage."
+    },
+    {
+      "gap": "No retrieved frontier leaf shows that the sensitivity–false-positive separation remains non-inferior across detector backbones rather than depending on one architecture's feature geometry.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "Under the shared_evaluation thread, this gap tests the anchor method with the same sensitivity-preservation and false-positive-reduction criteria across five backbones. controlled_diagnostic_design holds the training intervention and evaluation targets fixed while varying backbone geometry, isolating method transfer from architecture-specific gains."
+    },
+    {
+      "gap": "No retrieved frontier leaf distinguishes a causal ASCR effect from a dataset- or seed-specific association using paired interventions on the generated training examples.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "Under the shared_evaluation thread, this gap supplies the paired-intervention evidence that the anchor property's benefit is not a CBIS-DDSM, INbreast, or random-seed artifact. controlled_diagnostic_design constructs matched generated-example interventions that vary the candidate property while holding the remaining augmentation pipeline fixed."
+    }
+  ],
+  "coherence_thread_type": "shared_evaluation",
+  "deliverable_coverage": "method — anchor gap → targeted_self_supervised_objective yields the runnable property-targeting training fix, with final binding deferred against generative_process_redesign and heterogeneous_decomposition.",
+  "pattern_saturation": {
+    "targeted_self_supervised_objective": {
+      "share": 0.11,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.28,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved paper tests whether local appearance similarity must remain the common basis for scoring both lesions and hard non-lesion candidates.",
+      "reason": "Out of scope for this composition: directly overturning the scoring-basis assumption would require a separate representation or theory contribution beyond the shared empirical evaluation of the augmentation intervention."
+    }
+  ]
+}

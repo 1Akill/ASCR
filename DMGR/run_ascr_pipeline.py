@@ -27,6 +27,7 @@ _GENERATION_PATH_KEYS = {
     "local_dir",
     "background_manifest",
     "local_manifest",
+    "pair_manifest",
     "output_dir",
 }
 

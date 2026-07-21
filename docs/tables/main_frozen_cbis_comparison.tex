@@ -1,0 +1,27 @@
+% Requires: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\caption{Frozen CBIS-DDSM microcalcification detection. CPM is the mean sensitivity at 0.25, 0.5, 1, 2 and 4 false positives per 256$\times$256 evaluation patch. Values are mean $\pm$ s.d. across five Small CNN seeds.}
+\label{tab:frozen_cbis_main}
+\small
+\begin{tabular}{lrr}
+\toprule
+Method & CPM $\uparrow$ & $\Delta$ vs. Real-only \\
+\midrule
+Real-only & $0.5362 \pm 0.0332$ & -- \\
+Real-only positive oversampling & $0.5633 \pm 0.0102$ & $+0.0271$ \\
+Simple Insert & $0.5562 \pm 0.0514$ & $+0.0200$ \\
+Poisson Blending & $0.5567 \pm 0.0266$ & $+0.0205$ \\
+Copy-Paste v2 & $0.5539 \pm 0.0328$ & $+0.0177$ \\
+SPADE & $0.5773 \pm 0.0159$ & $+0.0411$ \\
+DDPM Inpainting & $0.5482 \pm 0.0360$ & $+0.0120$ \\
+LeFusion 15k$^{\dagger}$ & $0.5957 \pm 0.0263$ & $+0.0595$ \\
+GCDM 5k$^{\ddagger}$ & $0.5806 \pm 0.0234$ & $+0.0444$ \\
+Original ASCR, step 0.40 & $0.6061 \pm 0.0159$ & $+0.0699$ \\
+\textbf{Repaired ASCR, step 0.20} & $\mathbf{0.6243 \pm 0.0154}$ & $\mathbf{+0.0881}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{0.98\linewidth}{\footnotesize $^{\dagger}$Official 3D core with a repeated-depth 2.5D CBIS adaptation; checkpoint selected by training loss. $^{\ddagger}$Last finite checkpoint before the adapted GCDM run became non-finite at step 5812; this is not a completed 20k result. Only the repaired-ASCR contrasts supported by prespecified paired analyses are interpreted inferentially.}
+\end{table}

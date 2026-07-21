@@ -1,0 +1,5 @@
+# Research direction
+
+ASCR is a mammography lesion-detection augmentation/generation method. With the current Small CNN, ASCR achieves CBIS CPM 0.6297 ± 0.0175 (best of eight methods), INbreast CPM 0.6534 ± 0.0801 (second, only 0.0024 below Real-only), but FP/image 5.1761 ± 0.6957 (worst among the eight methods). The desired research idea must reduce false positives without sacrificing CBIS in-domain CPM or INbreast external CPM, and should be a mechanism-level contribution rather than post-hoc threshold tuning. Across ResNet-18, DenseNet-121, EfficientNet-B0, and ConvNeXt-Tiny, ASCR is not uniformly best, so detector-specific overfitting is a known risk. Available data are CBIS and INbreast, five seeds, five detector backbones, and the existing eight-method comparison. Default compute: one A100 for roughly three months.
+
+Primary success constraint: lower FP/image than the current ASCR while retaining non-inferior CBIS and INbreast CPM under a prespecified paired, seed-level non-inferiority margin. The idea should identify and test the causal variable that separates ASCR-induced true-positive sensitivity from its false-positive burden.

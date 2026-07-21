@@ -20,12 +20,19 @@ __pycache__/
 *.tar
 *.tar.gz
 *.log
+*.pdf
 
 checkpoints/
 outputs/
 samples/
 training/
 runs/
+
+# Third-party repositories stay as independent Git checkouts. Reproducible
+# local changes are tracked as patches under DMGR/vendor_patches/.
+DMGR/external/GCDM/
+DMGR/external/LeFusion/
+DMGR/external/frd-score/
 
 # Tracked lightweight snapshots from /root/autodl-tmp.
 autodl-tmp/*

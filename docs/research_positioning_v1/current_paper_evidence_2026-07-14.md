@@ -1,4 +1,4 @@
-# 当前论文证据口径（2026-07-14）
+# 当前论文证据口径（更新至 2026-07-15）
 
 本文件是论文结果表和摘要数字的当前来源。历史规划文档保留方法演进，但其中的旧 CBIS 数字不能覆盖冻结测试。
 
@@ -72,6 +72,16 @@ INbreast 上，Paired-ASCR CPM 为 `0.7943 ± 0.0305`，ASCR 为 `0.6534 ± 0.08
 - hard-negative 或 pair loss 已解决 ASCR 的误报问题；
 - INbreast 上更高 CPM 表示没有误报代价的外部泛化改善。
 
+## 完整乳腺图评估边界
+
+既有 Small CNN checkpoint 已完成锁定的完整乳腺图评估，不重新训练模型。CBIS validation 只用于锁定每个方法和 seed 的 raw-logit 阈值；frozen test 和 INbreast 均未调整窗口、过滤、NMS 或阈值。
+
+- Frozen CBIS：ASCR `0.0193 ± 0.0036`，Real-only `0.0177 ± 0.0011`，SPADE `0.0163 ± 0.0037`。ASCR 相对 Real-only 差 `+0.0016`，95% CI `[−0.0038,+0.0069]`，4/5 wins，`p=0.4542`。主张门控失败。
+- INbreast：ASCR `0.0098 ± 0.0031`，Real-only `0.0065 ± 0.0019`，SPADE `0.0026 ± 0.0012`。ASCR 相对 Real-only差 `+0.0033`，95% CI `[−0.0009,+0.0076]`，4/5 wins，`p=0.0949`。
+- 在最高工作点，ASCR 敏感度仅为 CBIS `0.0466`、INbreast `0.0324`。现有 patch-trained detector 没有建立有实际意义的整图检出能力。
+
+因此论文仍以 256×256 evaluation patch 为主评估单位。完整图结果必须作为负面尺度迁移实验报告，不能把原 patch-level CPM 或 FP/块改写成整图临床性能。
+
 ## 证据来源
 
 - 注册状态：`DMGR/experiments/registry.csv`
@@ -82,3 +92,5 @@ INbreast 上，Paired-ASCR CPM 为 `0.7943 ± 0.0305`，ASCR 为 `0.6534 ± 0.08
 - Paired-ASCR v1 冻结结果：`/root/autodl-tmp/dmgr-data/reports/froc/paired_ascr_v1_frozen_test/report.md`
 - Paired-ASCR v1 INbreast：`/root/autodl-tmp/dmgr-data/reports/froc/paired_ascr_v1_inbreast/diagnostic_summary.md`
 - Paired-ASCR v2 机制结论：`/root/autodl-tmp/dmgr-data/reports/froc/paired_ascr_bnlocked_v2_gate/mechanism_conclusion.md`
+- 完整图 Frozen CBIS：`/root/autodl-tmp/dmgr-data/full-mammogram-evaluation-v1/test/analysis_report.md`
+- 完整图 INbreast：`/root/autodl-tmp/dmgr-data/full-mammogram-evaluation-v1/inbreast/analysis_report.md`

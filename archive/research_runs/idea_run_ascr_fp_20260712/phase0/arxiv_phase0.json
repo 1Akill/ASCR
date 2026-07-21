@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Component-Adaptive and Lesion-Level Supervision for Improved Small Structure Segmentation in Brain MRI",
+  "title_norm": "component adaptive and lesion level supervision for improved small structure seg",
+  "abstract": "We propose a unified objective function, termed CATMIL, that augments the base segmentation loss with two auxiliary supervision terms operating at different levels. The first term, Component-Adaptive Tversky, reweights voxel contributions based on connected components to balance the influence of lesions of different sizes. The second term, based on Multiple Instance Learning, introduces lesion-level supervision by encouraging the detection of each lesion instance. These terms are combined with the standard nnU-Net loss to jointly optimize voxel-level segmentation accuracy and lesion-level detection. We evaluate the proposed objective on the MSLesSeg dataset using a consistent nnU-Net framework and 5-fold cross-validation. The results show that CATMIL achieves the most balanced performance across segmentation accuracy, lesion detection, and error control. It improves Dice score (0.7834) and reduces boundary error compared to standard losses. More importantly, it substantially increases small lesion recall and reduces false negatives, while maintaining the lowest false positive volume among compared methods. These findings demonstrate that integrating component-level and lesion-level supervision within a unified objective provides an effective and practical approach for improving small lesion segmentation in highly imbalanced settings. All code and pretrained models are available at https://github.com/luumsk/SmallLesionMRI.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Minh Sao Khue Luu",
+   "Evgeniy N. Pavlovskiy",
+   "Bair N. Tuchinov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.08015v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.08015v2",
+  "published_iso": "2026-04-09T09:15:10Z"
+ },
+ {
+  "title": "MammoWise: Multi-Model Local RAG Pipeline for Mammography Report Generation",
+  "title_norm": "mammowise multi model local rag pipeline for mammography report generation",
+  "abstract": "Screening mammography is high volume, time sensitive, and documentation heavy. Radiologists must translate subtle visual findings into consistent BI-RADS assessments, breast density categories, and structured narrative reports. While recent Vision Language Models (VLMs) enable image-to-text reporting, many rely on closed cloud systems or tightly coupled architectures that limit privacy, reproducibility, and adaptability. We present MammoWise, a local multi-model pipeline that transforms open source VLMs into mammogram report generators and multi-task classifiers. MammoWise supports any Ollama-hosted VLM and mammography dataset, and enables zero-shot, few-shot, and Chain-of-Thought prompting, with optional multimodal Retrieval Augmented Generation (RAG) using a vector database for case-specific context. We evaluate MedGemma, LLaVA-Med, and Qwen2.5-VL on VinDr-Mammo and DMID datasets, assessing report quality (BERTScore, ROUGE-L), BI-RADS classification, breast density, and key findings. Report generation is consistently strong and improves with few-shot prompting and RAG. Classification is feasible but sensitive to model and dataset choice. Parameter-efficient fine-tuning (QLoRA) of MedGemma improves reliability, achieving BI-RADS accuracy of 0.7545, density accuracy of 0.8840, and calcification accuracy of 0.9341 while preserving report quality. MammoWise provides a practical and extensible framework for deploying local VLMs for mammography reporting within a unified and reproducible workflow.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raiyan Jahangir",
+   "Nafiz Imtiaz Khan",
+   "Amritanand Sudheerkumar",
+   "Vladimir Filkov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.22462v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.22462v1",
+  "published_iso": "2026-02-25T22:51:31Z"
+ },
+ {
+  "title": "Automated Detection of Multiple Sclerosis Lesions on 7-tesla MRI Using U-net and Transformer-based Segmentation",
+  "title_norm": "automated detection of multiple sclerosis lesions on 7 tesla mri using u net and",
+  "abstract": "Ultra-high field 7-tesla (7T) MRI improves visualization of multiple sclerosis (MS) white matter lesions (WML) but differs sufficiently in contrast and artifacts from 1.5-3T imaging - suggesting that widely used automated segmentation tools may not translate directly. We analyzed 7T FLAIR scans and generated reference WML masks from Lesion Segmentation Tool (LST) outputs followed by expert manual revision. As external comparators, we applied LST-LPA and the more recent LST-AI ensemble, both originally developed on lower-field data. We then trained 3D UNETR and SegFormer transformer-based models on 7T FLAIR at multiple resolutions (0.5x0.5x0.5^3, 1.0x1.0x1.0^3, and 1.5x1.5x2.0^3) and evaluated all methods using voxel-wise and lesion-wise metrics from the BraTS 2023 framework. On the held-out test set at native 0.5x0.5x0.5^3 resolution, 7T-trained transformers achieved competitive overlap with LST-AI while recovering additional small lesions that were missed by classical methods, at the cost of some boundary variability and occasional artifact-related false positives. On a held-out 7 T test set, our best transformer model (SegFormer) achieved a voxel-wise Dice of 0.61 and lesion-wise Dice of 0.20, improving on the classical LST-LPA tool (Dice 0.39, lesion-wise Dice 0.02). Performance decreased for models trained on downsampled images, underscoring the value of native 7T resolution for small-lesion detection. By releasing our 7T-trained models, we aim to provide a reproducible, ready-to-use resource for automated lesion quantification in ultra-high field MS research (https://github.com/maynord/7T-MS-lesion-segmentation).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Michael Maynord",
+   "Minghui Liu",
+   "Cornelia Fermüller",
+   "Seongjin Choi",
+   "Yuxin Zeng",
+   "Shishir Dahal",
+   "Daniel M. Harrison"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.00469v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.00469v1",
+  "published_iso": "2026-04-01T04:30:40Z"
+ },
+ {
+  "title": "Shape Over Intensity: Directional Topological Encoding for False Positive Reduction in Intracranial Aneurysm Detection",
+  "title_norm": "shape over intensity directional topological encoding for false positive reducti",
+  "abstract": "Automated detection of intracranial aneurysms (IAs) from CT angiography (CTA) is severely hindered by high false-positive rates. Convolutional neural networks (CNNs) rely on local pixel intensities, causing systematic confusion between saccular aneurysms and vascular bifurcations - a problem especially acute for small lesions (<3 mm), where detection sensitivity falls below 60%. We propose a plug-and-play, topology-aware false-positive reduction framework evaluating the Smooth Euler Characteristic Transform (SECT) - a directional representation encoding global 3D vascular geometry independently of intensity - against persistence-based summaries (Persistence Images and Landscapes), tested on a stratified subset of the RSNA 2025 dataset. SECT achieves an AUC of 0.943, substantially outperforming direction-agnostic methods (AUC ~0.68), and exhibits a clinical performance inversion: it excels on the sub-3 mm cohort, maintaining 0.943 AUC and 78.5% sensitivity at 95% specificity. The representation is also scanner-agnostic, achieving 0.927 mean AUC under leave-one-scanner-out (LOGO) validation across four manufacturers. By capturing asymmetric geometric invariants rather than intensity profiles, SECT reliably resolves the primary structural confounder in IA detection, positioning it as a robust downstream filter for hybrid deep-learning diagnostic pipelines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Akshay Gokhale",
+   "Mansi Dhamne"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.05317v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.05317v2",
+  "published_iso": "2026-07-06T16:56:17Z"
+ },
+ {
+  "title": "QASecClaw: A Multi-Agent LLM Approach for False Positive Reduction in Static Application Security Testing",
+  "title_norm": "qasecclaw a multi agent llm approach for false positive reduction in static appl",
+  "abstract": "Static Application Security Testing tools help developers find security vulnerabilities before release, but they often produce many false positives. This increases manual review effort, reduces developer trust, and may cause real vulnerabilities to be ignored among noisy reports. We present QASecClaw, a multi agent approach that combines conventional Static Application Security Testing with coding specialized Large Language Model based contextual code review. A SAST engine first reports candidate vulnerabilities, and a Large Language Model based SAST Filter Agent then reviews each finding with source code context to decide whether it is likely to be a true positive or a false positive. QASecClaw is coordinated by a Mission Orchestrator and includes specialized agents for test planning, security validation, evidence correlation, filtering, and reporting. We evaluate QASecClaw on OWASP Benchmark v1.2, which contains 2,740 Java test cases across 11 Common Weakness Enumeration categories with ground truth labels. QASecClaw achieves an F1 score of 90.93 percent, compared with 78.39 percent for standalone Semgrep. The improvement is mainly driven by an 88.6 percent reduction in false positives, from 560 to 64, with only a 3.1 percent reduction in recall. These results show that Large Language Model augmented multi agent verification can make Static Application Security Testing output more accurate, useful, and trustworthy.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohd Ruhul Ameen",
+   "Md Takrim Ul Alam",
+   "Akif Islam"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.01885v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.01885v1",
+  "published_iso": "2026-05-03T14:05:52Z"
+ },
+ {
+  "title": "MammoExpert: Benchmarking Chain-of-Thought Reasoning in Mammography Diagnosis",
+  "title_norm": "mammoexpert benchmarking chain of thought reasoning in mammography diagnosis",
+  "abstract": "Mammography is an essential tool for breast cancer detection, with millions of examinations conducted annually. However, publicly available high-quality mammography datasets for AI development remain limited in both scale and annotation richness, particularly regarding pathological subtype coverage and structured diagnostic reasoning annotations. In this paper, we present MammoExpert, the first mammography dataset with Chain-of-Thought reasoning annotations across three diagnostic phases: (i) primal observation, (ii) factual assessment, and (iii) diagnostic synthesis. Comprising 2,379 mammography images covering 67 WHO-classified histopathology subtypes, each exam provides 42 radiographic features annotated by nine senior radiologists. We evaluate its performance on the breast lesion classification task, demonstrating superior accuracy and reasonability compared to existing classification models. Combining public dataset CBIS-DDSM with MammoExpert yields 7.1\\% classification accuracy improvement, while the training model to learn CoT reasoning achieves another 4\\% gain on the MammoExpert test set. Similar improvements are observed on INBreast and Vindr datasets, where the full approach yields accuracy gains of 6.9\\% and 6.7\\%, respectively. MammoExpert can serve as a benchmark for interpretable breast lesion diagnosis through explicit CoT reasoning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Di Dai",
+   "Bo Liu",
+   "Youcheng Li",
+   "Haojun Yu",
+   "Zhouhang Bian",
+   "Quanlin Wu",
+   "Dong Wang",
+   "Sichen Meng",
+   "Hongye Xuan",
+   "Zijie Lan",
+   "Shenda Hong",
+   "Liwei Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.21119v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.21119v1",
+  "published_iso": "2026-06-19T05:45:48Z"
+ },
+ {
+  "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+  "title_norm": "reducing false positives in static bug detection with llms an empirical study in",
+  "abstract": "Static analysis tools (SATs) are widely adopted in both academia and industry for improving software quality, yet their practical use is often hindered by high false positive rates, especially in large-scale enterprise systems. These false alarms demand substantial manual inspection, creating severe inefficiencies in industrial code review. While recent work has demonstrated the potential of large language models (LLMs) for false alarm reduction on open-source benchmarks, their effectiveness in real-world enterprise settings remains unclear. To bridge this gap, we conduct the first comprehensive empirical study of diverse LLM-based false alarm reduction techniques in an industrial context at Tencent, one of the largest IT companies in China. Using data from Tencent's enterprise-customized SAT on its large-scale Advertising and Marketing Services software, we construct a dataset of 433 alarms (328 false positives, 105 true positives) covering three common bug types. Through interviewing developers and analyzing the data, our results highlight the prevalence of false positives, which wastes substantial manual effort (e.g., 10-20 minutes of manual inspection per alarm). Meanwhile, our results show the huge potential of LLMs for reducing false alarms in industrial settings (e.g., hybrid techniques of LLM and static analysis eliminate 94-98% of false positives with high recall). Furthermore, LLM-based techniques are cost-effective, with per-alarm costs as low as 2.1-109.5 seconds and $0.0011-$0.12, representing orders-of-magnitude savings compared to manual review. Finally, our case analysis further identifies key limitations of LLM-based false alarm reduction in industrial settings.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xueying Du",
+   "Jiayi Feng",
+   "Yi Zou",
+   "Wei Xu",
+   "Jie Ma",
+   "Wei Zhang",
+   "Sisi Liu",
+   "Xin Peng",
+   "Yiling Lou"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.18844v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.18844v1",
+  "published_iso": "2026-01-26T12:17:12Z"
+ },
+ {
+  "title": "A multi-architecture study of specificity refinement and false-positive mechanism analysis in prostate MRI",
+  "title_norm": "a multi architecture study of specificity refinement and false positive mechanis",
+  "abstract": "Objectives: To characterize residual false positives in prostate MRI detection, and to evaluate a lightweight post-hoc refinement head for case-level specificity. Materials and Methods: This retrospective study used PI-CAI (5-fold cross-validation) and Prostate158 (n=158; external). A context-aware evidence head and an 89,216-parameter refinement head were trained on a frozen detection backbone; the evidence head was also trained on four further backbones (bare nnU-Net, bare U-Net, bare Mamba, MIGF-Mamba). For each false-positive region, T2-weighted, apparent-diffusion-coefficient, and high-b-value contrast ratios versus peri-lesional rings were compared against ground-truth lesions and contralateral benign regions. Results: False positives were closer to true cancers than to benign tissue in evidence and raw T2-weighted and apparent-diffusion-coefficient contrast, reproducing 35/35 across five architectures (Cohen's d 1.10; FP/benign evidence ratio 2.38x) and 105/105 across modality-perturbation scenarios. On PI-CAI fold-0, refinement raised case-level specificity from 0.469 to 0.549 (+17.2%) at preserved sensitivity (0.943); 5-fold cross-validation showed fold-conditional behavior (9/15 observations positive; range -22% to +28%). On Prostate158, both models saturated (McNemar pooled p=0.69), while the false-positive contrast-matching finding replicated. Conclusion: Residual false positives are contrast-matched to cancer (sharing raw imaging features rather than histologically confirmed mimicry), reproducing across five architectures -- a data-level imaging property, not model-specific artifacts; post-hoc refinement adds practical specificity in-domain but is fold-conditional.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yongbo Shu",
+   "Kewen Chen",
+   "Yifeng Yuan",
+   "Zirui Xin",
+   "Luo Lei",
+   "Yang Yang",
+   "Xi Chen",
+   "Aijing Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29977v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29977v1",
+  "published_iso": "2026-06-29T08:50:34Z"
+ },
+ {
+  "title": "Two-Stage Fine-Tuning of ResNet50 for High-Sensitivity Melanoma Detection on Dermoscopic Images",
+  "title_norm": "two stage fine tuning of resnet50 for high sensitivity melanoma detection on der",
+  "abstract": "Melanoma is the most dangerous form of skin cancer with five-year survival rates exceeding 99% when detected early but falling sharply once the disease spreads. This paper proposes and evaluates a two-stage fine-tuning approach for ResNet50 applied to binary melanoma classification on dermoscopic images. The core challenges addressed are class imbalance and suboptimal transfer learning from single-stage fine-tuning. After stratified train/validation/test splitting, random oversampling was applied exclusively to the training set to achieve a 1:1 class balance. Stage 1 trained only the classification head with the ResNet50 base frozen, while Stage 2 fine-tuned all layers jointly at a low learning rate of 1e-5 to prevent catastrophic forgetting of learned visual features. On an independent test set of 3,826 images, the model achieved an AUC-ROC of 0.9559, accuracy of 88.34%, sensitivity of 87.56%, specificity of 89.13%, and F1-score of 88.29%. An ablation study confirms the two-stage protocol significantly outperforms single-stage fine-tuning, with sensitivity gains of over 4%. Grad-CAM visualizations demonstrate correct lesion localization. A fully deployable Streamlit detection application is provided alongside all training code.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aryan Bhagat"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.17504v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.17504v1",
+  "published_iso": "2026-06-11T15:15:45Z"
+ },
+ {
+  "title": "Finite-core Volterra reductions for a Weyl-positive Riemann phase kernel",
+  "title_norm": "finite core volterra reductions for a weyl positive riemann phase kernel",
+  "abstract": "We record a Weyl-positive reduction and certificate framework for the Riemann phase kernel associated with the even Riemann kernel $Φ$. The manuscript does not present a complete proof of the Riemann hypothesis. Its immediate analytic target is a concrete positivity theorem for a Weyl kernel whose quantum characteristic function satisfies the Kastler--Loupias--Miracle-Sole condition in all numerical tests performed so far. Several natural factorizations are ruled out. In particular, the positive anti-Wick density route is obstructed by a local heat-deconvolution test, and several natural finite-core reductions are excluded by explicit counterexamples.\n  The surviving structure is a finite-core Volterra program upgraded to a closed-trace quotient certificate for the full kernel. We derive exact same-sign finite-core formulae, the second-order theta-mode identity $φ_n(t)=(\\partial_t^2-1/4)(e^{t/2}e^{-πn^2e^{2t}})$ for $n\\ge1$, a Volterra boundary-plus-tail representation, and a quotient Schur factorization for the normalized full-$Φ$ source/Volterra model. The latest certificate closes the active trace-range condition, the full-continuum source-inactive domination, and the Douglas/Moore--Penrose Schur hypotheses in the normalized model. What remains outside that certificate is explicitly separated: the quotient-to-original Weyl lift, uniform $ω$-coverage for $|ω|<1/2$, and the final bridge from Weyl/KLM positivity to the intended de Branges or RH-side formulation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marvin B. Freedman"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29555v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29555v1",
+  "published_iso": "2026-06-28T18:45:04Z"
+ }
+]

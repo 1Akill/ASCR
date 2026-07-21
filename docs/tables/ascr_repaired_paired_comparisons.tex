@@ -1,0 +1,17 @@
+% Requires: \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\caption{Paired validation comparisons for repaired ASCR. Confidence intervals and two-sided paired $t$-tests use seed-matched CPM differences across seeds 9201--9205.}
+\label{tab:ascr_repaired_paired}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Comparator & $\Delta$CPM & 95\% CI & Wins & $P$ value \\
+\midrule
+Single Local RePaint & $+0.0296$ & $[+0.0028,+0.0564]$ & 4/5 & 0.0375 \\
+Local post-hoc & $+0.0169$ & $[-0.0046,+0.0383]$ & 4/5 & 0.0942 \\
+Global+Local, no gradient & $+0.0200$ & $[+0.0017,+0.0383]$ & 5/5 & 0.0388 \\
+Original ASCR, step 0.40 & $+0.0222$ & $[+0.0075,+0.0369]$ & 5/5 & 0.0136 \\
+\bottomrule
+\end{tabular}
+\end{table}

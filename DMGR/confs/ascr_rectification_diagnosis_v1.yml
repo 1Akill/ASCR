@@ -1,0 +1,52 @@
+name: ascr_rectification_diagnosis_v1
+status: ready_to_run
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: mechanism_diagnosis_and_candidate_selection
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-rectification-diagnosis-v1
+
+trace:
+  count: 16
+  timesteps: [199, 150, 100, 50, 10, 0]
+
+screen:
+  count: 66
+  candidates:
+    rect_step_004:
+      ascr_step_size: 0.04
+      ascr_step_schedule: constant
+    rect_step_010:
+      ascr_step_size: 0.10
+      ascr_step_schedule: constant
+    rect_step_020:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+    rect_step_001:
+      ascr_step_size: 0.01
+      ascr_step_schedule: constant
+    rect_decay_004:
+      ascr_step_size: 0.04
+      ascr_step_schedule: late_linear_decay
+    rect_texture_only:
+      ascr_step_size: 0.04
+      ascr_step_schedule: constant
+      ascr_dc_weight: 0.0
+      ascr_x0_target_weight: 0.0
+      ascr_contrast_weight: 0.0
+      ascr_calibrated_x0_weight: 0.0
+
+quality_gate:
+  reference_group: global_local_no_grad
+  current_group: ascr
+  maximum_edge_mae_delta: 0.0005
+  minimum_ssim_delta: -0.002
+  maximum_background_mae_delta: 0.00015
+  require_exact_outside_support: true
+  require_highpass_shift_no_worse_than_current: true
+  minimum_signal_ratio_vs_no_grad: 0.8
+  maximum_signal_ratio_vs_no_grad: 1.2
+
+diagnostic_downstream:
+  model_seed: 9201
+  steps: 200

@@ -1,0 +1,1371 @@
+[
+ {
+  "title": "Autoencoder/RandomForest–TabPFN for cross-cancer metabolomics: prostate and breast cancer diagnosis using paper spray and ion mobility-mass spectrometry techniques",
+  "title_norm": "autoencoder randomforest tabpfn for cross cancer metabolomics prostate and breas",
+  "abstract": "Abstract Accurate and rapid disease diagnosis, particularly in prostate cancer (PC) and breast cancer (BC), is critical for early intervention and improved patient outcomes. Metabolomic signatures represent a robust molecular framework for elucidating cancer-associated biochemical reprogramming. The use of artificial intelligence (AI) in biology in recent years has become widespread and promising. This study introduces a novel predictive method that integrates an Autoencoder, random forest-based feature selection and Tabular Prior-data Fitted Network (TabPFN) to achieve high diagnostic accuracy from metabolomics data of prostate and BC patients. The datasets were acquired using paper spray ionization mass spectrometry and flow injection-traveling-wave ion mobility-mass spectrometry of individuals diagnosed with PC and BC. When leveraging metabolomic profiling data from two distinct sources, PC urine and serum samples, the proposed model achieved an accuracy up to 98.75% in distinguishing diseased from healthy conditions. Additionally, we employed a BC dataset containing metabolic and lipidomic signatures acquired from core needle biopsies using a miniature MS platform coupled with PSI to assess the fidelity of our implementation across distinct cancer types. Our results on a well-characterized targeted dataset show that we can effectively reduce high-dimensional data into latent feature representations. At the same time, TabPFN captures tumor progression-related changes and feature interaction, thereby enhancing the possibility that the model will be a highly potent and effective tool for stage-specific diagnostic precision. Most existing machine learning approaches for disease diagnosis primarily rely on imaging, genomics, or clinical parameters, often overlooking the critical role of metabolites in identifying disease-specific biochemical signatures. By integrating metabolite-specific data with a robust deep-learning approach, this study demonstrates the transformative potential of AI in metabolomics-based diagnostics. The proposed model offers scalability and versatility, with applications extending beyond oncology to a much broader disease profiling aspect. These findings emphasize the value of combining multi-source metabolomic data with deep learning to advance personalized medicine and enhance diagnostic efficiency in clinical practice.",
+  "tldr": "A novel predictive method that integrates an Autoencoder, random forest-based feature selection and Tabular Prior-data Fitted Network (TabPFN) to achieve high diagnostic accuracy from metabolomics data of prostate and BC patients is introduced, demonstrating the transformative potential of AI in metabolomics-based diagnostics.",
+  "year": 2026,
+  "venue": "GigaScience",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. Hauns",
+   "F. G. Pinto",
+   "Costerwell Khyriem",
+   "Ankita Singh",
+   "Azzat A. Al-Sadi",
+   "Talal Al Yazeedi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cc53a3117abcebe5bb3bc3e274e1c5c369c618b7",
+  "paper_id": "doi:10.1093/gigascience/giag053",
+  "doi": "10.1093/gigascience/giag053",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1093/gigascience/giag053",
+  "published_iso": "2026-05-07"
+ },
+ {
+  "title": "Clinicopathology-based machine learning model for prediction of pathologic complete response to neoadjuvant chemotherapy in breast cancer.",
+  "title_norm": "clinicopathology based machine learning model for prediction of pathologic compl",
+  "abstract": "\n e12567\n \n \n Background:\n Pathologic Complete Response (pCR) following neoadjuvant chemotherapy (NAC) is a surrogate for long-term survival in breast cancer. While pCR status informs surgical and therapeutic decisions, accurate patient-level prediction is hindered by tumor heterogeneity and skewed outcomes. Standard parameters (T/N stage, molecular subtype, HER2 status, Ki-67) are routinely documented but rarely integrated into robust decision-support tools. We developed an interpretable machine learning (ML) framework to provide calibrated, data-driven predictions of pCR using routine clinicopathological data.\n Methods:\n This retrospective study analyzed a Turkish cohort of 298 breast cancer cases (n = 84 pCR vs. n = 214 non-pCR) using 20 expert-curated variables. To ensure a leakage-proof methodology, the dataset was partitioned into training and independent hold-out test sets, with all preprocessing and feature selection parameters were fitted strictly on training data. Model performance was evaluated using nested cross-validation. We screened 12 ML algorithms, comprising linear models (Logistic Regression, SVM), distance-based (KNN) and tree-based ensembles (XGBoost, CatBoost, Random Forest), along with meta-ensemble architectures (Voting and Stacking). Optimal model selection was guided by a composite score integrating MCC, PR-AUC, F1-score and Brier score. Models were benchmarked against a 100-iteration Monte Carlo simulation. Class imbalance was addressed through balanced weighting, and outputs were calibrated using Platt scaling. Decision thresholds were tailored using a weighted Youden’s index to prioritize sensitivity. Interpretability was established through permutation importance and SHAP analysis.\n Results:\n Calibrated Logistic Regression (LR) emerged as the optimal model, achieving a ROC-AUC of 0.803. In the test set (n = 60), LR correctly identifies 15 out of 17 pCR cases, yielding 88% sensitivity and 93.1% NPV (63% specificity, 48.4% PPV). These outcomes significantly outperformed random baseline estimates (NPV:71%, PPV:26.9%), confirming a substantial predictive gain. Feature analysis identified HER2 expression (0.60) as the primary positive predictor of pCR, whereas ER status (-0.56) and AJCC stage (-0.31) were the strongest negative predictors. Other contributors included nodal status (0.11) and Ki-67 (0.11).\n Conclusions:\n We present the first clinicopathology-based ML framework for a Turkish breast cancer cohort. This calibrated LR model provides clinically meaningful pCR discrimination, potentially aiding clinical decision-making in the neoadjuvant settings.\n",
+  "tldr": "This retrospective study presents the first clinicopathology-based ML framework to provide calibrated, data-driven predictions of pCR using routine clinicopathological data, and presents the first clinicopathology-based ML framework for a Turkish breast cancer cohort.",
+  "year": 2026,
+  "venue": "Journal of Clinical Oncology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "E. Ozkurt",
+   "Fatma Zehra Sarı",
+   "M. Baysan",
+   "T. Telli",
+   "Ç. Ordu",
+   "V. Özmen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "39d1a173b02253a42b749eb2dfcea67c882aaabf",
+  "paper_id": "doi:10.1200/jco.2026.44.16_suppl.e12567",
+  "doi": "10.1200/jco.2026.44.16_suppl.e12567",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/39d1a173b02253a42b749eb2dfcea67c882aaabf",
+  "published_iso": "2026-06-01"
+ },
+ {
+  "title": "When ambulances wait at the emergency department: hospital factors and offload times in California",
+  "title_norm": "when ambulances wait at the emergency department hospital factors and offload ti",
+  "abstract": "Abstract Introduction Ambulance patient offload time (APOT), the interval between ambulance arrival at the emergency department (ED) and transfer of care, is an understudied measure of emergency care delivery. We examined associations between hospital characteristics and APOTs across 310 California EDs before Assembly Bill (AB) 40 established statewide APOT reduction requirements. Methods We conducted a retrospective cross-sectional study using data from the California Emergency Medical Services (EMS) Authority, 34 local EMS agencies, and the California Department of Health Care Access and Information. The primary outcome was APOT-1, the time within which 90% of EMS-ED transfers are completed. We used LASSO for predictor selection and fitted negative binominal regression models. Results Among 310 EDs, 77.7% were urban, 62.9% were nonprofit, and 89.0% were nonteaching. Urban location and more ED treatment stations were associated with longer APOT-1. Predicted APOT-1 ranged from 9.7 to 19.3 minutes in rural EDs and 19.4 to 38.7 minutes in urban EDs. Policy Implications This study provides baseline data on patient handoff between EMS crews and ED staff prior to the implementation of AB 40. Addressing APOT delays requires coordinated strategies beyond individual EDs or EMS agencies.",
+  "tldr": "B baseline data on patient handoff between EMS crews and ED staff prior to the implementation of AB 40 is provided, providing baseline data on patient handoff between EMS crews and ED staff prior to the implementation of AB 40.",
+  "year": 2026,
+  "venue": "Health affairs scholar",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Esmeralda Melgoza",
+   "M. Feldmeier",
+   "Crystal Chen",
+   "H. Beltrán-Sánchez",
+   "Renee Y Hsia"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "cd2bb447b233527955b312722de3e6ab0e461076",
+  "paper_id": "doi:10.1093/haschl/qxag103",
+  "doi": "10.1093/haschl/qxag103",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1093/haschl/qxag103",
+  "published_iso": "2026-05-01"
+ },
+ {
+  "title": "Factors Affecting Patients’ Selection of an Ophthalmologist in Saudi Arabia: A Patient-Centered Cross-Sectional Study",
+  "title_norm": "factors affecting patients selection of an ophthalmologist in saudi arabia a pat",
+  "abstract": "Background: Patients' preferences play a major role in selecting health care providers, yet, to our knowledge, no prior research in Saudi Arabia has examined which factors most influence the choice of an ophthalmologist. This study aimed to identify the key determinants guiding patients' decisions and explore demographic differences. Methods: An analytical cross-sectional survey was conducted from September 2025 to February 2026, among adults who had visited an ophthalmology clinic in the past 12 months. A total of 418 participants completed an online questionnaire assessing sociodemographic data, clinical background, Likert-scale ratings of 28 selection factors, and the top three most influential factors. Fisher's exact test and the Mann-Whitney U test were used, with significance set at p<0.05. Results: Communication quality and clinical competence were the strongest influences. The most important factors were taking enough time to answer questions (90.7%), availability of modern equipment (88.3%), clinic cleanliness (88.0%), and clear explanation of test results (87.1%). Clinical expertise indicators, including years of experience (84.0%), subspecialty fellowship (78.7%), and low complication rates (76.1%), were also highly valued. The top three selected factors were years of experience (56.2%), subspecialty fellowship (53.6%), and board certification (40.4%). Social media presence and cost-related factors had a limited influence. Conclusion: Patients in Saudi Arabia prioritize professional expertise, effective communication, and a clean, well-equipped clinical environment when choosing an ophthalmologist. Convenience, cost, and social media play a secondary role. Strengthening clinical credibility and patient-centered communication may enhance patient trust and decision-making in ophthalmic care.",
+  "tldr": "Patients in Saudi Arabia prioritize professional expertise, effective communication, and a clean, well-equipped clinical environment when choosing an ophthalmologist, and convenience, cost, and social media play a secondary role.",
+  "year": 2026,
+  "venue": "Cureus",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Yazeed A. Alferayan",
+   "M. Alharbi",
+   "Abdulhamid Altowairqi",
+   "Wael S. Al-Harbi",
+   "Saleh A Alkhaldi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e6918148de701d8eff1dc5a82c1b944676a31af8",
+  "paper_id": "doi:10.7759/cureus.109108",
+  "doi": "10.7759/cureus.109108",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.cureus.com/articles/487255-factors-affecting-patients-selection-of-an-ophthalmologist-in-saudi-arabia-a-patient-centered-cross-sectional-study.pdf",
+  "published_iso": "2026-05-01"
+ },
+ {
+  "title": "Challenges of using generative AI for patient education in chronic heart failure: an evaluation of content quality, readability, and actionability in cross-platform LLM-generated texts",
+  "title_norm": "challenges of using generative ai for patient education in chronic heart failure",
+  "abstract": "Objective To compare the differences in content quality, readability, and actionability of patient education texts for self-management of chronic heart failure (CHF) generated by five mainstream large language models (LLMs) in China, and to provide a basis for platform selection and assessment framework construction for clinical use. Methods A standardized set of 20 questions was developed based on literature review, guidelines, and consensus from cardiovascular experts, covering disease awareness, diagnosis and classification, treatment and rehabilitation, daily management and prevention, and psychosocial dimensions. Using a uniform prompt, responses were generated by DeepSeek-R1, Doubao, ERNIEBot 4.5 Turbo, Qwen3-Max-Thinking-Preview, and Kimi K2. The PEMAT-P scale was used to assess understandability and actionability, 36-item expanded EQIP (EQIP-36 score) scale was used to evaluate information completeness and standardization, and Global Quality Score (GQS) was used to assess overall quality. Additionally, seven readability formulas, including Flesch Reading Ease Score (FRES) and Flesch–Kincaid Grade Level (FKGL), were computed for comparison. Results Overall quality was high [GQS median 5.00 (4.00–5.00)] with significant between-platform differences (χ2 = 14.47, P = 0.006). Doubao and Kimi K2 achieved the highest GQS [both 5.00 (5.00–5.00)]. DeepSeek-R1 showed the greatest information completeness [EQIP-36 39.20 (36.17–44.23); χ2 = 25.07, P < 0.001] but the lowest readability [FRES 19.32 (17.94–36.89) and FKGL 14.28 (13.02–15.85); both P < 0.001]. ERNIEBot 4.5 Turbo and Qwen3-Max-Thinking-Preview were most readable (FRES ≈ 59; FKGL ≈ 8; both P < 0.001) but had lower EQIP-36 scores. Actionability was limited overall [PEMAT-P actionability 20.00% (0.00–40.00); χ2 = 26.40, P < 0.001] and varied by topic, with daily management and prevention outperforming disease knowledge and diagnosis/classification (χ2 = 20.86, P < 0.001). Conclusion LLMs show potential for use in patient education for CHF, but there is a structural trade-off between information detail and readability, as well as gaps in actionability and verifiability. It is recommended to combine enhanced search and structured template generation strategies, and establish a governance feedback loop involving prompt engineering, clinical expert review, and continuous monitoring to improve readability alignment, completeness of action instructions, and patient safety.",
+  "tldr": "LLMs show potential for use in patient education for CHF, but there is a structural trade-off between information detail and readability, as well as gaps in actionability and verifiability.",
+  "year": 2026,
+  "venue": "Frontiers in Public Health",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Zhiqiang Wang",
+   "Xiaoya Li",
+   "Chao Ma",
+   "Zhiwen Zhang"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "59ba809041baf80df5bb73348277df4500155c13",
+  "paper_id": "doi:10.3389/fpubh.2026.1801829",
+  "doi": "10.3389/fpubh.2026.1801829",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/59ba809041baf80df5bb73348277df4500155c13",
+  "published_iso": "2026-03-05"
+ },
+ {
+  "title": "Patient satisfaction in outdoor department of primary health care facilities in Rohingya refugee camps in Bangladesh: A cross-sectional study",
+  "title_norm": "patient satisfaction in outdoor department of primary health care facilities in ",
+  "abstract": "Background Perception of patients on healthcare services is important in evaluating the quality of a healthcare structure. Focusing on a major humanitarian emergency in South-East Asia, this research aims to explore patient satisfaction regarding primary health care in Rohingya refugee camps placed in Bangladesh. Methods We conducted this cross-sectional study during November 2023 – March 2024 in five randomly selected primary health care centers in five different Rohingya refugee camps of Bangladesh. Upon selection by systematic random sampling method, 810 outdoor patients were interviewed in-person by trained data collectors. We utilized a structured questionnaire based on the Patient Satisfaction Questionnaire Short Form (PSQ‑18) of Marshall and Hays. We analyzed completed response of 723 patients by IBM SPSS (v. 27) checking normality and internal consistency. Mean, standard deviation and percentage were generated for all dimensions of patient satisfaction including all PSQ-18 items. Finally, we used Kruskal–Wallis test and multivariate linear regression to explore differences and associations between patient characteristics and different dimensions of patient satisfaction. Results With major responses from 18–39 years (68.7%), female (81.1%) and Rohingya ethnicity (96.8%), overall satisfaction was found among nearly 90% patients. Domain of interpersonal manner received highest satisfaction (95.93%) whereas the lowest was observed in accessibility and convenience (84.50%) with minor variability across different satisfaction dimensions. Ethnicity, key source of household income, type of visit and perception of type to illness were found as significant predictors in most satisfaction domains (p < 0.05). Conclusions We concluded this study with high satisfaction in outpatient care of Rohingya camps. Therefore, focused interventions should be adopted by policymakers for maintaining the high content in patients with additional attention in domains of less patient satisfaction. Extended and periodic evaluation of patient satisfaction should be conducted for upgrading the health system of Rohingya humanitarian emergency in a patient-centric approach.",
+  "tldr": "Extended and periodic evaluation of patient satisfaction should be conducted for upgrading the health system of Rohingya humanitarian emergency in a patient-centric approach for maintaining the high content in patients with additional attention in domains of less patient satisfaction.",
+  "year": 2026,
+  "venue": "PLoS ONE",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Raisul Islam",
+   "Tasnova Sadneen",
+   "Md Shakkor Rahman",
+   "M. Hasan",
+   "Mirza Asif Adnan",
+   "M. Nayeem"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "15a1e85c6b1fa21251533370ffd3866484068b88",
+  "paper_id": "doi:10.1371/journal.pone.0336811",
+  "doi": "10.1371/journal.pone.0336811",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/15a1e85c6b1fa21251533370ffd3866484068b88",
+  "published_iso": "2026-01-13"
+ },
+ {
+  "title": "Material Selection for Fixed Dental Prostheses: A Cross-Sectional Study",
+  "title_norm": "material selection for fixed dental prostheses a cross sectional study",
+  "abstract": "\n \n \n Fixed dental prostheses (FDPs) are commonly used to restore the function and aesthetics of damaged or missing teeth. Over the past few decades, material choices for FDPs have evolved considerably, ranging from full-metal restorations and metal-ceramic to all-ceramic systems such as zirconia and lithium disilicate. This study aimed to understand the material selection habits and clinicians’ preferences and the factors prompting these decisions among prosthodontists and general dentists.\n \n \n \n This cross-sectional study used an anonymous online questionnaire distributed to dental practitioners in Saudi Arabia. The questionnaire included sociodemographic characteristics, preferred materials for FDPs (metal-ceramic, zirconia, lithium disilicate, layered zirconia), and main factors influencing material selection, including aesthetics, cost, strength, availability, clinician preference, and patient demand.\n \n \n \n A total of 143 practitioners participated; 51% were females, and 44.1% were aged 30–39 years. Lithium disilicate and zirconia were the most preferred materials for anterior and posterior crowns (70.6% and 78.6%). For anterior fixed partial dentures (FPDs), layered zirconia was most common (38.5%), while zirconia predominated in posterior FPDs (69.9%). Metal-ceramic was the least preferred overall. Clinical indications and the treatment plan were identified as the most influential factors in material selection for posterior restorations.\n \n \n \n Zirconia was the predominant material of choice, followed by lithium disilicate, while metal-ceramic was least favored. In posterior FPDs, the use of traditional materials increased with age and government practice but decreased with higher education. Further studies are needed to explore the preferred materials among dental practitioners in the region.\n",
+  "tldr": "Zirconia was the predominant material of choice, followed by lithium disilicate, while metal-ceramic was least favored in posterior FPDs, and the use of traditional materials increased with age and government practice but decreased with higher education.",
+  "year": 2026,
+  "venue": "Journal of Contemporary Dental Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yasmeen Alotaibi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f90971bb7ccf1cdd2026bebb071108c53d763f9f",
+  "paper_id": "doi:10.4103/jcds.jcds_2_26",
+  "doi": "10.4103/jcds.jcds_2_26",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.4103/jcds.jcds_2_26",
+  "published_iso": "2026-04-01"
+ },
+ {
+  "title": "Prediction of autoimmune arthritis using cross entropy measures and iterative mode-based consensus feature selection method",
+  "title_norm": "prediction of autoimmune arthritis using cross entropy measures and iterative mo",
+  "abstract": "",
+  "tldr": "A hybrid feature selection and classification framework, Cross Entropy in Objective Function for Metaheuristic Algorithms with XGBoost Classifier with an Iterative Mode-Based Consensus Feature Selection (IMCFS) mechanism to enhance predictive stability.",
+  "year": 2026,
+  "venue": "Multimedia tools and applications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Umasankari. L. Ramasamy",
+   "S. Santhoshkumar"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "16847670bf19c49d38e12c0ff806d4207dafb0c1",
+  "paper_id": "dblp:journals/mta/RamasamyS26",
+  "doi": "10.1007/s11042-026-21709-5",
+  "arxiv_id": "",
+  "dblp_key": "journals/mta/RamasamyS26",
+  "paper_url": "https://www.semanticscholar.org/paper/16847670bf19c49d38e12c0ff806d4207dafb0c1",
+  "published_iso": "2026-06-01"
+ },
+ {
+  "title": "Patient awareness and perspectives regarding the value of focal therapy for localized prostate cancer: A cross-sectional study.",
+  "title_norm": "patient awareness and perspectives regarding the value of focal therapy for loca",
+  "abstract": "BACKGROUND\nWith the expanding therapeutic options for localized prostate cancer (PCa), little is known regarding patient values and perspectives that influence the selection process for focal therapy (FT) vs. conventional treatments. This study explores the socioeconomic and demographic factors that influence patients' decisions for FT.\n\n\nMETHODS\nThis was a single-center cross-sectional study using a patient-centered survey of men with concerns about or a diagnosis of localized prostate cancer who were potential candidates for focal therapy. Information on patient demographics and clinical status was collected along with hypothetical scenarios to study the preferences of patients. Descriptives and univariate tests of associations were utilized for analysis.\n\n\nRESULTS\nIn total, 158 patients were enrolled; only 41.1% of patients had prior knowledge of FT. Among those with a diagnosis of PCa and endorsing prior FT knowledge, 44.3% did not understand its efficacy, while 27.9% did not know if FT has any potential side effects. Education and income significantly influenced FT knowledge. Specifically, 52.4% of patients with advanced education were familiar with FT compared to 20% of those with only a high school education (P < 0.01). Patients with income of >$75,000 were more likely to be aware of FT (60.7%, P = 0.010). Interestingly, neither disease stability nor treatment status influenced therapy preferences. Sexually active patients were more likely to be aware of FT as an option.\n\n\nCONCLUSIONS\nA considerable proportion of PCa patients, specifically those in lower socioeconomic groups, remain unaware of FT's existence and its potential role in well-selected PCa management. Educated and higher-income patients had comparatively better knowledge about FT and also leaned towards functional outcomes. As FT demand continues to expand, addressing knowledge gaps is crucial to ensure informed and equitable healthcare delivery.",
+  "tldr": null,
+  "year": 2026,
+  "venue": "Urologic oncology",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "A. K. Yasinzai",
+   "Jordan M. Smith",
+   "Amica Lertkitcharoenpo",
+   "R. A. Bourricaudy",
+   "Jane Chang",
+   "Thomas F. Stringer"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "281d02ef596046d7b9a7cc06465d59593300999f",
+  "paper_id": "doi:10.1016/j.urolonc.2026.110993",
+  "doi": "10.1016/j.urolonc.2026.110993",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/281d02ef596046d7b9a7cc06465d59593300999f",
+  "published_iso": "2026-02-06"
+ },
+ {
+  "title": "Cross-Sectional Survey of Real-World Physician Prescribing Practices for Anti-VEGF Agents in the Treatment of Neovascular Age-Related Macular Degeneration and Associated Patient Burden in the United States",
+  "title_norm": "cross sectional survey of real world physician prescribing practices for anti ve",
+  "abstract": "Purpose This study aimed to address the lack of data on the real-world use of the anti-vascular endothelial growth factor (VEGF)/anti-angiopoietin 2 agent faricimab and purely anti-VEGF agents in neovascular age-related macular degeneration (nAMD) in the United States. Patients and Methods Data were derived from the Adelphi Real World nAMD Disease Specific Programme (DSP)™, a cross-sectional survey of patients with nAMD and their treating physicians, conducted in the US November 2023–May 2024. Ophthalmologists provided demographic and clinical data as well as reasons for agent and dosing strategy selection, for patients with nAMD, aged ≥55, prescribed anti-VEGF treatment at the time of survey. Results Sixty-four physicians (90.6% retinal specialists), reported on 497 patients (faricimab, n = 89 patients; anti-VEGF, n = 408 patients). Mean (± standard deviation) age was 76.0 ± 8.5, 52.1% were female and 88.5% White. Most common symptoms at survey were blurred vision (faricimab: 56.2%, anti-VEGF: 67.9%), distortion of central vision (faricimab: 44.9%, anti-VEGF: 50.7%) and loss of visual acuity (faricimab: 39.3%, anti-VEGF: 41.9%). Main reasons for agent selection were clinical factors/efficacy (faricimab 89.9%, anti-VEGF: 93.4%), and treatment administration/compliance (faricimab 71.9%, anti-VEGF: 41.4%), which included improved patient compliance and extended dosing intervals. Faricimab was commonly dosed as treat-and-extend (67.4%) and anti-VEGFs as fixed interval (38.5%). Reasons for dosing strategy selection included improvement in visual acuity, patient functionality, clinical evidence and fewer consultations for the patient. Most physicians agreed/strongly agreed that some insurers restrict (84.4%) or deny (85.9%), access to the most appropriate products for patients. Conclusion Despite receiving treatment, nAMD patients have substantial remaining symptom and treatment burden. Physicians may choose faricimab over purely anti-VEGF agents for its clinical efficacy and reduced treatment burden. Physicians take both clinical factors and patient burden into account when selecting agents and dosing regimens, while reimbursement concerns hinder prescribing in some patients.",
+  "tldr": "Despite receiving treatment, nAMD patients have substantial remaining symptom and treatment burden, and Physicians may choose faricimab over purely anti-VEGF agents for its clinical efficacy and reduced treatment burden.",
+  "year": 2026,
+  "venue": "Clinical Ophthalmology",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "S. Gulati",
+   "E. Coak",
+   "D. Mascia",
+   "Katherine Li",
+   "Stella Ko",
+   "N. Bonine"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b4984030546d1e8ff028cf0cb97d7e7bba4edc83",
+  "paper_id": "doi:10.2147/OPTH.S572019",
+  "doi": "10.2147/OPTH.S572019",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b4984030546d1e8ff028cf0cb97d7e7bba4edc83",
+  "published_iso": "2026-02-01"
+ },
+ {
+  "title": "Glioblastoma and PARP inhibitors: the importance of patient selection to maximize therapeutic benefits. A critical review",
+  "title_norm": "glioblastoma and parp inhibitors the importance of patient selection to maximize",
+  "abstract": "Glioblastoma (GBM) is the most common malignant primary brain tumor in adult patients and has a poor prognosis despite current multimodal approaches that include surgery, radiation therapy, and chemotherapy. Local recurrence is almost inevitable, and treatment options for relapsed disease are limited. Poly-ADP-ribose polymerase inhibitors (PARPi) are standard of care in several advanced/metastatic solid malignancies including ovarian, breast, and prostate cancer. In GBM, PARPi could represent a novel promising class of therapeutic agents enhancing DNA repair defects present in specific GBM molecular subtypes. Indeed, these agents act by blocking DNA damage repair, amplifying the lethality of DNA-damaging therapies such as temozolomide (TMZ) and radiotherapy. Several PARPi have been investigated in combination with standard GBM therapy, without significant clinical improvement. However, their efficacy is strongly influenced by their ability to cross the blood-brain barrier and the presence of tumor resistance mechanisms. Clinical trials suggest that patient selection using molecular biomarkers and the timing of PARPi administration are crucial for maximizing therapeutic benefit. The choice of PARPi with optimal trapping and blood-brain barrier penetration capacity, together with molecular stratification based on genomic and expression profiles, appears crucial for the effective use of these agents in glioblastoma. This review investigates the biological mechanisms associated with PARPi within GBM tumor cells and assesses which patients could be the best candidates for PARPi treatment based on molecular profiling of the disease.",
+  "tldr": "The choice of PARPi with optimal trapping and blood-brain barrier penetration capacity, together with molecular stratification based on genomic and expression profiles, appears crucial for the effective use of these agents in glioblastoma.",
+  "year": 2026,
+  "venue": "Frontiers in Oncology",
+  "publication_types": [
+   "Review",
+   "JournalArticle"
+  ],
+  "authors": [
+   "Giovanni Dima",
+   "V. Di Nunno",
+   "Marta Aprile",
+   "L. Gatto",
+   "A. Tosoni",
+   "C. Argento"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e9117beedfad1b78a82abc4ccfd80cddc8f5d6ea",
+  "paper_id": "doi:10.3389/fonc.2026.1713069",
+  "doi": "10.3389/fonc.2026.1713069",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e9117beedfad1b78a82abc4ccfd80cddc8f5d6ea",
+  "published_iso": "2026-03-31"
+ },
+ {
+  "title": "Real-World Dialysis Modality Selection in a Global Mexican Institution: A Multicenter Cross-Sectional Study.",
+  "title_norm": "real world dialysis modality selection in a global mexican institution a multice",
+  "abstract": "BACKGROUND\nAlthough current clinical practice guidelines recommend shared decision-making among patients, families, and healthcare teams, the process remains insufficiently understood in real-world practice. This study analyzed the criteria that guide dialysis modality selection among patients undergoing renal replacement therapy (RRT) at the Instituto Mexicano del Seguro Social (IMSS).\n\n\nMETHODS\nA cross-sectional, multicenter study was conducted with 958 patients who initiated dialysis. Data on demographics, clinical characteristics, dialysis settings, prescriptions, and participation in modality choice were collected and analyzed.\n\n\nRESULTS\nOf the 958 patients, 26.2% were on automated peritoneal dialysis (APD), 34.2% on continuous ambulatory peritoneal dialysis (CAPD), and 39.5% on hemodialysis (HD). CAPD patients were older, and more frequently female and diabetic. They also had lower education levels and income. In contrast, APD patients were predominantly male with higher education levels and income. Chronic kidney disease (CKD) was diagnosed more frequently, with a faster transition to PD. Patients on HD were less informed and trained than those on PD. Of the patients that participated in the selection of the modality of dialysis, 64.1% were on APD, 66.0% on CAPD, and 47.7% on HD. Dependence on caregivers was lowest in APD and highest in CAPD. HD patients experienced longer travel times and used more expensive private transportation.\n\n\nCONCLUSION\nPatients are assigned to dialysis modalities according to an a priori criteria considered by dialysis committees, such as independence, clinical condition, and socioeconomic level. However, among patients starting RRT in private hospitals, the IMSS clinical practice guidelines are not consistently followed, particularly for those assigned to HD. Whether each modality offers real-world advantages in terms of survival or cost-effectiveness remains to be determined.",
+  "tldr": "Patients are assigned to dialysis modalities according to an a priori criteria considered by dialysis committees, such as independence, clinical condition, and socioeconomic level, however, among patients starting RRT in private hospitals, the IMSS clinical practice guidelines are not consistently followed, particularly for those assigned to HD.",
+  "year": 2026,
+  "venue": "Archives of Medical Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "José Ramón Paniagua Sierra",
+   "A. Cueto-Manzano",
+   "Marcela Ávila Diaz",
+   "María-del-Carmen Prado-Uribe",
+   "Fabiola Martín Del Campo",
+   "M. A. Cuevas-Budhart"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "d60f25dee886d440ac40ad5aa59a4eba5a6ce3a4",
+  "paper_id": "doi:10.1016/j.arcmed.2026.103385",
+  "doi": "10.1016/j.arcmed.2026.103385",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/d60f25dee886d440ac40ad5aa59a4eba5a6ce3a4",
+  "published_iso": "2026-02-09"
+ },
+ {
+  "title": "Relationship of pre-diagnosis pharmacist continuity with patient-reported satisfaction at the first post-diagnosis community pharmacy visit among adolescents and young adults with cancer: a nationwide cross-sectional online survey.",
+  "title_norm": "relationship of pre diagnosis pharmacist continuity with patient reported satisf",
+  "abstract": "BACKGROUND\nAdolescents and young adults (AYAs) with cancer often face developmental stage-specific challenges related to education and employment, interpersonal relationships, fertility, and family formation. Psychosocial support is important in cancer care, especially since psychological distress and anxiety tend to increase immediately after diagnosis. Some patients have an established relationship with a community pharmacist before diagnosis, but it remains unclear whether such continuity is associated with patient-reported satisfaction with pharmacist consultations during the early post-diagnosis period. Using nationwide survey data, this study investigated the association between patient-reported satisfaction at the first community pharmacy visit after an initial cancer diagnosis, assessed using the Medical Interview Satisfaction Scale Japanese version (MISS-21J), and pre-diagnosis pharmacist continuity.\n\n\nMETHODS\nA nationwide cross-sectional online survey was conducted from March 25 to 27, 2025. Data were analyzed for 407 patients with an initial cancer diagnosis who were diagnosed at age 15-39 years and visited a community pharmacy after diagnosis. Participants were grouped according to the presence or absence of pre-diagnosis pharmacist continuity. The prespecified primary outcomes were the MISS-21J distress relief and rapport subscale scores, which reflect domains of patient-reported satisfaction with pharmacist consultations. Multivariable linear regression models (ordinary least squares) were fitted, adjusting for age at diagnosis, sex, cancer type, residential area, parents available, partner status, and minor children. Adjusted means (least-squares means; LSMeans) and adjusted mean differences with 95% confidence intervals (CIs) were reported.\n\n\nRESULTS\nFor distress relief, the adjusted mean was 5.33 in patients with pre-diagnosis pharmacist continuity and 4.72 in those without such continuity (adjusted mean difference: 0.61; 95% CI, 0.42-0.81; p < 0.001). For rapport, the adjusted mean was 5.20 in patients with pre-diagnosis pharmacist continuity and 4.60 in those without such continuity (adjusted mean difference: 0.60; 95% CI, 0.41-0.80; p < 0.001).\n\n\nCONCLUSIONS\nAmong AYAs newly diagnosed with cancer, pre-diagnosis pharmacist continuity was associated with higher patient-reported satisfaction with pharmacist consultations, particularly in the MISS-21J domains of distress relief and rapport. These findings highlight the potential value of accessible, continuous relationships with pharmacists in improving patients' perceived pharmaceutical care experience during the early post-diagnosis period.",
+  "tldr": "Among AYAs newly diagnosed with cancer, pre-diagnosis pharmacist continuity was associated with higher patient-reported satisfaction with pharmacist consultations, particularly in the MISS-21J domains of distress relief and rapport.",
+  "year": 2026,
+  "venue": "Journal of Pharmaceutical Health Care and Sciences",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Atsunobu Sagara",
+   "Tomofumi Watanabe",
+   "Tomoya Abe",
+   "Hiroyuki Terakado"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a3f089ce9c766300736af659398c3f16b80b0ac5",
+  "paper_id": "doi:10.1186/s40780-026-00589-9",
+  "doi": "10.1186/s40780-026-00589-9",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1186/s40780-026-00589-9",
+  "published_iso": "2026-06-09"
+ },
+ {
+  "title": "Associations and Pathways Between Online Health Information–Seeking Behavior and Patient Adherence: Cross-Sectional Study",
+  "title_norm": "associations and pathways between online health information seeking behavior and",
+  "abstract": "Abstract Background The widespread adoption of the internet has established online health information–seeking behavior (OHISB) as a primary channel for public health knowledge acquisition, potentially influencing patient adherence behaviors and physician-patient dynamics. However, the underlying pathways, particularly the role of physician-patient communication efficacy and the differential impact of various digital platforms, remain underexplored, especially among rural populations. Objective This study examined the association between OHISB and patient adherence among rural residents in China, with a specific focus on the mediating role of physician-patient communication efficacy and the moderating roles of different platform types. Methods A cross-sectional survey was conducted from June 2023 to October 2024 using multistage stratified sampling across 6 Chinese provinces. Participants were rural residents aged 18 to 70 years with recent health care experiences. Data from 7004 valid questionnaires were analyzed. A fixed-effects model assessed the primary association, with robustness checked via least absolute shrinkage and selection operator regression. Mediation analysis using the bootstrap method examined the indirect association through physician-patient communication efficacy, and interaction terms tested the moderating effects of platform type (internet hospitals, professional platforms, WeChat accounts, short video apps, and search engines). Results OHISB showed a significant positive direct association with patient adherence (β=0.260; P<.001). Physician-patient communication efficacy exhibited a significant negative indirect association with patient adherence (β=–0.026; P<.001), accounting for 9.29% of the total association. Platform type significantly moderated this association: internet hospitals (β=0.099; P=.04), professional platforms (β=0.081; P=.04), and WeChat accounts (β=0.032; P=.03) enhanced the positive association between OHISB and patient adherence, whereas short video platforms (β=–0.034; P=.006) and search engines (β=–0.204; P<.001) weakened it. Conclusions Online health information seeking among rural residents was directly associated with better patient adherence, but this benefit was partially attenuated by a negative indirect association through reduced physician-patient communication efficacy. The association between OHISB and adherence varied significantly by platform type. This finding suggests the need for digital health equity strategies, interventions to improve communication efficacy and health literacy, and graded management of health information platforms.",
+  "tldr": "Online health information seeking among rural residents was directly associated with better patient adherence, but this benefit was partially attenuated by a negative indirect association through reduced physician-patient communication efficacy.",
+  "year": 2026,
+  "venue": "Journal of Medical Internet Research",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Zhenyu Xu",
+   "Jingjing Jia",
+   "Chao-Yan Wu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c5e9434bc2847f7ff2a62353e8d77403829f783b",
+  "paper_id": "doi:10.2196/91115",
+  "doi": "10.2196/91115",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.2196/91115",
+  "published_iso": "2026-06-04"
+ },
+ {
+  "title": "Educational Level and Length of Work Experience as Correlates of Adverse-Event Reporting and Patient-Safety Perception Among Nurses in Croatian General and County Hospitals: A National Cross-Sectional Study",
+  "title_norm": "educational level and length of work experience as correlates of adverse event r",
+  "abstract": "Background/Objectives: Formal level of education and length of professional experience are widely thought to shape both how often nurses report adverse events and how safe they perceive their workplace to be for patients. Large multicentre data from Central and Eastern European secondary-care systems are scarce. This study examined whether educational level and length of work experience are associated with (a) the self-reported frequency of adverse-event reporting and (b) the perceived level of patient safety in a national sample of nurses working in Croatian general and county hospitals. Methods: We conducted a cross-sectional, multicentre survey in 2023 across all 22 general and county hospitals in the Republic of Croatia. A 99-item paper questionnaire—81 items distributed across six previously validated scales (Cronbach’s α 0.730–0.951)—was distributed proportionally to the eligible nursing workforce (N = 6661). Of the 1657 questionnaires distributed, 1518 were returned fully completed (response rate 91.6%). Two outcomes were examined in parallel: self-reported frequency of adverse-event reporting in the past 12 months and global perceived level of patient safety on the respondent’s ward. Group comparisons used Pearson’s chi-square and Kruskal–Wallis H tests; effect sizes were estimated using the phi coefficient and Cramér’s V. A multivariable logistic regression was additionally fitted to test whether the associations held after mutual adjustment. The study followed the STROBE reporting guidelines. Results: Educational level was associated with the frequency of adverse-event reporting (χ2 = 32.54, df = 8, p < 0.001; Cramér’s V = 0.10) and with safety perception (χ2 = 16.07, df = 8, p = 0.041; V = 0.07). Length of total work experience was associated with reporting (χ2 = 23.01, df = 12, p = 0.028; V = 0.07) and safety perception (χ2 = 34.84, df = 12, p < 0.001; V = 0.09). After mutual adjustment, bachelor’s (adjusted OR 1.41, 95% CI 1.10–1.81; p = 0.006) and master’s or doctoral education (adjusted OR 1.82, 95% CI 1.27–2.62; p = 0.001) remained associated with active reporting relative to secondary-level qualification. A notable finding was that 930 nurses (61.3%) had not filed any adverse-event report in the past 12 months. Conclusions: Educational level and length of work experience are associated with both the reporting of adverse events and the perception of patient safety among Croatian hospital nurses, but the two characteristics relate to the outcomes in different ways. Higher education is associated with more frequent reporting and a more favourable view of patient safety. Length of experience shows a mid-career peak in reporting but a less favourable perception of safety in late-career nurses. Continued investment in formal nursing education, together with mid- and late-career retention strategies, may strengthen both reporting behaviour and the lived safety culture in Central and Eastern European secondary-care systems. The findings inform nursing leadership, continued education planning, and national patient-safety policy in Central and Eastern European secondary-care systems.",
+  "tldr": null,
+  "year": 2026,
+  "venue": "Nursing Reports",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "I. Herak",
+   "M. Neuberg",
+   "Valentina Vincek",
+   "Valentina Novak",
+   "Anita Lukić"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ba17282ee5d9d395adc5809f5cbbe3890590f932",
+  "paper_id": "doi:10.3390/nursrep16070220",
+  "doi": "10.3390/nursrep16070220",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2039-4403/16/7/220/pdf?version=1782480380",
+  "published_iso": "2026-06-26"
+ },
+ {
+  "title": "Attitudes and Beliefs of Indian Physiotherapist about Chronic Nonspecific Low Back Pain and Choices in Treatment Selection: A Questionnaire Based Cross Sectional Study",
+  "title_norm": "attitudes and beliefs of indian physiotherapist about chronic nonspecific low ba",
+  "abstract": "Chronic low back pain (CLBP) is a leading cause of disability worldwide. While often managed using a biomedical model, current evidence supports the biopsychosocial approach. This study examined the attitudes and beliefs of Indian physiotherapists regarding non-specific CLBP (NSCLBP) using the Pain Attitudes and Beliefs Scale for Physiotherapists (PABS-PT) and explored associations between belief orientation and treatment choices. Ninety-six physiotherapists from Bangalore, India, participated in a questionnaire-based cross-sectional survey. Data were collected via face-to-face interviews and analyzed using descriptive statistics, Pearson correlation, and logistic regression in SPSS v26 (p<0.05). Participants demonstrated moderate biomedical and strong biopsychosocial orientations. Stretching was universally practiced; other treatments varied. Higher biomedical scores predicted bed rest prescription, whereas stronger biopsychosocial orientation predicted use of the McKenzie method and cupping therapy. Findings suggest a blend of traditional and modern beliefs, with some reliance on outdated practices. Educational interventions promoting the biopsychosocial model may improve patient outcomes.\nKEY WORDS: Attitudes, beliefs, biomedical orientation, biopsychosocial model, low back pain, physiotherapy.",
+  "tldr": "The attitudes and beliefs of Indian physiotherapists regarding non-specific CLBP using the Pain Attitudes and Beliefs Scale for Physiotherapists and explored associations between belief orientation and treatment choices.",
+  "year": 2026,
+  "venue": "International Journal of Physiotherapy and Research",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Abdur Rahman",
+   "Ranjeet Kumar",
+   "Snehanjali Sahu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ab9d4c124af8b8a63112ff1d70ddcaa8dd4eba2c",
+  "paper_id": "doi:10.16965/ijpr.2025.150",
+  "doi": "10.16965/ijpr.2025.150",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.ijmhr.org/ijpr.14.2/IJPR.2025.150.pdf",
+  "published_iso": "2026-04-11"
+ },
+ {
+  "title": "Multidimensional proteomics and explainable AI feature selection identify cross-platform lung cancer molecular signature in blood plasma.",
+  "title_norm": "multidimensional proteomics and explainable ai feature selection identify cross ",
+  "abstract": "BACKGROUND\nLung cancer is the leading cause of cancer mortality worldwide despite the availability of low-dose computed tomography (LDCT) for screening in high-risk populations.\n\n\nMETHODS\nTo develop an approach and identify blood-based protein signatures for lung cancer that can be deployed across platforms, we combined data-independent acquisition mass-spectrometry (DIA-MS) and proximity extension assay (PEA) with explainable artificial intelligence (XAI)-led machine learning (ML) for plasma-based biomarker discovery. Using a cohort of 490 lung cancer patients and 124 matched controls, ML models were trained to predict lung cancer and XAI was used to characterise networks of model-consistent features. We then introduced a DNA-aptamer based proteomic approach to assess cross-platform concordance and define a cross-platform signature. This signature was subsequently evaluated using an external cohort.\n\n\nRESULTS\nHere we show that ML models achieve an AUROC of 0.91 [95% CI: 0.88-0.93] and 0.97 [95% CI: 0.92-0.98] in DIA-MS and PEA, respectively, using a 80/20% train/holdout split. XAI further characterises networks of model-consistent features related to chemotaxis, cell adhesion, wound healing and immune response. Introduction of the DNA-aptamer proteomic approach identifies a cross-platform signature, with performances of 0.88 [95% CI: 0.80-0.90] and 0.88 [95% CI: 0.81-0.95] in DIA-MS and PEA, respectively. Assessment of this signature in an external cohort separates lung cancer from control cases.\n\n\nCONCLUSIONS\nThis study develops an approach combining multi-dimensional proteomics with XAI-ML and demonstrates the characterisation of cross-platform biomarker signatures for lung cancer.",
+  "tldr": "This study develops an approach combining multi-dimensional proteomics with XAI-ML and demonstrates the characterisation of cross-platform biomarker signatures for lung cancer.",
+  "year": 2026,
+  "venue": "Communications Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Nikola I. Gushterov",
+   "Luke Hankey",
+   "Iliyana Kaneva",
+   "Mrunmayee Dupalliwar",
+   "Junetha Syed",
+   "E. Mi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b4021c95ed71376a03fb9457da465ff339edc561",
+  "paper_id": "doi:10.1038/s43856-026-01701-8",
+  "doi": "10.1038/s43856-026-01701-8",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1038/s43856-026-01701-8",
+  "published_iso": "2026-06-05"
+ },
+ {
+  "title": "Real-world complications, utilization patterns, and patient selection for the vertiflex interspinous process device: A national cohort analysis",
+  "title_norm": "real world complications utilization patterns and patient selection for the vert",
+  "abstract": "Background context The Vertiflex interspinous process device (IPD) offers a minimally invasive alternative for moderate lumbar spinal stenosis (LSS) and is the only FDA-approved stand-alone interspinous spacer. While initial trials demonstrated favorable short-term outcomes, concerns remain regarding long-term efficacy, high revision rates, and patient selection criteria. Purpose To evaluate complications, utilization trends, and patient selection patterns for Vertiflex IPD using a national insurance database. Study design Retrospective cohort study using a national insurance claims database. Patient sample Patients undergoing Vertiflex IPD placement between 2017 and 2023 were identified from the PearlDiver Mariner Database. For comparative analyses of patient selection and annual utilization trends, a reference cohort of patients who underwent single or multi-level lumbar laminectomy or laminotomy without fusion was identified. Outcome measures 30-day complications, two-year reoperation rates, predictors of reoperation, predictors of IPD utilization compared to lumbar laminectomy/laminotomy, trends in opioid use, and relative annual utilization were investigated. Methods Univariate logistic regression and multivariable logistic regression controlling for age, gender, and Elixhauser Comorbidity Index (ECI) were used to evaluate patient factors as predictors of Vertiflex IPD selection and reoperation following Vertiflex IPD placement. Two-year cumulative incidence of reoperation was estimated using Kaplan–Meier survival analysis. Bonferroni correction was applied for multiple comparisons (significance threshold p < 0.0042). Results A total of 6321 patients underwent Vertiflex IPD placement, with 42.2% receiving multi-level implants and 92.5% of procedures performed by pain medicine physicians. The cohort had a mean age of 71.8 ± 8.8 years, mean ECI of 6.6 ± 3.9, and was 55.4% female. Predictors of Vertiflex utilization compared to surgical decompression included older age (70-79: aOR 2.29; 80-99: OR 3.54) female gender (aOR: 1.60), Medicare (aOR: 1.68) or Medicaid insurance (aOR: 1.28), residence in the West (aOR: 1.49) or Southern U.S. (aOR: 1.26), and a higher comorbidity burden, defined as ECI ≥5 (aOR: 1.45) (all p < 0.01). The Kaplan–Meier two-year cumulative incidence of reoperation was 6.30%. Opioid utilization decreased from 54.28% at baseline to 29.44% at 12 months (absolute reduction 24.84%, p < 0.001). Vertiflex usage rose from 0.21% of total decompressions in 2017 to 1.57% in 2020, then declined to 0.80% in 2022. Conclusion Vertiflex IPD is predominantly used in older patients with greater comorbidity burden compared to those undergoing surgical lumbar decompression, consistent with selection of a less-invasive option for higher-risk patients. The two-year reoperation rate observed in this real-world cohort (6.30%) is lower than earlier FDA trial reports; however, cross-study comparisons were not risk-adjusted and should be interpreted with caution.",
+  "tldr": "Vertiflex IPD is predominantly used in older patients with greater comorbidity burden compared to those undergoing surgical lumbar decompression, consistent with selection of a less-invasive option for higher-risk patients.",
+  "year": 2026,
+  "venue": "Interventional Pain Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "William J. Karakash",
+   "Henry Avetisian",
+   "Ishan Shah",
+   "Matthew C. Gallo",
+   "R. Alluri",
+   "Gene Tekmyster"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "94003c649e656c65c4accfb95c7f8addd02762f3",
+  "paper_id": "doi:10.1016/j.inpm.2026.100760",
+  "doi": "10.1016/j.inpm.2026.100760",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/94003c649e656c65c4accfb95c7f8addd02762f3",
+  "published_iso": "2026-04-07"
+ },
+ {
+  "title": "Patient Adherence and Device Preference in Inhalational Therapy Among COPD and Asthma Patients: A Cross-Sectional Study from a Tertiary Care Centre",
+  "title_norm": "patient adherence and device preference in inhalational therapy among copd and a",
+  "abstract": "Background: Chronic Obstructive Pulmonary Disease (COPD) is condition that can easily exacerbate if compliance and adherence to therapy are low. Successful management of COPD and asthma depends greatly on patients following inhalational therapy regimens and using prescribed devices correctly. Nevertheless, problems such as non-adherence, improper technique, and unsuitable device substitution frequently undermine treatment effectiveness.\nAim: The objectives of this study were to determine adherence of patients to prescribed therapy and to identify reasons and possible causes of low compliance to therapy.\nMaterial and method: This Cross-sectional analytical study was conducted on OPD and IPD patients of COPD and asthma. Through the use of a pre-validated questionnaire, demographic details, current therapy and responses about adherence and therapeutic preference were collected.\nResult: Out of 90 patients enrolled 77.8% demonstrated good adherence to inhalational therapy. The mean number of acute exacerbations experienced annually after starting therapy was 2.9 ± 1.4 attacks. A further 27.8% of non-adherent patients indicated that the timing of the medication during the day posed a challenge. Device preference was influenced by ease of use, availability, and prior instruction. 72.2% patients preferred MDI + Spacer, while 27.8% patients preferred DPI. Poor adherence was significantly associated with increased frequency of exacerbations (p < 0.05).\nConclusion: Non-adherence and improper use of inhalational therapy remain major challenges. Patient education, standardized prescribing practices, and pharmacist training are essential to improve adherence and therapeutic outcomes. Personalized device selection based on patient capability and preference may further enhance treatment compliance.\n\nKeywords: COPD, asthma, adherence, inhaler devices, device preference, inhalational therapy, exacerbation.",
+  "tldr": "Non-adherence and improper use of inhalational therapy remain major challenges and patient education, standardized prescribing practices, and pharmacist training are essential to improve adherence and therapeutic outcomes.",
+  "year": 2026,
+  "venue": "International journal of science and healthcare research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Y. Karandikar",
+   "S. Ingole",
+   "Paulami Deshmukh",
+   "Siddhika Dua"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b327c972843c4ca25c10632d6ceee1a1f7a4adcf",
+  "paper_id": "doi:10.52403/ijshr.20260210",
+  "doi": "10.52403/ijshr.20260210",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/b327c972843c4ca25c10632d6ceee1a1f7a4adcf",
+  "published_iso": "2026-05-05"
+ },
+ {
+  "title": "Development and validation of a tumor-derived CXCL1 qPCR assay to support patient selection for anti-CXCL1 therapeutics in bladder cancer",
+  "title_norm": "development and validation of a tumor derived cxcl1 qpcr assay to support patien",
+  "abstract": "The CXCR2-CXCL1 axis is critical in tumorigenesis, specifically, CXCL1 is a secreted chemokine implicated in tumor progression, angiogenesis, and immune modulation. Although elevated CXCL1 expression has been associated with poor outcomes in cancers, its evaluation by immunohistochemistry (IHC) is limited by diffusion and stromal expression. We developed a qPCR-based assay to objectively quantify CXCL1 mRNA in formalin-fixed, paraffin-embedded (FFPE) tumor specimens. We analytically validated the CXCL1 qPCR assay using FFPE tissues from muscle-invasive bladder cancer (MIBC) patients. Assay performance was evaluated across preanalytical (tissue preparation, storage conditions), analytical (RNA input, quality, necrosis), and reproducibility parameters. The assay was then applied to a cohort of 47 MIBC patients who underwent radical cystectomy after neoadjuvant chemotherapy, and qPCR expression values were validated against RNA-seq TPM. The assay showed high concordance between fresh frozen and FFPE tissues (P = 0.78), stable RNA profiles under appropriate storage, and robust performance across a 5–100 ng input range when RNA DV200 exceeded 15%. Expression remained reliable in samples with up to 80% necrosis. Inter-operator reproducibility was strong (Pearson r = 0.80). In the clinical cohort, CXCL1 expression by qPCR showed excellent agreement with RNA-seq expression in 47 MIBC patients (Pearson r = 0.88), confirming the assay's robustness and cross-platform validity. We present a robust, analytically validated qPCR assay for quantifying CXCL1 expression in FFPE tumor specimens. The assay demonstrated excellent concordance with RNA-seq expression values, supporting its reliability for measuring CXCL1 mRNA expression in bulk tumor specimens and its potential utility as a companion diagnostic in future CXCR-2-CXCL1-targeted clinical trials.",
+  "tldr": "The qPCR-based assay demonstrated excellent concordance with RNA-seq expression values, supporting its reliability for measuring CXCL1 mRNA expression in bulk tumor specimens and its potential utility as a companion diagnostic in future CXCR-2-CXCL1-targeted clinical trials.",
+  "year": 2026,
+  "venue": "Experimental and molecular pathology (Print)",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Toru Sakatani",
+   "Sunao Tanaka",
+   "Kaoru Murakami",
+   "Cynthia Jinno",
+   "F. Aguilar",
+   "C. Bresee"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "968213c670ec0f5413d7d76db6a82cee5af22a2f",
+  "paper_id": "doi:10.1016/j.yexmp.2026.105039",
+  "doi": "10.1016/j.yexmp.2026.105039",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1016/j.yexmp.2026.105039",
+  "published_iso": "2026-03-16"
+ },
+ {
+  "title": "Causal Stability Selection",
+  "title_norm": "causal stability selection",
+  "abstract": "Identifying covariates that modify treatment effects is a central problem in causal inference. Yet existing data-adaptive procedures do not provide finite-sample control over the expected number of false discoveries, risking spurious findings that fail to replicate. We introduce causal stability selection, an algorithm that combines cross-fitted estimation of conditional average treatment effects with integrated path stability selection. The method accommodates arbitrary treatment effect estimators and arbitrary base selectors, and produces a selection set with an explicit, non-asymptotic bound on the expected number of false positives. Under standard causal identifying assumptions and regularity conditions on the base selector, we prove that the estimated selection probabilities converge to their oracle counterparts at the rate of the underlying treatment effect estimator. This establishes a direct connection between treatment effect estimation and effect modifier discovery. We illustrate the method on a randomized trial in oncology and on observational data on maternal smoking and infant birthweight.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Falco J. Bargagli-Stoffi",
+   "Omar Melikechi"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "05adee554c5ce2b0041bcb5944ecb1ac3b7d31c3",
+  "paper_id": "arxiv:2605.09300",
+  "doi": "",
+  "arxiv_id": "2605.09300",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/05adee554c5ce2b0041bcb5944ecb1ac3b7d31c3",
+  "published_iso": "2026-05-10"
+ },
+ {
+  "title": "Non-Invasive Blood Glucose Estimation from Exhaled Breath: Patient-Level Validation of a Compact Electronic Nose Approach",
+  "title_norm": "non invasive blood glucose estimation from exhaled breath patient level validati",
+  "abstract": "Non-invasive blood glucose estimation from exhaled breath has been proposed as a painless alternative to repeated capillary measurements; however, performance evaluation remains challenging in small-sample settings. This study investigates the estimation of blood glucose from human breath using volatile organic compound (VOC) signals acquired with an electronic nose. Responses from three metal-oxide sensor channels sensitive to CO, alcohol, and acetone were collected from 58 individuals, with one measurement per subject, and analyzed using strictly patient-level five-fold cross-validation, in which test folds comprised only real subjects. Two experimental factors were examined. First, model performance was evaluated with and without an additional interpretable alcohol–acetone log-ratio capturing relative variation between compounds. Second, model training was performed using either real data only or fold-wise tabular synthetic augmentation generated via a Gaussian copula fitted exclusively on training subjects, while evaluation remained strictly real-only. Under real-only training, classical machine learning models achieved the lowest prediction errors (approximately 6–7 mg/dL), whereas under synthetic augmentation FTTransformer was the best-performing deep learning model. This findings should be understood as a constrained proof-of-concept analysis rather than as evidence of diagnostic capability or clinical readiness.",
+  "tldr": "The estimation of blood glucose from human breath using volatile organic compound signals acquired with an electronic nose using FTTransformer was the best-performing deep learning model and classical machine learning models achieved the lowest prediction errors.",
+  "year": 2026,
+  "venue": "Applied Informatics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Alberto Gudiño-Ochoa",
+   "E. Ruiz‐Velázquez",
+   "J. García-Rodríguez",
+   "Raquel Ochoa-Ornelas",
+   "Sofia Uribe-Toscano"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "a267dea665c992ec5b0abc169caac0b9e452ae49",
+  "paper_id": "doi:10.3390/ai7060213",
+  "doi": "10.3390/ai7060213",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/ai7060213",
+  "published_iso": "2026-06-11"
+ },
+ {
+  "title": "Sensitivity analysis of Kriging to variogram model selection and spatial continuity direction in support of sustainable mineral resoursce management (SDGs 9 and 12)",
+  "title_norm": "sensitivity analysis of kriging to variogram model selection and spatial continu",
+  "abstract": "\n The research examines how ordinary kriging reponds to changes in both the theoretical variogram model-Spherical, Exponential, and Gaussian-and the direction of spatial continuity. The analysis was carried out using 80 borehole samples containing galena (PbS) grades. Empirical variograms were built and fitted, and their influence on kriging estimation was examined through cross-validation using the correlation coefficien (r), coefficient of determination (r\n 2\n ), standard error (SE), and root mean square error (RMSE). The results show that different variogram models and anisotropy directions can noticeably shift the kriging output. Among all combinations, the Exponential model at 45° produced the most stable and convincing performance, with the highest correlation (r = 0.825, r² = 0.680) and the lowest RMSE (0.510). This pattern suggests that PbS mineralization in the study area demonstrates a moderate level of spatial continuity aligned with the main geological trend. The Gaussian model produced smoother surfaces but tended to reduce local variability, while the Spherical model showed comparatively higher residual errors. Overall, selecting an appropriate variogram model and anisotropy direction is essential for producing kriging estimates that are both geologically reasonable and statistically reliable.\n",
+  "tldr": "",
+  "year": 2026,
+  "venue": "E3S Web of Conferences",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Epafras Meihaga",
+   "Eprilia Simamora",
+   "E. Leka",
+   "Indra Herlamba Siregar",
+   "Shafa Maulidya Budiyono",
+   "Husna Toibiah"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "8b6559deea595a4ad186ea359885abc297fc932a",
+  "paper_id": "doi:10.1051/e3sconf/202669601022",
+  "doi": "10.1051/e3sconf/202669601022",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2026/14/e3sconf_icssf2026_01022.pdf",
+  "published_iso": null
+ },
+ {
+  "title": "Nutritional Risk Screening by Trained Nurses in Patients Admitted to Internal Medicine and Orthopaedics: Results From the VAL-NUT Cross-Sectional Study.",
+  "title_norm": "nutritional risk screening by trained nurses in patients admitted to internal me",
+  "abstract": "AIMS\nTo assess the prevalence of malnutrition risk, especially of undernutrition, among patients admitted to the Internal Medicine and Orthopaedics wards at Michele and Pietro Ferrero Hospital, Italy, using the Nutritional Risk Screening 2002 (NRS-2002) tool, administered by trained nursing staff, and to evaluate the adherence to related care interventions.\n\n\nDESIGN\nCross-sectional study.\n\n\nMETHODS\nWe included 248 adult patients, screened by trained nurses for nutritional risk within 48 h of admission using the NRS-2002 tool, which takes into account patients' Body Mass Index, recent weight loss, reduced dietary intake, and disease severity. Information on nursing interventions was also collected.\n\n\nRESULTS\nWe identified 36 subjects at risk of malnutrition with NRS ≥ 3. Prevalence was higher in Internal Medicine, reflecting differences in patient characteristics and clinical complexity. Patients at risk were older, had longer hospital stays, and higher risks of falls and pressure sores. Nursing interventions such as proper meal selection, administration of hypercaloric-hyperproteic supplements, and completion of food diary were implemented in most cases, although adherence was not complete. Post-training questionnaire showed that, overall, nurses integrated nutritional screening into practice, but areas for improvement were identified.\n\n\nCONCLUSION\nResults confirmed the high prevalence of malnutrition risk in hospitalised patients, especially in Internal Medicine. Proper training and empowerment can enable nurses to effectively identify and manage patients at intermediate risk of malnutrition.\n\n\nIMPLICATIONS FOR THE PROFESSION AND/OR PATIENT CARE\nNurses can play key roles in hospital nutritional care by facilitating early identification and appropriate management of patients at malnutrition risk.\n\n\nIMPACT\nMalnutrition is very common among inpatients. Trained and empowered nurses can perform nutritional screening at admission to identify and early manage patients at risk, thereby helping to prevent increased morbidity, mortality and healthcare costs.\n\n\nREPORTING METHOD\nSTROBE guidelines.\n\n\nPATIENT OR PUBLIC CONTRIBUTION\nNone.",
+  "tldr": "Results confirmed the high prevalence of malnutrition risk in hospitalised patients, especially in Internal Medicine, and trained and empowered nurses can perform nutritional screening at admission to identify and early manage patients at risk, thereby helping to prevent increased morbidity, mortality and healthcare costs.",
+  "year": 2026,
+  "venue": "Journal of Clinical Nursing",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Luisella Canta",
+   "E. Lenta",
+   "Francesca Savigliano",
+   "Chiara Grasso",
+   "Silvano Andorno",
+   "R. Sperlinga"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "ed41e686aae524bc03dbab010e60fe1e1db9943c",
+  "paper_id": "doi:10.1111/jocn.70193",
+  "doi": "10.1111/jocn.70193",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/ed41e686aae524bc03dbab010e60fe1e1db9943c",
+  "published_iso": "2026-01-11"
+ },
+ {
+  "title": "Determinants of Orthodontist Selection Among Adolescents: The Role of Digital Information Sources",
+  "title_norm": "determinants of orthodontist selection among adolescents the role of digital inf",
+  "abstract": "Purpose Adolescents are among the primary recipients of orthodontic treatment and are active users of digital platforms. While digital environments are increasingly associated with healthcare-related perceptions, orthodontist selection is a multifactorial process influenced by various clinical, professional, and informational factors. This study aimed to evaluate adolescents’ orthodontist selection criteria and to examine the role of digital information sources within this decision-making process. Patients and Methods This cross-sectional study included 180 adolescent patients (aged 11–18 years) who attended an initial orthodontic consultation at a dentistry faculty. Data were collected using a self-administered 63-item questionnaire assessing sociodemographic characteristics, digital information-seeking behaviors, and orthodontist selection criteria. Of these, 45 items constituted the multidimensional Digital Determinants of Orthodontist Selection Instrument (DDOSI), which was developed to evaluate factors influencing orthodontist selection and demonstrated high internal consistency (Cronbach’s α > 0.930). Statistical analyses included chi-square tests, exploratory factor analysis, and group comparisons using appropriate parametric and nonparametric tests. Results Participants reported an average daily use of digital platforms of 3 ± 1.01 hours. Google (41.1%) was the most frequently used information source, whereas Instagram (28.3%) was the most commonly used social media platform. A majority of adolescents reported searching online for health-related information (75.6%) and aesthetic procedures (57.2%). The most influential criterion in orthodontist selection was clinic cleanliness (22.7%), followed by the orthodontist’s professional confidence/enthusiasm (9.3%) and the use of up-to-date technological equipment (7.6%). Significant differences were observed according to age, gender, socioeconomic status, and parental education level (p < 0.05). Conclusion Adolescents’ orthodontist selection is primarily driven by clinical and professional factors. Digital information sources play a complementary role by supporting information acquisition and shaping perceptions rather than acting as primary determinants in decision-making.",
+  "tldr": "Digital information sources play a complementary role by supporting information acquisition and shaping perceptions rather than acting as primary determinants in decision-making within adolescents’ orthodontist selection process.",
+  "year": 2026,
+  "venue": "Patient Preference and Adherence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ayça Üstdal Güney",
+   "Beyza Deniz Türkoğlu",
+   "F. Kadioglu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "70d9d3c6796ce9ce74e482dec76801886748a7a2",
+  "paper_id": "doi:10.2147/PPA.S609175",
+  "doi": "10.2147/PPA.S609175",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.dovepress.com/article/download/116061",
+  "published_iso": "2026-06-01"
+ },
+ {
+  "title": "The Impact of the L1/L2 Ratio on Selection Stability and Solution Sparsity along the Elastic Net Regularization Path in High-Dimensional Genomic Data",
+  "title_norm": "the impact of the l1 l2 ratio on selection stability and solution sparsity along",
+  "abstract": "High-dimensional genomic datasets (p>n) pose persistent challenges for predictive modeling and biomarker-oriented feature selection due to multicollinearity and instability of selected feature sets under resampling. Although Elastic Net is widely used to address correlated predictors via combined L1/L2 regularization, the practical role of the L1/L2 mixing ratio (α) is often treated as a secondary tuning choice driven primarily by predictive accuracy. This study investigates how varying α shapes the trade-off among selection stability, solution sparsity, and predictive performance along the Elastic Net regularization path. Experiments were conducted using the publicly available METABRIC breast cancer cohort (n = 1,964) with 21,113 gene expression features and a binary overall survival status outcome. Logistic regression with Elastic Net penalty was fitted across a grid of α values, with the regularization strength (λ) selected by cross-validation. Feature selection stability was evaluated under repeated resampling using the Jaccard index, Dice coefficient, and Adjusted Rand Index (ARI), while sparsity was summarized by the average number of non-zero coefficients; predictive performance was assessed using AUC, accuracy, and F1-score. Results show a monotonic decline in stability as α increases: α = 0.2 yields the highest stability (Jaccard 0.324, Dice 0.487, ARI 0.434), whereas LASSO (α = 1.0) produces the lowest stability (Jaccard 0.278, Dice 0.431, ARI 0.400). In contrast, predictive performance varies only marginally across α (AUC 0.696–0.704; accuracy 0.666–0.671; F1-score 0.738–0.742), while sparsity changes substantially (average selected features 110–204). Coefficient path analyses further illustrate abrupt shrinkage under LASSO versus smoother, group-preserving shrinkage under Elastic Net, consistent with improved reproducibility under lower-to-moderate α. Frequency-of-selection analysis highlights genes repeatedly selected across resampling, supporting interpretability of stable configurations without claiming causal biomarker validity. Overall, the findings demonstrate that α is a substantive modeling choice that materially affects stability and sparsity even when accuracy is similar, motivating stability-aware tuning for high-dimensional genomic prediction and reproducible feature discovery.",
+  "tldr": "It is demonstrated that α is a substantive modeling choice that materially affects stability and sparsity even when accuracy is similar, motivating stability-aware tuning for high-dimensional genomic prediction and reproducible feature discovery.",
+  "year": 2026,
+  "venue": "JOURNAL OF APPLIED INFORMATICS AND COMPUTING",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Fani Fahira",
+   "Kusman Sadik",
+   "C. Suhaeni",
+   "Agus M Soleh"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "07993b3d8900ed55025915f53a9ecde2784bea13",
+  "paper_id": "doi:10.30871/jaic.v10i1.12059",
+  "doi": "10.30871/jaic.v10i1.12059",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://jurnal.polibatam.ac.id/index.php/JAIC/article/download/12059/3354",
+  "published_iso": "2026-02-04"
+ },
+ {
+  "title": "Exploring attitudes and acceptance of artificial intelligence in multiple sclerosis from the patient perspective",
+  "title_norm": "exploring attitudes and acceptance of artificial intelligence in multiple sclero",
+  "abstract": "Artificial intelligence (AI) is increasingly being integrated into healthcare, particularly in data-intensive chronic diseases that rely on longitudinal monitoring and shared decision-making. Multiple sclerosis is a prototypical example of such care, but real-world benefit will depend on whether people accept AI support in different clinical roles. We conducted a cross-sectional, web-based survey among 241 people with MS (pwMS) to assess comfort with AI across eight clinical domains and to identify predictors of acceptance. We derived an artificial-intelligence attitudes composite with high internal consistency (Cronbach alpha = 0.90). Overall acceptance was moderate (mean 3.39 {+/-} 0.78). Acceptance differed across domains, demonstrating a responsibility gradient: comfort was highest for supportive applications such as chronic management (54.4%) and symptom screening (50.2%), but lower for treatment selection (38.6%) and diagnosis (35.3%; P < 0.001). In multivariable models, frequent general AI use (at least weekly; 30.7%) was the strongest independent predictor of acceptance (P < 0.001). Acceptance also differed by region (Eastern vs Western Germany, P = 0.025), whereas clinical disability was not significantly associated. Older age was associated with lower acceptance of AI-supported management. Most participants viewed AI as a logistical support tool but, assuming equal diagnostic accuracy, 78.8% preferred joint artificial-intelligence-clinician decision-making with clinician final responsibility. These findings indicate that acceptance is context-dependent and aligns more closely with prior familiarity than with disease severity. Implementation should move beyond technical validation to transparent, clinician-led 'human-in-the-loop' workflows with explicit accountability and staged adoption beginning with low-risk use cases.",
+  "tldr": "Findings indicate that acceptance is context-dependent and aligns more closely with prior familiarity than with disease severity, and implementation should move beyond technical validation to transparent, clinician-led 'human-in-the-loop' workflows with explicit accountability and staged adoption beginning with low-risk use cases.",
+  "year": 2026,
+  "venue": "medRxiv",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Hernan Inojosa",
+   "L. Masanneck",
+   "Isabel Voigt",
+   "D. Schriefer",
+   "Nele von Horsten",
+   "Judith Wenk"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "c0e4d69abdd3c9d270d67bc4c58795009c33fb7b",
+  "paper_id": "doi:10.1371/journal.pdig.0001236",
+  "doi": "10.1371/journal.pdig.0001236",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journals.plos.org/digitalhealth/article/file?id=10.1371/journal.pdig.0001236&type=printable",
+  "published_iso": "2026-01-30"
+ },
+ {
+  "title": "Assessment of Patient Satisfaction with TB Care Services in Southern Afghanistan",
+  "title_norm": "assessment of patient satisfaction with tb care services in southern afghanistan",
+  "abstract": "Background Patient satisfaction is an important measure of high-quality TB care. However, no study has investigated patient satisfaction with TB care services in Afghanistan. Therefore, this study aims to assess patient satisfaction with TB care services in Southern Afghanistan. Methods Between October and December 2025, a cross-sectional study was carried out among adult TB patients, who were randomly selected from six TB care centers in Southern Afghanistan. The outcome variable was patient satisfaction, assessed by the Patient Satisfaction Questionnaire-18 (PSQ-18). Bivariate and multivariable logistic regression models were fitted to identify factors associated with patient dissatisfaction. Results Of 413 patients, 44.5% (95% CI: 39.6%–49.4%) were dissatisfied. The domains with the lowest satisfaction scores were financial aspects, followed by time spent with doctors. Patients living in rural areas (AOR = 1.72; 95% CI: 1.07–2.77), with lower household income (AOR = 1.73; 95% CI: 1.07–2.79), incurring out-of-pocket treatment costs (AOR = 1.68; 95% CI: 1.06–2.67), being in the continuation phase (AOR = 1.83; 95% CI: 1.12–2.98), not receiving counselling (AOR = 7.25; 95% CI: 3.86–13.61), and currently smoking (AOR = 2.05; 95% CI: 1.16–3.60) had greater odds of dissatisfaction with TB care. Conclusion Nearly half of the TB patients were not satisfied with TB care. Policymakers and healthcare providers should address the determinants of dissatisfaction, particularly socioeconomic barriers, healthcare inequities, limited counselling, and regional disparities, to improve TB care programs in Southern Afghanistan.",
+  "tldr": "Policymakers and healthcare providers should address the determinants of dissatisfaction, particularly socioeconomic barriers, healthcare inequities, limited counselling, and regional disparities, to improve TB care programs in Southern Afghanistan.",
+  "year": 2026,
+  "venue": "Patient Preference and Adherence",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Muhammad Haroon Stanikzai",
+   "Hazratullah Bariz",
+   "Zabihullah Anwary",
+   "Ahmad Haroon Baray",
+   "Jawad Shirzad",
+   "O. Dadras"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "21efd683bda709e3bc684bbc71d69ae33d9a727b",
+  "paper_id": "doi:10.2147/PPA.S602353",
+  "doi": "10.2147/PPA.S602353",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/21efd683bda709e3bc684bbc71d69ae33d9a727b",
+  "published_iso": "2026-04-01"
+ },
+ {
+  "title": "Perceived Healthcare Quality, Patient Satisfaction, and Loyalty in Egypt Health Insurance Organization: A Multivariate Analysis",
+  "title_norm": "perceived healthcare quality patient satisfaction and loyalty in egypt health in",
+  "abstract": "",
+  "tldr": "Satisfaction mediated the relationship between service quality and loyalty, substantially strengthening predictive power, and effective communication, clinical competency, organizational consistency, and responsive care are central drivers of patient satisfaction and loyalty in HIO hospitals.",
+  "year": 2026,
+  "venue": "medRxiv",
+  "publication_types": [
+   "Review"
+  ],
+  "authors": [
+   "D. Galal",
+   "M. Ahmed",
+   "E. A. Abd El-Wahab",
+   "B. Abdelaziz"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0e562f6e19ab369480b6dd5470ce7019883c12ec",
+  "paper_id": "doi:10.64898/2026.01.05.26343430",
+  "doi": "10.64898/2026.01.05.26343430",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/0e562f6e19ab369480b6dd5470ce7019883c12ec",
+  "published_iso": "2026-01-05"
+ },
+ {
+  "title": "Toward evidence-based prescription of prosthetic ankle-foot devices: A multisite randomized crossover trial identifying performance-based, patient-reported, and biomechanical parameters sensitive to device type",
+  "title_norm": "toward evidence based prescription of prosthetic ankle foot devices a multisite ",
+  "abstract": "Prescription of prosthetic ankle-foot devices is constrained by imprecise clinical guidelines and inconsistent scientific evidence, hindering optimal device selection for individuals with lower limb loss. This multisite, prospective, randomized crossover study aimed to identify patient-reported, performance-based, and biomechanical parameters sensitive to ankle-foot device type, providing a foundation for more objective and individualized prescription practices. Ninety-one individuals with unilateral transtibial limb loss completed the crossover trial, and 13 control participants without musculoskeletal impairment were enrolled to provide normative reference data. Participants were fitted with duplicate sockets and randomized to trial three ankle-foot device types: energy storing and returning, articulating, and powered. Participants were heterogeneous in demographic characteristics, including veterans, service members, and civilians. After one week of acclimation per device, participants completed performance-based (6-minute walk, Timed Up and Go, Four Square Step Test, Stair and Hill Assessment Indices, Amputee Mobility Predictor) and patient-reported (Prosthesis Evaluation Questionnaire, 12-Item Short Form Health Survey, Orthotics and Prosthetics Users’ Survey) assessments; a subset (n = 29 completed) underwent full-body gait analysis to capture detailed biomechanical parameters. Biomechanical outcomes demonstrated the greatest sensitivity to device type, with 19 distinct parameters, primarily at the ankle, highlighting ankle mechanics as a key determinant of differences among prosthetic devices. Five Prosthesis Evaluation Questionnaire subscales were sensitive to device type, while performance-based measures showed no significant effects. Results revealed a dichotomy between biomechanical and patient-reported outcomes: Biomechanical parameters were more similar to control values for powered devices, whereas patient-reported outcomes favored non-powered devices. Linear discriminant analysis identified key gait features, including peak plantarflexion during preswing and peak ankle moment, which most strongly contributed to group separation and clinical discrimination. These findings identified distinct biomechanical and patient-reported parameters sensitive to ankle-foot device type and highlight the need for evidence-based, individualized prosthetic prescription to optimize device selection and improve patient outcomes.",
+  "tldr": "The findings identified distinct biomechanical and patient-reported parameters sensitive to ankle-foot device type and highlight the need for evidence-based, individualized prosthetic prescription to optimize device selection and improve patient outcomes.",
+  "year": 2026,
+  "venue": "PLoS ONE",
+  "publication_types": [
+   "Study",
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Jason T Maikos",
+   "Alexis N. Sidiropoulos",
+   "John M Chomack",
+   "David V Herlihy",
+   "Brad D Hendershot",
+   "Alison L. Pruziner"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a7963487b302fa33c1dc276350dbcc719c8d6798",
+  "paper_id": "doi:10.1371/journal.pone.0352644",
+  "doi": "10.1371/journal.pone.0352644",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0352644&type=printable",
+  "published_iso": "2026-07-02"
+ },
+ {
+  "title": "Abstract 7527: Sequential 3D functional profiling shows preserved drug resistance and sensitivity profiles after neoadjuvant treatment in an ovarian cancer patient",
+  "title_norm": "abstract 7527 sequential 3d functional profiling shows preserved drug resistance",
+  "abstract": "\n \n \n Despite standard platinum-based doublet therapy, most patients with advanced ovarian cancer do eventually relapse[1], and subsequent therapies exhibit variable benefit. Functional precision assays can guide treatment selection and reduce exposure to ineffective therapies. Here we used a multiplexed 3D functional profiling platform on specimens collected before and after neoadjuvant treatment, capturing evolving cytotoxic and antiproliferative responses and identifying effective treatment options.\n \n \n \n Fresh specimens were obtained from a patient with high-grade serous ovarian carcinoma: a baseline ascites sample from stage III disease, and a surgical biopsy sample collected at stage IV disease after neoadjuvant carboplatin-paclitaxel treatment. Specimens were processed to obtain ex-vivo microtumors[2] and exposed to NCCN-recommended therapies. After 4 days of drug exposure, multiplexed viability and proliferation profiling was performed[3]. Four-parameter logistic dose-response curves were fitted, and differences (Δ) in cytotoxic and antiproliferative efficacies at standardized drug concentrations between the baseline and post-treatment samples were calculated.\n \n \n \n The carboplatin paclitaxel combination showed moderate cytotoxic (0.37, estimated 95% CI [0.34-0.41]) and antiproliferative effects (0.37 [0.36-0.39]) before and after neo-adjuvant treatment (0.30 [0.25-0.36] and 0.33 [0.31-0.36]), aligning with the limited objective tumor response. VAC (vincristine, actinomycin, and cyclophosphamide) demonstrated high cytotoxic and antiproliferative efficacy before (0.85, [0.75-0.90], and 0.97 [0.92-0.99]) and after therapy (0.73 [0.64-0.78], and 0.99 [0.94-1.00]). Interestingly, the PARP-inhibitors olaparib and rucaparib showed limited cytotoxicity (0.10 [0.08-0.12] and 0 [0-0.08]) but pronounced antiproliferation (0.60 [0.53-0.70] and 0.58 [0.49-0.74]) before the treatment with no material change after it.\n \n \n \n Sequential ex-vivo multiplexed profiling of this advanced ovarian cancer revealed that neoadjuvant carboplatin paclitaxel minimally altered cytotoxic and antiproliferative drug response sensitivity and resistance patterns to VAC and PARP inhibitors. Thus, pre-treatment functional profiling, when tumor tissue is readily available, might provide useful follow-on treatment options to avoid exposure to ineffective regimens in the future. [1] Pignata S et al., Treatment of recurrent ovarian cancer. Ann Oncol. 2017 [2] Apfel C. Preparation of cells, cell aggregates and tissue fragments. Published October 2014 [3] Apfel C et al., High-throughput multiplexed sensitivity and resistance assay. US Patent US 12,312,631 B1\n \n \n \n Chiara Maestri, Ivan Trus, Rajeshwar Nitiyanandan, Ricardo J. Parker, Chris Apfel, . Sequential 3D functional profiling shows preserved drug resistance and sensitivity profiles after neoadjuvant treatment in an ovarian cancer patient [abstract]. In: Proceedings of the American Association for Cancer Research Annual Meeting 2026; Part 1 (Regular Abstracts); 2026 Apr 17-22; San Diego, CA. Philadelphia (PA): AACR; Cancer Res 2026;86(7 Suppl):Abstract nr 7527.\n",
+  "tldr": null,
+  "year": 2026,
+  "venue": "Cancer Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Chiara Maestri",
+   "Ivan Trus",
+   "Rajeshwar Nitiyanandan",
+   "Ricardo J Parker",
+   "C. Apfel"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ccb09e9400654170754459e3c5f932de856e8670",
+  "paper_id": "doi:10.1158/1538-7445.am2026-7527",
+  "doi": "10.1158/1538-7445.am2026-7527",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/ccb09e9400654170754459e3c5f932de856e8670",
+  "published_iso": "2026-04-03"
+ },
+ {
+  "title": "Coverage, Traits, and Geographic Distribution of Online Surgeon Reviews: Large-Scale Cross-Sectional Analysis",
+  "title_norm": "coverage traits and geographic distribution of online surgeon reviews large scal",
+  "abstract": "Abstract Background The use of online physician rating platforms has significantly increased and has been shown to influence physician selection. There are limited data on the use of these platforms for rating surgeons. Objective In this study, we sought to assess the geographic distribution of and patterns in rating scores of surgeons in the United States. Additionally, we examined rating volumes across different surgical specialties and the association between peer-nominated and patient-initiated ratings on online rating platforms in the United States. Methods We conducted a cross-sectional study by identifying 201,154 surgeons in the United States via the National Plan and Provider Enumeration System records and Doctors and Clinicians downloadable file. We assessed surgeon coverage on 3 online rating platforms and their geographic use patterns. We described the rating scores and volumes across different surgical specialties and assessed the relationship between rating platforms by comparing peer-nominated and patient-initiated online ratings. Results A total of 78.86% (158,630/201,154) of the surgeons had ratings on at least 1 of the 3 patient-initiated websites across 11 specialties. Plastic surgeons, neurosurgeons, and orthopedic surgeons had the highest mean number of patient-initiated ratings. Surgeons with “Top Doctor” recognition from peers (23,171/201,154, 11.52%) were associated with an increased median patient-initiated rating (Healthgrades: 4.36, IQR 3.88-4.71 vs 4.20, IQR 3.64-4.64, P<.001, and r=0.09; Vitals: 4.30, IQR 4.00-4.60 vs 4.20, IQR 3.80-4.50, P<.001, and r=0.09; RateMDs: 4.20, IQR 3.80-4.50 vs 3.80, IQR 3.60-4.60, P<.001, and r=0.16). Geographic analysis indicated that 91.06% (295,816,471/324,870,510) of the US population lives in a county with a surgeon rated 10 times or more. Conclusions Both patient-initiated and peer-nominated rating platforms have a comprehensive coverage of surgeons in the United States, but this coverage differs significantly between surgical specialties. Further work should assess how publicly available online ratings drive surgeon selection and their association with patient experience and postoperative outcomes.",
+  "tldr": "Both patient-initiated and peer-nominated rating platforms have a comprehensive coverage of surgeons in the United States, but this coverage differs significantly between surgical specialties.",
+  "year": 2026,
+  "venue": "JMIR Formative Research",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Michael Geng",
+   "C. Riveros",
+   "Yash B. Shah",
+   "Sanjana Ranganathan",
+   "Kai-tung. Fok",
+   "R. Titus"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "820ae9514d2b12dd445b2cf65cc1d380cac29ab4",
+  "paper_id": "doi:10.2196/79427",
+  "doi": "10.2196/79427",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.2196/79427",
+  "published_iso": "2026-04-14"
+ },
+ {
+  "title": "How patients navigate specialist referral pathways in hand surgery: a cross-sectional survey study.",
+  "title_norm": "how patients navigate specialist referral pathways in hand surgery a cross secti",
+  "abstract": "BACKGROUND\nPatients navigating specialist care are often presented with multiple options and information sources. In fragmented healthcare systems, understanding how individuals select specialists is important for optimizing referral pathways and access to care. This study examined factors influencing patient selection of hand surgeons, including the relative importance of primary care recommendations, surgeon characteristics, online information (such as physician rating websites and internet-based search resources), opinions of family and friends, as well as demographic differences in these preferences.\n\n\nMETHODS\nThis cross-sectional survey study was conducted among adults residing in New England. A 30-item online questionnaire was developed with input from hand surgeons and researchers and refined through pilot testing in lay participants. The survey was built in REDCap and distributed via ResearchMatch to 3,000 registrants, of whom 868 responded (response rate 28.9%). A total of 739 fully completed surveys were analyzed. Associations between demographic variables and factors influencing specialist selection were evaluated using chi-square tests, t-tests, and multivariable logistic regression analyses adjusting for demographic covariates. Statistical significance was defined as p < 0.05.\n\n\nRESULTS\nPrimary care physician (PCP) recommendation (26%) and internet-based resources (24%) were the most frequently reported methods for identifying a hand surgeon. 83% of respondents reported that a PCP recommendation influenced their specialist selection. Increasing age was independently associated with decreased importance attributed to online physician ratings (p < 0.0001), opinions of family and friends (p < 0.001), and insurance-related factors (p < 0.0001). Most respondents reported a preference for orthopedic practice settings (77%) and orthopedic training backgrounds (90%).\n\n\nCONCLUSION\nIn this survey, PCP recommendations were the strongest reported influence on specialist selection, with age-related differences in the importance of online and interpersonal information sources. These findings suggest that primary care plays a major role in reported pathways to specialty hand care and that communication strategies may need to be tailored to different demographic groups within healthcare systems.",
+  "tldr": "It is suggested that primary care plays a major role in reported pathways to specialty hand care and that communication strategies may need to be tailored to different demographic groups within healthcare systems.",
+  "year": 2026,
+  "venue": "BMC Health Services Research",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Julius Asschenfeldt",
+   "T. Engmann",
+   "Stephen A. Stearns",
+   "Michael F. McTague",
+   "Katiri Wagner",
+   "A. Dowlatshahi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7dae71408c255bc7b95c9e77c4fd69900c6c695f",
+  "paper_id": "doi:10.1186/s12913-026-14812-8",
+  "doi": "10.1186/s12913-026-14812-8",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1186/s12913-026-14812-8",
+  "published_iso": "2026-05-30"
+ },
+ {
+  "title": "Factors influencing dentists’ choice of restorative materials for occlusal cavities: a cross-sectional study from Palestine",
+  "title_norm": "factors influencing dentists choice of restorative materials for occlusal caviti",
+  "abstract": "Abstract Objective To assess the factors influencing dentists’ choice of restorative materials for posterior restorations, with a particular emphasis on the perceived influence of social media on patient preferences among general dental practitioners in Palestine. Design Cross-sectional web-based survey. Participants/Setting A total of 550 general dentists practising in Palestine were invited between May and December 2023 through convenience and snowball sampling via social media platforms; 390 responded, and 350 complete responses were included in the final analysis. Intervention No specific intervention was applied; this was an observational, questionnaire-based study. Main outcome measures Dentists’ selection of restorative materials (composite, amalgam or high-viscosity glass-ionomer cement (HVGIC)) for posterior restorations in relation to tooth type, patient age, oral hygiene, moisture control, financial status and social media influence. Statistical analysis was performed Descriptive statistics, χ² tests and multinomial logistic regression were used to examine associations and control for potential confounders. Results Material selection varied significantly by tooth type (p<0.001), patient age (p<0.001), oral hygiene (p<0.001) and financial status (p<0.001). In the multivariable analysis, financial influence remained the only significant predictor of material choice, whereas gender, clinical experience, postgraduate training and perceived social media influence were not independent determinants. Composite resin was preferred for premolars and aesthetically driven cases, whereas amalgam was favoured for molars and for patients with poor hygiene or inadequate moisture control. HVGICs were selected for mainly children (60%) and elderly patients (39%). Most dentists perceived that social media strongly influenced their patients’ preferences (p<0.0001), with 97% of dentists reporting believing that their patients’ preferences were due to social media. Conclusion Patient-related factors were the main determinants of material selection, whereas practitioner demographics played a minimal role. HVGICs are preferred for paediatric and elderly patients because of their suitability for age-specific clinical needs. The influence of social media, assessed in this study as dentists’ perceptions rather than direct measures of patient behaviour, underscores its growing role in shaping dentists’ impressions of patient expectations and highlights the importance of evidence-based guidance and public education to support patient-centred, clinically appropriate restorative decisions.",
+  "tldr": "The influence of social media, assessed in this study as dentists’ perceptions rather than direct measures of patient behaviour, underscores its growing role in shaping dentists’ impressions of patient expectations and highlights the importance of evidence-based guidance and public education to support patient-centred, clinically appropriate restorative decisions.",
+  "year": 2026,
+  "venue": "BMJ Open",
+  "publication_types": [
+   "Study",
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "N. Arandi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "399cf581c4073e618199cb3c15479d7d577bcb60",
+  "paper_id": "doi:10.1136/bmjopen-2025-103609",
+  "doi": "10.1136/bmjopen-2025-103609",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/399cf581c4073e618199cb3c15479d7d577bcb60",
+  "published_iso": "2026-04-01"
+ },
+ {
+  "title": "Individualizing first-line treatment choices in metastatic urothelial carcinoma (mUC): Results from a cross-sectional study of physicians in Europe.",
+  "title_norm": "individualizing first line treatment choices in metastatic urothelial carcinoma ",
+  "abstract": "\n e16579\n \n \n Background:\n The expanding first-line (1L) treatment options for mUC have introduced complexity to therapy selection. While recommended treatments offer clinical benefits, their toxicity profiles can limit routine use, and evidence on how physicians make prescribing decisions is limited. We aimed to understand physicians’ decision-making for 1L mUC treatment choice based on hypothetical patient (pt) profiles.\n Methods:\n Data were drawn from the Adelphi Real World mUC Disease Specific Programme, a cross-sectional survey of medical oncologists/urologists and their pts with mUC in France, Germany, Italy, Spain, and the UK between Dec 2023 and Jul 2024. Physicians were asked to consider a list of pt types and select which of the 4 1L treatment options they would be most likely to prescribe for the majority of their pts with these profiles. Treatment options included platinum-based chemotherapy followed by avelumab 1L maintenance (PBC + Ave 1LM), enfortumab vedotin + pembrolizumab (EV + P), cisplatin/gemcitabine + nivolumab (Cis/Gem + Nivo), and other. All analyses were descriptive.\n Results:\n Of 238 physicians surveyed, 149 (63%) worked in academic practices, 60 (25%) in community-based practices, and 29 (12%) in other care settings. At data collection, physicians were responsible for treatment decisions for a median (IQR) of 23 (8-20) pts. Over 50% of physicians reported that they would prescribe PBC + Ave 1LM for pts with liver disease (53%) or those who are cisplatin-eligible (52%). For pts with high body mass index (BMI), or pts with low or high tumor burden, most physicians reported that they would prescribe PBC + Ave 1LM (47%, 45% and 47%, respectively). Overall, 45% of physicians stated that they would prescribe EV + P for pts with preexisting peripheral neuropathy. For frail/older pts, 34% of physicians would choose EV + P and 26% would choose PBC + Ave 1LM (Table).\n Conclusions:\n This real-world study provides contemporary insights into mUC treatment choice among practicing European physicians in an evolving therapeutic landscape. Physicians’ choice of 1L treatment was highly dependent on pt profile, demonstrating the importance of using a multifactorial decision-making strategy. Evidence-driven eligibility criteria and adherence to guidelines are crucial to inform clinical decision-making in a personalized healthcare model.\n \n \n Physician-reported 1L treatment choice (N=238).\n \n \n \n \n Pt profile, n (%)\n PBC + Ave 1LM\n EV + P\n Cis/Gem + Nivo\n Other\n \n \n \n \n Liver disease\n 126 (53)\n 72 (30)\n 11 (5)\n 29 (12)\n \n \n Frail/older\n 62 (26)\n 81 (34)\n 14 (6)\n 81 (34)\n \n \n High BMI\n 112 (47)\n 88 (37)\n 17 (7)\n 21 (9)\n \n \n Low tumor burden\n 108 (45)\n 91 (38)\n 24 (10)\n 15 (6)\n \n \n High tumor burden\n 111 (47)\n 90 (38)\n 31 (13)\n 6 (3)\n \n \n Preexisting peripheral neuropathy\n 76 (32)\n 106 (45)\n 15 (6)\n 41 (17)\n \n \n Only lymph node involvement\n 115 (48)\n 87 (37)\n 26 (11)\n 10 (4)\n \n \n Liver metastases\n 113 (47)\n 85 (36)\n 29 (12)\n 11 (5)\n \n \n Cisplatin-eligible\n 124 (52)\n 71 (30)\n 37 (16)\n 6 (3)\n \n \n \n \n",
+  "tldr": "Physicians’ choice of 1L mUC treatment was highly dependent on pt profile, demonstrating the importance of using a multifactorial decision-making strategy.",
+  "year": 2026,
+  "venue": "Journal of Clinical Oncology",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "M. Unsworth",
+   "Cameron Forshaw",
+   "Maria Walley",
+   "Hannah Wear",
+   "Amber Simpson",
+   "Mairead Kearney"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "396f8c63e4411a0c5e732cac4ef6511383679992",
+  "paper_id": "doi:10.1200/jco.2026.44.16_suppl.e16579",
+  "doi": "10.1200/jco.2026.44.16_suppl.e16579",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/396f8c63e4411a0c5e732cac4ef6511383679992",
+  "published_iso": "2026-06-01"
+ },
+ {
+  "title": "Voice-based Early Risk Screening of Parkinson’s Disease using a Cross-Platform Machine Learning Framework",
+  "title_norm": "voice based early risk screening of parkinson s disease using a cross platform m",
+  "abstract": "Parkinson’s disease (PD) is a neurological condition that progressively impairs speech, mobility, and general brain function. Early disease detection is crucial for bettering patient treatment and reducing symptom development. However, traditional diagnostic methods can be costly and time-consuming, and they frequently rely on clinical competence. This study suggests a cross-platform early risk screening system that analyzes voice-based biological variables using machine learning approaches in order to overcome this difficulty. The Oxford Parkinson’s Disease Telemonitoring dataset and the Parkinson’s Disease Detection dataset are two publicly accessible datasets from the UCI Machine Learning Repository that are used in the suggested method. Data preparation, feature selection, model training, and prediction production are all part of the system’s workflow. Several categorization algorithms, including Support Vector Machine, the efficacy of K-Nearest Neighbors, Random Forest, Decision Trees, and Logistic Regression in detecting Parkinson’s disease patterns is assessed. Metrics like accuracy, precision, recall, F1-score, ROC curve analysis, and confusion matrix evaluation are used to evaluate the model’s performance. The experimental findings show that machine learning analysis of voice biomarkers can offer an effective and practical way to test for Parkinson’s disease risk early.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "International conference Computer Networks and Inventive Communication Technologies",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Dadi Yeswanth Chinnam Naidu",
+   "Arpit Srivastava",
+   "Neha Jaiswal",
+   "Tanya Yadav",
+   "Asmi",
+   "Priyanka Kumari"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "684347efaafbd1d897178e500b1537ea553a175a",
+  "paper_id": "doi:10.1109/ICCNCT68477.2026.11590712",
+  "doi": "10.1109/ICCNCT68477.2026.11590712",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/684347efaafbd1d897178e500b1537ea553a175a",
+  "published_iso": "2026-05-11"
+ },
+ {
+  "title": "Understanding Pain in Osteochondral Lesions of the Talus: A Cross-Sectional, CT‑Based Analysis Showing Limited and Inconsistent Associations With Pain",
+  "title_norm": "understanding pain in osteochondral lesions of the talus a cross sectional ct ba",
+  "abstract": "Background: Patients with an osteochondral lesion of the talus (OLT) often present with deep ankle pain, but the direct relationship between structural damage and the perceived pain remains unclear. The aim of this study was therefore to determine whether pain is associated with demographic and radiologic (computed tomography [CT]-only) lesion characteristics. Methods: This cross-sectional study was conducted in patients with symptomatic OLTs at a tertiary referral academic hospital. The primary outcome was the Pain subscale of the Foot and Ankle Outcome Score (FAOS). Secondary outcomes included the Numeric Rating Scale (NRS) for pain at rest and during walking, as well as the other FAOS subscales. Associations with patient demographics, lesion size, morphology, and location were assessed using univariate linear regression, followed by multivariate linear regression with backward selection. Results: A total of 310 patients were included. In the final multivariate model for the FAOS Pain subscale, higher age (β = −0.18, P = .04) and smoking (β = −8.70, P < .001) were significantly associated with worse pain scores. Lesion morphology characterized by the presence of an osteochondral fragment was associated with lower NRS pain scores during walking. For NRS pain at rest, worse scores were significantly associated with female sex, higher body mass index, smoking, non-primary lesion nature, and greater lesion depth. Conclusion: No association was found between CT-based radiologic lesion characteristics and patient-reported pain as measured by the FAOS Pain subscale. In secondary analyses, some lesion characteristics showed associations, but these were limited and directionally inconsistent. These findings suggest structural damage alone does not seem to fully explain the patient’s pain. Given the CT‑only approach and other design constraints, further research is warranted. Graphical Abstract This is a visual representation of the abstract.",
+  "tldr": "Findings suggest structural damage alone does not seem to fully explain the patient’s pain, and no association was found between CT-based radiologic lesion characteristics and patient-reported pain as measured by the FAOS Pain subscale.",
+  "year": 2026,
+  "venue": "Foot & ankle international",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Julian J. Hollander",
+   "I. Sierevelt",
+   "J. A. Steman",
+   "Juliëtte H M Pijnacker",
+   "K. Emanuel",
+   "G.M.M.J. Kerkhoffs"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bd115b4836759eced3ca0fc9b5e21d3c4dd01fea",
+  "paper_id": "doi:10.1177/10711007251413568",
+  "doi": "10.1177/10711007251413568",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/bd115b4836759eced3ca0fc9b5e21d3c4dd01fea",
+  "published_iso": "2026-03-03"
+ },
+ {
+  "title": "Evaluation of the usability of YouTube videos as educational materials in improving patients’ metered dose inhaler use skills: A cross-sectional study",
+  "title_norm": "evaluation of the usability of youtube videos as educational materials in improv",
+  "abstract": "This study aimed to analyze the quality, reliability, and content of YouTube videos related to the use technique of metered dose inhalers (MDIs). Considering the increasing use of digital platforms for health education, it is important to evaluate the accuracy and educational value of such online resources. This descriptive and cross-sectional study evaluated 377 YouTube videos retrieved through a systematic search. The video selection process was monitored using the PRISMA flow diagram according to predefined inclusion and exclusion criteria. The videos’ content, quality, and reliability were assessed using the Modified DISCERN tool, Global Quality Scale, Patient Education Materials Assessment Tool, and a checklist containing MDI use steps. Statistical analyses were conducted to determine associations between evaluation scores and video characteristics. A total of 12 YouTube videos on MDI use were analyzed. Of these, 33.3% were uploaded in 2022, and 66.7% were produced by associations or unions in the health sector. The mean interaction index was 0.53 ± 0.32, and the Video Power Index was 0.08 ± 0.15. The mean reliability level of the videos was 2.91 ± 0.75, quality level 4.16 ± 0.76, understandability level 80.83 ± 18.75, actionability level 81.66 ± 18.16, information level 77.00 ± 15.06, and information accuracy level 76.25 ± 15.80. YouTube videos on MDI use were largely adequate in terms of content but demonstrated some deficiencies in reliability. It is recommended that digital health information be produced under professional supervision and in collaboration with health authorities to ensure accuracy and trustworthiness.",
+  "tldr": "YouTube videos on MDI use were largely adequate in terms of content but demonstrated some deficiencies in reliability, and it is recommended that digital health information be produced under professional supervision and in collaboration with health authorities to ensure accuracy and trustworthiness.",
+  "year": 2026,
+  "venue": "Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Canan Arslan",
+   "Hicran Yıldız"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e29911448d157d209c62b3bb422aa5f0ba907123",
+  "paper_id": "doi:10.1097/MD.0000000000047786",
+  "doi": "10.1097/MD.0000000000047786",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1097/md.0000000000047786",
+  "published_iso": "2026-02-20"
+ },
+ {
+  "title": "Physician knowledge and practices regarding cardiovascular risk assessment and LDL-cholesterol targets determination: A monocentric cross-sectional survey.",
+  "title_norm": "physician knowledge and practices regarding cardiovascular risk assessment and l",
+  "abstract": "BACKGROUND\nCardiovascular diseases (CVD) remain the leading global cause of mortality. Approximately 50% of the CVD burden is attributable to five modifiable risk factors, including dyslipidemia. Effective management of low-density lipoprotein cholesterol (LDL-C) through accurate cardiovascular (CV) risk stratification is fundamental to prevention. However, in daily practice, significant variability exists in how clinicians assess CV risk and determine appropriate LDL-C targets, potentially leading to suboptimal patient care.\n\n\nOBJECTIVE\nThis cross-sectional survey aimed to evaluate the consistency and alignment with current guidelines of CV risk assessment and LDL-C target selection among clinicians working at Avicenne University Hospital, Assistance publique-Hôpitaux de Paris (Bobigny, France), when presented with diverse and challenging clinical scenarios, that formal risk calculation tools cannot assess.\n\n\nMETHODS\nBetween September and November 2025, a questionnaire-based cross-sectional survey was conducted at Avicenne University Hospital. Thirty doctors and residents from five departments (internal medicine, vascular-thoracic surgery, cardiology, geriatrics, endocrinology) participated. They were presented with six clinical vignettes designed to probe CV risk assessment in complex contexts such as heart failure, atherosclerotic cardiovascular disease (ASCVD), recurrent events, and chronic kidney disease. Responses were categorized into CV risk groups (low to extreme) based on the proposed LDL-C target, in accordance with the 2025 ESC/EAS dyslipidemia guidelines. Responses without a specific target were classified as \"No category.\"\n\n\nRESULTS\nAnalysis revealed significant heterogeneity in responses. The \"no category\" response was the most frequent overall (29.4% of all answers), indicating substantial clinician uncertainty. Key discrepancies from guidelines included: high uncertainty (43.3% \"no category\") in assigning risk after heart failure; underestimation of risk in confirmed ASCVD (most answers were moderate or high risk, not very high); reluctance to use the Extreme-risk category (<40mg/dL) for recurrent events; and insufficient recognition of moderate CKD as a High-risk factor. Vascular surgeons most frequently gave \"no category\" answers (54.8% of their responses) however, there was no statistically significant difference in the proportion of \"no category\" responses across departments (P=0.093).\n\n\nCONCLUSION\nThis survey identified a notable gap between guideline recommendations and clinical practice in CV risk assessment at the hospital level. Clinicians demonstrated a tendency to underestimate risk in key areas like ASCVD and CKD, and exhibited significant uncertainty in complex scenarios such as heart failure and recurrent events. These findings underscore the need for targeted educational initiatives and strategies to promote more consistent, guideline-concordant CV risk stratification to optimize preventive therapy.",
+  "tldr": "Clinicians demonstrated a tendency to underestimate risk in key areas like ASCVD and CKD, and exhibited significant uncertainty in complex scenarios such as heart failure and recurrent events, in a notable gap between guideline recommendations and clinical practice in CV risk assessment at the hospital level.",
+  "year": 2026,
+  "venue": "Vascular diseases",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Giovanni Orecchio",
+   "Sylvain Le Jeune",
+   "Antonio Morabito"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "341737c510f9333f56f8e9a29ce6460dcdbc2662",
+  "paper_id": "doi:10.1016/j.vasdi.2026.02.007",
+  "doi": "10.1016/j.vasdi.2026.02.007",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/341737c510f9333f56f8e9a29ce6460dcdbc2662",
+  "published_iso": "2026-02-01"
+ },
+ {
+  "title": "Development, validation, and visualization of a novel depression screening tool for hypertensive patients based on NHANES data: A cross-sectional study",
+  "title_norm": "development validation and visualization of a novel depression screening tool fo",
+  "abstract": "Hypertension and depression have a well-recognized bidirectional association, with comorbidity reducing antihypertensive medication adherence and elevating adverse health outcomes; depression affects 30% to 40% of hypertensive patients, far higher than the general population. However, validated, hypertension-specific depression screening tools based on machine learning (ML) are currently lacking. This study aimed to develop, validate, and visualize an ML-based depression screening tool for adult hypertensive patients. A cross-sectional study was conducted using 2005–2020 National Health and Nutrition Examination Survey data of 6687 hypertensive patients aged ≥20 years (depression defined by Patient Health Questionnaire-9 score ≥ 10). Least absolute shrinkage and selection operator regression was used for feature selection, data were split into a 7:3 training/test set, and 7 ML models were constructed. Model performance was assessed by area under the receiver operating characteristic curve, calibration, and clinical utility (decision curve analysis); SHapley Additive exPlanations values ensured interpretability, and a web-based tool was built from the optimal model. The random forest model was identified as the optimal screening tool (area under the receiver operating characteristic curve = 0.761), with good calibration and favorable net clinical benefit (threshold probability: 0.07–0.39). Twelve key predictors were established, with sleep disturbances as the top factor, followed by poverty-to-income ratio and age. An interactive online screening tool (https://chunyuzhang28.shinyapps.io/Hypertension/) was developed, enabling rapid depression risk prediction for hypertensive patients via input of the 12 predictors. This random forest-based ML screening tool is a valid and practical tool for clinical depression risk assessment in adult hypertensive patients. Clinicians can use it to stratify depression risk in hypertensive patients, identify high-risk subgroups (e.g., those with sleep disturbances or low poverty-to-income ratio), and implement targeted early intervention and integrated management strategies for hypertension and depression, thus optimizing clinical decision-making for comorbidity care.",
+  "tldr": "This random forest-based ML screening tool is a valid and practical tool for clinical depression risk assessment in adult hypertensive patients and can be used to stratify depression risk in hypertensive patients, identify high-risk subgroups, and implement targeted early intervention and integrated management strategies for hypertension and depression.",
+  "year": 2026,
+  "venue": "Medicine",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Maogui Tian",
+   "Qinghong Liu",
+   "Jian‐qiang Guo",
+   "Wenhao Chen",
+   "Wenting Wu",
+   "Huadong Yu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "822a0a60045035b4b0fa73e22463047b6f9b40d6",
+  "paper_id": "doi:10.1097/MD.0000000000048593",
+  "doi": "10.1097/MD.0000000000048593",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1097/md.0000000000048593",
+  "published_iso": "2026-05-08"
+ },
+ {
+  "title": "Real-World Prescribing Patterns of Clomiphene Citrate for Male Infertility: A National Cross-Sectional Survey of Urologists in Türkiye",
+  "title_norm": "real world prescribing patterns of clomiphene citrate for male infertility a nat",
+  "abstract": "Background/Objectives: Clomiphene citrate (CC) is widely used off-label for male infertility despite limited evidence and inconsistent guideline recommendations. Although previous studies suggest variability in clinical practice, real-world data on prescribing patterns, patient selection, monitoring, and treatment success definitions remain limited. This study assessed CC prescribing patterns among urologists and identified factors associated with its use. Methods: A national, cross-sectional, web-based survey was conducted among urologists in Türkiye between November and December 2025. Of 1558 invited participants, 421 responded (27.0%), and 402 were included in the final analysis. The questionnaire was based on European Association of Urology and American Urological Association guidelines, refined through expert consensus, and pilot-tested. Multivariable logistic regression identified factors independently associated with CC use. Results: CC was used by 39.3% of respondents and was independently associated with private practice (odds ratio [OR] = 2.90, p < 0.001), greater professional experience (OR = 2.18, p = 0.002), and higher infertility case volume (OR = 2.27, p = 0.001). Substantial heterogeneity was observed in patient selection, dosing, monitoring, and success definitions. Treatment goals and perceived success definitions most frequently focused on laboratory-based endpoints, including semen parameters and testosterone levels, which were more frequently selected than pregnancy-related endpoints. However, spontaneous pregnancy was also commonly reported as a perceived success definition, whereas live birth was not separately assessed. An apparent indication paradox was observed for hypogonadotropic hypogonadism, which may reflect differing interpretations of functional versus irreversible hypogonadotropic states, and 31.6% of clinicians reported not routinely providing risk counseling. Conclusions: CC prescribing for male infertility remains heterogeneous among responding urologists and was associated with clinician experience, practice setting, and infertility case volume rather than standardized protocols. The predominance of laboratory-based endpoints, together with the frequent inclusion of spontaneous pregnancy as a perceived success definition and the absence of separate live-birth assessment, underscores the need for clearer terminology, standardized prescribing frameworks, structured risk counseling, and future studies incorporating clinically meaningful reproductive endpoints.",
+  "tldr": "The predominance of laboratory-based endpoints, together with the frequent inclusion of spontaneous pregnancy as a perceived success definition and the absence of separate live-birth assessment, underscores the need for clearer terminology, standardized prescribing frameworks, structured risk counseling, and future studies incorporating clinically meaningful reproductive endpoints.",
+  "year": 2026,
+  "venue": "Journal of Clinical Medicine",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "T. Bahçeci",
+   "G. Çeker",
+   "E. Ceyhan",
+   "A. Albaz",
+   "M. Duran",
+   "Cevahir Özer"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4bb55d09b4e3cd61a3560a7fcf5e235bec049e88",
+  "paper_id": "doi:10.3390/jcm15135014",
+  "doi": "10.3390/jcm15135014",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/jcm15135014",
+  "published_iso": "2026-06-27"
+ },
+ {
+  "title": "Cross-cultural validation and reliability of the Turkish version of the anal fistula quality of life scale for cryptoglandular anal fistula",
+  "title_norm": "cross cultural validation and reliability of the turkish version of the anal fis",
+  "abstract": "The aim of this study was to adapt and validate the Cryptoglandular Anal Fistula Quality of Life (AF-QoL) scale for Turkish-speaking patients, providing a disease-specific, patient-reported outcome measure (PROM) to assess quality of life (QoL) in cryptoglandular anal fistula. A prospective, multicenter, cross-sectional study was conducted across seven tertiary centers in Türkiye. The 22-item AF-QoL scale, originally validated in English, was translated and culturally adapted into Turkish following Consensus-Based Standards for the Selection of Health Measurement Instruments (COSMIN) guidelines, including expert consensus and a pilot study (n = 10). A total of 220 Turkish-speaking adults with cryptoglandular anal fistula completed the scale. Structural validity was evaluated using exploratory factor analysis (EFA) and confirmatory factor analysis (CFA). Internal consistency was assessed using Cronbach’s alpha, and item–total correlations. Test–retest reliability was evaluated in a clinically stable subgroup of patients. EFA confirmed a six-domain structure, comprising psychological impact, everyday activities, unpredictability/disease control, seton-related issues, social limitations, and discharge/discomfort, explaining 69.2% of the total variance. CFA demonstrated an acceptable overall model fit (χ2/df = 1.94, root mean square error of approximation [RMSEA] = 0.048, Comparative Fit Index [CFI] = 0.945, standardized root mean square residual [SRMR] = 0.035). The Turkish AF-QoL demonstrated high internal consistency (Cronbach’s α = 0.828), satisfactory item–total correlations (r = 0.32–0.76), and good test–retest reliability (intraclass correlation coefficient = 0.74), indicating temporal stability. The Turkish version of the AF-QoL demonstrates satisfactory reliability and structural validity for use in Turkish patients with cryptoglandular anal fistula. This cross-cultural validation provides a disease-specific PROM suitable for clinical and research applications. Further studies assessing additional measurement properties, including structural validity, measurement error, and responsiveness, are warranted. This study was not a clinical trial and thus was not registered in a clinical trial registry.",
+  "tldr": "The Turkish version of the AF-QoL demonstrates satisfactory reliability and structural validity for use in Turkish patients with cryptoglandular anal fistula, providing a disease-specific, patient-reported outcome measure (PROM) to assess quality of life (QoL) in cryptoglandular anal fistula.",
+  "year": 2026,
+  "venue": "Techniques in Coloproctology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "E. Ergüder",
+   "S. Leventoğlu",
+   "A. Rencüzoğulları",
+   "B. Gülcü",
+   "B. Menteş",
+   "C. Akyol"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "fbc7e670b4568787621e51675415f45cafdead54",
+  "paper_id": "doi:10.1007/s10151-026-03321-9",
+  "doi": "10.1007/s10151-026-03321-9",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1007/s10151-026-03321-9",
+  "published_iso": "2026-05-04"
+ },
+ {
+  "title": "Epidemiological changes and surgical trends of distal radius fractures in adults over 50 years during the COVID-19 pandemic in Korea: a nationwide repeated cross-sectional study",
+  "title_norm": "epidemiological changes and surgical trends of distal radius fractures in adults",
+  "abstract": "Background: The COVID-19 pandemic is likely to have affected bone health in older adults in Korea. This study aimed to analyze changes in the epidemiology and management of distal radius fractures (DRFs) in older adults before and during the COVID-19 pandemic.Methods: Patients with DRF aged over 50 years in 2017, 2018, 2020, and 2021 were included in this study. Patients were classified into a group with DRF occurring between 2017 and 2018 (before COVID-19) and a group with DRF occurring between 2020 and 2021 (during COVID-19). We calculated the incidence rates of DRF and compared them between the two groups. We also analyzed and compared demographic data (age, sex, income, residence) and the operation rate for DRF between the two groups. Patient selection and treatment were based on International Classification of Diseases, 10th revision codes.Results: A total of 140,634 patients with DRF (before COVID-19, 69,794; during COVID-19, 70,840) were included. The incidence of DRF before COVID-19 (184.4/100,000 person-years) was higher than during COVID-19 (169.8/100,000 person-years). The operation rate was higher during COVID-19 (86.9%) than before COVID-19 (83.3%). Conclusion: During the COVID-19 pandemic, the incidence of DRF decreased in South Korea. However, the rate of surgical treatment increased and exceeded the global surgical rate.Level of evidence: III.",
+  "tldr": "During the COVID-19 pandemic, the incidence of DRF decreased in South Korea, however, the rate of surgical treatment increased and exceeded the global surgical rate.",
+  "year": 2026,
+  "venue": "Journal of Musculoskeletal Trauma",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "H. Yoon",
+   "Songyi Yoon",
+   "Kee-Bum Hong",
+   "Youn-Kwan Jung",
+   "S. Choi",
+   "Jun-Ku Lee"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3bcc17831d2507a6e3a5cecfcd4d2fe7d9a81c5a",
+  "paper_id": "doi:10.12671/jmt.2025.00297",
+  "doi": "10.12671/jmt.2025.00297",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.12671/jmt.2025.00297",
+  "published_iso": "2026-01-25"
+ },
+ {
+  "title": "Cross-Cancer Circulating Proteins for the Prognosis of Primary and Metastatic Liver Cancer Treated with Local Ablation: Post Hoc Exploratory Analysis of the ESTIMATE Trial.",
+  "title_norm": "cross cancer circulating proteins for the prognosis of primary and metastatic li",
+  "abstract": "Purpose To identify a panel based on circulating proteins to predict clinical outcomes after local ablation across patients with primary and metastatic liver cancer to improve patient selection. Materials and Methods This exploratory post hoc analysis is derived from ESTIMATE, a prospective controlled trial (DRKS registration no. 00010587) evaluating progression-free survival and overall survival (OS) after local ablation of liver malignancies between 2017 and 2023. Baseline plasma samples from patients with hepatocellular carcinoma, intrahepatic cholangiocarcinoma, or metastatic breast or colorectal cancer treated with interstitial brachytherapy were profiled using an immunoassay panel. Group comparisons used t tests or Mann-Whitney U tests. Survival was assessed using Kaplan-Meier, log-rank, and Cox regression analyses. Multivariable Cox models were adjusted for tumor type, number of lesions, and treatment response. Model discrimination was assessed using time-dependent areas under the receiver operating characteristic curves (AUCs) for OS, with bootstrap resampling used to estimate optimism-corrected performance. Results In total, 103 patients (62 male; mean age, 67.5 years; range, 36-87 years) were included. Elevated chemokine (C-C motif) ligand 20, interleukin-15, and interleukin-8 levels were associated with poor clinical outcomes across various liver tumors and were therefore incorporated into an immune-inflammatory prognostic model (all P < .05). AUC analysis revealed the predictive accuracy of the model for OS at 6, 12, and 18 months (AUCs: 0.70, 0.72, and 0.74, respectively), and bootstrap optimism-corrected performance ranged from 0.61 to 0.68. Conclusion The findings revealed a cross-cancer panel of circulating proteins that reliably and effectively predicts treatment response and prognosis after local ablation of liver malignancies. Keywords: Prognosis & Prediction, Treatment Response Assessment, Ablation Techniques, Interventional Oncology, Molecular Imaging-Clinical Translation, Molecular Imaging-Cancer, Liquid Biopsy, Abdomen/GI, Decision Analysis, Evidence-based Medicine, Outcomes Analysis, Liver Cancer, Interstitial Brachytherapy, Cross-Cancer Biomarkers, Proximity Extension Assay German Clinical Trials Register no. DRKS 00010587 Supplemental material is available for this article. © RSNA, 2026.",
+  "tldr": "A cross-cancer panel of circulating proteins that reliably and effectively predicts treatment response and prognosis after local ablation of liver malignancies is identified to improve patient selection.",
+  "year": 2026,
+  "venue": "Radiology: Imaging Cancer",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Luigi Nardone",
+   "E. Öcal",
+   "L. Salvermoser",
+   "Matthias P Fabritius",
+   "Daniel Puhr-Westerheide",
+   "M. Stechele"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f0404b56ef524264400cf2bf781f05109d693ac8",
+  "paper_id": "doi:10.1148/rycan.250685",
+  "doi": "10.1148/rycan.250685",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1148/rycan.250685",
+  "published_iso": "2026-07-01"
+ },
+ {
+  "title": "Shared decision-making in the treatment of uncomplicated gallstone disease: A cross-sectional pilot study.",
+  "title_norm": "shared decision making in the treatment of uncomplicated gallstone disease a cro",
+  "abstract": "BACKGROUND AND AIMS\nShared decision-making (SDM) is increasingly emphasized in clinical guidelines. For uncomplicated gallstone disease, both surgical and conservative strategies are considered safe, making patient preferences central to treatment selection. This study assessed the extent of patient involvement in decision-making regarding treatment for uncomplicated gallstone disease.\n\n\nMETHODS\nIn this prospective pilot study conducted at a surgical outpatient clinic in Norway, all referred patients with uncomplicated gallstone disease were invited to participate. Video-recorded consultations were independently evaluated by two expert raters. Surgeons, patients, and experts completed the MAPPIN-SDM questionnaire. The MAPPIN-SDM score is calculated as the mean of 11 items (0-4), with higher scores indicating greater SDM.\n\n\nRESULTS\nOf 34 eligible patients, 26 were included; 68% were women, and the mean age was 47.8 years (SD = 16.1). The overall mean MAPPIN-SDM score was 2.6 (SD = 0.48). Patients (mean = 3.5, SD = 0.48) and surgeons (mean = 2.9, SD = 0.56) rated the level of SDM higher than external observers (mean = 1.55, SD = 0.65; p < 0.001). Fourteen patients (54%) ultimately underwent surgery. Their average MAPPIN-SDM score was significantly higher than that of managed conservatively (2.89 versus 2.28, p < 0.001).\n\n\nCONCLUSION\nThis study demonstrates a moderate level of SDM in consultations for uncomplicated gallstone disease but reveals considerable discrepancies between patient/surgeon perceptions and observer assessments. Higher SDM scores were associated with the choice of surgery. These findings highlight the need for targeted strategies to improve the quality and consistency of SDM in the management of uncomplicated gallstone disease.",
+  "tldr": "A moderate level of SDM is demonstrated in consultations for uncomplicated gallstone disease but reveals considerable discrepancies between patient/surgeon perceptions and observer assessments, highlighting the need for targeted strategies to improve the quality and consistency of SDM in the management of uncomplicated gallstone disease.",
+  "year": 2026,
+  "venue": "Scandinavian Journal of Surgery",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Treider",
+   "S. Kienlin",
+   "T. J. Fyhn",
+   "Tom Glomsaker",
+   "Magnus Fasting",
+   "Jürgen Kasper"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "eb4f006a4a0785e4e847302f311a80c505d406e4",
+  "paper_id": "doi:10.1177/14574969261419688",
+  "doi": "10.1177/14574969261419688",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1177/14574969261419688",
+  "published_iso": "2026-02-13"
+ },
+ {
+  "title": "Abstract PS2-06-30: Real-world uptake of gBRCA testing as a companion diagnostic for olaparib in patients with HER2-negative recurrent high-risk early breast cancer in Japan: a cross-sectional multicenter study (BRCAwareness)",
+  "title_norm": "abstract ps2 06 30 real world uptake of gbrca testing as a companion diagnostic ",
+  "abstract": "\n \n \n In patients (pts) with HER2-negative, high-risk early breast cancer (BC), adjuvant (adj) olaparib (OLA) significantly improves invasive disease-free survival and overall survival in those carrying germline BRCA1 or BRCA2 (gBRCA) pathogenic variants (PVs) 1). To optimize clinical outcomes, timely gBRCA testing as a companion diagnostic is essential. However, the real-world uptake of gBRCA testing in this population remains unclear.\n \n \n \n We enrolled newly diagnosed pts with invasive HER2-negative BC who underwent curative surgery from January 1, 2023 to December 31, 2023 in Japan. Patient selection was based on the inclusion criteria from the OlympiA trial1). Specifically, ER-positive pts required either ≥ 4 positive lymph nodes after surgery or non-pathological complete response (pCR) with a CPS+EG score ≥ 3 following neoadjuvant chemotherapy (NAC). ER-negative pts required an invasive tumor >2 cm or ≥ 1 nodal metastasis after surgery, or non-pCR after NAC. Furthermore, we collected both patient-level and institutional data. The primary outcome was the proportion of pts who underwent gBRCA testing. Secondary outcomes included: (1) factors linked to no testing; (2) proportion of PVs among those tested; (3) proportion of pts with gBRCA PVs who started OLA; and (4) other treatments used in pts with gBRCA PVs not receiving OLA. Based on a previous U.S. report in which 87% of young women with BC underwent gBRCA testing2), we hypothesized that at least 88% of eligible pts should be tested. Assuming an expected testing rate of 88%, a sample size of 688 pts was required to maintain a 95% confidence interval (CI) width of 0.05. The target sample size was set at 700 to account for potential exclusions.\n \n \n \n Of 824 pts recruited from 46 facilities during the primary enrollment, 700 were randomly selected for secondary registration. After excluding 9 ineligible pts, a total of 691 were analyzed. The median age was 62 [20-96] years, 99% were female, 52 had bilateral BC, 157 had a family history of BC, and 18 had dementia. ER status was positive in 51%. NAC was administered to 362 pts (52%), including 148 (21%) with ER-positive BC, while 199 (29%) ER-positive BC pts had upfront surgery. Regarding facility characteristics, the median number of breast cancer specialists per facility was 3 [1-17], and genetic counselors were available in 27 facilities (59%). gBRCA testing was performed in 437 of 691 pts (63.2%; 95% CI, 59.5-66.9). Of 254 untested patients, 168 (66%) were not informed, mainly due to physician oversight (57%) or perceived ineligibility related to age, comorbidities, or treatment refusal (40%). Among 69 pts who were informed but declined testing, the reasons for no testing were psychological distress (46%), cost of testing (35%), and concerns about genetic implications for family members (12%). Among 42 pts (9.6%) with gBRCA PVs (10 pts were ER-positive), 32 received OLA. Of the remaining 10, all but 3 had perioperative chemotherapy, and none received abemaciclib. Results of our multivariate analysis on missed testing will be presented at the conference.\n \n \n \n Despite its clinical importance as a companion diagnostic for adj OLA, timely gBRCA testing was underutilized in the real world. Two-thirds of untested pts were not informed of the testing option, highlighting a potential gap between clinical trial evidence and practice. To ensure equitable access to adj OLA, greater efforts are needed to improve physician awareness and streamline institutional workflows supporting genetic testing.\n \n \n \n 1) Geyer CE et al. Ann Oncol. 2022;33(12):1250-1268. 2) Rosenberg SM et al. JAMA Oncol. 2016;2(6):730-736.\n \n \n \n T. Taji, Y. Uemura, Y. Kimura, N. Maeda, A. Ito, H. Seki, D. Takabatake, M. Harao, S. Nakamoto, R. Matsunuma, C. Koganezawa, T. Iwamoto, H. Mukai, Y. Kikawa. Real-world uptake of gBRCA testing as a companion diagnostic for olaparib in patients with HER2-negative recurrent high-risk early breast cancer in Japan: a cross-sectional multicenter study (BRCAwareness) [abstract]. In: Proceedings of the San Antonio Breast Cancer Symposium 2025; 2025 Dec 9-12; San Antonio, TX. Philadelphia (PA): AACR; Clin Cancer Res 2026;32(4 Suppl):Abstract nr PS2-06-30.\n",
+  "tldr": "Despite its clinical importance as a companion diagnostic for adj OLA, timely gBRCA testing was underutilized in the real world, highlighting a potential gap between clinical trial evidence and practice.",
+  "year": 2026,
+  "venue": "Clinical Cancer Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "T. Taji",
+   "Y. Uemura",
+   "Y. Kimura",
+   "N. Maeda",
+   "A. Ito",
+   "H. Seki"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c1711af001b082f4300da89a2fdd87170263c6e5",
+  "paper_id": "doi:10.1158/1557-3265.sabcs25-ps2-06-30",
+  "doi": "10.1158/1557-3265.sabcs25-ps2-06-30",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/c1711af001b082f4300da89a2fdd87170263c6e5",
+  "published_iso": "2026-02-17"
+ },
+ {
+  "title": "Practical guide for the selection of digital solutions oriented to PROMs and PREMs in the hospital pharmacy.",
+  "title_norm": "practical guide for the selection of digital solutions oriented to proms and pre",
+  "abstract": "OBJECTIVES\nIntegrating patient-reported outcome measures (PROMs) and patient-reported experience measures (PREMs) is essential for advancing towards patient-centred care. Implementation of these measures faces challenges, including the selection of appropriate instruments and the lack of digital tools that meet clinical and operational requirements. The objectives of this study were to identify and describe the essential functionalities that digital tools should provide to facilitate the implementation of PROMs and PREMs from hospital pharmacy services and to assess their level of implementation in clinical practice.\n\n\nMETHODS\nAn expert working group conducted a multiphase methodological and descriptive study between March and October 2024. Through literature review and structured expert panel consensus, a checklist of 15 essential functionalities was defined. This checklist was applied to nine digital tools used or in development in Spanish hospitals. Additionally, a national descriptive cross-sectional web-based survey, distributed via Google Forms, was conducted among 75 hospital pharmacy services to assess the current status of implementation of PROMs/PREMs.\n\n\nRESULTS\nThe checklist includes functionalities grouped into three domains: data and information management, system function and interaction and clinical use of reports. The evaluation revealed high variability in compliance: while features such as graphical display, remote access and questionnaire validation were commonly present, key aspects such as clinical calendar integration and dynamic questionnaire personalisation were less developed. The findings of the survey highlight a low level of adoption, with only 8% of centres collecting PROMs/PREMs digitally and 7% using them for real-time patient monitoring. Despite this, 91% of respondents agreed that these tools should be structurally integrated into hospital pharmacy services.\n\n\nCONCLUSIONS\nThis study proposes a set of essential functionalities for evaluating digital tools aimed at collecting PROMs/PREMs in hospital pharmacies. The findings highlight substantial variability in functionality and limited implementation in routine practice, supporting the need for tools that are better aligned with clinical and operational requirements.",
+  "tldr": "A set of essential functionalities for evaluating digital tools aimed at collecting PROMs/PREMs in hospital pharmacies are proposed, supporting the need for tools that are better aligned with clinical and operational requirements.",
+  "year": 2026,
+  "venue": "European Journal of Hospital Pharmacy: Science and Practice",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "R. Collado-Borrell",
+   "L. Domínguez Senín",
+   "L. Margusino-Framiñán",
+   "G. Mercadal-Orfila",
+   "Mikel Urretavizcaya Anton",
+   "R. Morillo-Verdugo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2f2d8b9d224ec17d985a083ac664019ab7d477bd",
+  "paper_id": "doi:10.1136/ejhpharm-2025-004870",
+  "doi": "10.1136/ejhpharm-2025-004870",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/2f2d8b9d224ec17d985a083ac664019ab7d477bd",
+  "published_iso": "2026-07-06"
+ },
+ {
+  "title": "Surgeon decision-making and implant selection in primary total knee arthroplasty: association of training, experience, and robotic-assisted surgical innovation with implant selection",
+  "title_norm": "surgeon decision making and implant selection in primary total knee arthroplasty",
+  "abstract": "Introduction Implant selection in primary total knee arthroplasty (TKA) remains a critical yet variable aspect of surgical decision-making, associated with both patient characteristics and surgeon-related factors. With the increasing integration of surgical innovations such as robotic-assisted techniques, understanding contemporary determinants of implant choice has become essential. This study aimed to evaluate implant selection patterns and identify independent factors associated with the use of cruciate-retaining (CR) vs. posterior-stabilized (PS) implants in a modern clinical setting. This study was designed as a retrospective observational analytical study, with data analyzed within a cross-sectional framework. Methods A cross-sectional study was conducted on 280 patients undergoing primary TKA at a high-volume tertiary care center between May 2024 and April 2025. Data on patient demographics, clinical characteristics, and implant-related variables were collected. Surgeon-level factors, including fellowship training, years in practice, and use of robotic or navigation systems, were also analyzed. Multivariate logistic regression was performed to identify independent factors associated with the CR implant selection. Results CR implants were used in 60.0% of cases, whereas PS implants were used in 40.0% (p = 0.017). Cemented fixation predominated (75.0%, p = 0.004). Fellowship-trained surgeons and those with fewer years in practice demonstrated higher CR utilization (p = 0.019 and p = 0.041, respectively). Multivariable analysis identified fellowship training (OR 2.14, p = 0.002), ≥10 years in practice (OR 1.45, p = 0.027), and robotic assistance (OR 1.61, p = 0.012) as independent factors associated with CR selection. Increasing age (OR 1.02, p = 0.045) and male sex (OR 1.35, p = 0.042) were also associated with CR use, whereas BMI, ASA class, and navigation were not. Conclusion Implant selection in primary TKA is influenced by a combination of surgeon training and experience, patient characteristics, and the adoption of surgical technologies such as robotic assistance. These findings highlight the impact of surgical innovation on decision-making in modern arthroplasty practice and underscore the need for standardized, evidence-based approaches to reduce variability in implant selection.",
+  "tldr": "Implant selection in primary TKA is influenced by a combination of surgeon training and experience, patient characteristics, and the adoption of surgical technologies such as robotic assistance, highlighting the need for standardized, evidence-based approaches to reduce variability in implant selection.",
+  "year": 2026,
+  "venue": "Frontiers in Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. Alhefzi",
+   "A. Raizah",
+   "Shaker Alshehri",
+   "Fareed F. Alfaya",
+   "G. Koura",
+   "A. M. Elshiwi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ca498c572000fdba1a5a5b2b9a55e93c643ac590",
+  "paper_id": "doi:10.3389/fmed.2026.1834294",
+  "doi": "10.3389/fmed.2026.1834294",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1834294/pdf",
+  "published_iso": "2026-05-29"
+ },
+ {
+  "title": "Feature Selection-Driven Machine Learning for Improved Seizure Detection",
+  "title_norm": "feature selection driven machine learning for improved seizure detection",
+  "abstract": "Seizure detection remains a challenging task due to the complex and highly variable nature of electroencephalogram (EEG) signals. To support clinicians, researchers have increasingly focused on leveraging machine learning methods, where the choice of relevant features plays a crucial role in improving classification performance. In this work, we propose a systematic multi-stage feature selection pipeline designed to identify a compact and discriminative subset of EEG features for robust seizure detection. From 116 features spanning time, frequency and non-linear domains, the pipeline refined the set to 27 optimal features. Using this optimized subset, a Random Forest classifier achieved consistently strong results. In patient-specific validation, the model achieved high performance on the CHB-MIT dataset (average accuracy: 99.27%, sensitivity: 96.57%, specificity: 99.76%, ROC-AUC: 0.9939). Under cross-patient validation, performance remained high on both CHB-MIT (accuracy: 99.25%, sensitivity: 96.84%, specificity: 99.75%, ROC-AUC: 0.9974) and Bonn datasets (accuracy: 98.20%, sensitivity: 97.00%, specificity: 98.50%, ROC-AUC: 0.9966). In contrast, leave-one-subject-out validation on CHB-MIT revealed strong accuracy (89.06%) and specificity (98.98%) but reduced sensitivity (40.03%), underscoring the challenge of generalizing across unseen patients. Cross-dataset evaluation, in which the model trained on CHB-MIT was tested on the Bonn dataset, further demonstrated generalizability (accuracy: 92.40%, specificity: 99.75%, ROC AUC: 0.9940), although sensitivity was moderate (63.00%). Also, applying the pipeline to the Bonn dataset yielded a different feature subset, indicating limited generalizability of a universal feature set across heterogeneous EEG datasets. These results demonstrate the effectiveness of systematic feature selection in reducing dimensionality while preserving discriminative power and emphasize the need for complementary strategies such as data augmentation, domain adaptation or patient-specific calibration to overcome inter-patient variability for clinical deployment.",
+  "tldr": "A systematic multi-stage feature selection pipeline designed to identify a compact and discriminative subset of EEG features for robust seizure detection is proposed, demonstrating the effectiveness of systematic feature selection in reducing dimensionality while preserving discriminative power.",
+  "year": 2026,
+  "venue": "Journal of Physics, Conference Series",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "V. T. Yen",
+   "Q. Huynh",
+   "M. T. Nguyen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "1f5cebe970533c43ba726a100d14da749c185357",
+  "paper_id": "doi:10.1088/1742-6596/3180/1/012013",
+  "doi": "10.1088/1742-6596/3180/1/012013",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1088/1742-6596/3180/1/012013",
+  "published_iso": "2026-02-01"
+ },
+ {
+  "title": "Analysis of Demographic Determinants in the Selection of Implant-Supported Prostheses: A Retrospective Study of 984 Patients Treated at a Spanish University Clinic",
+  "title_norm": "analysis of demographic determinants in the selection of implant supported prost",
+  "abstract": "Background Implant-supported prosthetic rehabilitation is currently considered a predictable and effective treatment for partial and complete edentulism. Nevertheless, treatment selection is not exclusively determined by clinical variables, and patient-related demographic factors may also influence therapeutic decisions, particularly in university clinical settings. Objective: To analyse the annual evolution and distribution of implant-supported prosthetic treatments performed at a Spanish university dental clinic and to evaluate the association between patient age and sex and the type of prosthesis selected. Material and Methods A retrospective cross-sectional study was conducted including 984 adult patients rehabilitated with implant-supported prostheses between 2018 and 2022. Prostheses were classified according to Misch's classification into fixed and removable categories. Demographic variables included age and sex. Descriptive statistics, bivariate analyses, and multinomial logistic regression were performed. Results A progressive annual increase in the number of implant-supported rehabilitations was observed throughout the study period. Single implant-supported crowns were the most frequent rehabilitation (52.4%), followed by implant-supported fixed partial dentures (32.5%). Mean age increased progressively with prosthetic complexity, reaching the highest values among patients rehabilitated with overdentures. Multivariate analysis identified age as the strongest predictor of prosthesis type. Male sex was independently associated with bar-retained overdentures. Conclusions Patient age is the primary demographic determinant influencing implant-supported prosthesis selection in a university clinical setting. Older patients show a clear trend towards more extensive fixed and removable rehabilitations. These findings provide relevant epidemiological information for treatment planning and resource management in academic dental centres.",
+  "tldr": "Patient age is the primary demographic determinant influencing implant-supported prosthesis selection in a university clinical setting and older patients show a clear trend towards more extensive fixed and removable rehabilitations.",
+  "year": 2026,
+  "venue": "Journal of Clinical and Experimental Dentistry",
+  "publication_types": [
+   "Review",
+   "JournalArticle"
+  ],
+  "authors": [
+   "Diego Gómez-Costa",
+   "Rocío Cascos-Sánchez",
+   "J. Antonaya-Martín",
+   "Noelia Rivas-Martín",
+   "Pablo Lastra-Prados"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "5cf4c5671d325cef8234c7d959ad3520a354a7a9",
+  "paper_id": "doi:10.4317/jced.63714",
+  "doi": "10.4317/jced.63714",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/5cf4c5671d325cef8234c7d959ad3520a354a7a9",
+  "published_iso": "2026-01-01"
+ }
+]

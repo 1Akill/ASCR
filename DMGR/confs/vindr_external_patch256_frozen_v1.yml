@@ -1,0 +1,63 @@
+name: vindr_external_patch256_frozen_v1
+status: protocol_locked_before_model_evaluation
+created_before_model_evaluation: true
+model_outputs_seen: false
+
+sources:
+  root: /root/autodl-tmp/dmgr-data/external/vindr-mammo-v1
+  cohort: vindr_locked_external_cohort.csv
+  finding_annotations: finding_annotations.csv
+  breast_annotations: breast-level_annotations.csv
+  metadata: metadata.csv
+  dicom_pattern: images/{study_id}/{image_id}.dicom
+
+output:
+  root: /root/autodl-tmp/dmgr-data/external/vindr-mammo-v1/processed/patch256_frozen_v1
+  positive_manifest: positive_manifest.csv
+  normal_manifest: normal_manifest.csv
+  normal_split: vindr_external_frozen
+
+cohort:
+  required_total_images: 905
+  positive_role: calcification_positive
+  required_positive_images: 105
+  required_positive_studies: 54
+  normal_role: pure_birads1_normal
+  required_normal_images: 800
+  required_normal_studies: 200
+  required_calcification_annotations: 115
+
+preprocessing:
+  patch_size: 256
+  lower_percentile: 0.5
+  upper_percentile: 99.5
+  exclude_dicom_pixel_padding: true
+  apply_rescale_slope_intercept: true
+  invert_monochrome1: true
+  output_dtype: uint8
+
+positive_patches:
+  unit: official_calcification_bounding_box_annotation
+  selection: all_annotations_whose_finding_categories_contains_calcification
+  center: clipped_bounding_box_center
+  border_rule: shift_crop_inside_source_image
+  mask_type: clipped_official_bounding_box_weak_label
+  overlapping_annotations: keep_as_distinct_official_lesions
+
+normal_patches:
+  patches_per_image: 1
+  selection: highest_tissue_fraction_on_fixed_grid
+  grid_stride: 128
+  tissue_threshold_uint8: 5
+  tie_break: smallest_top_then_smallest_left
+  model_or_score_filtering: false
+
+evaluation_lock:
+  task: microcalcification_detection
+  evaluation_unit: 256x256_evaluation_patch
+  fp_unit: FP_per_256x256_evaluation_patch
+  checkpoint_selection_on_vindr: forbidden
+  threshold_selection_on_vindr: forbidden
+  postprocessing_selection_on_vindr: forbidden
+  model_evaluation_during_build: forbidden
+  note: VinDr masks are official bounding-box weak labels, not pixel-level segmentations.

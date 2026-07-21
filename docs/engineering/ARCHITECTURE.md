@@ -9,9 +9,10 @@ It is the first reference for deciding where new code belongs.
 - `scripts/`: thin CLIs and bounded experiment runners.
 - `confs/`: versioned configuration for repeatable mainline runs.
 - `experiments/registry.csv`: status and canonical artifact locations for experiments.
-- `../docs/research_positioning_v1/current_paper_evidence_2026-07-14.md`: current paper-result wording and frozen CBIS table.
-- `docs/PAIRED_ASCR_PROTOCOL.md`: Paired-ASCR v1 reproducibility boundary; v1 is complete and its frozen CBIS non-inferiority endpoint failed.
+- `../research_positioning_v1/current_paper_evidence_2026-07-14.md`: current paper-result wording and frozen CBIS table.
+- `../protocols/PAIRED_ASCR_PROTOCOL.md`: Paired-ASCR v1 reproducibility boundary; v1 is complete and its frozen CBIS non-inferiority endpoint failed.
 - `docs/AI_ARTIFACT_HARD_NEGATIVE_PROTOCOL.md`: gate for any future AI-artifact hard-negative work.
+- `docs/FULL_MAMMOGRAM_EVALUATION_PROTOCOL.md`: locked evaluation-only protocol for FP per complete mammogram.
 - external data root: datasets, checkpoints, generated images, and reports.
 
 Do not infer result validity from a directory name alone. The experiment

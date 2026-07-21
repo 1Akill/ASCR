@@ -1,6 +1,6 @@
 # DMGR CBIS-DDSM 总实验记录
 
-更新时间：2026-07-14
+更新时间：2026-07-21
 
 说明：这份记录用于在删除旧实验目录后仍能保留完整实验脉络。因此本文尽量不依赖文件路径，而是直接记录实验设置、关键指标、筛选理由和最终结论。模型用“分支 + step + 采样器”的方式标识。
 
@@ -9,6 +9,13 @@
 - 本文件现在也是 ASCR / downstream quick-test 的唯一实验主记录。
 - 以下旧文档已并入本文件并计划移除：`claude_response.md`、`DMGR/docs/ascr_generation_experiment_log.md`、`DMGR/docs/ascr_smoke_verdict.md`。
 - `docs/research_positioning_v1/` 保留为研究定位和论文规划文档，不再承担实验结果汇总职责。
+
+2026-07-18 文档与执行状态说明：
+
+- 本文件已从项目顶层移入 `docs/experiments/`，只承担历史时间线职责；当前判断始终以 `/root/code/CURRENT_STATUS.md` 为准。
+- ASCR 修复版已冻结为 `rect_step_020`，不再继续 rectification 调参。
+- SOTA 比较协议已锁定 GCDM 与 LeFusion。LeFusion 使用训练损失选择的 15k checkpoint、RePaint `2/2` 和固定 66 对输入，已完成全部生成、五 seed 下游、validation、唯一一次 frozen CBIS 和锁定 INbreast 评估。Frozen CBIS CPM 为 `0.5957 ± 0.0263`，显著低于 repaired ASCR 的 `0.6243 ± 0.0154`，但显著高于 Real-only；INbreast CPM 为 `0.2880 ± 0.0658`，属于过度保守的敏感度—误报权衡。GCDM 原定 20k 训练在 step 5812 首次出现非有限损失；5k checkpoint 全部参数有限，10k、15k、20k 和 `last.ckpt` 无效。固定 5k checkpoint 已完成 66/66 推理、生成指标、五 seed 下游、CBIS validation、预先哈希锁定和唯一一次 frozen CBIS 转移。Validation CPM 为 `0.6384 ± 0.0214`；frozen CPM 为 `0.5806 ± 0.0234`。Frozen GCDM 相对 repaired ASCR 为 `−0.0437`、95% CI `[−0.0836,−0.0037]`、1/5 wins、`p=0.0385`；相对 Real-only为 `+0.0444`、95% CI `[−0.0186,+0.1074]`、4/5 wins、`p=0.1220`。其 FRDv1 `5.8362`、描述性 CleanFID `109.95`、lesion IoU `0.2981`、component recall `0.8674`、mask spill ratio `0.6354`；严重 mask spill 是主要生成缺陷。5k 登记为有效但受数值发散限制的 supporting SOTA adaptation，不代表 GCDM 的完整 20k 潜力，也不支持额外耗时稳定重训。
+- 2026-07-19 补齐三项论文实验。GCDM 5k 的锁定 INbreast CPM 为 `0.5055 ± 0.1122`，显著低于 repaired ASCR、显著高于 LeFusion；平均外部 FP/评估块为 `4.9748 ± 1.6462`。最终 repaired ASCR 在各 seed 的 validation `1 FP/评估块` 阈值下，frozen sensitivity 为 `0.6816 ± 0.0408`，normal FP/评估块为 `0.9352 ± 0.0295`；旧 `0.6485/0.9646` 只属于 original ASCR。ResNet-18 和 ConvNeXt-Tiny 的 repaired-ASCR validation-only 确认门控均失败：ResNet-18 repaired−no-gradient 为 `+0.1236`、95% CI `[−0.0757,+0.3229]`、`p=0.1602`；ConvNeXt-Tiny 均值差为 `0.0000`、`p=1.0000`。不得声称 repaired rectification detector-independent，也不得进行跨骨干 frozen transfer。
 
 ---
 
@@ -27,7 +34,28 @@
 
 本节优先于 2026-07-12 摘要中的 CBIS 主结果。2026-07-12 表格保留为冻结测试前的历史主协议结果，不得用其中的 `0.6297` 替代下表的冻结测试结果。INbreast 与跨骨干判断仍来自原 canonical/supporting 实验，未被本次仅 CBIS 的冻结测试替代。
 
-### 冻结 CBIS 测试：当前论文主表
+### 2026-07-16 修复版 ASCR 的锁定 INbreast 外部评估
+
+修复版 ASCR（归一化 rectification step `0.20`）复用冻结前锁定的五个 downstream checkpoint，并与相同 seed 的原 ASCR step `0.40`、Global+Local no-gradient 和 Real-only 统一评估。每组阈值只由 CBIS validation 正常块在 `0.25、0.5、1、2、4 FP/256×256 评估块`五个工作点分别确定；INbreast 未参与训练、checkpoint 选择、阈值校准或调参。
+
+| 方法 | INbreast CPM | 五工作点平均外部 FP/评估块 | CBIS target=4 时外部 FP/评估块 |
+| --- | ---: | ---: | ---: |
+| 修复版 ASCR step=0.20 | **0.6876 ± 0.0543** | 5.9724 ± 0.5763 | 9.0144 ± 1.4247 |
+| 原 ASCR step=0.40 | 0.6534 ± 0.0801 | 5.1761 ± 0.6957 | 7.9361 ± 1.2809 |
+| Global+Local no-gradient | 0.6465 ± 0.0699 | 5.1324 ± 0.4799 | 7.7093 ± 0.9753 |
+| Real-only | 0.6558 ± 0.0895 | 4.3480 ± 1.2357 | 7.2804 ± 1.7329 |
+
+修复版相对原 ASCR、no-gradient 和 Real-only 的 CPM 配对差分别为 `+0.0342`、`+0.0412` 和 `+0.0319`，但 95% CI 均跨零，配对 `p` 值分别为 `0.2699`、`0.1148` 和 `0.5875`。修复版相对 no-gradient 的五工作点平均外部 FP/评估块增加 `+0.8400`，95% CI `[+0.0444,+1.6356]`，5/5 seed 增加，`p=0.0428`。因此该实验只支持修复版改变了外部敏感度—误报权衡，不能支持已确认的 INbreast CPM 提升，也不能支持外部误报改善。这里的一个评估图像仍是 `256×256` patch，不是完整乳腺摄影图。
+
+### 2026-07-16 最终 FRD、位置控制与患者 bootstrap
+
+最终指标协议锁定 66 个真实 CBIS train Local crop，并对 Single Local RePaint、Local post-hoc、original ASCR、no-gradient 和 repaired ASCR 使用相同 66 个配对生成 crop。修复版 FRDv1 为 `5.4321`，描述性 CleanFID 为 `78.82`，未优于其他四组。每组只有 66 张图，CleanFID 出现协方差奇异警告，因此 FID 不进入统计主张；FRD 也只作为固定样本池的描述性分布结果。该结果不支持“repaired ASCR 的总体生成分布最接近真实”。
+
+修复版 lesion IoU 为 `0.6358`，component recall 为 `0.8977`，mask spill ratio 为 `0.0110`。它比 Single Local RePaint 的 spill `0.4228` 更安全，但 lesion IoU 低于 original ASCR 的 `0.8005` 和 no-gradient 的 `0.8142`。这与修复版实际亮点面积更小一致。
+
+冻结 CBIS 的 151 名患者完成 10,000 次整患者 bootstrap。修复版相对 Real-only、original ASCR 和 no-gradient 的 ΔCPM 95% CI 分别为 `[+0.0712,+0.1055]`、`[+0.0112,+0.0247]` 和 `[+0.0101,+0.0210]`。患者 bootstrap 条件于五个固定 checkpoint，不含训练 seed 不确定性，因此不能用它把 frozen 上 repaired vs no-gradient 的 seed-level `p=0.1141` 改写为统计确认。
+
+### 冻结 CBIS 测试：原 ASCR 历史冻结表
 
 所有方法使用相同的五个下游模型 seed（9201--9205）。阈值只由 CBIS 验证集正常块确定。CPM 是 0.25、0.5、1、2、4 FP/256×256 评估块处敏感度的均值。
 
@@ -42,7 +70,7 @@
 | DDPM Inpainting | 0.5482 ± 0.0360 |
 | Real-only | 0.5362 ± 0.0332 |
 
-ASCR 相对 Real-only 的配对均值差为 `+0.0699`，五个 seed 全部获胜，配对 t 检验 `p=0.0065`。这是当前最强的 CBIS 主结果。它不单独证明 INbreast 外部提升、跨骨干一致性或整张乳腺摄影图上的误报改善。
+原 ASCR 相对 Real-only 的配对均值差为 `+0.0699`，五个 seed 全部获胜，配对 t 检验 `p=0.0065`。这是修复版 ASCR 冻结前的历史主结果；2026-07-16 的 `rect_step_020` 已以 `0.6243 ± 0.0154` 更新论文主结果。两者都不单独证明 INbreast 外部提升、跨骨干一致性或整张乳腺摄影图上的误报改善。
 
 ### 固定原 ASCR 阈值的误报口径
 
@@ -1739,3 +1767,76 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 - Paired-ASCR BN-locked reached CPM 0.6663. It exceeded canonical ASCR by +0.0366 with 95% CI [+0.0185,+0.0546], but differed from its lambda-zero control by -0.0046 with 95% CI [-0.0211,+0.0119]. The pair loss itself provided no confirmed benefit.
 - At the fixed canonical-ASCR validation threshold, normal FP per 256x256 evaluation patch increased from 1.0000 to 2.1815. The difference was heterogeneous and nonsignificant, but the experiment did not establish the required absence of a material FP increase.
 - Decision: negative mechanism result. Stop v2; do not run a full grid, cross-backbone study, frozen CBIS re-test, or INbreast re-test.
+
+## 2026-07-14 — NTIS v1 Train-only Selection Diagnostic
+
+- Scored the canonical 66 ASCR samples using five patient-disjoint CBIS train folds and 200-step probes. CBIS validation, frozen CBIS test, and INbreast were not used for selection.
+- All 66 samples had positive lesion influence and negative normal-tail influence in every fold. No Pareto-safe sample was selected; the locked minimum was 16.
+- Mean lesion influence was +0.8600, mean normal-tail influence was -0.8729, and the two mean coordinates had correlation -0.8999.
+- This is an invalid estimator result rather than evidence that all ASCR samples are harmful. Restricting a one-step positive-sample gradient to the classifier head structurally improves the positive objective while worsening the normal-negative tail objective.
+- Decision: stop before downstream training. Do not relax the selection gate. Any NTIS v1.1 attempt must measure representation-mediated effects and first pass a synthetic sign-recovery test.
+
+## 2026-07-15 — Representation-mediated Sign Recovery v1
+
+- Ran the locked cheap premise test for trajectory-spectral selection using 12 preregistered canonical ASCR candidates, two patient-disjoint CBIS-train folds, 200-step Small CNN base probes, and 20 candidate-versus-real-positive intervention updates. CBIS validation, frozen CBIS test, and INbreast were not used.
+- All 24 candidate-control pairs started from identical model and AdamW states, retained a 32-positive/32-negative batch ratio, and produced nonzero last-convolution displacement; the minimum displacement L2 norm was 0.010346. The diagnostic is therefore valid rather than an estimator-degeneracy artifact.
+- Three candidates were truly Pareto-safe in both folds: `sample_00014`, `sample_00042`, and `sample_00058`. The permutation control passed with mean correlation +0.0036.
+- Classifier-head NTIS had lesion/tail/mean Spearman correlations of +0.1643/+0.1399/+0.1521. One-step last-convolution response reached +0.5140/+0.2028/+0.3584, and five-step response reached +0.4930/+0.2552/+0.3741. Five-step mean correlation improved over classifier-head NTIS by +0.2220.
+- TracInCP gave the strongest lesion ordering (+0.6294) but weak tail ordering (+0.2902). The tail failure was cross-fold instability: TracInCP tail Spearman changed from +0.9580 in fold 0 to -0.3776 in fold 1; the one-step and five-step estimators showed the same sign reversal.
+- Decision: valid negative gate. Representation-mediated candidate effects exist, but normal-tail utility cannot be ranked consistently across patient folds. Do not implement full TSUS, expand to 66 candidates, or use validation/test/external data to rescue the selection rule.
+
+## 2026-07-15 — Frozen CBIS Full-mammogram Evaluation v1
+
+- Reused the existing five-seed Small CNN checkpoints for canonical ASCR, Real-only, and SPADE. No models were retrained. Thresholds were locked from nonlesion candidates on 248 CBIS validation mammograms with 322 annotated lesions, then transferred once to 284 frozen-test mammograms with 326 lesions.
+- The full-mammogram implementation used raw logits, 80×80 windows, stride 32, tissue filtering, NMS IoU 0.30, and the locked light component filter. All 15 checkpoint hashes, the protocol, and validation candidates were locked before test access.
+- Frozen full-mammogram CPM was 0.0193 ± 0.0036 for ASCR, 0.0177 ± 0.0011 for Real-only, and 0.0163 ± 0.0037 for SPADE. ASCR minus Real-only was +0.0016 with 95% CI [-0.0038,+0.0069]; ASCR won 4/5 seeds but paired p=0.4542.
+- ASCR sensitivity at the five target operating points was 0.0037, 0.0086, 0.0123, 0.0252, and 0.0466. Locked validation thresholds transferred conservatively, producing 0.1923, 0.3669, 0.7430, 1.5190, and 3.0894 realized FP/full mammogram.
+- Decision: valid negative result. The existing 256×256 patch-level frozen benefit remains canonical, but it does not transfer into a confirmed full-mammogram advantage. Do not describe the old FP/patch values as clinical FP/image. INbreast full-mammogram evaluation, if run, is external boundary analysis only and cannot rescue this failed gate.
+
+### Locked INbreast full-mammogram boundary analysis
+
+- Evaluated all 410 INbreast DICOM mammograms and 408 eligible calcification clusters. The lesion count exactly matches the existing `lesion_patch_v2_cluster3` cohort, and all thresholds came unchanged from the CBIS validation lock.
+- Full-mammogram CPM was 0.0098 ± 0.0031 for ASCR, 0.0065 ± 0.0019 for Real-only, and 0.0026 ± 0.0012 for SPADE. ASCR minus Real-only was +0.0033 with 95% CI [-0.0009,+0.0076], 4/5 wins, and paired p=0.0949.
+- At the five transferred thresholds, ASCR sensitivity was 0, 0, 0.0039, 0.0127, and 0.0324. Realized FP/full mammogram was only 0.0102, 0.0283, 0.0771, 0.1498, and 0.3561, so the CBIS thresholds transferred conservatively.
+- External direction favored ASCR but remained unconfirmed and clinically weak in absolute sensitivity. This supporting boundary result does not rescue the negative frozen CBIS full-mammogram gate.
+
+## 2026-07-16 — ASCR Dynamic Rectification Repair v1
+
+- Diagnosed the previous mechanism-ablation reversal using 16 locked pairs and rectification traces at timesteps 199, 150, 100, 50, 10, and 0. Gradient normalization forced the mean active-pixel update to 0.60 at every traced step despite large changes in raw gradient magnitude. DC, contrast, x0-target, and calibrated-x0 terms accounted for approximately 93--95% of the weighted gradient direction. Loss directions were mostly aligned rather than broadly conflicting.
+- Ran a locked step-size dose screen at 0.01, 0.04, 0.10, and 0.20, plus a 0.04 decay schedule and a texture-only control. All groups reused the same 66 backgrounds, Local sources, masks, support regions, coordinates, generation seed, and signal-calibration procedure. A quality gate required exact support-exterior preservation, anatomy noninferiority, improved high-frequency shift, and calibrated signal within 80--120% of the no-gradient reference.
+- `rect_step_020` was the only candidate to pass every quality gate. Relative to the no-gradient trajectory, support-background edge MAE decreased by 0.00357, masked SSIM increased by 0.00851, support-background MAE decreased by 0.00049, support-exterior error remained exactly zero, and calibrated signal reached 0.840 of the no-gradient reference.
+- In the locked five-seed, 800-step CBIS validation confirmation, `rect_step_020` CPM was 0.6519. It exceeded the no-gradient trajectory by +0.0200 with 95% CI [+0.0017,+0.0383], 5/5 wins, and paired p=0.0388. It exceeded original ASCR by +0.0222 with 95% CI [+0.0075,+0.0369], 5/5 wins, and paired p=0.0136.
+- The candidate manifest and five checkpoint hashes were frozen before one test transfer. On frozen CBIS patch-level evaluation, `rect_step_020` reached CPM 0.6243 ± 0.0154 versus 0.6087 ± 0.0119 for the no-gradient trajectory and 0.6061 ± 0.0159 for original ASCR. The gain over original ASCR was +0.0182 with 95% CI [+0.0015,+0.0348], 5/5 wins, and paired p=0.0389. The gain over no-gradient was +0.0156 with 95% CI [-0.0059,+0.0371], 4/5 wins, and paired p=0.1141.
+- Against the previously frozen Real-only checkpoints, `rect_step_020` improved CPM by +0.0881 with 95% CI [+0.0633,+0.1128], 5/5 wins, and paired p=0.0006.
+- Decision: the dynamic-rectification reversal is repaired. The mechanism claim is supported on locked validation and transfers directionally to frozen CBIS. Describe frozen superiority over original ASCR as confirmed; describe superiority over the no-gradient trajectory on frozen CBIS as directional, not statistically confirmed. Do not tune the step size further using frozen-test results.
+
+## 2026-07-20 — External False-positive Repair Branch Closed
+
+- The canonical model remains repaired ASCR `rect_step_020`: frozen CBIS CPM `0.6243 ± 0.0154`, locked INbreast CPM `0.6876 ± 0.0543`, and INbreast FP per 256×256 evaluation patch `5.9724 ± 0.5763`.
+- The source-balanced `w100` candidate reached frozen CBIS CPM `0.6312 ± 0.0090` and reduced INbreast FP per evaluation patch to `4.4082`, but reduced INbreast CPM to `0.6013 ± 0.1144`. It is a failed sensitivity–FP trade-off and does not replace the canonical model.
+- In the corrected five-seed 2×2 factorial, balance-only improved clean CPM by `+0.0350` (`p=0.0206`) and mean-stress CPM by `+0.0295` (`p=0.0228`), but increased worst-stress FP by `+0.1522` and reduced worst-stress CPM by `−0.0182`. The joint gate failed.
+- Negative-only fresh augmentation was dominated by balance-only at the diagnostic seed and did not advance. The original factorial v1 is invalid because its weighted sampler did not emit draw indices.
+- Disabling the component filter did not restore blur/noise performance, localizing the failure primarily to classifier representation rather than candidate post-processing.
+- Equal-weight bilateral consistency reduced noise FP but collapsed noise-positive CPM. A 4× positive-preservation variant caused moving-anchor collapse, reducing clean CPM by `−0.1543` and mean-stress CPM by `−0.1579` relative to legacy at seed 9201.
+- Decision: close the external-FP repair branch. Do not run additional seeds, frozen transfers, external evaluations, or weight/augmentation grids for these candidates. The paper may report a sensitivity–false-positive trade-off and valid negative repairs, but must not claim that external false positives were fixed.
+- Canonical report: `/root/code/docs/experiments/ASCR_EXTERNAL_FP_REPAIR_FINAL_REPORT_2026-07-20.md`.
+
+## 2026-07-21 — VinDr-Mammo 256×256 External Cohort Frozen Before Evaluation
+
+- Locked only the official VinDr `test` split before any VinDr model inference: all 105 calcification-positive images from 54 studies and 800 images from 200 density-stratified pure BI-RADS 1 studies.
+- Decoded and provenance-hashed 905/905 DICOMs with no errors. Positive and normal studies are disjoint.
+- Generated 115 positive patches, one per official calcification bounding-box annotation, and 800 normal patches, one deterministic maximum-tissue-coverage patch per normal image.
+- Two official boxes extend several pixels beyond the declared image width; both were clipped to the DICOM boundary and retained. Positive masks are explicitly recorded as bounding-box weak labels, not pixel-level masks.
+- The locked evaluation unit is one 256×256 patch and the false-positive unit is `FP per 256×256 evaluation patch`.
+- No model result exists yet. VinDr cannot be used for checkpoint, threshold, post-processing or protocol selection. The next allowed action is one transfer with already locked CBIS-derived settings.
+- Freeze report: `/root/code/docs/experiments/VINDR_EXTERNAL_PATCH256_FREEZE_REPORT_2026-07-21.md`.
+
+## 2026-07-21 — VinDr-Mammo One-shot Locked External Evaluation
+
+- Transferred the fixed CBIS validation thresholds and post-processing once to the frozen VinDr manifests for repaired ASCR, original ASCR, no-gradient, Real-only, finite GCDM 5k and LeFusion 15k, with five seeds per method.
+- Repaired ASCR achieved the highest weak-box patch CPM, `0.8278 ± 0.0238`. Real-only reached `0.7443 ± 0.0186`; the paired delta was `+0.0835`, 95% CI `[+0.0629,+0.1040]`, 5/5 wins and `p=0.00035`.
+- Repaired ASCR also had the highest mean VinDr normal FP per evaluation patch, `9.1437 ± 0.1799`, versus `7.6797 ± 1.1284` for Real-only. The paired increase was `+1.4640`, 95% CI `[+0.1455,+2.7825]`, `p=0.0368`.
+- Original ASCR, no-gradient, LeFusion and GCDM CPM values were `0.7993`, `0.7913`, `0.7457` and `0.5656`, respectively. Repaired ASCR exceeded the first three internal comparators and GCDM with five-seed intervals above zero; its gain over LeFusion was unconfirmed.
+- The raw command evaluated five extra `ascr` checkpoints found in the augmentation-baseline directories. Their 75 metric rows were excluded by fixed run-directory identity and did not enter the six-method analysis.
+- Decision: supporting held-out external evidence only. VinDr uses official bounding-box weak labels and shows a sensitivity–false-positive trade-off; do not retune any method or claim full-mammogram utility.
+- Formal report: `/root/code/docs/experiments/VINDR_EXTERNAL_EVALUATION_REPORT_2026-07-21.md`.

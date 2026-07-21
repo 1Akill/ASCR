@@ -1,0 +1,1391 @@
+{
+  "q1": {
+    "query": "synthetic data selection downstream utility false positive detection",
+    "results": {
+      "arxiv": [
+        {
+          "title": "Downstream Task-Oriented Generative Model Selections on Synthetic Data Training for Fraud Detection Models",
+          "authors": [
+            "Yinan Cheng",
+            "Chi-Hua Wang",
+            "Vamsi K. Potluru",
+            "Tucker Balch",
+            "Guang Cheng"
+          ],
+          "year": 2024,
+          "abstract": "Devising procedures for downstream task-oriented generative model selections is an unresolved problem of practical importance. Existing studies focused on the utility of a single family of generative models. They provided limited insights on how synthetic data practitioners select the best family generative models for synthetic training tasks given a specific combination of machine learning model class and performance metric. In this paper, we approach the downstream task-oriented generative model selections problem in the case of training fraud detection models and investigate the best practice given different combinations of model interpretability and model performance constraints. Our investigation supports that, while both Neural Network(NN)-based and Bayesian Network(BN)-based generative models are both good to complete synthetic training task under loose model interpretability constrain, the BN-based generative models is better than NN-based when synthetic training fraud detection model under strict model interpretability constrain. Our results provides practical guidance for machine learning practitioner who is interested in replacing their training dataset from real to synthetic, and shed lights on more general downstream task-oriented generative model selection problems.",
+          "url": "http://arxiv.org/abs/2401.00974v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-01-01",
+          "source": "arxiv"
+        },
+        {
+          "title": "AeroGen: Enhancing Remote Sensing Object Detection with Diffusion-Driven Data Generation",
+          "authors": [
+            "Datao Tang",
+            "Xiangyong Cao",
+            "Xuan Wu",
+            "Jialin Li",
+            "Jing Yao",
+            "Xueru Bai",
+            "Dongsheng Jiang",
+            "Yin Li",
+            "Deyu Meng"
+          ],
+          "year": 2024,
+          "abstract": "Remote sensing image object detection (RSIOD) aims to identify and locate specific objects within satellite or aerial imagery. However, there is a scarcity of labeled data in current RSIOD datasets, which significantly limits the performance of current detection algorithms. Although existing techniques, e.g., data augmentation and semi-supervised learning, can mitigate this scarcity issue to some extent, they are heavily dependent on high-quality labeled data and perform worse in rare object classes. To address this issue, this paper proposes a layout-controllable diffusion generative model (i.e. AeroGen) tailored for RSIOD. To our knowledge, AeroGen is the first model to simultaneously support horizontal and rotated bounding box condition generation, thus enabling the generation of high-quality synthetic images that meet specific layout and object category requirements. Additionally, we propose an end-to-end data augmentation framework that integrates a diversity-conditioned generator and a filtering mechanism to enhance both the diversity and quality of generated data. Experimental results demonstrate that the synthetic data produced by our method are of high quality and diversity. Furthermore, the synthetic RSIOD data can significantly improve the detection performance of existing RSIOD models, i.e., the mAP metrics on DIOR, DIOR-R, and HRSC datasets are improved by 3.7%, 4.3%, and 2.43%, respectively. The code is available at https://github.com/Sonettoo/AeroGen.",
+          "url": "http://arxiv.org/abs/2411.15497v3",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-11-23",
+          "source": "arxiv"
+        },
+        {
+          "title": "Privacy Measurement in Tabular Synthetic Data: State of the Art and Future Research Directions",
+          "authors": [
+            "Alexander Boudewijn",
+            "Andrea Filippo Ferraris",
+            "Daniele Panfilo",
+            "Vanessa Cocca",
+            "Sabrina Zinutti",
+            "Karel De Schepper",
+            "Carlo Rossi Chauvenet"
+          ],
+          "year": 2023,
+          "abstract": "Synthetic data (SD) have garnered attention as a privacy enhancing technology. Unfortunately, there is no standard for quantifying their degree of privacy protection. In this paper, we discuss proposed quantification approaches. This contributes to the development of SD privacy standards; stimulates multi-disciplinary discussion; and helps SD researchers make informed modeling and evaluation decisions.",
+          "url": "http://arxiv.org/abs/2311.17453v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2023-11-29",
+          "source": "arxiv"
+        },
+        {
+          "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+          "authors": [
+            "Deepesh Data",
+            "Linqi Song",
+            "Suhas Diggavi"
+          ],
+          "year": 2019,
+          "abstract": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used in the model-parallelism setting, where data is partitioned across the parameter space.\n  In this paper, we propose a method based on data encoding and error correction over real numbers to combat adversarial attacks. We can tolerate up to $t\\leq \\lfloor\\frac{m-1}{2}\\rfloor$ corrupt worker nodes, which is information-theoretically optimal. We give deterministic guarantees, and our method does not assume any probability distribution on the data. We develop a {\\em sparse} encoding scheme which enables computationally efficient data encoding and decoding. We demonstrate a trade-off between the corruption threshold and the resource requirements (storage, computational, and communication complexity). As an example, for $t\\leq\\frac{m}{3}$, our scheme incurs only a {\\em constant} overhead on these resources, over that required by the plain distributed PGD/CD algorithms which provide no adversarial protection. To the best of our knowledge, ours is the first paper that makes CD secure against adversarial attacks.\n  Our encoding scheme extends efficiently to the data streaming model and for stochastic gradient descent (SGD). We also give experimental results to show the efficacy of our proposed schemes.",
+          "url": "http://arxiv.org/abs/1907.02664v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2019-07-05",
+          "source": "arxiv"
+        },
+        {
+          "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+          "authors": [
+            "Deepesh Data",
+            "Suhas Diggavi"
+          ],
+          "year": 2020,
+          "abstract": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest.\n  We provide convergence analyses for smooth strongly-convex and non-convex objectives. We derive our results under the bounded variance assumption on local stochastic gradients and a {\\em deterministic} condition on datasets, namely, gradient dissimilarity; and for both these quantities, we provide concrete bounds in the statistical heterogeneous data model. We give a trade-off between the mini-batch size for stochastic gradients and the approximation error. Our algorithm can tolerate up to $\\frac{1}{4}$ fraction Byzantine workers. It can find approximate optimal parameters in the strongly-convex setting exponentially fast and reach to an approximate stationary point in the non-convex setting with a linear speed, thus, matching the convergence rates of vanilla SGD in the Byzantine-free setting.\n  We also propose and analyze a Byzantine-resilient SGD algorithm with gradient compression, where workers send $k$ random coordinates of their gradients. Under mild conditions, we show a $\\frac{d}{k}$-factor saving in communication bits as well as decoding complexity over our compression-free algorithm without affecting its convergence rate (order-wise) and the approximation error.",
+          "url": "http://arxiv.org/abs/2005.07866v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-05-16",
+          "source": "arxiv"
+        },
+        {
+          "title": "TerraGen: A Unified Multi-Task Layout Generation Framework for Remote Sensing Data Augmentation",
+          "authors": [
+            "Datao Tang",
+            "Hao Wang",
+            "Yudeng Xin",
+            "Hui Qiao",
+            "Dongsheng Jiang",
+            "Yin Li",
+            "Zhiheng Yu",
+            "Xiangyong Cao"
+          ],
+          "year": 2025,
+          "abstract": "Remote sensing vision tasks require extensive labeled data across multiple, interconnected domains. However, current generative data augmentation frameworks are task-isolated, i.e., each vision task requires training an independent generative model, and ignores the modeling of geographical information and spatial constraints. To address these issues, we propose \\textbf{TerraGen}, a unified layout-to-image generation framework that enables flexible, spatially controllable synthesis of remote sensing imagery for various high-level vision tasks, e.g., detection, segmentation, and extraction. Specifically, TerraGen introduces a geographic-spatial layout encoder that unifies bounding box and segmentation mask inputs, combined with a multi-scale injection scheme and mask-weighted loss to explicitly encode spatial constraints, from global structures to fine details. Also, we construct the first large-scale multi-task remote sensing layout generation dataset containing 45k images and establish a standardized evaluation protocol for this task. Experimental results show that our TerraGen can achieve the best generation image quality across diverse tasks. Additionally, TerraGen can be used as a universal data-augmentation generator, enhancing downstream task performance significantly and demonstrating robust cross-task generalisation in both full-data and few-shot scenarios.",
+          "url": "http://arxiv.org/abs/2510.21391v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2025-10-24",
+          "source": "arxiv"
+        },
+        {
+          "title": "Improve Fidelity and Utility of Synthetic Credit Card Transaction Time Series from Data-centric Perspective",
+          "authors": [
+            "Din-Yin Hsieh",
+            "Chi-Hua Wang",
+            "Guang Cheng"
+          ],
+          "year": 2024,
+          "abstract": "Exploring generative model training for synthetic tabular data, specifically in sequential contexts such as credit card transaction data, presents significant challenges. This paper addresses these challenges, focusing on attaining both high fidelity to actual data and optimal utility for machine learning tasks. We introduce five pre-processing schemas to enhance the training of the Conditional Probabilistic Auto-Regressive Model (CPAR), demonstrating incremental improvements in the synthetic data's fidelity and utility. Upon achieving satisfactory fidelity levels, our attention shifts to training fraud detection models tailored for time-series data, evaluating the utility of the synthetic data. Our findings offer valuable insights and practical guidelines for synthetic data practitioners in the finance sector, transitioning from real to synthetic datasets for training purposes, and illuminating broader methodologies for synthesizing credit card transaction time series.",
+          "url": "http://arxiv.org/abs/2401.00965v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-01-01",
+          "source": "arxiv"
+        },
+        {
+          "title": "Synthetic Data in MR Spectroscopy: Current Practices, Applications, and Considerations",
+          "authors": [
+            "John T. LaMaster",
+            "Aaron T. Gudmundson",
+            "Alireza Abaei",
+            "Seyma Alcicek",
+            "Arturo Alvarado",
+            "Ovidiu Andronesi",
+            "Tiffany K. Bell",
+            "Wolfgang Bogner",
+            "Hanna Bugler",
+            "Alexander R Craven",
+            "Cristina Cudalbu",
+            "Alma Davidson",
+            "Christopher W. Davies-Jenkins",
+            "Dinesh Deelchand",
+            "Richard A. E. Edden",
+            "Morteza Esmaeili",
+            "Candace C Fleischer",
+            "Abdelrahman Gad",
+            "Guglielmo Genovese",
+            "Saumya Gurbani",
+            "Ashley D. Harris",
+            "Pierre-Gilles Henry",
+            "Kay Chioma Igwe",
+            "Ajin Joy",
+            "Margarida Julià-Sapé",
+            "Hyeonjin Kim",
+            "Roland Kreis",
+            "Fan Lam",
+            "Karl Landheer",
+            "Bernard Lanz",
+            "Chu-Yu Lee",
+            "Clémence Ligneul",
+            "Julian P. Merkofer",
+            "Jack J. Miller",
+            "Jessie Mosso",
+            "Stanislav Motyka",
+            "Eloïse Mougel",
+            "Paul G. Mullins",
+            "Saipavitra Murali-Manohar",
+            "Chloé Najac",
+            "Shinichiro Nakajima",
+            "Georg Oeltzschner",
+            "Esin Ozturk-Isik",
+            "Marco Palombo",
+            "Ulrich Pilatus",
+            "Justyna Platek",
+            "Emma Van Praagh",
+            "Xiaobo Qu",
+            "Rudy Rizzo",
+            "Christopher T. Rodgers",
+            "Esau Poblador Rodriguez",
+            "Yeison Rodriguez",
+            "Manoj K Sammi",
+            "Dennis M. J. van de Sande",
+            "Manoj Kumar Sarma",
+            "Francesca Saviola",
+            "Anouk Schrantee",
+            "Amirmohammad Shamaei",
+            "Dunja Simicic",
+            "Brian J Soher",
+            "Nico Sollmann",
+            "Yulu Song",
+            "Jeffrey A Stanley",
+            "Bernhard Strasser",
+            "Antonia Susnjar",
+            "Kelley M. Swanberg",
+            "M. Albert Thomas",
+            "Ivan Tkáč",
+            "Zhangren Tu",
+            "Paul J. Weiser",
+            "Mark Widmaier",
+            "Martin Wilson",
+            "Christopher J. Wu",
+            "Lijing Xin",
+            "Helge J. Zöllner",
+            "İpek Özdemir",
+            "MRS Synthetic Data Working Group",
+            "Antonia Kaiser"
+          ],
+          "year": 2026,
+          "abstract": "The use of synthetic data has emerged as an essential tool in Magnetic Resonance Spectroscopy (MRS) research and applications, providing advantages for optimization of acquisition, software validation, deep learning applications, and enhanced reproducibility. Importantly, synthetic data addresses challenges of limited training data availability, particularly for clinical populations, and offers controlled solutions for investigating uncertainties and unexplained variance with in vivo data. This work provides a review and evaluation of current practices in the use and generation of synthetic data within the MRS field. Conducted by the MRS Synthetic Data Working Group under the Code & Data Sharing Committee of the MRS Study Group of the International Society for Magnetic Resonance in Medicine (ISMRM), this manuscript encompasses existing literature, supplemented by collective experience and in-house methodologies.",
+          "url": "http://arxiv.org/abs/2602.23463v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2026-02-26",
+          "source": "arxiv"
+        },
+        {
+          "title": "FFPDG: Fast, Fair and Private Data Generation",
+          "authors": [
+            "Weijie Xu",
+            "Jinjin Zhao",
+            "Francis Iannacci",
+            "Bo Wang"
+          ],
+          "year": 2023,
+          "abstract": "Generative modeling has been used frequently in synthetic data generation. Fairness and privacy are two big concerns for synthetic data. Although Recent GAN [\\cite{goodfellow2014generative}] based methods show good results in preserving privacy, the generated data may be more biased. At the same time, these methods require high computation resources. In this work, we design a fast, fair, flexible and private data generation method. We show the effectiveness of our method theoretically and empirically. We show that models trained on data generated by the proposed method can perform well (in inference stage) on real application scenarios.",
+          "url": "http://arxiv.org/abs/2307.00161v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2023-06-30",
+          "source": "arxiv"
+        },
+        {
+          "title": "Generating High Fidelity Synthetic Data via Coreset selection and Entropic Regularization",
+          "authors": [
+            "Omead Pooladzandi",
+            "Pasha Khosravi",
+            "Erik Nijkamp",
+            "Baharan Mirzasoleiman"
+          ],
+          "year": 2023,
+          "abstract": "Generative models have the ability to synthesize data points drawn from the data distribution, however, not all generated samples are high quality. In this paper, we propose using a combination of coresets selection methods and ``entropic regularization'' to select the highest fidelity samples. We leverage an Energy-Based Model which resembles a variational auto-encoder with an inference and generator model for which the latent prior is complexified by an energy-based model. In a semi-supervised learning scenario, we show that augmenting the labeled data-set, by adding our selected subset of samples, leads to better accuracy improvement rather than using all the synthetic samples.",
+          "url": "http://arxiv.org/abs/2302.00138v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2023-01-31",
+          "source": "arxiv"
+        }
+      ],
+      "dblp": [],
+      "crossref": [
+        {
+          "title": "forestControl: Approximate False Positive Rate Control in Selection Frequency for Random Forest",
+          "authors": [
+            "Tom Wilson",
+            "Jasen Finch"
+          ],
+          "year": 2018,
+          "abstract": "",
+          "url": "https://doi.org/10.32614/cran.package.forestcontrol",
+          "venue": "CRAN: Contributed Packages",
+          "citation_count": 0,
+          "publication_date": "2018-02-19",
+          "source": "crossref"
+        },
+        {
+          "title": "WHETSTONE: Honing Synthetic Data for Improved Downstream Fairness and Utility",
+          "authors": [
+            "Mary Grace Dhooghe",
+            "Yan Zhou",
+            "Murat Kantarcioglu"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/icdmw69685.2025.00279",
+          "venue": "2025 IEEE International Conference on Data Mining Workshops (ICDMW)",
+          "citation_count": 0,
+          "publication_date": "2025-11-12",
+          "source": "crossref"
+        },
+        {
+          "title": "Science, not Data",
+          "authors": [
+            "Soumyabrata Ghosh"
+          ],
+          "year": 2019,
+          "abstract": "",
+          "url": "https://doi.org/10.21428/8602a53d",
+          "venue": "False Positive",
+          "citation_count": 0,
+          "publication_date": "2019-03-15",
+          "source": "crossref"
+        },
+        {
+          "title": "Imbalanced Multiclass Intrusion Detection on Cicids2017 Under Low False-Positive Constraints: Tstr-Selected Synthetic Augmentation with Model Benchmarking",
+          "authors": [
+            "Darmono",
+            "Rujianto Eko Saputro",
+            "Azhari Shouni Barkah"
+          ],
+          "year": 2026,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/iccraids67816.2026.11519701",
+          "venue": "2026 International Conference on Current Research in Artificial Intelligence and Data Science (ICCRAIDS)",
+          "citation_count": 0,
+          "publication_date": "2026-04-10",
+          "source": "crossref"
+        },
+        {
+          "title": "False Positive &amp; False Negative Mitigation in ML-Based Threat Detection",
+          "authors": [
+            "John Komarthi"
+          ],
+          "year": 2026,
+          "abstract": "<jats:p>Machine learning has become an important part of cybersecurity for detecting malware, fraud, intrusions, phishing, and multiple other threats. The ML systems also face challenges with false alarms (false positives) and missing detections (false negatives), which can significantly impact the effectiveness of the Security Operations Centers (SOCs). In this paper, a detailed analysis is done of the challenges that are associated with false positives and false negatives in ML-based threat detection, while exploring the root causes and the possible mitigation strategies. The data quality issues will be examined, such as the label noise, rare event imbalance, and evolving attack patterns. Also, several model-level strategies, which include the probability calibration, cost-sensitive learning, anomaly detection methods, threshold tuning, monitoring models in production, uncertainty estimation, and adversarial robustness. The operational best practices will also be discussed, which include the evolution metrics, creating feedback loops with analysts, monitoring models in production, integrating incident response processes, and incorporating human oversight. These practices ensure that robust deployment of machine learning systems, real-world examples from the industry, such as Intrusion Detection Systems (IDS), SOCs, email phishing detection, and fraud detection, illuminating the trade-offs that are involved and the lessons learned from various implementations. Furthermore, limitations will be addressed, ethical and regulatory concerns, and the potential ways in which the attackers might exploit the mitigation of the false positives and false negatives. This outlines the various mitigation methods, which highlight the trade-offs which are related to complexity, data requirements, and the typical impact on false positives and false negatives. Recommendations are offered, such as adapting to the multi-layered systems, fostering continuous learning, and interfacing explainable AI (XAI) approaches along with future research directions. This report aims to serve as a guide for security stakeholders dealing with ML-driven false positives and false negatives.</jats:p>",
+          "url": "https://doi.org/10.63282/3050-9262.ijaidsml-v7i2p111",
+          "venue": "International Journal of Artificial Intelligence, Data Science, and Machine Learning",
+          "citation_count": 0,
+          "publication_date": "2026",
+          "source": "crossref"
+        },
+        {
+          "title": "Anomaly Detection with Improved Data Accuracy and False Positive Reduction in Distributed Wireless Sensor Network",
+          "authors": [
+            "Arul Jothi S",
+            "Venkatesan R"
+          ],
+          "year": null,
+          "abstract": "<title>Abstract</title>\n                <p>The authors have requested that this preprint be removed from Research Square.</p>",
+          "url": "https://doi.org/10.21203/rs.3.rs-1230801/v1",
+          "venue": "",
+          "citation_count": 0,
+          "publication_date": null,
+          "source": "crossref"
+        },
+        {
+          "title": "5 Pilot HIV false positive classifier: synthetic data to facilitate inter-institutional data sharing",
+          "authors": [
+            "Bradley Wheeler",
+            "Daley Fraser",
+            "Hooman Rashidi",
+            "Sarah Wheeler"
+          ],
+          "year": 2025,
+          "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Developing clinically validated models across institutions is limited by data-sharing restrictions and risks of breaches. Models trained at one institution often require retraining at others due to differences in populations and data distributions. Synthetic datasets offer a promising solution by simulating original data without compromising patient privacy, enabling model development with larger, more diverse datasets. As a pilot, we applied this approach to identify false-positive results in fifth-generation HIV screening, which provides semi-quantitative measurements for HIV-1 antibodies (HIV1Ab), HIV-1 antigen (p24), and HIV-2 antibodies (HIV2Ab). Identifying possible false-positive results allows the lab to delay reporting until consulting with the clinician to decide the next steps, which is especially important in low-prevalence groups like prenatal screening. We aimed to determine if synthetic datasets created from 3 different methods could produce HIV false positivity classification models of similar performance to the original data. We performed a retrospective analysis of fifth-generation HIV screening tests (BioPlex 2200) from 2016-2018 (n = 60,632). Clinical HIV infection status was determined through viral load results and chart review for reactive and selected non-reactive samples (n = 580). Samples were classified as confirmed positive (n = 288), presumed negative (n = 59,909), confirmed negative (n = 269), or excluded due to insufficient information (n = 166). A support vector machine (SVM) with a linear kernel was used to learn models to predict HIV status based on screening test values. Data was split into 80% for training and 20% for testing. Models were first trained using the original data. Then, synthetic datasets were created using Gaussian, generative adversarial network, and variational autoencoder methods (Python Library: The Synthetic Data Vault Project), and models were trained for each synthetic dataset. Classification accuracy for false positives (FP: reported as % correctly classified as FP) and true positives (TP: reported as % correctly classified as TP) were calculated for all models. Using the original data the SVM gave a FP classification accuracy of 92% and correctly classified 94% of true positive (TP) cases. The SVM trained on the Gaussian synthetic data achieved a 100% accuracy for classification of FP but 0% accuracy for classification of TP. The GAN and VAE synthetic data yielded a FP classification accuracy of 78% and 71% respectively with a TP classification accuracy of 94% and 100% respectively. Data on patient HIV status is highly sensitive. Sharing it across institutions to create models that can improve follow-up for patients is challenging. Here we found that some synthetic data generation methods created data which performed similarly to the original data when used in training false positive HIV classification models. Work remains to improve the synthetic data sets and enhance model performance.</jats:p>",
+          "url": "https://doi.org/10.1093/ajcp/aqaf121.432",
+          "venue": "American Journal of Clinical Pathology",
+          "citation_count": 0,
+          "publication_date": "2025-11-01",
+          "source": "crossref"
+        },
+        {
+          "title": "QryptaShield: Quantum-Inspired Feature Selection and RL-Calibrated Federated Learning for Low-False-Positive IoT Intrusion Detection",
+          "authors": [],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.14445/23488549/ijece-v12i10p115",
+          "venue": "International Journal of Electronics and Communication Engineering",
+          "citation_count": 0,
+          "publication_date": "2025-10-31",
+          "source": "crossref"
+        },
+        {
+          "title": "Exploring synthetic datasets for computer-aided detection: a case study using phantom scan data for enhanced lung nodule false positive reduction",
+          "authors": [
+            "Mohammad Mehdi Farhangi",
+            "Michael Maynord",
+            "Cornelia Fermüller",
+            "Yiannis Aloimonos",
+            "Berkman Sahiner",
+            "Nicholas Petrick"
+          ],
+          "year": 2024,
+          "abstract": "",
+          "url": "https://doi.org/10.1117/1.jmi.11.4.044507",
+          "venue": "Journal of Medical Imaging",
+          "citation_count": 2,
+          "publication_date": "2024-08-07",
+          "source": "crossref"
+        },
+        {
+          "title": "Randomized smart subset selection for high-dimensional generalized linear models with false positive control",
+          "authors": [
+            "Nicholas Rios",
+            "Zhaoxue Tong"
+          ],
+          "year": 2026,
+          "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>We introduce a novel variable selection method for high-dimensional generalized linear models, called Randomized Smart Subset Selection (RS3). RS3 combines randomized block-wise model fitting with importance-weighted stochastic subset sampling to efficiently identify active predictors. Two extensions are proposed: (i) RS3+SCAD, which applies penalized regression with the SCAD penalty to a reduced set of candidate variables, improving computational efficiency while adaptively determining model size; and (ii) RS3+FPCS, a subsampling-based procedure for false positive control based on coefficient sign stability. Simulation studies demonstrate that RS3 and its variants achieve high true positive rates with low false discovery, even under moderate predictor correlation. Applications to gene expression data show that RS3+SCAD consistently identifies sparse, biologically interpretable gene sets, outperforming existing methods in terms of prediction accuracy and stability.</jats:p>\n                  <jats:p>MSC Codes: 62F40, 62J12, 62H30</jats:p>",
+          "url": "https://doi.org/10.1007/s11634-026-00675-8",
+          "venue": "Advances in Data Analysis and Classification",
+          "citation_count": 0,
+          "publication_date": "2026-03-25",
+          "source": "crossref"
+        }
+      ],
+      "semantic_scholar": [
+        {
+          "title": "Downstream Task-Oriented Generative Model Selections on Synthetic Data Training for Fraud Detection Models",
+          "authors": [
+            "Yinan Cheng",
+            "ChiHua Wang",
+            "Vamsi K. Potluru",
+            "T. Balch",
+            "Guang Cheng"
+          ],
+          "year": 2024,
+          "abstract": "Devising procedures for downstream task-oriented generative model selections is an unresolved problem of practical importance. Existing studies focused on the utility of a single family of generative models. They provided limited insights on how synthetic data practitioners select the best family generative models for synthetic training tasks given a specific combination of machine learning model class and performance metric. In this paper, we approach the downstream task-oriented generative model selections problem in the case of training fraud detection models and investigate the best practice given different combinations of model interpretability and model performance constraints. Our investigation supports that, while both Neural Network(NN)-based and Bayesian Network(BN)-based generative models are both good to complete synthetic training task under loose model interpretability constrain, the BN-based generative models is better than NN-based when synthetic training fraud detection model under strict model interpretability constrain. Our results provides practical guidance for machine learning practitioner who is interested in replacing their training dataset from real to synthetic, and shed lights on more general downstream task-oriented generative model selection problems.",
+          "url": "https://www.semanticscholar.org/paper/aa507a1bac66388026159543743360113e53f771",
+          "venue": "arXiv.org",
+          "citation_count": 10,
+          "publication_date": "2024-01-01",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "A Comprehensive Benchmark of Resampling and Feature Selection for Imbalanced IoT Intrusion Detection on the CICIoT2023 Dataset",
+          "authors": [
+            "Abubakr Al-Ashmali",
+            "D. H. Manjaiah",
+            "Ibrahim Gad",
+            "M. Aljunid"
+          ],
+          "year": 2025,
+          "abstract": "The rapid growth of the Internet of Things (IoT) has led to significant cybersecurity challenges, resulting in highly unbalanced network traffic. The CICIoT2023 dataset has a high data imbalance, with benign traffic accounting for only 2.3%, making the reduction of false positives a primary challenge. This study presents a comprehensive benchmark of resampling and feature selection techniques for robust threat detection using the CICIoT2023 dataset. This study demonstrates that hybrid resampling methods, particularly the Synthetic Minority Oversampling Technique combined with Edited Nearest Neighbors (SMOTE-ENN) achieve a 99.98% F1-score. This approach is critical for accurately identifying minority benign traffic and minimizing the high false-positive rates that undermine practical intrusion detection systems (IDS) deployment. Moreover, the study shows that metaheuristic feature selection, such as Particle Swarm Optimization, reduces the dimensionality by over 70% without significant degradation in classification accuracy. This research establishes a reproducible benchmark and provides evidencebased recommendations for developing robust and computationally efficient IoT security solutions.",
+          "url": "https://www.semanticscholar.org/paper/1cad08c28c14d1a129b8a1038471a84a71d7479e",
+          "venue": "IEEE International Symposium on Compound Semiconductors",
+          "citation_count": 1,
+          "publication_date": "2025-11-14",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Construction and Evaluation of a SAR Image Utility Dataset for Object Detection",
+          "authors": [
+            "Peiyuan Wu",
+            "Zhenyu Fang",
+            "Ruijue Su",
+            "Hongan Wei"
+          ],
+          "year": 2026,
+          "abstract": "High-resolution synthetic aperture radar (SAR) systems generate massive data for marine applications, necessitating efficient image compression. However, compression distortion coupled with inherent coherent speckle noise severely degrades downstream machine vision tasks like object detection. Therefore, evaluating the task utility of compressed SAR images is crucial. To address this, this paper constructs a compression-oriented SAR image utility dataset (SUD) tailored for object detection. We formulate utility evaluation criteria and a standardized annotation method based on multi-model fusion, which integrates predictions from multiple deep learning models to generate reliable utility scores. Experimental results demonstrate a significant positive correlation between SUD utility scores and object detection performance (mean Average Precision, mAP), effectively distinguishing images of varying qualities. This dataset fills a critical gap by providing a standardized testing benchmark for SAR image utility evaluation and compression strategy optimization, advancing the engineering implementation of intelligent SAR marine applications.",
+          "url": "https://www.semanticscholar.org/paper/4b922ab73857203f4ed149ca72a6c5db0eacc24c",
+          "venue": "2026 3rd International Conference on Electronic Engineering and Information Systems (EEISS)",
+          "citation_count": 0,
+          "publication_date": "2026-04-24",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Enhancing Brain MRI Anomaly Detection and Reasoning with ROI Rethink and Synthetic Data",
+          "authors": [
+            "Shangkun Li",
+            "Jie Xu",
+            "Yi Guo",
+            "Zeju Li",
+            "Yuanyuan Wang"
+          ],
+          "year": 2026,
+          "abstract": "Medical vision-language models typically generate diagnoses through single-pass inference without indicating which image regions support their conclusions. This lack of spatial grounding limits clinical utility: outputs cannot be audited, and models may hallucinate findings on normal scans. We present BrReMark (Brain Rethink via ROI Marking), a framework that introduces explicit region marking into brain MRI diagnosis. The model first generates hypotheses about potential abnormalities and grounds them through explicit bounding box marking, then verifies conclusions by re-examining the marked evidence. Training combines supervised fine-tuning on structured reasoning trajectories with reinforcement learning using a composite reward over localization accuracy and diagnostic reasoning. Furthermore, we integrate a domain randomization-based pathology synthesis augmentation strategy to improve the model's generalizability to out-of-distribution (OOD) data. On internal benchmark, BrReMark improves mAP50 from 0.74% to 37.54% compared to the base model, while achieving 21.57% Clinical F1 and 45.26% diagnostic accuracy. On NOVA OOD benchmark, it also achieves competitive overall performance with a 45.7% reduction in false positives compared to the state-of-the-art, indicating reduced hallucination on rare pathologies. These findings suggest that explicit hypothesis-verification grounding is a practical path toward trustworthy open-ended brain MRI diagnosis across both in-distribution and OOD settings.",
+          "url": "https://www.semanticscholar.org/paper/3d6c9991995d71c093b689f95867107b48d25337",
+          "venue": "",
+          "citation_count": 0,
+          "publication_date": "2026-06-24",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "An Improved Design for a Cloud Intrusion Detection System Using Hybrid Features Selection Approach with ML Classifier",
+          "authors": [
+            "M. K",
+            "Navyashri . S"
+          ],
+          "year": 2024,
+          "abstract": "The rapid adoption of cloud computing has introduced new security concerns, particularly regarding data privacy and protection from sophisticated cyberattacks. Intrusion Detection Systems (IDSs) based on Machine Learning (ML) offer improved detection of malicious behaviour in network traffic. However, existing IDS solutions struggle with large-dimensional data and imbalanced datasets, resulting in higher false positive rates (FPR) and reduced detection rates (DR). In this paper, we propose an improved Cloud IDS leveraging a hybrid features selection approach using Information Gain (IG), Chi-square (CS), and Particle Swarm Optimization (PSO). To address the challenge of imbalanced datasets, the Synthetic Minority Over-sampling Technique (SMOTE) is employed. The Random Forest (RF) classifier is used to detect and classify attacks. The system is evaluated on the UNSW-NB15 and Kyoto datasets, achieving accuracies of over 98% and 99%, respectively, outperforming other methods in terms of detection accuracy.",
+          "url": "https://www.semanticscholar.org/paper/59ebc7f62268f97e7ce618e0c542851d7a670ebb",
+          "venue": "International Journal of Innovative Research in Computer and Communication Engineering",
+          "citation_count": 1,
+          "publication_date": "2024-10-24",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Detecting Interspecific Positive Selection Using Convolutional Neural Networks",
+          "authors": [
+            "Charlotte West",
+            "Conor R. Walker",
+            "Shayesteh Arasti",
+            "Viacheslav Vasilev",
+            "Xin Xu",
+            "N. de Maio",
+            "Nick Goldman"
+          ],
+          "year": 2024,
+          "abstract": "Traditional statistical methods using maximum likelihood and Bayesian inference can detect positive selection from an interspecific phylogeny and a codon sequence alignment based on model assumptions, but they are prone to false positives due to alignment errors and can lack power. These problems are particularly pronounced when faced with high levels of indels and divergence. Leveraging the feature-detection capabilities of convolutional neural networks (CNNs), we achieve higher accuracy in detecting selection across a specific range of phylogenetic scenarios and evolutionary modes. This advantage is particularly evident with noisy data prone to misalignments. Our method shows some ability to account for these errors, where most statistical frameworks fail to do so in a tractable manner. We explore generalisability and identify future avenues to achieve broader utility. Once trained, our CNN model is faster at test time, making it a scalable alternative to traditional statistical methods for large-scale, multi-gene analyses. In addition to binary classification (inference of the presence or absence of positive selection during the evolution of the sequences), we use saliency maps to understand what the model learns and observe how this could be leveraged for sitewise inference of positive selection.",
+          "url": "https://www.semanticscholar.org/paper/5e0e0fecd631ea7d670aca2d772f3826e010f37d",
+          "venue": "bioRxiv",
+          "citation_count": 1,
+          "publication_date": "2024-11-19",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Beyond Fixed False Discovery Rates: Post-Hoc Conformal Selection with E-Variables",
+          "authors": [
+            "M. Zhu",
+            "Osvaldo Simeone"
+          ],
+          "year": 2026,
+          "abstract": "Conformal selection (CS) uses calibration data to identify test inputs whose unobserved outcomes are likely to satisfy a pre-specified minimal quality requirement, while controlling the false discovery rate (FDR). Existing methods fix the target FDR level before observing data, which prevents the user from adapting the balance between number of selected test inputs and FDR to downstream needs and constraints based on the available data. For example, in genomics or neuroimaging, researchers often inspect the distribution of test statistics, and decide how aggressively to pursue candidates based on observed evidence strength and available follow-up resources. To address this limitation, we introduce post-hoc CS (PH-CS), which generates a path of candidate selection sets, each paired with a data-driven false discovery proportion (FDP) estimate. PH-CS lets the user select any operating point on this path by maximizing a user-specified utility, arbitrarily balancing selection size and FDR. Building on conformal e-variables and the e-Benjamini-Hochberg (e-BH) procedure, PH-CS is proved to provide a finite-sample post-hoc reliability guarantee whereby the ratio between estimated FDP level and true FDP is, on average, upper bounded by 1, so that the average estimated FDP is, to first order, a valid upper bound on the true FDR. PH-CS is extended to control quality defined in terms of a general risk. Experiments on synthetic and real-world datasets demonstrate that, unlike CS, PH-CS can consistently satisfy user-imposed utility constraints while producing reliable FDP estimates and maintaining competitive FDR control.",
+          "url": "https://www.semanticscholar.org/paper/3b6b2eec8de8bd2da4ef79e5a839f228f4d92663",
+          "venue": "arXiv.org",
+          "citation_count": 2,
+          "publication_date": "2026-04-13",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Utility of Volatile Organic Compounds and Electronic Nose Technology for Breast Cancer Detection: A Systematic Review",
+          "authors": [
+            "Fernanda M Orduña-Medina",
+            "Lorena Díaz de León-Martínez",
+            "Grecia Alarcón-Rivera",
+            "Nancy Angélica Prieto-Gómez",
+            "B. Mizaikoff",
+            "Luz E Alcántara-Quintana"
+          ],
+          "year": 2025,
+          "abstract": "Abstract Breast cancer is a leading cause of mortality in women worldwide, primarily due to challenges in early detection and limited access to timely treatment. While mammography is widely used, it may produce false positives and lead to overdiagnosis. Recent advancements suggest that electronic nose technology, based on the detection of volatile organic compounds (VOCs), may offer a complementary non-invasive approach to breast cancer screening. This systematic review evaluates current detection methods and explores the feasibility and diagnostic value of the electronic nose, assessing its integration into existing clinical strategies.Methods. Study design: A systematic review was conducted following PRISMA guidelines. Eligibility criteria: Seventy-six original articles were included, alongside data from eight additional studies. Eligible studies were published in English or Spanish, evaluated VOCs as a breast cancer screening method, and reported identified VOCs. Systematic reviews, duplicates, editorials, and articles without full-text access were excluded. Information sources and search strategy: Searches were conducted in PubMed, Web of Science, Wiley Online Library, and Science Direct between September and October 2024. Keywords included: volatile organic compounds, breath biomarkers, volatolomics, breast cancer, breast carcinoma, screening, detection, and electronic nose. A total of 581 articles were retrieved: 64 from PubMed, 44 from Web of Science, 152 from Wiley, and 321 from Science Direct. Study selection: Zotero was used for reference management and duplicate removal. Two reviewers independently screened titles and abstracts; eligible full texts were reviewed, and discrepancies resolved by consensus. Data extraction: A standardized form was used to collect author, publication year, population, intervention, comparator, main results, and analysis-relevant data. Three reviewers performed the extraction independently.",
+          "url": "https://www.semanticscholar.org/paper/11ba5c7a4beb544caeb643105c2138c98baaf6f4",
+          "venue": "Breast Cancer",
+          "citation_count": 0,
+          "publication_date": "2025-09-01",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Synthetic Data Augmentation for Imbalanced Tabular Data: A Comparative Study of Generation Methods",
+          "authors": [
+            "Dong-Hyun Won",
+            "Kwang-Seung Shin",
+            "Sungkwan Youm"
+          ],
+          "year": 2026,
+          "abstract": "Class imbalance in tabular datasets poses a challenge for machine learning classification tasks, often leading to biased models that underperform in predicting minority class instances. This study presents a comparative analysis of synthetic data generation methods for addressing class imbalance in tabular data. We evaluate four augmentation approaches—Synthetic Minority Over-sampling Technique (SMOTE), Gaussian Copula, Tabular Variational Autoencoder (TVAE), and Conditional Tabular Generative Adversarial Network (CTGAN)—using the University of California Irvine (UCI) Bank Marketing dataset, which exhibits a class imbalance ratio of approximately 7.88:1. Our experimental framework assesses each method across three dimensions: statistical fidelity to the original data distribution evaluated through four complementary metrics (marginal numerical similarity, categorical distribution similarity, correlation structure preservation, and Kolmogorov–Smirnov test), machine learning utility measured through classification performance, and minority class detection capability. Results indicate that all augmentation methods achieved statistically significant improvements over the baseline (p<0.05). SMOTE achieved the highest recall (54.2%, a 117.6% relative improvement over the baseline) and F1-Score (0.437, +22.4% over the baseline) for minority class detection, while Gaussian Copula provided the highest composite fidelity score (0.930) with competitive predictive performance. A weak negative correlation (ρ=−0.30) between composite fidelity and classification performance was observed, suggesting that higher statistical fidelity does not necessarily translate to better downstream task performance. Deep learning-based methods (TVAE, CTGAN) showed statistically significant improvements over the baseline (recall: +58% to +63%) but underperformed compared to simpler methods under default configurations, suggesting the need for larger training samples or more extensive hyperparameter tuning. These findings offer reference points for practitioners working with moderately imbalanced tabular data with limited minority class samples, supporting the selection of generation strategies based on specific requirements regarding data fidelity and classification objectives.",
+          "url": "https://www.semanticscholar.org/paper/6595e94b34318b1a9b3ecf2662a791e833c6ad36",
+          "venue": "Electronics",
+          "citation_count": 4,
+          "publication_date": "2026-02-20",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Optimized Support Vector Machines with Wrapperbased Feature Selection for Network Intrusion Detection in IoMT Environments",
+          "authors": [
+            "L. R",
+            "C. S",
+            "S. J. Thangaraj"
+          ],
+          "year": 2025,
+          "abstract": "There has been drastic improvement in the level of technology of IoMT due to fast development of technology in the sphere of healthcare and adjacent areas. Nevertheless, all of this has come alongside emerging new security challenges. Specifically, IoMT networks are susceptible to attacks because of the insufficient number of the devices connected and the sensitivity of the medical information shared. This paper suggests the low-complexity, classification-based IDS based on Support Vector Machines (SVM) and the wrapper-based feature selection focused on implementing threats associated with IoMT. To show the efficacy of the system, both real and synthetic IoMT traffic and benchmark data sets are used to confirm the capabilities of the system in detecting varied types of threat, be they zero-days or not. The method use of high dimensionality through wrapper-based feature selection and reaches 98.7 percent detection accuracy. The proposed approach outperforms other complicated machine learning models in terms of accuracy, shorter time of data detection, and false positive findings. Findings reveal that this is the best solution in terms of countering malicious attacks on IoMT network.",
+          "url": "https://www.semanticscholar.org/paper/f976d5f3219f02f18c46d3879f54fc6031e2f82a",
+          "venue": "International Conference on Information Security and Cryptology",
+          "citation_count": 3,
+          "publication_date": "2025-08-12",
+          "source": "semantic_scholar"
+        }
+      ],
+      "open_alex": []
+    }
+  },
+  "q2": {
+    "query": "unrolled bilevel example reweighting data valuation representation learning",
+    "results": {
+      "dblp": [],
+      "arxiv": [
+        {
+          "title": "Learning Cross-Lingual Sentence Representations via a Multi-task Dual-Encoder Model",
+          "authors": [
+            "Muthuraman Chidambaram",
+            "Yinfei Yang",
+            "Daniel Cer",
+            "Steve Yuan",
+            "Yun-Hsuan Sung",
+            "Brian Strope",
+            "Ray Kurzweil"
+          ],
+          "year": 2018,
+          "abstract": "A significant roadblock in multilingual neural language modeling is the lack of labeled non-English data. One potential method for overcoming this issue is learning cross-lingual text representations that can be used to transfer the performance from training on English tasks to non-English tasks, despite little to no task-specific non-English data. In this paper, we explore a natural setup for learning cross-lingual sentence representations: the dual-encoder. We provide a comprehensive evaluation of our cross-lingual representations on a number of monolingual, cross-lingual, and zero-shot/few-shot learning tasks, and also give an analysis of different learned cross-lingual embedding spaces.",
+          "url": "http://arxiv.org/abs/1810.12836v4",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2018-10-30",
+          "source": "arxiv"
+        },
+        {
+          "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+          "authors": [
+            "Deepesh Data",
+            "Linqi Song",
+            "Suhas Diggavi"
+          ],
+          "year": 2019,
+          "abstract": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used in the model-parallelism setting, where data is partitioned across the parameter space.\n  In this paper, we propose a method based on data encoding and error correction over real numbers to combat adversarial attacks. We can tolerate up to $t\\leq \\lfloor\\frac{m-1}{2}\\rfloor$ corrupt worker nodes, which is information-theoretically optimal. We give deterministic guarantees, and our method does not assume any probability distribution on the data. We develop a {\\em sparse} encoding scheme which enables computationally efficient data encoding and decoding. We demonstrate a trade-off between the corruption threshold and the resource requirements (storage, computational, and communication complexity). As an example, for $t\\leq\\frac{m}{3}$, our scheme incurs only a {\\em constant} overhead on these resources, over that required by the plain distributed PGD/CD algorithms which provide no adversarial protection. To the best of our knowledge, ours is the first paper that makes CD secure against adversarial attacks.\n  Our encoding scheme extends efficiently to the data streaming model and for stochastic gradient descent (SGD). We also give experimental results to show the efficacy of our proposed schemes.",
+          "url": "http://arxiv.org/abs/1907.02664v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2019-07-05",
+          "source": "arxiv"
+        },
+        {
+          "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+          "authors": [
+            "Deepesh Data",
+            "Suhas Diggavi"
+          ],
+          "year": 2020,
+          "abstract": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest.\n  We provide convergence analyses for smooth strongly-convex and non-convex objectives. We derive our results under the bounded variance assumption on local stochastic gradients and a {\\em deterministic} condition on datasets, namely, gradient dissimilarity; and for both these quantities, we provide concrete bounds in the statistical heterogeneous data model. We give a trade-off between the mini-batch size for stochastic gradients and the approximation error. Our algorithm can tolerate up to $\\frac{1}{4}$ fraction Byzantine workers. It can find approximate optimal parameters in the strongly-convex setting exponentially fast and reach to an approximate stationary point in the non-convex setting with a linear speed, thus, matching the convergence rates of vanilla SGD in the Byzantine-free setting.\n  We also propose and analyze a Byzantine-resilient SGD algorithm with gradient compression, where workers send $k$ random coordinates of their gradients. Under mild conditions, we show a $\\frac{d}{k}$-factor saving in communication bits as well as decoding complexity over our compression-free algorithm without affecting its convergence rate (order-wise) and the approximation error.",
+          "url": "http://arxiv.org/abs/2005.07866v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-05-16",
+          "source": "arxiv"
+        },
+        {
+          "title": "Auxiliary Task Reweighting for Minimum-data Learning",
+          "authors": [
+            "Baifeng Shi",
+            "Judy Hoffman",
+            "Kate Saenko",
+            "Trevor Darrell",
+            "Huijuan Xu"
+          ],
+          "year": 2020,
+          "abstract": "Supervised learning requires a large amount of training data, limiting its application where labeled data is scarce. To compensate for data scarcity, one possible method is to utilize auxiliary tasks to provide additional supervision for the main task. Assigning and optimizing the importance weights for different auxiliary tasks remains an crucial and largely understudied research question. In this work, we propose a method to automatically reweight auxiliary tasks in order to reduce the data requirement on the main task. Specifically, we formulate the weighted likelihood function of auxiliary tasks as a surrogate prior for the main task. By adjusting the auxiliary task weights to minimize the divergence between the surrogate prior and the true prior of the main task, we obtain a more accurate prior estimation, achieving the goal of minimizing the required amount of training data for the main task and avoiding a costly grid search. In multiple experimental settings (e.g. semi-supervised learning, multi-label classification), we demonstrate that our algorithm can effectively utilize limited labeled data of the main task with the benefit of auxiliary tasks compared with previous task reweighting methods. We also show that under extreme cases with only a few extra examples (e.g. few-shot domain adaptation), our algorithm results in significant improvement over the baseline.",
+          "url": "http://arxiv.org/abs/2010.08244v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-10-16",
+          "source": "arxiv"
+        },
+        {
+          "title": "Learning Variational Models with Unrolling and Bilevel Optimization",
+          "authors": [
+            "Christoph Brauer",
+            "Niklas Breustedt",
+            "Timo de Wolff",
+            "Dirk A. Lorenz"
+          ],
+          "year": 2022,
+          "abstract": "In this paper we consider the problem of learning variational models in the context of supervised learning via risk minimization. Our goal is to provide a deeper understanding of the two approaches of learning of variational models via bilevel optimization and via algorithm unrolling. The former considers the variational model as a lower level optimization problem below the risk minimization problem, while the latter replaces the lower level optimization problem by an algorithm that solves said problem approximately. Both approaches are used in practice, but unrolling is much simpler from a computational point of view. To analyze and compare the two approaches, we consider a simple toy model, and compute all risks and the respective estimators explicitly. We show that unrolling can be better than the bilevel optimization approach, but also that the performance of unrolling can depend significantly on further parameters, sometimes in unexpected ways: While the stepsize of the unrolled algorithm matters a lot (and learning the stepsize gives a significant improvement), the number of unrolled iterations plays a minor role.",
+          "url": "http://arxiv.org/abs/2209.12651v5",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2022-09-26",
+          "source": "arxiv"
+        },
+        {
+          "title": "Learning to Reweight Examples for Robust Deep Learning",
+          "authors": [
+            "Mengye Ren",
+            "Wenyuan Zeng",
+            "Bin Yang",
+            "Raquel Urtasun"
+          ],
+          "year": 2018,
+          "abstract": "Deep neural networks have been shown to be very powerful modeling tools for many supervised learning tasks involving complex input patterns. However, they can also easily overfit to training set biases and label noises. In addition to various regularizers, example reweighting algorithms are popular solutions to these problems, but they require careful tuning of additional hyperparameters, such as example mining schedules and regularization hyperparameters. In contrast to past reweighting methods, which typically consist of functions of the cost value of each example, in this work we propose a novel meta-learning algorithm that learns to assign weights to training examples based on their gradient directions. To determine the example weights, our method performs a meta gradient descent step on the current mini-batch example weights (which are initialized from zero) to minimize the loss on a clean unbiased validation set. Our proposed method can be easily implemented on any type of deep network, does not require any additional hyperparameter tuning, and achieves impressive performance on class imbalance and corrupted label problems where only a small amount of clean validation data is available.",
+          "url": "http://arxiv.org/abs/1803.09050v3",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2018-03-24",
+          "source": "arxiv"
+        },
+        {
+          "title": "RNA Secondary Structure Prediction By Learning Unrolled Algorithms",
+          "authors": [
+            "Xinshi Chen",
+            "Yu Li",
+            "Ramzan Umarov",
+            "Xin Gao",
+            "Le Song"
+          ],
+          "year": 2020,
+          "abstract": "In this paper, we propose an end-to-end deep learning model, called E2Efold, for RNA secondary structure prediction which can effectively take into account the inherent constraints in the problem. The key idea of E2Efold is to directly predict the RNA base-pairing matrix, and use an unrolled algorithm for constrained programming as the template for deep architectures to enforce constraints. With comprehensive experiments on benchmark datasets, we demonstrate the superior performance of E2Efold: it predicts significantly better structures compared to previous SOTA (especially for pseudoknotted structures), while being as efficient as the fastest algorithms in terms of inference time.",
+          "url": "http://arxiv.org/abs/2002.05810v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-02-13",
+          "source": "arxiv"
+        },
+        {
+          "title": "ALinFiK: Learning to Approximate Linearized Future Influence Kernel for Scalable Third-Party LLM Data Valuation",
+          "authors": [
+            "Yanzhou Pan",
+            "Huawei Lin",
+            "Yide Ran",
+            "Jiamin Chen",
+            "Xiaodong Yu",
+            "Weijie Zhao",
+            "Denghui Zhang",
+            "Zhaozhuo Xu"
+          ],
+          "year": 2025,
+          "abstract": "Large Language Models (LLMs) heavily rely on high-quality training data, making data valuation crucial for optimizing model performance, especially when working within a limited budget. In this work, we aim to offer a third-party data valuation approach that benefits both data providers and model developers. We introduce a linearized future influence kernel (LinFiK), which assesses the value of individual data samples in improving LLM performance during training. We further propose ALinFiK, a learning strategy to approximate LinFiK, enabling scalable data valuation. Our comprehensive evaluations demonstrate that this approach surpasses existing baselines in effectiveness and efficiency, demonstrating significant scalability advantages as LLM parameters increase.",
+          "url": "http://arxiv.org/abs/2503.01052v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2025-03-02",
+          "source": "arxiv"
+        },
+        {
+          "title": "TerraGen: A Unified Multi-Task Layout Generation Framework for Remote Sensing Data Augmentation",
+          "authors": [
+            "Datao Tang",
+            "Hao Wang",
+            "Yudeng Xin",
+            "Hui Qiao",
+            "Dongsheng Jiang",
+            "Yin Li",
+            "Zhiheng Yu",
+            "Xiangyong Cao"
+          ],
+          "year": 2025,
+          "abstract": "Remote sensing vision tasks require extensive labeled data across multiple, interconnected domains. However, current generative data augmentation frameworks are task-isolated, i.e., each vision task requires training an independent generative model, and ignores the modeling of geographical information and spatial constraints. To address these issues, we propose \\textbf{TerraGen}, a unified layout-to-image generation framework that enables flexible, spatially controllable synthesis of remote sensing imagery for various high-level vision tasks, e.g., detection, segmentation, and extraction. Specifically, TerraGen introduces a geographic-spatial layout encoder that unifies bounding box and segmentation mask inputs, combined with a multi-scale injection scheme and mask-weighted loss to explicitly encode spatial constraints, from global structures to fine details. Also, we construct the first large-scale multi-task remote sensing layout generation dataset containing 45k images and establish a standardized evaluation protocol for this task. Experimental results show that our TerraGen can achieve the best generation image quality across diverse tasks. Additionally, TerraGen can be used as a universal data-augmentation generator, enhancing downstream task performance significantly and demonstrating robust cross-task generalisation in both full-data and few-shot scenarios.",
+          "url": "http://arxiv.org/abs/2510.21391v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2025-10-24",
+          "source": "arxiv"
+        },
+        {
+          "title": "Stable and Interpretable Unrolled Dictionary Learning",
+          "authors": [
+            "Bahareh Tolooshams",
+            "Demba Ba"
+          ],
+          "year": 2021,
+          "abstract": "The dictionary learning problem, representing data as a combination of a few atoms, has long stood as a popular method for learning representations in statistics and signal processing. The most popular dictionary learning algorithm alternates between sparse coding and dictionary update steps, and a rich literature has studied its theoretical convergence. The success of dictionary learning relies on access to a \"good\" initial estimate of the dictionary and the ability of the sparse coding step to provide an unbiased estimate of the code. The growing popularity of unrolled sparse coding networks has led to the empirical finding that backpropagation through such networks performs dictionary learning. We offer the theoretical analysis of these empirical results through PUDLE, a Provable Unrolled Dictionary LEarning method. We provide conditions on the network initialization and data distribution sufficient to recover and preserve the support of the latent code. Additionally, we address two challenges; first, the vanilla unrolled sparse coding computes a biased code estimate, and second, gradients during backpropagated learning can become unstable. We show approaches to reduce the bias of the code estimate in the forward pass, and that of the dictionary estimate in the backward pass. We propose strategies to resolve the learning instability by tuning network parameters and modifying the loss function. Overall, we highlight the impact of loss, unrolling, and backpropagation on convergence. We complement our findings through synthetic and image denoising experiments. Finally, we demonstrate PUDLE's interpretability, a driving factor in designing deep networks based on iterative optimizations, by building a mathematical relation between network weights, its output, and the training set.",
+          "url": "http://arxiv.org/abs/2106.00058v5",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2021-05-31",
+          "source": "arxiv"
+        }
+      ],
+      "crossref": [
+        {
+          "title": "ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting",
+          "authors": [
+            "Rui Pan",
+            "Dylan Zhang",
+            "Hanning Zhang",
+            "Xingyuan Pan",
+            "Minrui Xu",
+            "Jipeng Zhang",
+            "Renjie Pi",
+            "Xiaoyu Wang",
+            "Tong Zhang"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.18653/v1/2025.acl-long.1543",
+          "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "citation_count": 1,
+          "publication_date": "2025",
+          "source": "crossref"
+        },
+        {
+          "title": "Reducing and Exploiting Data Augmentation Noise through Meta Reweighting Contrastive Learning for Text Classification",
+          "authors": [
+            "Guanyi Mou",
+            "Yichuan Li",
+            "Kyumin Lee"
+          ],
+          "year": 2021,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/bigdata52589.2021.9671510",
+          "venue": "2021 IEEE International Conference on Big Data (Big Data)",
+          "citation_count": 2,
+          "publication_date": "2021-12-15",
+          "source": "crossref"
+        },
+        {
+          "title": "Valuation of Electricity Swing Options by Bilevel Model",
+          "authors": [],
+          "year": 2018,
+          "abstract": "",
+          "url": "https://doi.org/10.28933/ijibm-2018-11-0808",
+          "venue": "International Journal of Industrial and Business Management",
+          "citation_count": 0,
+          "publication_date": "2018",
+          "source": "crossref"
+        },
+        {
+          "title": "Balanced-Wav2Vec: Enhancing Stability and Robustness of Representation Learning Through Sample Reweighting Techniques",
+          "authors": [
+            "Mun-Hak Lee",
+            "Jae-Hong Lee",
+            "DoHee Kim",
+            "Ye-Eun Ko",
+            "Joon-Hyuk Chang"
+          ],
+          "year": 2024,
+          "abstract": "",
+          "url": "https://doi.org/10.21437/interspeech.2024-1875",
+          "venue": "Interspeech 2024",
+          "citation_count": 0,
+          "publication_date": "2024-09-01",
+          "source": "crossref"
+        },
+        {
+          "title": "Learning neural network potentials from experimental data via Differentiable Trajectory Reweighting",
+          "authors": [
+            "Stephan Thaler",
+            "Julija Zavadlav"
+          ],
+          "year": 2021,
+          "abstract": "<jats:title>Abstract</jats:title><jats:p>In molecular dynamics (MD), neural network (NN) potentials trained bottom-up on quantum mechanical data have seen tremendous success recently. Top-down approaches that learn NN potentials directly from experimental data have received less attention, typically facing numerical and computational challenges when backpropagating through MD simulations. We present the Differentiable Trajectory Reweighting (DiffTRe) method, which bypasses differentiation through the MD simulation for time-independent observables. Leveraging thermodynamic perturbation theory, we avoid exploding gradients and achieve around 2 orders of magnitude speed-up in gradient computation for top-down learning. We show effectiveness of DiffTRe in learning NN potentials for an atomistic model of diamond and a coarse-grained model of water based on diverse experimental observables including thermodynamic, structural and mechanical properties. Importantly, DiffTRe also generalizes bottom-up structural coarse-graining methods such as iterative Boltzmann inversion to arbitrary potentials. The presented method constitutes an important milestone towards enriching NN potentials with experimental data, particularly when accurate bottom-up data is unavailable.</jats:p>",
+          "url": "https://doi.org/10.1038/s41467-021-27241-4",
+          "venue": "Nature Communications",
+          "citation_count": 96,
+          "publication_date": "2021-11-25",
+          "source": "crossref"
+        },
+        {
+          "title": "Feature Reweighting-Based Factorization Machine for Effective Learning Latent Representation",
+          "authors": [
+            "Xiebing Chen",
+            "Bilian Chen",
+            "Yue Wang",
+            "Langcai Cao"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/access.2025.3564895",
+          "venue": "IEEE Access",
+          "citation_count": 0,
+          "publication_date": "2025",
+          "source": "crossref"
+        },
+        {
+          "title": "Bilevel Relational Graph Representation Learning-based Multimodal Emotion Recognition in Conversation",
+          "authors": [
+            "Huan Zhao",
+            "Yi Ju",
+            "Yingxue Gao"
+          ],
+          "year": 2024,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/icme57554.2024.10688301",
+          "venue": "2024 IEEE International Conference on Multimedia and Expo (ICME)",
+          "citation_count": 2,
+          "publication_date": "2024-07-15",
+          "source": "crossref"
+        },
+        {
+          "title": "Bilevel Learning for Bilevel Planning",
+          "authors": [
+            "Bowen Li",
+            "Tom Silver",
+            "Sebastian Scherer",
+            "Alexander Gray"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.15607/rss.2025.xxi.043",
+          "venue": "Robotics: Science and Systems XXI",
+          "citation_count": 1,
+          "publication_date": "2025-06-21",
+          "source": "crossref"
+        },
+        {
+          "title": "An optimization strategy for long-tailed data distribution based on data augmentation and inverse class-frequency reweighting",
+          "authors": [
+            "Tong Wang"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.1117/12.3092621",
+          "venue": "International Conference on Machine Learning, Neural Networks, and Computer Software (MLNNCS  2025)",
+          "citation_count": 0,
+          "publication_date": "2025-11-19",
+          "source": "crossref"
+        },
+        {
+          "title": "Crafting an Adversarial Example in the DNN Representation Space by Minimizing the Distance from the Decision Boundary",
+          "authors": [
+            "Li Li",
+            "Milos Doroslovacki",
+            "Murray H. Loew"
+          ],
+          "year": 2021,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/dslw51110.2021.9523406",
+          "venue": "2021 IEEE Data Science and Learning Workshop (DSLW)",
+          "citation_count": 0,
+          "publication_date": "2021-06-05",
+          "source": "crossref"
+        }
+      ],
+      "semantic_scholar": [],
+      "open_alex": []
+    }
+  },
+  "q3": {
+    "query": "tail risk CVaR training sample selection medical image detection",
+    "results": {
+      "dblp": [],
+      "arxiv": [
+        {
+          "title": "Fréchet Radiomic Distance (FRD): A Versatile Metric for Comparing Medical Imaging Datasets",
+          "authors": [
+            "Nicholas Konz",
+            "Richard Osuala",
+            "Preeti Verma",
+            "Yuwen Chen",
+            "Hanxue Gu",
+            "Haoyu Dong",
+            "Yaqian Chen",
+            "Andrew Marshall",
+            "Lidia Garrucho",
+            "Kaisar Kushibar",
+            "Daniel M. Lang",
+            "Gene S. Kim",
+            "Lars J. Grimm",
+            "John M. Lewin",
+            "James S. Duncan",
+            "Julia A. Schnabel",
+            "Oliver Diaz",
+            "Karim Lekadir",
+            "Maciej A. Mazurowski"
+          ],
+          "year": 2024,
+          "abstract": "Determining whether two sets of images belong to the same or different distributions or domains is a crucial task in modern medical image analysis and deep learning; for example, to evaluate the output quality of image generative models. Currently, metrics used for this task either rely on the (potentially biased) choice of some downstream task, such as segmentation, or adopt task-independent perceptual metrics (e.g., Fréchet Inception Distance/FID) from natural imaging, which we show insufficiently capture anatomical features. To this end, we introduce a new perceptual metric tailored for medical images, FRD (Fréchet Radiomic Distance), which utilizes standardized, clinically meaningful, and interpretable image features. We show that FRD is superior to other image distribution metrics for a range of medical imaging applications, including out-of-domain (OOD) detection, the evaluation of image-to-image translation (by correlating more with downstream task performance as well as anatomical consistency and realism), and the evaluation of unconditional image generation. Moreover, FRD offers additional benefits such as stability and computational efficiency at low sample sizes, sensitivity to image corruptions and adversarial attacks, feature interpretability, and correlation with radiologist-perceived image quality. Additionally, we address key gaps in the literature by presenting an extensive framework for the multifaceted evaluation of image similarity metrics in medical imaging -- including the first large-scale comparative study of generative models for medical image translation -- and release an accessible codebase to facilitate future research. Our results are supported by thorough experiments spanning a variety of datasets, modalities, and downstream tasks, highlighting the broad potential of FRD for medical image analysis.",
+          "url": "http://arxiv.org/abs/2412.01496v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-12-02",
+          "source": "arxiv"
+        },
+        {
+          "title": "TransMorph: Transformer for unsupervised medical image registration",
+          "authors": [
+            "Junyu Chen",
+            "Eric C. Frey",
+            "Yufan He",
+            "William P. Segars",
+            "Ye Li",
+            "Yong Du"
+          ],
+          "year": 2021,
+          "abstract": "In the last decade, convolutional neural networks (ConvNets) have been a major focus of research in medical image analysis. However, the performances of ConvNets may be limited by a lack of explicit consideration of the long-range spatial relationships in an image. Recently Vision Transformer architectures have been proposed to address the shortcomings of ConvNets and have produced state-of-the-art performances in many medical imaging applications. Transformers may be a strong candidate for image registration because their substantially larger receptive field enables a more precise comprehension of the spatial correspondence between moving and fixed images. Here, we present TransMorph, a hybrid Transformer-ConvNet model for volumetric medical image registration. This paper also presents diffeomorphic and Bayesian variants of TransMorph: the diffeomorphic variants ensure the topology-preserving deformations, and the Bayesian variant produces a well-calibrated registration uncertainty estimate. We extensively validated the proposed models using 3D medical images from three applications: inter-patient and atlas-to-patient brain MRI registration and phantom-to-CT registration. The proposed models are evaluated in comparison to a variety of existing registration methods and Transformer architectures. Qualitative and quantitative results demonstrate that the proposed Transformer-based model leads to a substantial performance improvement over the baseline methods, confirming the effectiveness of Transformers for medical image registration.",
+          "url": "http://arxiv.org/abs/2111.10480v6",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2021-11-19",
+          "source": "arxiv"
+        },
+        {
+          "title": "Building medical image classifiers with very limited data using segmentation networks",
+          "authors": [
+            "Ken C. L. Wong",
+            "Tanveer Syeda-Mahmood",
+            "Mehdi Moradi"
+          ],
+          "year": 2018,
+          "abstract": "Deep learning has shown promising results in medical image analysis, however, the lack of very large annotated datasets confines its full potential. Although transfer learning with ImageNet pre-trained classification models can alleviate the problem, constrained image sizes and model complexities can lead to unnecessary increase in computational cost and decrease in performance. As many common morphological features are usually shared by different classification tasks of an organ, it is greatly beneficial if we can extract such features to improve classification with limited samples. Therefore, inspired by the idea of curriculum learning, we propose a strategy for building medical image classifiers using features from segmentation networks. By using a segmentation network pre-trained on similar data as the classification task, the machine can first learn the simpler shape and structural concepts before tackling the actual classification problem which usually involves more complicated concepts. Using our proposed framework on a 3D three-class brain tumor type classification problem, we achieved 82% accuracy on 191 testing samples with 91 training samples. When applying to a 2D nine-class cardiac semantic level classification problem, we achieved 86% accuracy on 263 testing samples with 108 training samples. Comparisons with ImageNet pre-trained classifiers and classifiers trained from scratch are presented.",
+          "url": "http://arxiv.org/abs/1808.05205v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2018-08-15",
+          "source": "arxiv"
+        },
+        {
+          "title": "MambaMIM: Pre-training Mamba with State Space Token Interpolation and its Application to Medical Image Segmentation",
+          "authors": [
+            "Fenghe Tang",
+            "Bingkun Nian",
+            "Yingtai Li",
+            "Zihang Jiang",
+            "Jie Yang",
+            "Wei Liu",
+            "S. Kevin Zhou"
+          ],
+          "year": 2024,
+          "abstract": "Recently, the state space model Mamba has demonstrated efficient long-sequence modeling capabilities, particularly for addressing long-sequence visual tasks in 3D medical imaging. However, existing generative self-supervised learning methods have not yet fully unleashed Mamba's potential for handling long-range dependencies because they overlook the inherent causal properties of state space sequences in masked modeling. To address this challenge, we propose a general-purpose pre-training framework called MambaMIM, a masked image modeling method based on a novel TOKen-Interpolation strategy (TOKI) for the selective structure state space sequence, which learns causal relationships of state space within the masked sequence. Further, MambaMIM introduces a bottom-up 3D hybrid masking strategy to maintain a masking consistency across different architectures and can be used on any single or hybrid Mamba architecture to enhance its multi-scale and long-range representation capability. We pre-train MambaMIM on a large-scale dataset of 6.8K CT scans and evaluate its performance across eight public medical segmentation benchmarks. Extensive downstream experiments reveal the feasibility and advancement of using Mamba for medical image pre-training. In particular, when we apply the MambaMIM to a customized architecture that hybridizes MedNeXt and Vision Mamba, we consistently obtain the state-of-the-art segmentation performance. The code is available at: https://github.com/FengheTan9/MambaMIM.",
+          "url": "http://arxiv.org/abs/2408.08070v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-08-15",
+          "source": "arxiv"
+        },
+        {
+          "title": "Cross-dimensional transfer learning in medical image segmentation with deep learning",
+          "authors": [
+            "Hicham Messaoudi",
+            "Ahror Belaid",
+            "Douraied Ben Salem",
+            "Pierre-Henri Conze"
+          ],
+          "year": 2023,
+          "abstract": "Over the last decade, convolutional neural networks have emerged and advanced the state-of-the-art in various image analysis and computer vision applications. The performance of 2D image classification networks is constantly improving and being trained on databases made of millions of natural images. However, progress in medical image analysis has been hindered by limited annotated data and acquisition constraints. These limitations are even more pronounced given the volumetry of medical imaging data. In this paper, we introduce an efficient way to transfer the efficiency of a 2D classification network trained on natural images to 2D, 3D uni- and multi-modal medical image segmentation applications. In this direction, we designed novel architectures based on two key principles: weight transfer by embedding a 2D pre-trained encoder into a higher dimensional U-Net, and dimensional transfer by expanding a 2D segmentation network into a higher dimension one. The proposed networks were tested on benchmarks comprising different modalities: MR, CT, and ultrasound images. Our 2D network ranked first on the CAMUS challenge dedicated to echo-cardiographic data segmentation and surpassed the state-of-the-art. Regarding 2D/3D MR and CT abdominal images from the CHAOS challenge, our approach largely outperformed the other 2D-based methods described in the challenge paper on Dice, RAVD, ASSD, and MSSD scores and ranked third on the online evaluation platform. Our 3D network applied to the BraTS 2022 competition also achieved promising results, reaching an average Dice score of 91.69% (91.22%) for the whole tumor, 83.23% (84.77%) for the tumor core, and 81.75% (83.88%) for enhanced tumor using the approach based on weight (dimensional) transfer. Experimental and qualitative results illustrate the effectiveness of our methods for multi-dimensional medical image segmentation.",
+          "url": "http://arxiv.org/abs/2307.15872v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2023-07-29",
+          "source": "arxiv"
+        },
+        {
+          "title": "Uncertainty-aware multi-view co-training for semi-supervised medical image segmentation and domain adaptation",
+          "authors": [
+            "Yingda Xia",
+            "Dong Yang",
+            "Zhiding Yu",
+            "Fengze Liu",
+            "Jinzheng Cai",
+            "Lequan Yu",
+            "Zhuotun Zhu",
+            "Daguang Xu",
+            "Alan Yuille",
+            "Holger Roth"
+          ],
+          "year": 2020,
+          "abstract": "Although having achieved great success in medical image segmentation, deep learning-based approaches usually require large amounts of well-annotated data, which can be extremely expensive in the field of medical image analysis. Unlabeled data, on the other hand, is much easier to acquire. Semi-supervised learning and unsupervised domain adaptation both take the advantage of unlabeled data, and they are closely related to each other. In this paper, we propose uncertainty-aware multi-view co-training (UMCT), a unified framework that addresses these two tasks for volumetric medical image segmentation. Our framework is capable of efficiently utilizing unlabeled data for better performance. We firstly rotate and permute the 3D volumes into multiple views and train a 3D deep network on each view. We then apply co-training by enforcing multi-view consistency on unlabeled data, where an uncertainty estimation of each view is utilized to achieve accurate labeling. Experiments on the NIH pancreas segmentation dataset and a multi-organ segmentation dataset show state-of-the-art performance of the proposed framework on semi-supervised medical image segmentation. Under unsupervised domain adaptation settings, we validate the effectiveness of this work by adapting our multi-organ segmentation model to two pathological organs from the Medical Segmentation Decathlon Datasets. Additionally, we show that our UMCT-DA model can even effectively handle the challenging situation where labeled source data is inaccessible, demonstrating strong potentials for real-world applications.",
+          "url": "http://arxiv.org/abs/2006.16806v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-06-28",
+          "source": "arxiv"
+        },
+        {
+          "title": "GAN-GA: A Generative Model based on Genetic Algorithm for Medical Image Generation",
+          "authors": [
+            "M. AbdulRazek",
+            "G. Khoriba",
+            "M. Belal"
+          ],
+          "year": 2023,
+          "abstract": "Medical imaging is an essential tool for diagnosing and treating diseases. However, lacking medical images can lead to inaccurate diagnoses and ineffective treatments. Generative models offer a promising solution for addressing medical image shortage problems due to their ability to generate new data from existing datasets and detect anomalies in this data. Data augmentation with position augmentation methods like scaling, cropping, flipping, padding, rotation, and translation could lead to more overfitting in domains with little data, such as medical image data. This paper proposes the GAN-GA, a generative model optimized by embedding a genetic algorithm. The proposed model enhances image fidelity and diversity while preserving distinctive features. The proposed medical image synthesis approach improves the quality and fidelity of medical images, an essential aspect of image interpretation. To evaluate synthesized images: Frechet Inception Distance (FID) is used. The proposed GAN-GA model is tested by generating Acute lymphoblastic leukemia (ALL) medical images, an image dataset, and is the first time to be used in generative models. Our results were compared to those of InfoGAN as a baseline model. The experimental results show that the proposed optimized GAN-GA enhances FID scores by about 6.8\\%, especially in earlier training epochs. The source code and dataset will be available at: https://github.com/Mustafa-AbdulRazek/InfoGAN-GA.",
+          "url": "http://arxiv.org/abs/2401.00314v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2023-12-30",
+          "source": "arxiv"
+        },
+        {
+          "title": "Test-Time Adaptable Neural Networks for Robust Medical Image Segmentation",
+          "authors": [
+            "Neerav Karani",
+            "Ertunc Erdil",
+            "Krishna Chaitanya",
+            "Ender Konukoglu"
+          ],
+          "year": 2020,
+          "abstract": "Convolutional Neural Networks (CNNs) work very well for supervised learning problems when the training dataset is representative of the variations expected to be encountered at test time. In medical image segmentation, this premise is violated when there is a mismatch between training and test images in terms of their acquisition details, such as the scanner model or the protocol. Remarkable performance degradation of CNNs in this scenario is well documented in the literature. To address this problem, we design the segmentation CNN as a concatenation of two sub-networks: a relatively shallow image normalization CNN, followed by a deep CNN that segments the normalized image. We train both these sub-networks using a training dataset, consisting of annotated images from a particular scanner and protocol setting. Now, at test time, we adapt the image normalization sub-network for \\emph{each test image}, guided by an implicit prior on the predicted segmentation labels. We employ an independently trained denoising autoencoder (DAE) in order to model such an implicit prior on plausible anatomical segmentation labels. We validate the proposed idea on multi-center Magnetic Resonance imaging datasets of three anatomies: brain, heart and prostate. The proposed test-time adaptation consistently provides performance improvement, demonstrating the promise and generality of the approach. Being agnostic to the architecture of the deep CNN, the second sub-network, the proposed design can be utilized with any segmentation network to increase robustness to variations in imaging scanners and protocols. Our code is available at: \\url{https://github.com/neerakara/test-time-adaptable-neural-networks-for-domain-generalization}.",
+          "url": "http://arxiv.org/abs/2004.04668v4",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2020-04-09",
+          "source": "arxiv"
+        },
+        {
+          "title": "Test-time generative augmentation for medical image segmentation",
+          "authors": [
+            "Xiao Ma",
+            "Yuhui Tao",
+            "Zetian Zhang",
+            "Yuhan Zhang",
+            "Xi Wang",
+            "Sheng Zhang",
+            "Zexuan Ji",
+            "Yizhe Zhang",
+            "Qiang Chen",
+            "Guang Yang"
+          ],
+          "year": 2024,
+          "abstract": "Medical image segmentation is critical for clinical diagnosis, treatment planning, and monitoring, yet segmentation models often struggle with uncertainties stemming from occlusions, ambiguous boundaries, and variations in imaging devices. Traditional test-time augmentation (TTA) techniques typically rely on predefined geometric and photometric transformations, limiting their adaptability and effectiveness in complex medical scenarios. In this study, we introduced Test-Time Generative Augmentation (TTGA), a novel augmentation strategy specifically tailored for medical image segmentation at inference time. Different from conventional augmentation strategies that suffer from excessive randomness or limited flexibility, TTGA leverages a domain-fine-tuned generative model to produce contextually relevant and diverse augmentations tailored to the characteristics of each test image. Built upon diffusion model inversion, a masked null-text inversion method is proposed to enable region-specific augmentations during sampling. Furthermore, a dual denoising pathway is designed to balance precise identity preservation with controlled variability. We demonstrate the efficacy of our TTGA through extensive experiments across three distinct segmentation tasks spanning nine datasets. Our results consistently demonstrate that TTGA not only improves segmentation accuracy (with DSC gains ranging from 0.1% to 2.3% over the baseline) but also offers pixel-wise error estimation (with DSC gains ranging from 1.1% to 29.0% over the baseline). The source code and demonstration are available at: https://github.com/maxiao0234/TTGA.",
+          "url": "http://arxiv.org/abs/2406.17608v2",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2024-06-25",
+          "source": "arxiv"
+        },
+        {
+          "title": "Risk-Sensitive Markov Decision Processes with Long-Run CVaR Criterion",
+          "authors": [
+            "Li Xia",
+            "Peter W. Glynn"
+          ],
+          "year": 2022,
+          "abstract": "CVaR (Conditional Value at Risk) is a risk metric widely used in finance. However, dynamically optimizing CVaR is difficult since it is not a standard Markov decision process (MDP) and the principle of dynamic programming fails. In this paper, we study the infinite-horizon discrete-time MDP with a long-run CVaR criterion, from the view of sensitivity-based optimization. By introducing a pseudo CVaR metric, we derive a CVaR difference formula which quantifies the difference of long-run CVaR under any two policies. The optimality of deterministic policies is derived. We obtain a so-called Bellman local optimality equation for CVaR, which is a necessary and sufficient condition for local optimal policies and only necessary for global optimal policies. A CVaR derivative formula is also derived for providing more sensitivity information. Then we develop a policy iteration type algorithm to efficiently optimize CVaR, which is shown to converge to local optima in the mixed policy space. We further discuss some extensions including the mean-CVaR optimization and the maximization of CVaR. Finally, we conduct numerical experiments relating to portfolio management to demonstrate the main results. Our work may shed light on dynamically optimizing CVaR from a sensitivity viewpoint.",
+          "url": "http://arxiv.org/abs/2210.08740v1",
+          "venue": "arXiv",
+          "citation_count": 0,
+          "publication_date": "2022-10-17",
+          "source": "arxiv"
+        }
+      ],
+      "crossref": [
+        {
+          "title": "CVaR-Based Tail-Risk Modeling for Leakage Current Detection in PV-Integrated Networks",
+          "authors": [
+            "Yang Zhang"
+          ],
+          "year": 2025,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/iceeps66790.2025.11239730",
+          "venue": "2025 4th International Conference on Energy and Electrical Power Systems (ICEEPS)",
+          "citation_count": 0,
+          "publication_date": "2025-07-17",
+          "source": "crossref"
+        },
+        {
+          "title": "Tail Risk Targeting: Target VaR and CVaR Strategies",
+          "authors": [
+            "Lars Rickenberg"
+          ],
+          "year": null,
+          "abstract": "",
+          "url": "https://doi.org/10.2139/ssrn.3444999",
+          "venue": "SSRN Electronic Journal",
+          "citation_count": 4,
+          "publication_date": null,
+          "source": "crossref"
+        },
+        {
+          "title": "Portfolio selection with tail nonlinearly transformed risk measures—a comparison with mean-CVaR analysis",
+          "authors": [
+            "Kerstin Bergk",
+            "Mario Brandtner",
+            "Wolfgang Kürsten"
+          ],
+          "year": 2021,
+          "abstract": "",
+          "url": "https://doi.org/10.1080/14697688.2020.1856912",
+          "venue": "Quantitative Finance",
+          "citation_count": 4,
+          "publication_date": "2021-06-03",
+          "source": "crossref"
+        },
+        {
+          "title": "Taming Tail Risk: Regularized Multiple β Worst-Case CVaR Portfolio",
+          "authors": [
+            "Kei Nakagawa",
+            "Katsuya Ito"
+          ],
+          "year": 2021,
+          "abstract": "<jats:p>The importance of proper tail risk management is a crucial component of the investment process and conditional Value at Risk (CVaR) is often used as a tail risk measure. CVaR is the asymmetric risk measure that controls and manages the downside risk of a portfolio while symmetric risk measures such as variance consider both upside and downside risk. In fact, minimum CVaR portfolio is a promising alternative to traditional mean-variance optimization. However, there are three major challenges in the minimum CVaR portfolio. Firstly, when using CVaR as a risk measure, we need to determine the distribution of asset returns, but it is difficult to actually grasp the distribution; therefore, we need to invest in a situation where the distribution is uncertain. Secondly, the minimum CVaR portfolio is formulated with a single β and may output significantly different portfolios depending on the β. Finally, most portfolio allocation strategies do not account for transaction costs incurred by each rebalancing of the portfolio. In order to improve these challenges, we propose a Regularized Multiple β Worst-case CVaR (RM-WCVaR) portfolio. The characteristics of this portfolio are as follows: it makes CVaR robust with worst-case CVaR which is still an asymmetric risk measure, it is stable among multiple β, and against changes in weights over time. We perform experiments on well-known benchmarks to evaluate the proposed portfolio.RM-WCVaR demonstrates superior performance of having both higher risk-adjusted returns and lower maximum drawdown.</jats:p>",
+          "url": "https://doi.org/10.3390/sym13060922",
+          "venue": "Symmetry",
+          "citation_count": 5,
+          "publication_date": "2021-05-21",
+          "source": "crossref"
+        },
+        {
+          "title": "Dispatch-Embedded Long-Term Tail Risk Assessment and Mitigation via CVaR for Renewable Power Systems",
+          "authors": [
+            "Kai Kang",
+            "Feng Liu"
+          ],
+          "year": 2026,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/pesim67009.2026.11438510",
+          "venue": "2026 IEEE PES International Meeting (PES IM)",
+          "citation_count": 0,
+          "publication_date": "2026-01-18",
+          "source": "crossref"
+        },
+        {
+          "title": "Natural Selection Is Empirical Risk Minimization: A Unifying Framework for Training Stability, Sample Complexity, and Regime Collapse",
+          "authors": [
+            "R. Craig Stillwell"
+          ],
+          "year": null,
+          "abstract": "<title>Abstract</title>\n                <p>Natural selection and machine learning training are not analogous processes. They are the same process - empirical risk minimization on a Fisher-information manifold under a capacity constraint - expressed in different empirical coordinates. The quantities evolutionary geneticists have measured for decades (VA, h2, Ne, and G) are the exact functional counterparts of the quantities ML engineers care about most: Rademacher complexity, signal-to-noise ratio, training set size, and VC dimension. This isomorphism is not metaphorical. It is provably geometric, and it yields a computable training stability threshold with demonstrated predictive power of r = 0.96 across nine independent validation datasets.</p>",
+          "url": "https://doi.org/10.21203/rs.3.rs-9876318/v1",
+          "venue": "",
+          "citation_count": 0,
+          "publication_date": null,
+          "source": "crossref"
+        },
+        {
+          "title": "Reduction of Cyber Value at Risk (CVaR) Through AI Enabled Anomaly Detection",
+          "authors": [
+            "Prashant Vajpayee",
+            "Gahangir Hossain"
+          ],
+          "year": 2024,
+          "abstract": "",
+          "url": "https://doi.org/10.1109/southeastcon52093.2024.10500040",
+          "venue": "SoutheastCon 2024",
+          "citation_count": 7,
+          "publication_date": "2024-03-15",
+          "source": "crossref"
+        },
+        {
+          "title": "Properties of VaR and CVaR Risk Measures in High-Frequency Domain: Long–Short Asymmetry and Significance of the Power-Law Tail",
+          "authors": [
+            "Tetsuya Takaishi"
+          ],
+          "year": 2023,
+          "abstract": "<jats:p>This study investigates the properties of risk measure, value at risk (VaR) and conditional VaR (CVaR), using high-frequency Bitcoin data. These data allow us to conduct a high statistical analysis. Our findings reveal a disparity in VaR and CVaR values between the left and right tails of the return probability distributions. We refer to this disparity as “long–short asymmetry”. In the high-frequency domain, the tail distribution can be accurately described by a power-law function. Moreover, the ratio of CVaR to VaR is expected to be determined solely by the power-law exponent. Through empirical analysis, we confirm that this ratio property holds true for high confidence levels. Furthermore, we investigate the relationship between risk measures (VaR and CVaR) and realized volatility. We observe that they trace a trajectory in a two-dimensional plane. This trajectory changes gradually, indicating periods of both high and low risk.</jats:p>",
+          "url": "https://doi.org/10.3390/jrfm16090391",
+          "venue": "Journal of Risk and Financial Management",
+          "citation_count": 0,
+          "publication_date": "2023-09-01",
+          "source": "crossref"
+        },
+        {
+          "title": "Coreset selection via training dynamics and graph message passing",
+          "authors": [
+            "Shupeng Song",
+            "Shuguang Li"
+          ],
+          "year": 2026,
+          "abstract": "",
+          "url": "https://doi.org/10.1117/12.3116996",
+          "venue": "International Conference on Computer Vision and Augmented Reality (CVAR 2026)",
+          "citation_count": 0,
+          "publication_date": "2026-07-02",
+          "source": "crossref"
+        },
+        {
+          "title": "PASS: Peer-agreement based sample selection for training with instance dependent noisy labels",
+          "authors": [
+            "Arpit Garg",
+            "Cuong Nguyen",
+            "Rafael Felix",
+            "Thanh-Toan Do",
+            "Gustavo Carneiro"
+          ],
+          "year": 2026,
+          "abstract": "",
+          "url": "https://doi.org/10.1016/j.imavis.2025.105877",
+          "venue": "Image and Vision Computing",
+          "citation_count": 0,
+          "publication_date": "2026-02",
+          "source": "crossref"
+        }
+      ],
+      "semantic_scholar": [
+        {
+          "title": "MedSight: A Web-Based Platform for Streamlined Medical Image Diagnosis and the Potential of Integrating Active Learning for Big Medical Data",
+          "authors": [
+            "Nattanicha Sinsawet",
+            "Suphavadee Cheng",
+            "Ponnapassorn Iamborisut",
+            "Suppawong Taurob"
+          ],
+          "year": 2025,
+          "abstract": "In rural Thailand, many doctors face challenges in accessing diagnostic tools, resulting in the delay of treatments and the risk of misdiagnosis. To address this problem, this paper introduces MedSight, a web-based diagnostic support system that integrates project management, image annotation, model training, evaluation, and deployment functionalities. Though the current version has not included the active learning (AL) mechanism directly into the user interface, we have conducted separate investigations into AL's potential to reduce labeling costs while improving model performance. Our experiment compares the entropy-based AL with random sampling strategies in two medical imaging tasks: skin lesion segmentation and dental X-ray object detection. AL achieved a Dice score of 0.575, outperforming the random-selection baseline (0.376), using only 10% of the ISIC 2017 dataset. As for dental X-ray object detection, AL achieved a mAP@ 50 of 0.477 using 40% of the data, compared to 0.348 from the random-selection baseline. These results indicate that AL can accelerate model learning and enhance performance with fewer labeled examples by utilizing available large-scale, unlabeled medical data. MedSight offers solutions to the clinical requirements in low-resource settings and shows potential for future integration of AL strategies to improve diagnostic accuracy and reduce annotation burden.",
+          "url": "https://www.semanticscholar.org/paper/8e01615a60aebfaa29b8a24e558da9453a37f666",
+          "venue": "2025 6th International Conference on Big Data Analytics and Practices (IBDAP)",
+          "citation_count": 1,
+          "publication_date": "2025-08-01",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "MULTIMODAL LEARNING TO IMPROVE CARDIAC LATE MECHANICAL ACTIVATION DETECTION FROM CINE MR IMAGES",
+          "authors": [
+            "Jiarui Xing",
+            "Nian Wu",
+            "K. Bilchick",
+            "Frederick H. Epstein",
+            "Miaomiao Zhang"
+          ],
+          "year": 2024,
+          "abstract": "Class imbalance in the medical image dataset is almost inherent due to the limited availability of clinical data for certain diseases and patient populations. Under-represented classes in the training set affect the classification task because the classifier tends to learn more from the majority classes, which are more common in the dataset and ignore data from the minority classes. To mitigate this issue, we propose a method to learn using two different convolutional neural network-based experts; such experts try to learn boundaries within the head classes, between the head and tail classes, and within the tail classes. During expert training, we integrate the MixUp regularization method to augment imbalanced data, employing distinct data sampling strategies for more effective mixing compared to random selection in traditional MixUp. During the inference phase, we combine the logits of the different experts based on their expertise in the corresponding classes. This way, we can improve the accuracy of the head and tail classes. Experiments using highly imbalanced and long-tailed datasets demonstrate the effectiveness of the suggested framework.",
+          "url": "https://www.semanticscholar.org/paper/2463e9ff5864dbdabc87e343c547bebdf1e4ba7c",
+          "venue": "IEEE International Symposium on Biomedical Imaging",
+          "citation_count": 5,
+          "publication_date": "2024-02-28",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Active Deep Reinforcement Learning to Support Breast Cancer Risk Labeling",
+          "authors": [
+            "G. Z. Castro",
+            "C. Veiga",
+            "F. Guimarães"
+          ],
+          "year": 2025,
+          "abstract": "Breast cancer is one of the most common cancers in women worldwide. Early detection of breast cancer plays a key role in alleviating pressure on healthcare services, decreasing morbidity and mortality, and minimizing the economic burden on public health systems. While machine learning (ML) has shown promise in medical imaging, its effectiveness is limited by the scarcity of labeled data. In this context, this study explores the use of Reinforcement Learning (RL) to optimize sample selection for annotating mammographic images. Using a subset of the CBIS–DDSM dataset, which is available on Kaggle, we implemented an RL–based strategy combined with an InceptionV3 model pre–trained on RadImageNet for feature extraction. A custom environment was developed in which the RL agent learns to prioritize the most informative samples, aiming to reduce annotation costs in resource–constrained settings. Results show that the RL–based approach outperforms random sampling, achieving comparable accuracy to the fully supervised baseline (71% F–score) using fewer labeled samples. The RL model exhibited a consistent improvement trend without saturation, indicating potential for further gains with continued training. By addressing the challenge of efficient labeling, this work contributes to the development of more generalizable and cost–effective diagnostic models. The approach is particularly relevant in multi–institutional scenarios with limited and heterogeneous data, and can be further enhanced by incorporating additional clinical information to improve diagnostic precision.",
+          "url": "https://www.semanticscholar.org/paper/3a0c8fef72b8a0f6a5d8af8f43c192286e6e270c",
+          "venue": "Anais do XVII Congresso Brasileiro de Inteligência Computacional",
+          "citation_count": 0,
+          "publication_date": "2025-12-01",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Rethinking Noise-Robust Training for Frozen Vision Foundation Models: A Cross-Dataset Benchmark with a Case Study of Small-Loss Failure",
+          "authors": [
+            "Zitong Li",
+            "Haoyu Wang"
+          ],
+          "year": 2026,
+          "abstract": "Frozen Vision Foundation Models (VFMs) with lightweight classification heads are increasingly used in medical imaging because they offer efficient and reproducible deployment. Yet noisy-label learning methods for this frozen-feature regime remain poorly understood, and most existing methods still rely on a small-loss assumption inherited from end-to-end training. We present a controlled benchmark of eight noisy-label methods across five medical datasets, three backbones, two noise types, and five noise rates (150 conditions, 6,000 training runs), evaluated with balanced accuracy. The benchmark shows that there is no universal winner: Friedman ranking over the 150 conditions yields $\\chi^2 = 333.2$ ($p = 4.77 \\times 10^{-68}$), ELR wins the most conditions (49/150), while CUFIT attains the best mean rank (2.51). The practical cost of method choice grows sharply with noise severity, from 4.5pp on clean data to 18.8pp at asymmetric 40\\% noise. To explain these benchmark-level patterns, we revisit the small-loss assumption in a representative high-risk regime. Under frozen DINOv2 features, clean and noisy loss distributions overlap by 53--61\\%, and matched-rate clean-sample detection shows that prediction agreement is markedly more stable than loss ranking under asymmetric noise (3pp vs.\\ 13pp precision drop). On ISIC2019 with asymmetric 40\\% noise, Co-Teaching reaches 68\\% overall accuracy while collapsing to 35.1\\% balanced accuracy with zero recall on three minority classes. Together, these results recast noisy-label learning for frozen VFMs as a regime-aware method-selection problem rather than a search for a single dominant algorithm. We conclude with evidence-based guidance and a low-regret feature-space selector for practical recommendation.",
+          "url": "https://www.semanticscholar.org/paper/e2c1c4d2eb4ca821ed1e10112133a8fd4861cdc8",
+          "venue": "arXiv.org",
+          "citation_count": 0,
+          "publication_date": "2026-05-21",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "RETRACTED: Sports injury early warning of basketball players based on RBF neural network algorithm",
+          "authors": [
+            "Z. Cui",
+            "Xiaoqi Li",
+            "Jie Guo",
+            "Yunhang Lu"
+          ],
+          "year": 2023,
+          "abstract": "Basketball has always been a relatively hot sport. However, the level of basketball in China does not maintain the synchronous development trend with competitive sports, which can be seen from the achievements of various international competitions. Many basketball players have retired due to sports injuries. How to avoid and delay the occurrence of injuries to the maximum extent, and make the best competitive state to get the longest time is an urgent problem to be solved in the current basketball training and competition process. Therefore, how to reduce sports damage in basketball sports has become a crucial problem. The artificial neural network algorithm is widely used in complex system hardware fault detection, medical diagnosis, medical image processing and other complex task, to classify and forecast, and achieved good results. But in the use of the sports injury risk prevention is very limited, in sports injury risk early warning research, predecessors to sports injury factors made a lot of research and the qualitative model was established, but no quantitative evaluation research, and artificial neural network algorithm has good performance in complex system classification and prediction, so the artificial neural network algorithm is applied to sports injury risk early warning study is a very meaningful work, can carry on the accurate to the athlete sports injury risk assessment. Using RBF neural network to achieve dimensional reduction preprocessing of high-dimensional data not only has sufficient theoretical basis, but also it is more superior. Based on the optimization study of RBF neural network algorithm, we study the data-based feature selection RBF neural network, and apply it in the high-dimensional multi-objective optimization decision space and pare to quality and disadvantages prediction. Through the evaluation of the test sample, the early warning model achieves ideal results, so it is feasible to apply to the sports injury risk warning.",
+          "url": "https://www.semanticscholar.org/paper/78efc958aa38492f5d5867f1e1c65f25f6e6473a",
+          "venue": "Journal of Intelligent & Fuzzy Systems",
+          "citation_count": 1,
+          "publication_date": "2023-06-19",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Thickness estimation, automated classification and novelty detection in ultrasound images of the plantar fascia tissues",
+          "authors": [
+            "A. Boussouar"
+          ],
+          "year": 2019,
+          "abstract": "",
+          "url": "https://www.semanticscholar.org/paper/458bc14df490af1d0c01a306b1627f45360864ec",
+          "venue": "",
+          "citation_count": 2,
+          "publication_date": "2019-03-29",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "How Artificial Intelligence Can Transform Randomized Controlled Trials",
+          "authors": [
+            "Cecilia S. Lee",
+            "Aaron Y. Lee"
+          ],
+          "year": 2020,
+          "abstract": "With the advent of deep learning (DL), the application of artificial intelligence (AI) and big data in healthcare has started transforming the way we approach medicine including clinical trials.1,2 The randomized controlled trial (RCT) has been traditionally accepted as the most robust method of assessing the risks and benefits of any intervention.3 However, the undertaking of an RCT is not always feasible due to the rarity of the disease, or time and costs that would impinge on the healthcare system. AI is an academic discipline founded in 1956.4 Machine learning (ML) is a subfield of AI that can learn complex relationships or patterns from data and make accurate decisions.5 DL or deep artificial networks are a relatively new subfield of ML that takes advantage of powerful computational processing capacity provided by Graphic Processing Units and exponentially increasing datasets from medical records, images, multi-omics, and other “Big Data”.6 By feeding an enormous amount of data in training, a DL algorithm allows the model to alter its internal parameters between each neuronal layer to increase its performance. Applications of AI, DL in particular, have been successful in ophthalmic imaging research,7–10 and the application of AI in RCTs may become reality in the near future. Common pitfalls of unsuccessful RCTs include poor patient selection, inadequate randomization with residual confounders, insufficient sample size, and poor selection of end points.11 With well-curated large datasets that incorporate clinical and multimodal imaging, AI models can be trained to select the potential study participants without relying on costly manual review to predict the natural history of each study participants with advanced statistical methods, and to assess study end points in a data-driven method. Given these advantages, the application of AI has potentials for more efficient execution and greater statistical power than what would be expected from traditional RCTs. First, ML models can drastically improve the patient selection process, thus lowering the burden of individual screening and need for large sample sizes. Recruiting the patients who meet precise selection criteria is crucial to avoid potential confounders or misclassifications. ML can combine multimodal data, such as imaging, laboratory, and other complex -omics data, to screen and select patients who match complex inclusion criteria, which can improve the recruitment efficiency. This is one of the areas in which the American Academy of Ophthalmology’s Intelligent Research in Sight (IRIS) data will be utilized for RCT recruitment (personal communication, Flora Lum, MD). In addition to the efficient selection process, having a sufficient sample size to enable detection of statistically significant differences between groups is critical. Many RCTs require a large sample size because the effect of the treatment in question is small.12 AI has the potential in selecting “the ideal”patients for RCTs, who are “fast progressors” of the disease based on the AI’s predictive algorithm. Thus, the expected effect size will be large and required sample size will be small resulting in a much shorter duration of RCTs. Selecting the “fast progressors” alone will limit the generalizability of the trial results; however, it may expedite the development of novel therapies, in particular for rare diseases. Second, AI-generated end points have the potential to minimize measurement errors and analyze the data without human-imposed biases. Furthermore, algorithms may enable more sensitive quantification of key study end points than how they are traditionally measured. For example, central macular",
+          "url": "https://www.semanticscholar.org/paper/44a0bd0add748cb82199e58c10fa033aebbac404",
+          "venue": "Translational Vision Science & Technology",
+          "citation_count": 49,
+          "publication_date": "2020-01-28",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "A Clinical-Radiomics Nomogram Based on Unenhanced Computed Tomography for Predicting the Risk of Aldosterone-Producing Adenoma",
+          "authors": [
+            "K. He",
+            "Zhao-tao Zhang",
+            "Zhenhua Wang",
+            "Yu Wang",
+            "Yi-xi Wang",
+            "Hong-Zhou Zhang",
+            "Yi-Fei Dong",
+            "Xin-lan Xiao"
+          ],
+          "year": 2020,
+          "abstract": "Purpose: To develop and validate a clinical-radiomics nomogram for the preoperative prediction of the risk of aldosterone-producing adenoma (APA) in patients with unilateral adrenal adenoma. \n \nPatients and Methods: Ninety consecutive primary aldosteronism (PA) patients with unilateral adrenal adenoma who underwent adrenal venous sampling (AVS) were randomly divided into a training cohort (n=62) and a validation cohort (n=28) by a computer algorithm at a ratio of 7:3, and data were gathered from October 2017 to June 2020. The prediction model was developed in the training cohort. Radiomic features were extracted from unenhanced computed tomography (CT) images of unilateral adrenal adenoma. The least absolute shrinkage and selection operator (LASSO) regression model was used for data dimension reduction, feature selection, and radiomics signature building. Multivariable logistic regression analysis was used to develop the predictive model, integrating the radiomics signature and clinical risk factors, and this model was presented as a clinical-radiomics nomogram. The performance of the nomogram was assessed with respect to its calibration, discrimination, and clinical usefulness. Internal validation was performed. \n \nResults: By using the LASSO regression model, 358 texture features were reduced to 6 potential predictors. These features were presented in the Radscore calculated by using the formula. The predictors included in the individualized prediction nomogram were Radscore, age, sex, serum potassium and aldosterone-to-renin ratio (ARR). The model showed good discrimination, with an area under the receiver operating characteristic curve (AUC) of 0.900 (95% confidence interval (CI), 0.807 to 0.993), and good calibration. The nomogram still showed good discrimination (AUC, 0.912 [95% CI, 0.761 to 1.000]) and good calibration in the validation cohort. Decision curve analysis demonstrated that the nomogram was clinically useful. \n \nConclusions: This study constructed a clinical-radiomics nomogram integrating a radiomics signature and some clinical factors, which facilitates the accurate detection of the probability of APA in patients with a unilateral adrenal nodule and would be helpful for clinical decision making. \n \nFunding Statement: This study was supported by the National Natural Science Foundation of China (grant number 81960088 and 82060557), the Key R & D Projects of Jiangxi Province, China (NO. 20171ACG70002) and Graduate Student Innovation Special Fund Project of Jiangxi Province, China (NO. YC2020-B055). \n \nDeclaration of Interests: The authors have declared that no competing interest exists. \n \nEthics Approval Statement: This retrospective study was approved by the Second Affiliated Hospital of Nanchang University Medical Research Ethics Committee (Jiangxi, China), and the requirement for informed consent was waived.",
+          "url": "https://www.semanticscholar.org/paper/161a36ff3e3f17e13e9b70781288136662300cb4",
+          "venue": "",
+          "citation_count": 0,
+          "publication_date": "2020-11-20",
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Early Screening for Children with Fetal Alcohol Spectrum Disorder via Natural Viewing Behavior",
+          "authors": [
+            "Chen Zhang",
+            "J. Reynolds",
+            "D. Munoz",
+            "L. Itti"
+          ],
+          "year": 2019,
+          "abstract": "",
+          "url": "https://www.semanticscholar.org/paper/b3b04896cbefd865f63ca583ae639ee8601fd404",
+          "venue": "",
+          "citation_count": 0,
+          "publication_date": null,
+          "source": "semantic_scholar"
+        },
+        {
+          "title": "Study of speech and craniofacial features in obstructive sleep apnea patients",
+          "authors": [
+            "Espinoza Cuadros",
+            "F. Manuel"
+          ],
+          "year": 2018,
+          "abstract": "",
+          "url": "https://www.semanticscholar.org/paper/eb859af382316f8bd8fd0743b33275150e0999d2",
+          "venue": "",
+          "citation_count": 3,
+          "publication_date": null,
+          "source": "semantic_scholar"
+        }
+      ],
+      "open_alex": []
+    }
+  }
+}

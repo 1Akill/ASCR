@@ -1,0 +1,56 @@
+name: full_mammogram_evaluation_v1
+status: implementation_ready
+scope:
+  task: microcalcification_detection
+  evaluation_unit: full_mammogram
+  train_new_models: false
+  cbis_validation_for_thresholds_only: true
+  cbis_test_frozen: true
+  inbreast_external_only: true
+datasets:
+  cbis_manifest: /root/autodl-tmp/dmgr-cbis/manifests/calcification_manifest.csv
+  inbreast_release: /root/autodl-tmp/dmgr-data/external/inbreast/raw/INbreast Release 1.0
+models:
+  seeds: [9201, 9202, 9203, 9204, 9205]
+  groups:
+    real_only: /root/autodl-tmp/dmgr-data/downstream/augmentation_baselines_v1/augmentation-baselines-seed{seed}-patch-classifier/real_only/model.pt
+    ascr: /root/autodl-tmp/dmgr-data/downstream/augmentation_baselines_v1/augmentation-baselines-seed{seed}-patch-classifier/ascr/model.pt
+    spade: /root/autodl-tmp/dmgr-data/downstream/spade_v1/spade-seed{seed}-patch-classifier/spade/model.pt
+inference:
+  score_domain: logit
+  crop_size: 80
+  stride: 32
+  batch_size: 512
+  tissue_threshold: 5
+  minimum_tissue_fraction: 0.25
+  pre_nms_topk: 2048
+  retained_candidates: 128
+  nms_iou: 0.30
+  component_filter: light
+  mask_threshold: 127
+evaluation:
+  fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+  hit_rule: any_candidate_window_overlap_with_lesion_mask
+  false_positive_rule: candidate_window_overlaps_no_lesion_mask
+  threshold_source: per_group_seed_cbis_validation_nonlesion_candidates
+  sensitivity_unit: annotated_lesion
+  fp_unit: full_mammogram
+  inbreast_cluster_distance: 140.0
+  inbreast_min_cluster_rois: 3
+  inbreast_lower_percentile: 0.5
+  inbreast_upper_percentile: 99.5
+claim_gate:
+  comparison: ascr_minus_real_only
+  require_positive_mean_cpm_delta: true
+  minimum_seed_wins: 4
+  paired_p_maximum: 0.05
+execution_gate:
+  require_validation_lock_before_test: true
+  require_cbis_test_completion_before_inbreast: true
+  allow_test_parameter_selection: false
+notes:
+  - CBIS calcification contains no independent normal full-mammogram cohort.
+  - Validation thresholds use nonlesion candidates from annotated validation mammograms.
+  - Multiple lesion annotations sharing one full image are evaluated as separate lesions.
+  - The two size-mismatched CBIS test masks are resized with nearest-neighbor interpolation.
+  - Test and INbreast cannot change windowing, filtering, NMS, thresholds, or model selection.

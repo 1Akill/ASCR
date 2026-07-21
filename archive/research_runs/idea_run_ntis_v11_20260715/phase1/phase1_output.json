@@ -1,0 +1,267 @@
+{
+  "intake": {
+    "domain": "Synthetic-positive selection for low-false-positive breast-lesion detection in mammography",
+    "venue": "ICLR/ICML/NeurIPS-style machine-learning venue",
+    "time": "one conference-cycle research project",
+    "data": [
+      "CBIS-DDSM training patients only",
+      "patient-disjoint internal train/selection folds",
+      "candidate synthetic lesion-positive images or patches",
+      "normal mammograms used to estimate the score-tail risk without consulting held-out test patients"
+    ],
+    "compute": "1×A100 × 3 months (≈ 90 A100-day budget)",
+    "expertise": "medical-image deep learning, lesion detection, representation analysis, and synthetic-data evaluation",
+    "preference": "both",
+    "baseline": "the structurally failed classifier-head NTIS selector, together with unfiltered synthetic-positive augmentation and fixed-representation utility ranking",
+    "limitation": "classifier-head selection cannot identify how a synthetic lesion positive changes the learned representation after retraining, particularly when low-FP lesion sensitivity and the extreme normal-score tail move in opposing directions under patient-disjoint CBIS train-only selection",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "domain",
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "When synthetic lesion positives change the feature representation during retraining, the same selected candidate can improve lesion sensitivity at a stringent low-false-positive operating point while enlarging the extreme right tail of scores on normal cases, but current selection machinery cannot identify that paired downstream effect from train patients alone: LiBaGS scores candidates through a fixed representation and a real-data-trained probability head before final retraining (arxiv:2605.11231v2), CCDM assigns aggregate synthetic-dataset utility through a pre-computable composition-match proxy rather than per-candidate effects at the low-FP tail (arxiv:2606.19817v1), and FoGS chooses policies using held-out downstream validation of average survival metrics (arxiv:2607.00127v1). Consequently, under patient-disjoint CBIS train-only selection, a high proxy score does not determine whether a candidate's representation-mediated gain in rare-lesion detection outweighs its induced normal-score tail risk, so the selector lacks the quantity needed to rank synthetic positives for the intended operating regime.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2605.11231v2",
+      "is_anchor": true,
+      "summary_and_residue": "LiBaGS derives a generator-agnostic boundary-gap allocation score from fixed-representation boundary proximity, predictive entropy, real-data density, support validity, marginal-value stopping, and diversity-aware subset coverage. Its scoring model and representation are trained before final augmentation, so it does not identify a candidate's retraining-induced representational effect or separate a sensitivity gain from deterioration in the extreme normal-score tail."
+    },
+    {
+      "paper_id": "arxiv:2607.00127v1",
+      "is_anchor": false,
+      "summary_and_residue": "FoGS filters samples from heterogeneous generators using real-data-trained survival scorers and tunes the selection policy through a nested loop evaluated on a held-out real validation split. Its policy is selected by average C-index and integrated Brier-score utility, so it neither supports train-only patient-disjoint selection without downstream validation feedback nor resolves opposing low-FP sensitivity and normal-tail effects."
+    },
+    {
+      "paper_id": "arxiv:2606.19817v1",
+      "is_anchor": false,
+      "summary_and_residue": "CCDM replaces repeated detector training with a pre-computable conditional-composition domain-match metric that ranks candidate synthetic object-detection datasets. The reported evidence is dataset-level correlation on one VisDrone/YOLOv8 setting and does not establish per-sample retraining effects, representation mediation, or validity in the extreme low-false-positive regime."
+    },
+    {
+      "paper_id": "arxiv:2603.09625v2",
+      "is_anchor": false,
+      "summary_and_residue": "ARAS400k uses segmentation-derived composition, captions, semantic consistency, and redundancy reduction to ground synthetic remote-sensing augmentation across vision and language. Its dataset-scale evaluation does not isolate which selected synthetic examples cause downstream gains or whether selection controls the normal-score tail when sensitivity is measured at stringent false-positive rates."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier method determines whether a synthetic positive's improvement in lesion sensitivity at a stringent low-false-positive operating point is accompanied by an unacceptable increase in the extreme normal-score tail after the representation is retrained.",
+    "No retrieved frontier method establishes candidate utility using only patient-disjoint partitions of the available training cohort while preserving an untouched patient-level test set and avoiding direct held-out downstream policy selection.",
+    "No retrieved frontier method establishes that rankings from average accuracy, calibration, plausibility, or dataset-level utility remain valid for the rare normal cases that determine a stringent false-positive operating point.",
+    "No retrieved frontier paper tests whether synthetic-sample utility must be inferred from outputs of a predictor or representation fixed before the selected samples are used for retraining."
+  ],
+  "method_lineage": {
+    "line": "task-aware selection of synthetic training examples for rare-positive visual recognition under asymmetric low-false-positive risk",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "undifferentiated empirical-risk training with synthetic augmentation",
+        "move": "treat generated or augmented examples as additional labeled observations and train on their union with real data",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "synthetic examples vary in validity, redundancy, and downstream value, so adding all candidates can hurt the target predictor",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "fixed-feature distributional quality and similarity screening",
+        "move": "replace indiscriminate inclusion with pre-training measurements of how closely synthetic data match real data in a chosen feature space",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "feature-distribution similarity need not predict which candidates improve a particular downstream task or operating point",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "task-aware uncertainty, boundary, and downstream-feedback selection",
+        "move": "condition synthetic-data selection on a task predictor, its uncertainty or boundary geometry, or observed downstream validation utility",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "medium",
+        "residual_problem": "a pre-selection predictor or average validation objective can conceal retraining-induced representation changes and asymmetric extreme-tail failures",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "LiBaGS boundary-gap allocation",
+        "move": "combine fixed-representation boundary proximity, uncertainty, real-density coverage, support validity, diminishing returns, and diversity to select a finite candidate subset",
+        "parent": "n2",
+        "provenance": "retrieved:arxiv:2605.11231v2",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the score does not determine how an individual candidate changes the retrained representation or jointly affects low-FP positive sensitivity and the normal-score tail",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "FoGS filtered mixture-of-generators",
+        "move": "score samples with a heterogeneous ensemble and optimize generator quotas, scorer weights, random coverage, and balancing through nested downstream validation",
+        "parent": "n2",
+        "provenance": "retrieved:arxiv:2607.00127v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "selection consumes held-out downstream feedback and targets average utility, leaving train-only patient-disjoint selection and asymmetric score-tail effects unresolved",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "CCDM training-free synthetic-detection utility metric",
+        "move": "replace repeated downstream detector training with a pre-computable conditional-composition proxy for ranking synthetic datasets",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:2606.19817v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "dataset-level proxy correlation does not establish per-candidate representation effects or ranking validity at an extreme low-FP operating point",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "ARAS400k vision-language grounding and redundancy filtering",
+        "move": "use segmentation composition and language descriptions to screen semantic consistency and redundancy in synthetic augmentation",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:2603.09625v2",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "cross-modal consistency does not isolate causal sample utility or control opposing sensitivity and normal-tail outcomes",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "influence-function training-point valuation",
+        "move": "approximate how upweighting or removing one training example changes fitted parameters and downstream loss",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "local parameter perturbations can be unreliable for non-convex representation retraining and do not by themselves specify asymmetric low-FP tail utility",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "coreset and submodular data subset selection",
+        "move": "choose a compact, diverse subset that approximates the coverage or training objective of the full candidate pool",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "coverage preservation does not identify whether a positive candidate improves rare-lesion sensitivity while worsening the extreme normal-score tail",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "distributionally robust and CVaR-style tail-risk training",
+        "move": "replace mean loss with objectives emphasizing worst groups or upper-tail losses",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "tail-aware objectives control aggregate training risk but do not attribute the paired low-FP sensitivity and normal-tail effect to each synthetic positive",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "hierarchical equalization for positive-background and hard-easy imbalance",
+        "move": "separate class, foreground-background, and sample-difficulty imbalances and reweight their losses jointly",
+        "parent": null,
+        "provenance": "retrieved:semanticscholar:fb5d010e90b98473917280073a3805595f97d9ac",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "loss equalization does not value synthetic candidates by their retraining-mediated effect or explicitly constrain the normal-score extreme tail",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Retrieved nodes ground the recent frontier; parametric nodes are awareness-only reconstructions used to expose regressions and are not asserted as retrieved prior art. The common ancestry shows that current leaves inherit pre-selection feature or predictor measurements, while influence valuation, coreset selection, tail-risk objectives, and hierarchical imbalance losses are collateral families that attack related residues through different mechanisms and are not legal gap sites."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 16,
+    "n_on_topic": 15,
+    "patterns": [
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 6,
+        "share": 0.4,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 3,
+        "share": 0.2,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "reframe_as_solvable_object is the most-used tagged pattern, while the closest synthetic-selection papers using it still validate fixed-representation or average downstream utility rather than the paired representation-mediated low-FP sensitivity and normal-tail effect."
+  },
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

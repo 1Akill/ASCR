@@ -1,0 +1,190 @@
+diff --git a/LeFusion/dataset/lidc_hist.py b/LeFusion/dataset/lidc_hist.py
+index d823423..f68f830 100644
+--- a/LeFusion/dataset/lidc_hist.py
++++ b/LeFusion/dataset/lidc_hist.py
+@@ -113,10 +113,12 @@ class LIDCDataset(Dataset):
+ 
+         mask = mask.data
+         img = img.data
+-        hist = torch.histc(img[mask > 0], bins=16, min=-1, max=1) / mask.sum()
+-        if torch.sum(hist) == 0 or torch.isnan(hist).any():
+-            print(index, mask.sum(), "----", hist)
+-            print(img[mask > 0])
++        mask_sum = mask.sum()
++        if mask_sum <= 0:
++            raise ValueError(f"empty lesion mask after preprocessing: {mask_path}")
++        hist = torch.histc(img[mask > 0], bins=16, min=-1, max=1) / mask_sum
++        if not torch.isfinite(hist).all() or hist.sum() <= 0:
++            raise ValueError(f"invalid lesion histogram after preprocessing: {path}")
+ 
+ 
+         return {
+diff --git a/LeFusion/dataset/lidc_hist_in.py b/LeFusion/dataset/lidc_hist_in.py
+index a4925a7..d66d40a 100644
+--- a/LeFusion/dataset/lidc_hist_in.py
++++ b/LeFusion/dataset/lidc_hist_in.py
+@@ -64,6 +64,11 @@ class LIDCInDataset(Dataset):
+         img = self.preprocessing_img(img)
+         mask = self.preprocessing_mask(mask)
+ 
++        if mask.data.sum() <= 0:
++            raise ValueError(f"empty lesion mask after preprocessing: {mask_path}")
++        if not img.data.isfinite().all():
++            raise ValueError(f"non-finite image after preprocessing: {path}")
++
+ 
+ 
+         return {
+@@ -73,4 +78,3 @@ class LIDCInDataset(Dataset):
+             'affine': img.affine
+         }
+ 
+-
+diff --git a/LeFusion/ddpm/diffusion.py b/LeFusion/ddpm/diffusion.py
+index 1c82791..13cb3e1 100644
+--- a/LeFusion/ddpm/diffusion.py
++++ b/LeFusion/ddpm/diffusion.py
+@@ -965,7 +965,8 @@ class Trainer(object):
+         self.step = data['step']
+         self.model.load_state_dict(data['model'], **kwargs)
+         self.ema_model.load_state_dict(data['ema'], **kwargs)
+-        self.scaler.load_state_dict(data['scaler'])
++        if data.get('scaler'):
++            self.scaler.load_state_dict(data['scaler'])
+ 
+     def train(
+         self,
+@@ -1034,4 +1035,4 @@ def _extract_into_tensor(arr, timesteps, broadcast_shape):
+ 
+     while len(res.shape) < len(broadcast_shape):
+         res = res[..., None]
+-    return res.expand(broadcast_shape)
+\ No newline at end of file
++    return res.expand(broadcast_shape)
+diff --git a/LeFusion/inference/confs/infer.yaml b/LeFusion/inference/confs/infer.yaml
+index 82048bc..842d8d7 100644
+--- a/LeFusion/inference/confs/infer.yaml
++++ b/LeFusion/inference/confs/infer.yaml
+@@ -1,4 +1,5 @@
+ data_type:  ???
++seed: 9101
+ 
+ cond_dim: ??? 
+ types: ???
+@@ -82,4 +83,3 @@ schedule_jump_params:
+   n_sample: 1
+   jump_length: 10 
+   jump_n_sample: 10
+-
+diff --git a/LeFusion/inference/inference.py b/LeFusion/inference/inference.py
+index 21275c9..c6b1248 100644
+--- a/LeFusion/inference/inference.py
++++ b/LeFusion/inference/inference.py
+@@ -12,6 +12,7 @@ import torchio as tio
+ import yaml
+ from omegaconf import DictConfig
+ import hydra
++import csv
+ 
+ def dev(device):
+     if device is None:
+@@ -44,6 +45,9 @@ def perturb_tensor(tensor, mean=0.0, std=1.0, bili=0.1):
+ 
+ @hydra.main(config_path='confs', config_name='infer', version_base=None)
+ def main(conf: DictConfig):
++    th.manual_seed(int(conf.get('seed', 9101)))
++    if th.cuda.is_available():
++        th.cuda.manual_seed_all(int(conf.get('seed', 9101)))
+     data_type = conf['data_type'].lower()
+     if data_type not in ['lidc', 'emidec']:
+         raise ValueError("Wrong data type")
+@@ -83,19 +87,36 @@ def main(conf: DictConfig):
+     show_progress = conf.show_progress
+ 
+     current_dir = os.path.dirname(os.path.abspath(__file__))
+-    file_path = os.path.join(current_dir, 'hist_clusters', f'{data_type}_clusters.json')
++    file_path = os.environ.get(
++        'LEFUSION_HIST_CLUSTERS',
++        os.path.join(current_dir, 'hist_clusters', f'{data_type}_clusters.json'),
++    )
+     with open(file_path, 'r') as f:
+         clusters = json.load(f)
+ 
+     cluster_centers = clusters[0]['centers']
+ 
++    type_mapping = None
++    type_mapping_path = os.environ.get('LEFUSION_TYPE_MAPPING')
++    if type_mapping_path:
++        with open(type_mapping_path, newline='') as handle:
++            type_mapping = {
++                row['lefusion_input_name']: int(row['lefusion_type'])
++                for row in csv.DictReader(handle)
++            }
++
+     print("sampling...")
+ 
+     dl = get_inference_dataloader(dataset_root_dir=conf.dataset_root_dir, test_txt_dir=conf.test_txt_dir, batch_size=conf.batch_size, data_type=data_type)  
+     
+     idx = 0
+     for batch in iter(dl):
+-        for type in range(conf.types):
++        requested_types = range(conf.types)
++        if type_mapping is not None:
++            if len(batch['GT_name']) != 1:
++                raise ValueError('LEFUSION_TYPE_MAPPING requires inference batch_size=1')
++            requested_types = [type_mapping[batch['GT_name'][0]]]
++        for type in requested_types:
+             print("idx:",idx+1)
+             print("type_of_cond:", type+1)
+             if data_type == 'lidc':
+@@ -137,8 +158,11 @@ def main(conf: DictConfig):
+                     restore_affine = batch['affine'][i].squeeze(0).cpu()
+                     gt_name = batch['GT_name'][i]
+                     name_part, extension = gt_name.rsplit('.nii.gz', 1)[0], '.nii.gz'
+-                    main_name, vol_part = name_part.rsplit('_CVol_', 1)
+-                    mask_name = f"{main_name}_Mask_{vol_part}{extension}"
++                    if '_CVol_' in name_part:
++                        main_name, vol_part = name_part.rsplit('_CVol_', 1)
++                        mask_name = f"{main_name}_Mask_{vol_part}{extension}"
++                    else:
++                        mask_name = name_part.replace('Vol_', 'Mask_', 1) + extension
+                     gen_image = tio.ScalarImage(tensor=result, channels_last=False, affine=restore_affine)
+                     gen_image.save(os.path.join(conf.target_img_path, image_fold, gt_name))
+                     label = batch['gt_keep_mask'][i].cpu()
+@@ -165,4 +189,4 @@ def main(conf: DictConfig):
+ 
+ 
+ if __name__ == "__main__":
+-    main()
+\ No newline at end of file
++    main()
+diff --git a/LeFusion/train/train.py b/LeFusion/train/train.py
+index c9f1a85..9706840 100644
+--- a/LeFusion/train/train.py
++++ b/LeFusion/train/train.py
+@@ -7,7 +7,6 @@ import hydra
+ from omegaconf import DictConfig
+ from get_dataset.get_dataset import get_train_dataset
+ import torch
+-from ddpm.unet import UNet
+ import torch.nn as nn
+ 
+ @hydra.main(config_path='config', config_name='base_cfg', version_base=None)
+@@ -26,6 +25,8 @@ def run(cfg: DictConfig):
+             cond_dim=cfg.model.cond_dim,
+         )
+     elif cfg.model.denoising_fn == 'UNet':
++        from ddpm.unet import UNet
++
+         model = UNet(
+             in_ch=cfg.model.diffusion_num_channels,
+             out_ch=cfg.model.diffusion_num_channels,
+@@ -68,6 +69,8 @@ def run(cfg: DictConfig):
+ 
+     if cfg.model.load_milestone:
+         trainer.load(cfg.model.load_milestone)
++        if cfg.model.get('reset_loaded_step', False):
++            trainer.step = 0
+ 
+     trainer.train()
+ 

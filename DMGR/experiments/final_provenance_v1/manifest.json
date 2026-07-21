@@ -1,0 +1,61 @@
+{
+  "schema": "dmgr.final_provenance.v1",
+  "created_at_utc": "2026-07-20T09:30:44.929758+00:00",
+  "canonical_method": "repaired_ascr_step_020",
+  "canonical_status": "final_model_frozen",
+  "selection_closed": true,
+  "synthetic_pair_count": 66,
+  "detector_seeds": [
+    9201,
+    9202,
+    9203,
+    9204,
+    9205
+  ],
+  "pair_consistency_verified": true,
+  "repository": {
+    "head": "7a05cb2df8b4d3aadb879c0e1a0007aff6f438c2",
+    "dirty": true,
+    "dirty_entry_count": 103
+  },
+  "external_repositories": {
+    "gcdm": {
+      "path": "/root/code/DMGR/external/GCDM",
+      "head": "5e998c582ff582c211bb68a4687820030efe9478",
+      "dirty": true,
+      "dirty_entry_count": 55,
+      "expected_commit": "5e998c582ff582c211bb68a4687820030efe9478",
+      "commit_matches_lock": true
+    },
+    "lefusion": {
+      "path": "/root/code/DMGR/external/LeFusion",
+      "head": "03dc67bd8169ced5f8bb6a8707d73377f110ebff",
+      "dirty": true,
+      "dirty_entry_count": 12,
+      "expected_commit": "03dc67bd8169ced5f8bb6a8707d73377f110ebff",
+      "commit_matches_lock": true
+    }
+  },
+  "environment_file": "/root/code/DMGR/experiments/final_provenance_v1/environment.json",
+  "files_index": "/root/code/DMGR/experiments/final_provenance_v1/files.csv",
+  "file_record_count": 808,
+  "verification": {
+    "all_files_exist": true,
+    "all_declared_hashes_match": true,
+    "all_generated_images_match_manifest_hash": true,
+    "all_manifests_have_66_unique_pairs": true,
+    "method_pair_order_identical": true,
+    "external_repository_commits_match_lock": true,
+    "detector_checkpoint_count_per_method": {
+      "ascr": 5,
+      "gcdm": 5,
+      "lefusion": 5
+    }
+  },
+  "limitations": [
+    "The DMGR worktree was dirty at audit time; the exact dirty-state count is recorded.",
+    "GCDM 5k is the last finite checkpoint of a numerically failed planned 20k run.",
+    "LeFusion is a repeated-depth 2.5D adaptation, not a native mammography implementation.",
+    "Hash verification establishes artifact identity, not scientific validity; evidence class remains governed by experiments/registry.csv."
+  ]
+}

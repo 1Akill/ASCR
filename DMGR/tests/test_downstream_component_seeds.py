@@ -94,6 +94,92 @@ def test_augmentation_seed_changes_tensor_without_changing_record(tmp_path: Path
     assert not torch.equal(first["image"], second["image"])
 
 
+def test_fresh_augmentation_uses_draw_index_reproducibly(tmp_path: Path) -> None:
+    image_path = tmp_path / "image.png"
+    pixels = np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)
+    Image.fromarray(pixels).save(image_path)
+    record = Record(str(image_path), 1, "real", 0, 0, 80, "sample-1")
+    dataset = PatchClassificationDataset(
+        [record],
+        image_size=80,
+        train=True,
+        seed=9101,
+        random_horizontal_flip=True,
+        random_translate_px=4,
+        random_intensity_shift=0.04,
+        random_contrast=0.08,
+        random_noise_std=0.015,
+        fresh_augmentation_per_draw=True,
+    )
+
+    first = dataset[(0, 10)]
+    repeated = dataset[(0, 10)]
+    changed = dataset[(0, 11)]
+
+    assert torch.equal(first["image"], repeated["image"])
+    assert not torch.equal(first["image"], changed["image"])
+    assert first["draw_index"] == repeated["draw_index"] == 10
+
+
+def test_negative_only_fresh_augmentation_preserves_positive_draw(tmp_path: Path) -> None:
+    image_path = tmp_path / "image.png"
+    Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)
+    records = [
+        Record(str(image_path), 1, "real", 0, 0, 80, "positive"),
+        Record(str(image_path), 0, "real", 0, 0, 80, "negative"),
+    ]
+    dataset = PatchClassificationDataset(
+        records,
+        image_size=80,
+        train=True,
+        seed=9101,
+        random_horizontal_flip=True,
+        random_translate_px=4,
+        random_intensity_shift=0.04,
+        random_contrast=0.08,
+        random_noise_std=0.015,
+        fresh_negative_augmentation_per_draw=True,
+    )
+
+    positive_first = dataset[(0, 10)]["image"]
+    positive_changed_draw = dataset[(0, 11)]["image"]
+    negative_first = dataset[(1, 10)]["image"]
+    negative_changed_draw = dataset[(1, 11)]["image"]
+
+    assert torch.equal(positive_first, positive_changed_draw)
+    assert not torch.equal(negative_first, negative_changed_draw)
+
+
+def test_scanner_consistency_dataset_returns_clean_and_blurred_views(
+    tmp_path: Path,
+) -> None:
+    image_path = tmp_path / "impulse.png"
+    pixels = np.zeros((80, 80), dtype=np.uint8)
+    pixels[40, 40] = 255
+    Image.fromarray(pixels).save(image_path)
+    dataset = PatchClassificationDataset(
+        [Record(str(image_path), 1, "real", 0, 0, 80, "positive")],
+        image_size=80,
+        train=True,
+        seed=9101,
+        random_horizontal_flip=False,
+        random_translate_px=0,
+        random_intensity_shift=0.0,
+        random_contrast=0.0,
+        random_noise_std=0.0,
+        random_blur_sigma_min=0.6,
+        random_blur_sigma_max=0.6,
+        random_blur_probability=1.0,
+        return_clean_image=True,
+    )
+
+    item = dataset[0]
+
+    assert "clean_image" in item
+    assert not torch.equal(item["image"], item["clean_image"])
+    assert item["image"].max() < item["clean_image"].max()
+
+
 def test_gamma_one_preserves_legacy_tensor(tmp_path: Path) -> None:
     image_path = tmp_path / "gradient.png"
     Image.fromarray(np.arange(80 * 80, dtype=np.uint8).reshape(80, 80)).save(image_path)

@@ -1,0 +1,13 @@
+{
+  "step_name": "intent_extraction",
+  "rubric_file": "/root/.codex/skills/idea_spark/references/intent-recognition.md",
+  "inputs": {
+    "user_query": "In mammography lesion detection, ASCR synthetic augmentation achieves the best CBIS CPM and near-best external INbreast CPM but increases false positives per image. Find a reviewer-defensible method to reduce false positives without reducing CPM, across Small CNN and modern backbones. Relevant concepts: lesion detection false-positive reduction, FROC/CPM optimization, hard-negative mining, uncertainty/calibration, domain generalization, synthetic augmentation artifacts, two-stage candidate verification.",
+    "mode": "map"
+  },
+  "expected_outputs": [
+    "re-invoke phase0 with --queries \"q1|q2|q3\""
+  ],
+  "instruction": "Read the rubric file whose absolute path is in this sentinel's `rubric_file` field (Map mode). Produce 3-5 search queries from user_query per rubric: query 1 broad-domain, query 2 method-signature, query 3 most-similar-problem, optional query 4 application-angle, optional query 5 venue-insider. ALSO: scan user_query for paper-title references the user intends as anchors (e.g., \"based on Sora\", \"extending CycleResearcher\", \"the LoRA paper\") and write them to `user_refs.json` in out_dir, appending to whatever URL/ID-based refs the regex pass already populated. Each title entry: {\"type\": \"title\", \"value\": \"<full title>\", \"raw_match\": \"<user phrasing>\"}. Skip this step if no titles are mentioned (URL/ID refs are handled by regex). Apply the OOD short-circuit: if user_query matches the parent skill's intake-routing.md trigger #1 (Too broad) or #2 (No anchor), return {\"ood\": true, \"trigger_id\": ..., \"trigger_quote\": ..., \"match_evidence\": ...} instead of queries — Phase 1 will emit do_not_generate.",
+  "re_invocation": "python3 -m scripts.run phase0 --query \"In mammography lesion detection, ASCR synthetic augmentation achieves the best CBIS CPM and near-best external INbreast CPM but increases false positives per image. Find a reviewer-defensible method to reduce false positives without reducing CPM, across Small CNN and modern backbones. Relevant concepts: lesion detection false-positive reduction, FROC/CPM optimization, hard-negative mining, uncertainty/calibration, domain generalization, synthetic augmentation artifacts, two-stage candidate verification.\" --queries \"q1|q2|q3|...\" --out /root/idea_run_ascr_fp/phase0"
+}

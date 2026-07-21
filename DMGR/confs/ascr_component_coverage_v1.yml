@@ -1,0 +1,62 @@
+name: ascr_component_coverage_v1
+status: ready_to_run
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: global_topk_plus_weak_component_coverage_screen
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-component-coverage-v1
+
+trace:
+  count: 16
+  timesteps: [199, 150, 100, 50, 10, 0]
+  overrides:
+    overwrite: true
+    ascr_step_size: 0.20
+    ascr_trust_region_enabled: false
+    ascr_adaptive_topk: false
+    ascr_componentwise_topk: false
+    ascr_component_coverage_weight: 0.10
+
+screen:
+  count: 66
+  candidates:
+    rect_step_020:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_adaptive_topk: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.0
+    rect_component_coverage_005:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_adaptive_topk: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.05
+    rect_component_coverage_010:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_adaptive_topk: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.10
+
+quality_gate:
+  reference_group: global_local_no_grad
+  current_group: ascr
+  maximum_edge_mae_delta: 0.0005
+  minimum_ssim_delta: -0.002
+  maximum_background_mae_delta: 0.00015
+  require_exact_outside_support: true
+  require_highpass_shift_no_worse_than_current: true
+  minimum_signal_ratio_vs_no_grad: 0.8
+  maximum_signal_ratio_vs_no_grad: 1.2
+
+diagnostic_downstream:
+  model_seed: 9201
+  steps: 200
+
+confirmation:
+  candidate: rect_component_coverage_005
+  references: [rect_step_020, global_local_no_grad]

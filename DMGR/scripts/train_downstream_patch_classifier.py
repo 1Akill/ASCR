@@ -28,7 +28,11 @@ from dmgr_medical.downstream.records import (
     synthetic_positive_records as _synthetic_positive_records,
 )
 from dmgr_medical.downstream.datasets import PatchClassificationDataset
-from dmgr_medical.downstream.samplers import FixedRatioBatchSampler
+from dmgr_medical.downstream.samplers import (
+    DrawIndexedSampler,
+    FixedRatioBatchSampler,
+    SourceBalancedBatchSampler,
+)
 from dmgr_medical.downstream.metrics import (
     auc as _auc,
     average_precision as _average_precision,

@@ -1,0 +1,341 @@
+diff --git a/inference.py b/inference.py
+index 2f8160d..cb10df0 100644
+--- a/inference.py
++++ b/inference.py
+@@ -129,12 +129,15 @@ def run_demo(
+     print('Instantiating LatentDiffusion...')
+     model = load_model_from_config(config, ckpt, device=device)
+     sampler = DDIMSampler(model)
+-    names=os.listdir(imgdir)
++    names=sorted(os.listdir(imgdir))
+     print('train data:',len(names))
+     print('save_dir:',save_dir)
+     os.makedirs(save_dir, exist_ok=True)
+     
+-    labelfile = '/memory/a100/Datasets/SegmentationGuidedDiffusion/pair_masks/files/testset_normalized.csv'
++    labelfile = os.environ.get(
++        'GCDM_INFERENCE_FEATURES',
++        os.path.join(os.environ.get('GCDM_FILES_DIR', 'files'), 'testset_normalized.csv'),
++    )
+     import pandas as pd
+     label_array=np.array(pd.read_csv(labelfile))
+     label_dict={}
+diff --git a/ldm/data/simple.py b/ldm/data/simple.py
+index 04b0f9a..1764f03 100644
+--- a/ldm/data/simple.py
++++ b/ldm/data/simple.py
+@@ -107,7 +107,7 @@ class NfpDataset(Dataset):
+ class ObjaverseDataModuleFromConfig(pl.LightningDataModule):
+     def __init__(self, root_dir, batch_size, total_view, train=None, validation=None,
+                  test=None, num_workers=4, **kwargs):
+-        super().__init__(self)
++        super().__init__()
+         self.root_dir = root_dir
+         self.batch_size = batch_size
+         self.num_workers = num_workers
+@@ -128,13 +128,13 @@ class ObjaverseDataModuleFromConfig(pl.LightningDataModule):
+ 
+ 
+     def train_dataloader(self):
+-        dataset=CustomDataset(train_val_test='train')
+-        sampler = DistributedSampler(dataset)
++        dataset=CustomDataset(img_dir=self.root_dir, train_val_test='train')
++        sampler = DistributedSampler(dataset) if torch.distributed.is_initialized() else None
+         return wds.WebLoader(dataset, batch_size=self.batch_size, num_workers=self.num_workers, shuffle=False, sampler=sampler)
+ 
+     def val_dataloader(self):
+-        dataset=CustomDataset(train_val_test='val')
+-        sampler = DistributedSampler(dataset)
++        dataset=CustomDataset(img_dir=self.root_dir, train_val_test='val')
++        sampler = DistributedSampler(dataset) if torch.distributed.is_initialized() else None
+         return wds.WebLoader(dataset, batch_size=self.batch_size, num_workers=self.num_workers, shuffle=False)
+     
+     def test_dataloader(self):
+@@ -143,16 +143,18 @@ class ObjaverseDataModuleFromConfig(pl.LightningDataModule):
+ import pandas as pd
+ import scipy.ndimage
+ class CustomDataset(Dataset):
+-    def __init__(self,img_dir='DATA_FOLDER',train_val_test='train'):
++    def __init__(self,img_dir=None,train_val_test='train',files_dir=None):
++        img_dir = img_dir or os.environ.get('GCDM_DATA_FOLDER', 'DATA_FOLDER')
++        files_dir = files_dir or os.environ.get('GCDM_FILES_DIR', 'files')
+         train_val_test_dict = {'train': 'trainset_normalized.csv', 'val': 'valset_normalized.csv', 'test': 'testset_normalized.csv'}
+-        self.labelfile = os.path.join('files',train_val_test_dict[train_val_test])
++        self.labelfile = os.path.join(files_dir,train_val_test_dict[train_val_test])
+         self.label_array=np.array(pd.read_csv(self.labelfile))
+         self.label_dict={}
+         for i in range(len(self.label_array)):
+             self.label_dict[self.label_array[i][0].replace('.nii.gz','.png')] = self.label_array[i][1:]
+        
+         self.cc_img_root = os.path.join(img_dir,'images',train_val_test)
+-        self.images=os.listdir(self.cc_img_root)
++        self.images=sorted(os.listdir(self.cc_img_root))
+         self.image_transform = transforms.Compose([
+             transforms.Resize((256, 256)),  # 保持 128x128 大小
+             transforms.ToTensor(),
+diff --git a/ldm/models/diffusion/ddpm.py b/ldm/models/diffusion/ddpm.py
+index bb453c9..1cdec0d 100644
+--- a/ldm/models/diffusion/ddpm.py
++++ b/ldm/models/diffusion/ddpm.py
+@@ -15,6 +15,7 @@ from einops import rearrange, repeat
+ from contextlib import contextmanager, nullcontext
+ from functools import partial
+ import itertools
++import os
+ from tqdm import tqdm
+ from torchvision.utils import make_grid
+ from pytorch_lightning.utilities.distributed import rank_zero_only
+@@ -115,9 +116,11 @@ class DDPM(pl.LightningModule):
+         self.loss_type = loss_type
+ 
+         self.learn_logvar = learn_logvar
+-        self.logvar = torch.full(fill_value=logvar_init, size=(self.num_timesteps,))
++        logvar = torch.full(fill_value=logvar_init, size=(self.num_timesteps,))
+         if self.learn_logvar:
+-            self.logvar = nn.Parameter(self.logvar, requires_grad=True)
++            self.logvar = nn.Parameter(logvar, requires_grad=True)
++        else:
++            self.register_buffer("logvar", logvar)
+ 
+         self.ucg_training = ucg_training or dict()
+         if self.ucg_training:
+@@ -399,7 +402,11 @@ class DDPM(pl.LightningModule):
+                 if self.ucg_prng.choice(2, p=[1-p, p]):
+                     batch[k][i] = val
+ 
+         loss, loss_dict = self.shared_step(batch)
++        if not torch.isfinite(loss).all():
++            raise FloatingPointError(
++                f"Non-finite training loss at global_step={self.global_step}"
++            )
+ 
+         self.log_dict(loss_dict, prog_bar=True,
+                       logger=True, on_step=True, on_epoch=True)
+@@ -602,7 +605,7 @@ class LatentDiffusion(DDPM):
+ 
+     @rank_zero_only
+     @torch.no_grad()
+-    def on_train_batch_start(self, batch, batch_idx, dataloader_idx):
++    def on_train_batch_start(self, batch, batch_idx, dataloader_idx=0):
+         # only for very first batch
+         if self.scale_by_std and self.current_epoch == 0 and self.global_step == 0 and batch_idx == 0 and not self.restarted_from_ckpt:
+             assert self.scale_factor == 1., 'rather not use custom rescaling and std-rescaling simultaneously'
+@@ -1467,8 +1470,14 @@ class LatentDiffusion(DDPM):
+             params = params + list(self.cc_projection.parameters())
+             print('========== optimizing for cc projection weight ==========')
+ 
+-        opt = torch.optim.AdamW([{"params": self.model.parameters(), "lr": lr},
+-                                {"params": self.cc_projection.parameters(), "lr": 10. * lr}], lr=lr)
++        optimizer_cls = torch.optim.AdamW
++        if os.environ.get("GCDM_8BIT_ADAM") == "1":
++            import bitsandbytes as bnb
++
++            optimizer_cls = bnb.optim.AdamW8bit
++            print("Using 8-bit AdamW optimizer")
++        opt = optimizer_cls([{"params": self.model.parameters(), "lr": lr},
++                             {"params": self.cc_projection.parameters(), "lr": 10. * lr}], lr=lr)
+         if self.use_scheduler:
+             assert 'target' in self.scheduler_config
+             scheduler = instantiate_from_config(self.scheduler_config)
+diff --git a/ldm/modules/diffusionmodules/util.py b/ldm/modules/diffusionmodules/util.py
+index a952e6c..38ddf28 100644
+--- a/ldm/modules/diffusionmodules/util.py
++++ b/ldm/modules/diffusionmodules/util.py
+@@ -122,6 +122,8 @@ class CheckpointFunction(torch.autograd.Function):
+         ctx.run_function = run_function
+         ctx.input_tensors = list(args[:length])
+         ctx.input_params = list(args[length:])
++        ctx.autocast_enabled = torch.is_autocast_enabled()
++        ctx.autocast_dtype = torch.get_autocast_gpu_dtype()
+ 
+         with torch.no_grad():
+             output_tensors = ctx.run_function(*ctx.input_tensors)
+@@ -130,7 +132,9 @@ class CheckpointFunction(torch.autograd.Function):
+     @staticmethod
+     def backward(ctx, *output_grads):
+         ctx.input_tensors = [x.detach().requires_grad_(True) for x in ctx.input_tensors]
+-        with torch.enable_grad():
++        with torch.enable_grad(), torch.cuda.amp.autocast(
++            enabled=ctx.autocast_enabled, dtype=ctx.autocast_dtype
++        ):
+             # Fixes a bug where the first op in run_function modifies the
+             # Tensor storage in place, which is not allowed for detach()'d
+             # Tensors.
+@@ -264,4 +268,4 @@ class HybridConditioner(nn.Module):
+ def noise_like(shape, device, repeat=False):
+     repeat_noise = lambda: torch.randn((1, *shape[1:]), device=device).repeat(shape[0], *((1,) * (len(shape) - 1)))
+     noise = lambda: torch.randn(shape, device=device)
+-    return repeat_noise() if repeat else noise()
+\ No newline at end of file
++    return repeat_noise() if repeat else noise()
+diff --git a/ldm/util.py b/ldm/util.py
+index d71f7d9..3f9d0a1 100644
+--- a/ldm/util.py
++++ b/ldm/util.py
+@@ -15,7 +15,6 @@ from PIL import Image
+ import torch
+ import time
+ import cv2
+-from carvekit.api.high import HiInterface
+ import PIL
+ 
+ def pil_rectangle_crop(im):
+@@ -45,6 +44,8 @@ def add_margin(pil_img, color, size=256):
+ 
+ 
+ def create_carvekit_interface():
++    from carvekit.api.high import HiInterface
++
+     # Check doc strings for more information
+     interface = HiInterface(object_type="object",  # Can be "object" or "hairs-like".
+                             batch_size_seg=5,
+@@ -272,4 +273,4 @@ class AdamWwithEMAandWings(optim.Optimizer):
+             for param, ema_param in zip(params_with_grad, ema_params_with_grad):
+                 ema_param.mul_(cur_ema_decay).add_(param.float(), alpha=1 - cur_ema_decay)
+ 
+-        return loss
+\ No newline at end of file
++        return loss
+diff --git a/main.py b/main.py
+index cea9aee..359c897 100644
+--- a/main.py
++++ b/main.py
+@@ -288,7 +288,7 @@ class SetupCallback(Callback):
+             ckpt_path = os.path.join(self.ckptdir, "last.ckpt")
+             trainer.save_checkpoint(ckpt_path)
+ 
+-    def on_pretrain_routine_start(self, trainer, pl_module):
++    def on_fit_start(self, trainer, pl_module):
+         if trainer.global_rank == 0:
+             # Create logdirs and save configs
+             os.makedirs(self.logdir, exist_ok=True)
+@@ -331,9 +331,10 @@ class ImageLogger(Callback):
+         self.rescale = rescale
+         self.batch_freq = batch_frequency
+         self.max_images = max_images
+-        self.logger_log_images = {
+-            pl.loggers.TestTubeLogger: self._testtube,
+-        }
++        self.logger_log_images = {}
++        testtube_logger = getattr(pl.loggers, "TestTubeLogger", None)
++        if testtube_logger is not None:
++            self.logger_log_images[testtube_logger] = self._testtube
+         self.log_steps = [2 ** n for n in range(int(np.log2(self.batch_freq)) + 1)]
+         if not increase_log_steps:
+             self.log_steps = [self.batch_freq]
+@@ -422,7 +423,7 @@ class ImageLogger(Callback):
+             return True
+         return False
+ 
+-    def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx, dataloader_idx):
++    def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
+         if not self.disabled and (pl_module.global_step > 0 or self.log_first_step):
+             self.log_img(pl_module, batch, batch_idx, split="train")
+ 
+@@ -438,13 +439,15 @@ class CUDACallback(Callback):
+     # see https://github.com/SeanNaren/minGPT/blob/master/mingpt/callback.py
+     def on_train_epoch_start(self, trainer, pl_module):
+         # Reset the memory use counter
+-        torch.cuda.reset_peak_memory_stats(trainer.root_gpu)
+-        torch.cuda.synchronize(trainer.root_gpu)
++        device = trainer.strategy.root_device
++        torch.cuda.reset_peak_memory_stats(device)
++        torch.cuda.synchronize(device)
+         self.start_time = time.time()
+ 
+-    def on_train_epoch_end(self, trainer, pl_module, outputs):
+-        torch.cuda.synchronize(trainer.root_gpu)
+-        max_memory = torch.cuda.max_memory_allocated(trainer.root_gpu) / 2 ** 20
++    def on_train_epoch_end(self, trainer, pl_module):
++        device = trainer.strategy.root_device
++        torch.cuda.synchronize(device)
++        max_memory = torch.cuda.max_memory_allocated(device) / 2 ** 20
+         epoch_time = time.time() - self.start_time
+ 
+         try:
+@@ -652,6 +655,7 @@ if __name__ == "__main__":
+     cfgdir = os.path.join(logdir, "configs")
+     seed_everything(opt.seed)
+ 
++    trainer = None
+     try:
+         # init and save configs
+         configs = [OmegaConf.load(cfg) for cfg in opt.base]
+@@ -660,8 +664,8 @@ if __name__ == "__main__":
+         lightning_config = config.pop("lightning", OmegaConf.create())
+         # merge trainer cli with config
+         trainer_config = lightning_config.get("trainer", OmegaConf.create())
+-        # default to ddp
+-        trainer_config["accelerator"] = "ddp"
++        # PyTorch Lightning >=1.8 separates the CUDA accelerator from DDP strategy.
++        trainer_config["accelerator"] = "cuda"
+         for k in nondefault_trainer_args(opt):
+             trainer_config[k] = getattr(opt, k)
+         if not "gpus" in trainer_config:
+@@ -813,7 +817,13 @@ if __name__ == "__main__":
+         else:
+             callbacks_cfg = OmegaConf.create()
+ 
+-        if 'metrics_over_trainsteps_checkpoint' in callbacks_cfg:
++        # Keep lightweight, weights-only milestone checkpoints for model
++        # selection while the primary callback retains a single resumable
++        # ``last.ckpt``.  Upstream exposes this switch at ``lightning`` root.
++        metrics_checkpoint_enabled = bool(
++            lightning_config.get('metrics_over_trainsteps_checkpoint', False)
++        )
++        if metrics_checkpoint_enabled:
+             rank_zero_print(
+                 'Caution: Saving checkpoints every n train steps without deleting. This might require some free space.')
+             default_metrics_over_trainsteps_ckpt_dict = {
+@@ -841,8 +851,9 @@ if __name__ == "__main__":
+         if not "plugins" in trainer_kwargs:
+             trainer_kwargs["plugins"] = list()
+         if not lightning_config.get("find_unused_parameters", True):
+-            from pytorch_lightning.plugins import DDPPlugin
+-            trainer_kwargs["plugins"].append(DDPPlugin(find_unused_parameters=False))
++            from pytorch_lightning.strategies import DDPStrategy
++            trainer_kwargs.pop("plugins", None)
++            trainer_kwargs["strategy"] = DDPStrategy(find_unused_parameters=False)
+         if MULTINODE_HACKS:
+             # disable resume from hpc ckpts
+             # NOTE below only works in later versions
+@@ -861,7 +872,7 @@ if __name__ == "__main__":
+         # calling these ourselves should not be necessary but it is.
+         # lightning still takes care of proper multiprocessing though
+         data.prepare_data()
+-        data.setup()
++        data.setup(stage="fit")
+         rank_zero_print("#### Data ####")
+         try:
+             for k in data.datasets:
+@@ -917,7 +928,7 @@ if __name__ == "__main__":
+             try:
+                 trainer.fit(model, data)
+             except Exception:
+-                if not opt.debug:
++                if not opt.debug and os.environ.get("GCDM_SAVE_ON_ERROR") == "1":
+                     melk()
+                 raise
+         if not opt.no_test and not trainer.interrupted:
+@@ -935,7 +946,7 @@ if __name__ == "__main__":
+             rank_zero_print(f'ERROR at {ts} on {hostname}/{resp.text} (CUDA_VISIBLE_DEVICES={device}): {type(err).__name__}: {err}', flush=True)
+         raise err
+     except Exception:
+-        if opt.debug and trainer.global_rank == 0:
++        if opt.debug and trainer is not None and trainer.global_rank == 0:
+             try:
+                 import pudb as debugger
+             except ImportError:
+@@ -944,10 +955,10 @@ if __name__ == "__main__":
+         raise
+     finally:
+         # move newly created debug project to debug_runs
+-        if opt.debug and not opt.resume and trainer.global_rank == 0:
++        if opt.debug and not opt.resume and trainer is not None and trainer.global_rank == 0:
+             dst, name = os.path.split(logdir)
+             dst = os.path.join(dst, "debug_runs", name)
+             os.makedirs(os.path.split(dst)[0], exist_ok=True)
+             os.rename(logdir, dst)
+-        if trainer.global_rank == 0:
++        if trainer is not None and trainer.global_rank == 0:
+             rank_zero_print(trainer.profiler.summary())

@@ -1,0 +1,1029 @@
+{
+  "title": "Trajectory-Spectral Selection for Low-False-Positive Synthetic Lesion Augmentation",
+  "title_zh": "面向低假阳性合成病灶增强的轨迹谱选择",
+  "method_name": "Trajectory-Spectral Utility Selection (TSUS)",
+  "hook": "At the same average validation accuracy, synthetic-positive selectors can reverse order at 0.25 false positives per image because the candidates that improve lesion sensitivity can also thicken the extreme normal-score tail after retraining. A train-only trajectory-spectrum response score should preserve the full-retraining ordering at this operating point while fixed-representation scores do not.",
+  "abstract_draft": "Synthetic lesion positives are useful only when the detector retrained on them gains lesion sensitivity without producing more high-scoring normal mammograms. Existing selectors do not directly estimate this paired effect: LiBaGS (arxiv:2605.11231v2) ranks samples through a representation fixed before final augmentation, while CCDM (arxiv:2606.19817v1) evaluates synthetic datasets with a composition proxy rather than candidate-level utility at a stringent false-positive operating point. We propose Trajectory-Spectral Utility Selection (TSUS), a train-only selector that propagates each candidate's gradient through low-rank secant-curvature operators saved along short retraining trajectories. Its terminal response D_j predicts both the change in lesion sensitivity at 0.25 false positives per image and the change in extreme normal-score CVaR, and an observable perturbation radius certifies pairwise orderings whose utility margins dominate approximation error. Patient-cross-fitted assessment keeps the test set untouched, while matched tail-burden strata isolate whether fixed-output rankings fail specifically on rare normal cases. The proposal is falsified if TSUS does not improve rank agreement with candidate-specific retraining, if its selected subset fails to improve low-FP sensitivity without increasing normal-tail risk, or if permuting the spectral coordinates of D_j preserves the downstream gain. A successful result would establish when a computationally bounded trajectory response can replace exhaustive retraining for operating-point-aware synthetic-positive selection.",
+  "motivation": {
+    "problem_framing": "Synthetic-positive augmentation in mammography has an asymmetric failure mode that average validation accuracy cannot reveal. A selected lesion image may move the retrained representation toward greater lesion sensitivity yet also raise a small number of normal mammograms into the extreme score tail. At 0.25 false positives per image, those rare normal cases determine whether the detector is clinically usable, so the relevant candidate utility is a joint post-retraining quantity rather than plausibility, calibration, or average accuracy alone.\n\nThe closest selectors stop before this quantity is measured. LiBaGS (arxiv:2605.11231v2) scores boundary gaps in a fixed representation; FoGS (arxiv:2607.00127v1) selects a generator policy using held-out downstream validation; CCDM (arxiv:2606.19817v1) uses a dataset-level composition proxy; and ARAS400k (arxiv:2603.09625v2) emphasizes semantic consistency and redundancy at dataset scale. None determines, from patient-disjoint training partitions alone, how one synthetic positive changes both low-FP sensitivity and the extreme normal-score tail after the detector's representation has moved. The missing object is therefore a candidate-specific counterfactual retraining response with a testable approximation guarantee.",
+    "why_now": "This gap is timely because recent methods have made synthetic-data filtering increasingly task-aware without resolving representation-mediated, operating-point-specific utility: LiBaGS appeared in May 2026, CCDM and FoGS in June 2026, and each replaces indiscriminate augmentation with a more informative but still fixed-output, dataset-level, or held-out-feedback score. Modern functional parameter calls, checkpointed optimizers, randomized low-rank eigensolvers, and gradient-secant sketches now make short-trajectory full-network response propagation practical on a single research GPU. Patient-level CBIS-DDSM annotations also permit the required train-cohort cross-fitting and explicit estimation of the rare-normal score tail without opening the test set.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "arxiv:2605.11231v2",
+        "venue_year": "arXiv 2026-05",
+        "what_they_did": "LiBaGS ranked synthetic candidates by fixed-representation boundary proximity, uncertainty, real-data density, support validity, diminishing returns, and diversity coverage.",
+        "what_they_did_not_do": "It did not estimate how an individual candidate changes the retrained backbone or jointly alters low-FP lesion sensitivity and the extreme normal-score tail.",
+        "structural_reason_they_stopped": "Its scoring map and probability head are fixed before final augmentation, so the method lacks a trajectory-indexed counterfactual response operator."
+      },
+      {
+        "paper_id": "arxiv:2607.00127v1",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "FoGS filtered outputs from multiple generators and tuned generator quotas, scorer weights, random coverage, and balancing using held-out real validation utility.",
+        "what_they_did_not_do": "It did not provide a train-only, patient-cross-fitted per-sample score for opposing low-FP sensitivity and normal-tail outcomes.",
+        "structural_reason_they_stopped": "Its policy search depends on downstream validation feedback and average survival metrics rather than an internally certified candidate-level retraining effect."
+      },
+      {
+        "paper_id": "arxiv:2606.19817v1",
+        "venue_year": "arXiv 2026-06",
+        "what_they_did": "CCDM proposed a pre-computable conditional-composition match proxy and reported dataset-level rank correlation with YOLOv8 performance.",
+        "what_they_did_not_do": "It did not attribute utility to individual synthetic samples or test whether its ranking survives an extreme low-false-positive objective with explicit normal-tail cost.",
+        "structural_reason_they_stopped": "A dataset-level composition statistic contains no full-network trajectory response or pairwise certificate linking approximation error to post-retraining candidate order."
+      },
+      {
+        "paper_id": "arxiv:2603.09625v2",
+        "venue_year": "arXiv 2026-03",
+        "what_they_did": "ARAS400k grounded large-scale synthetic remote-sensing data with segmentation composition, captions, semantic-consistency checks, and redundancy reduction.",
+        "what_they_did_not_do": "It did not isolate which sample causes a downstream detector gain or whether that gain comes with a heavier rare-normal score tail.",
+        "structural_reason_they_stopped": "Its semantic and dataset-scale screening lacks candidate-specific retraining interventions and an operating-point-aware causal utility measurement."
+      }
+    ],
+    "what_changes_when_gap_closes": "Closing the gap makes it possible to select synthetic positives before test access according to the clinical operating point they are meant to improve, while explicitly rejecting candidates whose sensitivity gain is purchased with extreme normal-score harm. It also yields a conditional statement about when a bounded trajectory approximation preserves the ordering produced by actual retraining, subsuming the fixed-representation selection question raised by LiBaGS and directly testing whether CCDM's dataset-level correlation transfers to candidate-level low-FP utility."
+  },
+  "core_claim": "A patient-cross-fitted multi-checkpoint trajectory-spectrum response can preserve candidate-specific full-retraining order for low-FP sensitivity minus extreme normal-tail harm whenever the observed utility margin exceeds its data-derived perturbation radius.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "The terminal response D_j approximates the full-network parameter displacement caused by adding candidate j more faithfully than a fixed-checkpoint or fixed-representation response.",
+      "supports_which_aspect": "representation-mediated candidate utility after retraining"
+    },
+    {
+      "id": "c2",
+      "statement": "A pairwise margin Q_i−Q_j larger than w_i+w_j certifies that the trajectory approximation preserves the candidates' order under the joint low-FP sensitivity and normal-tail utility.",
+      "supports_which_aspect": "non-vacuous spectral ordering guarantee"
+    },
+    {
+      "id": "c3",
+      "statement": "Patient-cross-fitted scoring estimates candidate utility without using test patients or direct held-out downstream policy selection.",
+      "supports_which_aspect": "train-only selection under patient separation"
+    },
+    {
+      "id": "c4",
+      "statement": "Matched strata that hold average accuracy, calibration, and plausibility fixed expose rank reversals driven specifically by rare-normal tail burden.",
+      "supports_which_aspect": "confound-isolated validity at the stringent false-positive operating point"
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S4",
+      "latex": "\\widetilde{H}_{k,t}=U_{k,t}\\Lambda_{k,t}U_{k,t}^{\\top}",
+      "description": "Low-rank positive-secant curvature operator at outer fold k and checkpoint t.",
+      "description_zh": "外层折 k 在检查点 t 的低秩正割线曲率算子。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S5",
+      "latex": "d_{j,0}=0,\\qquad d_{j,t+1}=(I-\\eta_t\\widetilde{H}_{k,t})d_{j,t}-\\eta_t g_j(\\theta_{k,t}),\\qquad D_j=d_{j,H}",
+      "description": "Checkpoint recurrence that propagates candidate j's gradient into its terminal trajectory-spectral response D_j.",
+      "description_zh": "沿检查点传播候选 j 梯度并得到终端轨迹谱响应 D_j 的递推式。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S6",
+      "latex": "Q_j=G_j-\\lambda T_j,\\qquad T_j=\\frac{\\Delta\\operatorname{CVaR}_{0.99}(s_{\\max}^{\\mathrm{normal}})}{\\operatorname{MAD}_{\\mathrm{base}}},\\qquad \\lambda=1/\\tau",
+      "description": "Candidate utility trades lesion-sensitivity gain G_j against normalized extreme normal-score tail change T_j.",
+      "description_zh": "候选效用以病灶敏感度增益 G_j 抵扣归一化极端正常分数尾部变化 T_j。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S7",
+      "latex": "\\widehat{Q}_j^{\\mathrm{LCB}}=\\frac{1}{K}\\sum_{k=1}^{K}Q_{j,k}-\\operatorname{SE}(Q_{j,1:K})",
+      "description": "Cross-fold lower-confidence score used to rank candidates conservatively.",
+      "description_zh": "用于保守排序候选样本的跨折下置信分数。"
+    },
+    {
+      "id": "e5",
+      "linked_step_id": "S8",
+      "latex": "Q_i-Q_j>w_i+w_j\\;\\Longrightarrow\\;\\operatorname{sign}(Q_i-Q_j)=\\operatorname{sign}(Q_i^{\\star}-Q_j^{\\star})",
+      "description": "Observable margin condition under which the approximate and full-retraining candidate orders agree.",
+      "description_zh": "可观测效用间隔足够大时，近似排序与完整重训练排序一致。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "TSUS first creates five patient-disjoint train-cohort folds while keeping the patient-level test set sealed. Short probe retraining trajectories provide checkpoint gradients and secant pairs, from which the method builds low-rank curvature operators and propagates every synthetic candidate's gradient into a terminal response D_j. Functional evaluation of θ+D_j on each assessment fold converts that response into lesion-sensitivity gain, normalized normal-tail harm, and a conservative cross-fold utility score with a pairwise ordering certificate. Candidate-specific retraining on a preregistered subset checks the approximation, matched tail strata isolate the fixed-output failure mode, and one final retraining per selected subset produces the untouched-test outcome.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Lock patient-disjoint folds",
+        "what_changes": "Partition CBIS-DDSM by patient into five outer train-cohort folds and freeze a separate patient-level test manifest that no scoring, threshold, or selection operation may read.",
+        "why_this_step": "It turns train-only candidate utility into a patient-cross-fitted quantity and prevents downstream policy selection from leaking test information.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "CBIS-DDSM patient identifiers, real training images, and the locked test split",
+        "output": "five training/assessment manifests and one sealed test manifest"
+      },
+      {
+        "step_id": "S2",
+        "title": "Freeze the trajectory horizon",
+        "what_changes": "In the first outer fold, run epoch-20 probe episodes and set H to the smallest epoch count where median displacement reaches at least 90% of the epoch-20 terminal displacement; then freeze H and the FROC and tail definitions.",
+        "why_this_step": "A data-derived but once-frozen horizon captures nonlocal representation motion without adapting the operator to later outcomes.",
+        "linked_component": "both",
+        "linked_falsification": "metric_specification",
+        "input": "first-fold baseline detector and stratified probe candidates",
+        "output": "fixed H, sensitivity operating point, CVaR definition, and tail tolerance τ"
+      },
+      {
+        "step_id": "S3",
+        "title": "Record probe trajectories",
+        "what_changes": "For each outer fold, train the baseline detector and run B=32 stratified H-epoch probe retraining episodes while saving epoch-start checkpoints, optimizer step sizes, blockwise gradients, and gradient-secants.",
+        "why_this_step": "These observations expose how the full backbone and detection head move, rather than reducing selection to a fixed feature map.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "fold-specific training patients, baseline detector, and probe candidate minibatches",
+        "output": "checkpoint parameters, η_t values, and blockwise secant pairs"
+      },
+      {
+        "step_id": "S4",
+        "title": "Build spectral curvature operators",
+        "what_changes": "Decompose each checkpoint's secant operator, retain the smallest rank explaining 95% of positive secant energy, clip eigenvalues below 10⁻⁶ of the maximum, and estimate δ_U and δ_H from held-out secant residuals with fold-bootstrap upper bounds.",
+        "why_this_step": "This is the operator substitution: a trajectory-indexed low-rank spectrum replaces repeated full retraining and supplies observable approximation-error terms.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "blockwise gradient-secants from S3",
+        "output": "U[k,t], Λ[k,t], retained ranks, δ_U, and δ_H"
+      },
+      {
+        "step_id": "S5",
+        "title": "Propagate candidate responses",
+        "what_changes": "Evaluate each candidate's labeled loss gradient at every saved checkpoint and apply the recurrence through the union of checkpoint subspaces to obtain the full-block terminal response D_j.",
+        "why_this_step": "D_j is the load-bearing counterfactual object that represents how candidate j would move the retrained network beyond a fixed-checkpoint influence score.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "candidate labeled losses, saved checkpoints, η_t, U[k,t], and Λ[k,t]",
+        "output": "fold-specific terminal trajectory-spectral response D_j for every candidate"
+      },
+      {
+        "step_id": "S6",
+        "title": "Measure joint fold utility",
+        "what_changes": "Apply θ[k,H]+D_j with a functional parameter call on assessment patients, compute the change G_j in lesion sensitivity at the baseline 0.25-FP/image threshold and normalized change T_j in normal-score CVaR_0.99, then form Q_j=G_j−λT_j and its propagated radius w_j.",
+        "why_this_step": "The joint utility makes a sensitivity gain unacceptable when it is bought by an excessive extreme-normal-tail increase and connects spectral error to candidate ordering.",
+        "linked_component": "both",
+        "linked_falsification": "metric_specification",
+        "input": "assessment patients, baseline parameters, D_j, τ=0.25, and observable residual bounds",
+        "output": "G_j, T_j, Q_j, w_j, candidate lesion scores, and normal-score maxima"
+      },
+      {
+        "step_id": "S7",
+        "title": "Rank by conservative utility",
+        "what_changes": "Aggregate Q_j over the five folds as its mean minus one standard error, certify i>j only when Q_i−Q_j>w_i+w_j, and select the required number of candidates by this lower-confidence score.",
+        "why_this_step": "The rule pivots selection away from fixed predictor outputs and makes uncertainty and the theorem's practitioner-controllable margin operational.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "cross-fold Q_j values and candidate-specific radii w_j",
+        "output": "ranked candidate list, selected subset, and certified pairwise orders"
+      },
+      {
+        "step_id": "S8",
+        "title": "Check the spectral certificate",
+        "what_changes": "On a preregistered subset spanning score deciles, run actual H-epoch candidate-specific retraining and compare observed displacement and utility order with D_j, Q_j, and all certified pairs.",
+        "why_this_step": "Direct interventions reveal whether the low-rank spectral ansatz is accurate enough and prevent the perturbation theorem from resting on an unchecked approximation.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "preregistered calibration candidates, predicted D_j, Q_j, w_j, and baseline checkpoints",
+        "output": "response error, rank agreement, δ_R, and any certified-order violations"
+      },
+      {
+        "step_id": "S9",
+        "title": "Isolate rare-normal tail burden",
+        "what_changes": "Construct matched candidate strata with comparable average accuracy, calibration error, and plausibility but independently high or low normal-tail burden, then compute within-stratum ranking behavior for trajectory and fixed-output scores.",
+        "why_this_step": "This diagnostic tests whether ranking reversals arise from the rare-normal tail rather than from general candidate quality or calibration.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "candidate metrics, full-retraining utilities, trajectory scores, and fixed-output baseline scores",
+        "output": "matched strata and within-stratum rank correlations and pair orders"
+      },
+      {
+        "step_id": "S10",
+        "title": "Evaluate selected subsets once",
+        "what_changes": "Retrain an identical detector once on each equal-cardinality selected subset and evaluate patient-level FROC sensitivity at 0.25 false positives per image and normal-score CVaR_0.99 on the untouched test set.",
+        "why_this_step": "This produces the downstream outcome that selection is intended to improve while preserving a single untouched patient-level evaluation surface.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "TSUS-selected and comparator-selected subsets plus the sealed test manifest",
+        "output": "test-set low-FP lesion sensitivity and extreme normal-score tail risk"
+      },
+      {
+        "step_id": "S11",
+        "title": "Challenge the CCDM proxy",
+        "what_changes": "Compute CCDM's composition-match proxy for every candidate within each patient-cross-fitted fold and compare its candidate-level rank and pair order with full-retraining Q_j overall and inside the matched tail strata.",
+        "why_this_step": "CCDM is the sharpest paper-pointed threat, so the claimed need for trajectory response requires showing where its reported dataset-level proxy correlation fails or remains sufficient.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "fold-specific real and synthetic compositions, CCDM score definition, matched strata, and full-retraining Q_j",
+        "output": "candidate-level CCDM correlations, pairwise agreements, and tail-stratified comparison"
+      }
+    ],
+    "design_reasoning_echo": "All four gaps are tied to the same counterfactual object, D_j, but they demand distinct evidence: a trajectory-indexed spectral construction, patient-cross-fitted estimation, a margin certificate, and a matched rare-tail diagnostic. A frozen-backbone score or single-Hessian influence approximation would remain in the occupied fixed-feature or local-influence lineage, whereas exhaustive candidate retraining would be an oracle rather than a usable selector. TSUS therefore uses short multi-checkpoint secant trajectories to model nonlocal representation motion and exposes every approximation term needed to state when the resulting candidate order should be trusted."
+  },
+  "plain_motivation_en": "A synthetic mammogram can help a detector find more lesions and still make the system less usable by causing a few normal mammograms to receive very high scores. Average accuracy hides this trade-off. At the target operating point of 0.25 false positives per image, those rare high-scoring normal cases matter directly.\n\nRecent selectors are more careful than simply adding every generated image, but they still stop short of the needed question. LiBaGS scores candidates using features fixed before final retraining. FoGS chooses a generation policy using held-out downstream feedback. CCDM scores a whole synthetic dataset by how well its composition matches real data, and ARAS400k checks semantic consistency and redundancy. None predicts, for one candidate and using training patients only, how the detector's changing representation will affect both lesion sensitivity and the extreme normal-score tail.\n\nTrajectory-Spectral Utility Selection (TSUS) estimates that missing effect. It follows short retraining trajectories, compresses their curvature into low-rank spectral operators, and propagates each candidate's gradient to obtain D_j, an estimate of the parameter change that candidate would cause. TSUS trusts an ordering only when the estimated utility gap is larger than the measured approximation uncertainty. If this works, researchers can choose synthetic positives for the intended low-false-positive regime without opening the test set or retraining the detector separately for every candidate.",
+  "plain_motivation_zh": "一张合成乳腺病灶图像可能让检测器发现更多病灶，同时也可能让少数正常乳腺图像得到异常高的分数，从而降低系统的实际可用性。平均准确率会掩盖这种取舍。在每张图像 0.25 个假阳性的目标工作点，正是这些罕见但高分的正常病例决定结果。\n\n近期方法已经不再简单地把所有生成图像加入训练，但仍没有回答关键问题。LiBaGS 在最终重训练前用固定特征给候选样本打分；FoGS 借助留出的下游验证反馈选择生成策略；CCDM 根据合成数据集与真实数据的组成匹配程度给整个数据集评分；ARAS400k 关注语义一致性和冗余。它们都不能只利用训练患者，预测某个候选样本在改变检测器表征后，如何同时影响病灶敏感度和正常分数的极端尾部。\n\nTrajectory-Spectral Utility Selection (TSUS) 用短重训练轨迹估计这一缺失效应。方法把轨迹曲率压缩成低秩谱算子，再传播每个候选样本的梯度，得到该样本预计引起的参数变化 D_j。只有当候选之间的效用差大于测得的近似不确定性时，TSUS 才认可其排序。若这一机制成立，研究者便可在不查看测试集、也不为每个候选单独完整重训练的情况下，按低假阳性工作点选择合成病灶正样本。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Split CBIS-DDSM by patient into five training-cohort folds and seal the separate patient-level test list.",
+      "why_this_makes_sense": "Every score is then learned and checked without using test patients."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Use first-fold probe runs to choose a fixed trajectory length H at 90% of terminal parameter displacement, and freeze the low-FP and tail definitions.",
+      "why_this_makes_sense": "H captures most representation movement without being tuned to later outcomes."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "For each fold, run 32 short probe retraining episodes and save checkpoints, optimizer step sizes, gradients, and gradient differences for the backbone and detection head.",
+      "why_this_makes_sense": "These records show how the full detector moves during retraining."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Turn each checkpoint's gradient differences into a low-rank curvature operator that keeps 95% of positive secant energy, and measure its residual error.",
+      "why_this_makes_sense": "The compact operator makes candidate response propagation practical and gives explicit uncertainty terms."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Propagate each candidate's loss gradient through the saved operators to obtain its terminal response D_j.",
+      "why_this_makes_sense": "D_j estimates the full-network parameter change caused by that candidate rather than reading a fixed feature."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Apply θ[k,H]+D_j without changing stored weights, then compute sensitivity gain G_j, normalized normal-tail change T_j, utility Q_j=G_j−λT_j, and uncertainty radius w_j.",
+      "why_this_makes_sense": "One score now rewards lesion detection while charging explicitly for extreme false-positive risk."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Average Q_j across folds, subtract one standard error, certify pairs only when Q_i−Q_j>w_i+w_j, and rank candidates by the conservative score.",
+      "why_this_makes_sense": "Selection uses only distinctions that are larger than measured approximation uncertainty."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Actually retrain on a preregistered subset of candidates spanning score deciles and compare observed parameter changes and utility orders with the predictions.",
+      "why_this_makes_sense": "This directly checks the spectral approximation and its ordering certificate."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "Match candidates on average accuracy, calibration, and plausibility while separating high and low normal-tail burden, then compare selector rankings inside these groups.",
+      "why_this_makes_sense": "The comparison isolates rare-normal tail risk from ordinary sample quality."
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "Retrain identical detectors once on each equal-size selected subset and evaluate low-FP sensitivity and normal-score CVaR_0.99 on the sealed test patients.",
+      "why_this_makes_sense": "This measures the final operating-point outcome without test-set policy tuning."
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "Compute CCDM's composition-match score per candidate and compare it with full-retraining Q_j overall and within the matched tail groups.",
+      "why_this_makes_sense": "The strongest competing proxy must be tested at the same candidate level and low-FP objective."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "按患者划分 CBIS-DDSM 的五个训练队列折，并封存独立的患者级测试名单。",
+      "why_this_makes_sense": "所有评分和检查都不会使用测试患者。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "用第一折的探测运行选择固定轨迹长度 H，使其达到终端参数位移的 90%，并锁定低假阳性和尾部指标定义。",
+      "why_this_makes_sense": "H 能覆盖大部分表征移动，又不会根据后续结果调参。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "每折运行 32 个短探测重训练过程，保存检查点、优化器步长、骨干网络与检测头的梯度及梯度差。",
+      "why_this_makes_sense": "这些记录描述完整检测器在重训练中的移动。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "把每个检查点的梯度差构造成保留 95% 正割线能量的低秩曲率算子，并测量残差。",
+      "why_this_makes_sense": "紧凑算子既便于传播候选响应，也给出明确的不确定性项。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "将每个候选样本的损失梯度沿保存的算子传播，得到终端响应 D_j。",
+      "why_this_makes_sense": "D_j 估计该候选引起的全网络参数变化，而不是读取固定特征。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "在不修改已存权重的情况下应用 θ[k,H]+D_j，计算敏感度增益 G_j、归一化正常尾部变化 T_j、效用 Q_j=G_j−λT_j 和不确定半径 w_j。",
+      "why_this_makes_sense": "同一个分数既奖励病灶检出，也明确计入极端假阳性风险。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "跨折平均 Q_j 后减去一个标准误，仅在 Q_i−Q_j>w_i+w_j 时认证候选对，并按保守分数排序。",
+      "why_this_makes_sense": "选择只依赖大于实测近似不确定性的差异。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "对覆盖各分数十分位的预注册候选子集执行实际重训练，并比较观测参数变化、效用排序与预测。",
+      "why_this_makes_sense": "这一步直接检验谱近似及其排序证书。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "在平均准确率、校准和合理性相近的条件下区分高、低正常尾部负担，再比较各选择器在组内的排序。",
+      "why_this_makes_sense": "该比较把罕见正常尾部风险与一般样本质量分离开。"
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "在各个等规模选中子集上分别重训练相同检测器，并在封存测试患者上评估低假阳性敏感度和正常分数 CVaR_0.99。",
+      "why_this_makes_sense": "这能在不利用测试集调策略的前提下测量最终工作点结果。"
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "逐候选计算 CCDM 的组成匹配分数，并在总体和匹配尾部分组内与完整重训练 Q_j 比较。",
+      "why_this_makes_sense": "最强竞争代理必须在同一候选粒度和低假阳性目标下接受检验。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "M1 Trajectory operator construction",
+      "purpose_oneline": "Turn patient-safe probe retraining traces into bounded low-rank curvature operators.",
+      "step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "M2 Candidate response and certified ranking",
+      "purpose_oneline": "Estimate D_j, price low-FP tail harm, and rank only beyond approximation uncertainty.",
+      "step_ids": [
+        "S5",
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "module_id": "M3 Mechanism and threat checks",
+      "purpose_oneline": "Check the spectral certificate, isolate rare-tail rank reversals, and confront the strongest composition proxy.",
+      "step_ids": [
+        "S8",
+        "S9",
+        "S11"
+      ]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "M1 轨迹算子构建",
+      "purpose_oneline": "把符合患者隔离要求的探测重训练轨迹转化为带误差界的低秩曲率算子。",
+      "step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "M2 候选响应与认证排序",
+      "purpose_oneline": "估计 D_j、计入低假阳性尾部代价，并只对超过近似不确定性的差异进行排序。",
+      "step_ids": [
+        "S5",
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "module_id": "M3 机制与竞争威胁检验",
+      "purpose_oneline": "检查谱证书、隔离罕见尾部导致的排序反转，并正面比较最强组成代理。",
+      "step_ids": [
+        "S8",
+        "S9",
+        "S11"
+      ]
+    }
+  ],
+  "falsification_prediction": "On CBIS-DDSM, use five patient-disjoint train-cohort folds to rank a common synthetic-positive pool with the trajectory-spectrum score, LiBaGS, fixed-representation NTIS, plausibility, and random selection, then retrain identical detectors on equal-size selected subsets and evaluate once on the untouched patient-level test set. If the candidate works, its selected subset must increase lesion sensitivity at 0.25 false positives per image and decrease or leave unchanged normal-score CVaR_0.99 relative to the strongest fixed-output selector, while its train-fold score has higher Spearman rank correlation with actual candidate-specific retraining utility. The single load-bearing variable is D_j, the terminal trajectory-spectral response vector; as a negative control, replace each D_j by a norm-matched vector drawn from the same union subspace after permuting its curvature-eigenvector coordinates across candidates, rerun selection and full retraining, and the downstream test-set FROC sensitivity and normal-tail CVaR should return to the random/fixed-selector baseline rather than retain the gain. As a positive control, selection using only the scalar utility computed from D_j, without plausibility or fixed-feature terms, should recover most of the downstream FROC improvement.",
+  "compute_budget": "72 A100-day",
+  "almost_prior_paper_id": "arxiv:2605.11231v2",
+  "almost_prior_venue_year": "arXiv 2026-05",
+  "what_step_was_missed": "LiBaGS would have needed to replace its fixed map h and probability head with a trajectory-indexed full-network response construction, then prove that the resulting approximation preserves candidate ordering for the joint low-FP sensitivity and normalized extreme-normal-tail utility after retraining.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "tight",
+      "rationale": "Budget ≈ 72 A100-day vs intake.compute ≈ 90 A100-day (80% of envelope) → tight."
+    },
+    "data": {
+      "verdict": "feasible",
+      "rationale": "CBIS-DDSM is publicly accessible with patient identifiers and lesion annotations, and the synthetic-positive pool can be generated from its training patients without private clinical data."
+    },
+    "theoretical": {
+      "verdict": "tight",
+      "rationale": "The finite-horizon perturbation argument is tractable, but a useful result requires empirically controllable Lipschitz and secant-residual bounds rather than a formally correct yet vacuous radius."
+    },
+    "engineering": {
+      "verdict": "tight",
+      "rationale": "The binding cost is storing and applying blockwise multi-checkpoint gradient-secants and functional full-network responses for a large candidate pool within the stated resource envelope."
+    },
+    "falsification": {
+      "verdict": "feasible",
+      "rationale": "Patient-disjoint folds, candidate-specific probe retraining, spectral-coordinate permutation, FROC sensitivity, normal-score CVaR, and rank agreement are all implementable with standard PyTorch functional calls and detection evaluation tooling."
+    },
+    "overall": "tight"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "arxiv:2605.11231v2",
+      "venue_year": "arXiv 2026-05",
+      "delta": "LiBaGS explicitly embeds candidates with a fixed representation h and ranks boundary proximity, entropy, density, support, and coverage, whereas this candidate constructs a multi-checkpoint full-network response D_j and certifies when it preserves the ordering of post-retraining low-FP sensitivity minus normal-tail harm."
+    },
+    {
+      "paper_id": "arxiv:2607.00127v1",
+      "venue_year": "arXiv 2026-06",
+      "delta": "FoGS tunes generator quotas, scorer weights, random coverage, and balancing against a held-out real validation split using average C-index and IBS, whereas this candidate estimates per-sample utility solely by patient-cross-fitting within the training cohort and targets FROC sensitivity jointly with extreme normal-score CVaR."
+    },
+    {
+      "paper_id": "arxiv:2606.19817v1",
+      "venue_year": "arXiv 2026-06",
+      "delta": "CCDM reports a pre-computable dataset-level composition-match proxy with Spearman correlation to YOLOv8 performance in one detection setting, whereas this candidate produces candidate-level representation-trajectory responses and a spectral margin certificate for ranking preservation at an asymmetric low-false-positive operating point; this comparison is an abstract-only inference because CCDM was absent from the full-text cache."
+    },
+    {
+      "paper_id": "arxiv:2603.09625v2",
+      "venue_year": "arXiv 2026-03",
+      "delta": "ARAS400k filters and evaluates synthetic data through segmentation composition, captions, semantic consistency, and redundancy before dataset-scale augmentation, whereas this candidate attributes each sample's full-network retraining response and separates lesion-sensitivity gain from rare-normal tail harm."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: arxiv:2606.19817v1 (lit_table). CCDM is the sharpest competing paper because it already claims a pre-computable, training-free metric for synthetic object-detection data and reports perfect rank correlation with downstream YOLOv8 performance in its evaluated setting; that result directly challenges the necessity of a multi-checkpoint curvature propagator for predicting augmentation utility. It does not exactly subsume this candidate because the retrieved record describes dataset-level composition matching rather than candidate-level post-retraining responses, does not jointly target lesion sensitivity at 0.25 false positives per image and extreme normal-score CVaR, and supplies no spectral pair-order certificate, but the candidate stands or falls on demonstrating that those distinctions cause a measurable ranking advantage rather than merely add machinery.",
+      "severity": "non_blocking",
+      "response": "The defense is anchored in core_mechanism and core_mechanism_steps through the added candidate-level CCDM computation in every patient-cross-fitted fold and the direct comparison against full-retraining Q_j inside matched normal-tail strata. This addresses the audit's non-blocking paper-pointed threat by making TSUS earn its extra machinery through a measurable ranking advantage; if CCDM retains the same ordering, the necessity claim fails.",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "core_mechanism_steps"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 1 (C30 (Substitute the Operator or Representation)): A spectral-equivalence ansatz that is empirically suggestive but formally unproven becomes a single point of failure that collapses every theorem built on top of it.",
+      "severity": "non_blocking",
+      "response": "The spectral ansatz is not treated as an assumed equivalence: core_mechanism defines δ_H, δ_U, and δ_R from held-out secant residuals, discarded energy, and actual probe displacement, then propagates them into candidate-specific w_j. Core_mechanism_steps requires actual candidate retraining across score deciles and records any certified-order violation, so a weak approximation invalidates the certificate instead of silently supporting later claims.",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "core_mechanism_steps"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 4 (C11 (Audit and Pivot an Assumption)): Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.; A re-derived guarantee whose binding constant is dataset-dependent and cannot be controlled by the practitioner is vacuous in the worst case and fails to convince.",
+      "severity": "non_blocking",
+      "response": "The pivot is anchored in core_mechanism by the explicit regime Q_i−Q_j>w_i+w_j and the opposite-signed fixed-checkpoint versus full-trajectory margins, which states when fixed-output selection reverses a pair and TSUS preserves it. Its constants are practitioner-observable upper bounds from cross-fitted residuals and product norms; when they are too large, the method abstains from certifying the order rather than claiming a vacuous universal win.",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "core_mechanism_steps"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 15,
+    "pattern_distribution": [
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 6,
+        "share": 0.4,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 3,
+        "share": 0.2,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C30 (Substitute the Operator or Representation)",
+        "saturation_in_domain": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "role": "closes Gap 2",
+        "sub_pattern_id": "C00 (Reframe as a Solvable Object)",
+        "saturation_in_domain": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "role": "closes Gap 3",
+        "sub_pattern_id": "C02 (Design a Confound-Isolating Diagnostic)",
+        "saturation_in_domain": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "role": "closes Gap 4",
+        "sub_pattern_id": "C11 (Audit and Pivot an Assumption)",
+        "saturation_in_domain": "mid_frequency"
+      }
+    ],
+    "position_note": "TSUS combines the domain's mid-frequency reframing, diagnostic, and assumption-audit patterns with the currently untested architectural-operator-substitution pattern, using the latter specifically to model retraining-induced representation motion."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 16,
+      "n_phase0_on_topic": 15,
+      "n_phase0_outside_taxonomy": 1,
+      "n_phase3_collision": 60
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "pattern_name": "Adapt by Conditioning, Not Retraining",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.11714v3",
+            "title": "BEM: Training-Free Background Embedding Memory for False-Positive Suppression in Real-Time Fixed-Background Camera",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Suppressing deployment-time false positives in dense fixed-camera scenes without retraining detector weights."
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.19817v1",
+            "title": "Training-Free Metrics for Synthetic Object Detection Data: A Proxy for Detector Performance",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Estimating synthetic object-detection dataset utility without repeatedly training downstream detectors."
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "pattern_name": "Audit and Pivot an Assumption",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:6327fcc99703491a7f774c92fc0d7ddf3465cf80",
+            "title": "When Error Propagation Fails: A Mini‐Tutorial on Geometric Brownian Motion Simulation",
+            "venue_year": "Advanced Theory and Simulations 2026",
+            "bottleneck_targeted": "Detecting when linear small-uncertainty error propagation becomes unreliable for multiplicative stochastic processes."
+          },
+          {
+            "paper_id": "arxiv:2606.11876v1",
+            "title": "Seeing Below the Limit of Detection: A Censored-Poisson Bayesian Latent-Growth Change-Point Detector (the Span Detector) for Serial ctDNA in HR+/HER2- Metastatic Breast Cancer",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Extracting early progression evidence from intermittent ctDNA non-detects below the assay limit of detection."
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "pattern_name": "Design a Confound-Isolating Diagnostic",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.07678v1",
+            "title": "Characterizing and Mitigating False-Positive Bug Reports in the Linux Kernel",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "Quantifying the cost and causes of false-positive Linux bug reports and automatically screening them with LLMs."
+          },
+          {
+            "paper_id": "arxiv:2601.18844v1",
+            "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "Reducing costly static-analysis false alarms in a real enterprise codebase while retaining true defects."
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:22e5919e63974c711c54e3b750607de9987e736d",
+            "title": "Research on Investment Portfolio Risk Prediction Model Combining Cvar and Deep Learning",
+            "venue_year": "International Conference Control and Robots 2025",
+            "bottleneck_targeted": "Combining return forecasts with tail-risk-aware portfolio optimization."
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:fb5d010e90b98473917280073a3805595f97d9ac",
+            "title": "Hierarchical Equalization Loss for Long-Tailed Instance Segmentation",
+            "venue_year": "IEEE transactions on multimedia 2024",
+            "bottleneck_targeted": "Correcting several distinct imbalance sources in long-tailed instance segmentation rather than treating imbalance uniformly."
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4083b12dc93a5210c57b9d7e045efbf5dd9af6ed",
+            "title": "Individual differences in tail risk sensitive exploration using Bayes-adaptive Markov decision processes",
+            "venue_year": "eLife 2025",
+            "bottleneck_targeted": "Explaining individual variation in risk-sensitive exploration from differing reward, threat, and risk-aversion traits."
+          },
+          {
+            "paper_id": "semanticscholar:d4fe5151dec825ce7b4b595a49661169ba0bbebc",
+            "title": "Research on PV Access Control Method Based on Risk Sharing and Co-Optimization",
+            "venue_year": "2025 2nd International Conference on Electrical Technology and Automation Engineering (ETAE) 2025",
+            "bottleneck_targeted": "Coordinating grid security, PV utilization, forecasting uncertainty, and economic responsibility for overload risk."
+          },
+          {
+            "paper_id": "semanticscholar:72b22d27900d9d1d481ba2639114a6ee966d44c8",
+            "title": "ОПТИМІЗАЦІЙНА МОДЕЛЬ РОЗПОДІЛУ ФІНАНСОВИХ РЕСУРСІВ З УРАХУВАННЯМ РИЗИКІВ",
+            "venue_year": "Herald of Khmelnytskyi National University Economic sciences 2026",
+            "bottleneck_targeted": "Formalizing enterprise asset allocation under return constraints and tail risk."
+          },
+          {
+            "paper_id": "arxiv:2605.11231v2",
+            "title": "LiBaGS: Lightweight Boundary Gap Synthesis for Targeted Synthetic Data Selection",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "Selecting synthetic samples that fill sparse, realistic decision-boundary gaps rather than merely increasing data volume."
+          },
+          {
+            "paper_id": "arxiv:2607.00127v1",
+            "title": "A Filtered Mixture-of-Generators for Fully Synthetic Survival Training",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "Producing useful fully synthetic survival-training cohorts when any single generator is unreliable on small clinical datasets."
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.16011v1",
+            "title": "Breakout-picker: Reducing false positives in deep learning-based borehole breakout characterization from acoustic image logs",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "Distinguishing true borehole breakouts from visually similar fractures, keyseats, and logging artifacts."
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.09625v2",
+            "title": "Grounding Synthetic Data Generation With Vision and Language Models",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "Making synthetic remote-sensing augmentation interpretable and useful across segmentation and captioning."
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "arxiv:2602.23463v2",
+        "title": "Synthetic Data in MR Spectroscopy: Current Practices, Applications, and Considerations",
+        "venue_year": "arXiv 2026-02",
+        "bottleneck_targeted": "Consolidating current uses, generation practices, and evaluation considerations for synthetic MRS data."
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "arxiv:2604.12637v1",
+        "title": "Spectral pollution in substitution systems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.01244v2",
+        "title": "Large-Scale Terminal Agentic Trajectory Generation from Dockerized Environments",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.23463v2",
+        "title": "Synthetic Data in MR Spectroscopy: Current Practices, Applications, and Considerations",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.07724v2",
+        "title": "Curated Synthetic Data Doesn't Have to Collapse: A Theoretical Study of Generative Retraining with Pluralistic Preferences",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.09625v2",
+        "title": "Grounding Synthetic Data Generation With Vision and Language Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.16511v2",
+        "title": "Tail-Shape Estimation in LLM Evaluation Is Fragile: A Protocol for Diagnosing False Positives",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.11223v1",
+        "title": "Patient Digital Twins for Chronic Care: Technical Hurdles, Lessons Learned, and the Road Ahead",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.22175v1",
+        "title": "Short-range electrostatic screening in ionic liquids as inferred by direct force measurements",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.13593v2",
+        "title": "Measurements of the electron neutrino-argon differential cross section without pions in the final state in MicroBooNE",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.20023v2",
+        "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:cc53a3117abcebe5bb3bc3e274e1c5c369c618b7",
+        "title": "Autoencoder/RandomForest–TabPFN for cross-cancer metabolomics: prostate and breast cancer diagnosis using paper spray and ion mobility-mass spectrometry techniques",
+        "venue_year": "GigaScience 2026"
+      },
+      {
+        "paper_id": "semanticscholar:39d1a173b02253a42b749eb2dfcea67c882aaabf",
+        "title": "Clinicopathology-based machine learning model for prediction of pathologic complete response to neoadjuvant chemotherapy in breast cancer.",
+        "venue_year": "Journal of Clinical Oncology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:cd2bb447b233527955b312722de3e6ab0e461076",
+        "title": "When ambulances wait at the emergency department: hospital factors and offload times in California",
+        "venue_year": "Health affairs scholar 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e6918148de701d8eff1dc5a82c1b944676a31af8",
+        "title": "Factors Affecting Patients’ Selection of an Ophthalmologist in Saudi Arabia: A Patient-Centered Cross-Sectional Study",
+        "venue_year": "Cureus 2026"
+      },
+      {
+        "paper_id": "semanticscholar:59ba809041baf80df5bb73348277df4500155c13",
+        "title": "Challenges of using generative AI for patient education in chronic heart failure: an evaluation of content quality, readability, and actionability in cross-platform LLM-generated texts",
+        "venue_year": "Frontiers in Public Health 2026"
+      },
+      {
+        "paper_id": "semanticscholar:15a1e85c6b1fa21251533370ffd3866484068b88",
+        "title": "Patient satisfaction in outdoor department of primary health care facilities in Rohingya refugee camps in Bangladesh: A cross-sectional study",
+        "venue_year": "PLoS ONE 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f90971bb7ccf1cdd2026bebb071108c53d763f9f",
+        "title": "Material Selection for Fixed Dental Prostheses: A Cross-Sectional Study",
+        "venue_year": "Journal of Contemporary Dental Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:16847670bf19c49d38e12c0ff806d4207dafb0c1",
+        "title": "Prediction of autoimmune arthritis using cross entropy measures and iterative mode-based consensus feature selection method",
+        "venue_year": "Multimedia tools and applications 2026"
+      },
+      {
+        "paper_id": "semanticscholar:281d02ef596046d7b9a7cc06465d59593300999f",
+        "title": "Patient awareness and perspectives regarding the value of focal therapy for localized prostate cancer: A cross-sectional study.",
+        "venue_year": "Urologic oncology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b4984030546d1e8ff028cf0cb97d7e7bba4edc83",
+        "title": "Cross-Sectional Survey of Real-World Physician Prescribing Practices for Anti-VEGF Agents in the Treatment of Neovascular Age-Related Macular Degeneration and Associated Patient Burden in the United States",
+        "venue_year": "Clinical Ophthalmology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e9117beedfad1b78a82abc4ccfd80cddc8f5d6ea",
+        "title": "Glioblastoma and PARP inhibitors: the importance of patient selection to maximize therapeutic benefits. A critical review",
+        "venue_year": "Frontiers in Oncology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:d60f25dee886d440ac40ad5aa59a4eba5a6ce3a4",
+        "title": "Real-World Dialysis Modality Selection in a Global Mexican Institution: A Multicenter Cross-Sectional Study.",
+        "venue_year": "Archives of Medical Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a3f089ce9c766300736af659398c3f16b80b0ac5",
+        "title": "Relationship of pre-diagnosis pharmacist continuity with patient-reported satisfaction at the first post-diagnosis community pharmacy visit among adolescents and young adults with cancer: a nationwide cross-sectional online survey.",
+        "venue_year": "Journal of Pharmaceutical Health Care and Sciences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c5e9434bc2847f7ff2a62353e8d77403829f783b",
+        "title": "Associations and Pathways Between Online Health Information–Seeking Behavior and Patient Adherence: Cross-Sectional Study",
+        "venue_year": "Journal of Medical Internet Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ba17282ee5d9d395adc5809f5cbbe3890590f932",
+        "title": "Educational Level and Length of Work Experience as Correlates of Adverse-Event Reporting and Patient-Safety Perception Among Nurses in Croatian General and County Hospitals: A National Cross-Sectional Study",
+        "venue_year": "Nursing Reports 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ab9d4c124af8b8a63112ff1d70ddcaa8dd4eba2c",
+        "title": "Attitudes and Beliefs of Indian Physiotherapist about Chronic Nonspecific Low Back Pain and Choices in Treatment Selection: A Questionnaire Based Cross Sectional Study",
+        "venue_year": "International Journal of Physiotherapy and Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b4021c95ed71376a03fb9457da465ff339edc561",
+        "title": "Multidimensional proteomics and explainable AI feature selection identify cross-platform lung cancer molecular signature in blood plasma.",
+        "venue_year": "Communications Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:94003c649e656c65c4accfb95c7f8addd02762f3",
+        "title": "Real-world complications, utilization patterns, and patient selection for the vertiflex interspinous process device: A national cohort analysis",
+        "venue_year": "Interventional Pain Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:b327c972843c4ca25c10632d6ceee1a1f7a4adcf",
+        "title": "Patient Adherence and Device Preference in Inhalational Therapy Among COPD and Asthma Patients: A Cross-Sectional Study from a Tertiary Care Centre",
+        "venue_year": "International journal of science and healthcare research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:968213c670ec0f5413d7d76db6a82cee5af22a2f",
+        "title": "Development and validation of a tumor-derived CXCL1 qPCR assay to support patient selection for anti-CXCL1 therapeutics in bladder cancer",
+        "venue_year": "Experimental and molecular pathology (Print) 2026"
+      },
+      {
+        "paper_id": "semanticscholar:05adee554c5ce2b0041bcb5944ecb1ac3b7d31c3",
+        "title": "Causal Stability Selection",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "semanticscholar:a267dea665c992ec5b0abc169caac0b9e452ae49",
+        "title": "Non-Invasive Blood Glucose Estimation from Exhaled Breath: Patient-Level Validation of a Compact Electronic Nose Approach",
+        "venue_year": "Applied Informatics 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8b6559deea595a4ad186ea359885abc297fc932a",
+        "title": "Sensitivity analysis of Kriging to variogram model selection and spatial continuity direction in support of sustainable mineral resoursce management (SDGs 9 and 12)",
+        "venue_year": "E3S Web of Conferences 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ed41e686aae524bc03dbab010e60fe1e1db9943c",
+        "title": "Nutritional Risk Screening by Trained Nurses in Patients Admitted to Internal Medicine and Orthopaedics: Results From the VAL-NUT Cross-Sectional Study.",
+        "venue_year": "Journal of Clinical Nursing 2026"
+      },
+      {
+        "paper_id": "semanticscholar:70d9d3c6796ce9ce74e482dec76801886748a7a2",
+        "title": "Determinants of Orthodontist Selection Among Adolescents: The Role of Digital Information Sources",
+        "venue_year": "Patient Preference and Adherence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:07993b3d8900ed55025915f53a9ecde2784bea13",
+        "title": "The Impact of the L1/L2 Ratio on Selection Stability and Solution Sparsity along the Elastic Net Regularization Path in High-Dimensional Genomic Data",
+        "venue_year": "JOURNAL OF APPLIED INFORMATICS AND COMPUTING 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c0e4d69abdd3c9d270d67bc4c58795009c33fb7b",
+        "title": "Exploring attitudes and acceptance of artificial intelligence in multiple sclerosis from the patient perspective",
+        "venue_year": "medRxiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:21efd683bda709e3bc684bbc71d69ae33d9a727b",
+        "title": "Assessment of Patient Satisfaction with TB Care Services in Southern Afghanistan",
+        "venue_year": "Patient Preference and Adherence 2026"
+      },
+      {
+        "paper_id": "semanticscholar:0e562f6e19ab369480b6dd5470ce7019883c12ec",
+        "title": "Perceived Healthcare Quality, Patient Satisfaction, and Loyalty in Egypt Health Insurance Organization: A Multivariate Analysis",
+        "venue_year": "medRxiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:a7963487b302fa33c1dc276350dbcc719c8d6798",
+        "title": "Toward evidence-based prescription of prosthetic ankle-foot devices: A multisite randomized crossover trial identifying performance-based, patient-reported, and biomechanical parameters sensitive to device type",
+        "venue_year": "PLoS ONE 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ccb09e9400654170754459e3c5f932de856e8670",
+        "title": "Abstract 7527: Sequential 3D functional profiling shows preserved drug resistance and sensitivity profiles after neoadjuvant treatment in an ovarian cancer patient",
+        "venue_year": "Cancer Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:820ae9514d2b12dd445b2cf65cc1d380cac29ab4",
+        "title": "Coverage, Traits, and Geographic Distribution of Online Surgeon Reviews: Large-Scale Cross-Sectional Analysis",
+        "venue_year": "JMIR Formative Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:7dae71408c255bc7b95c9e77c4fd69900c6c695f",
+        "title": "How patients navigate specialist referral pathways in hand surgery: a cross-sectional survey study.",
+        "venue_year": "BMC Health Services Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:399cf581c4073e618199cb3c15479d7d577bcb60",
+        "title": "Factors influencing dentists’ choice of restorative materials for occlusal cavities: a cross-sectional study from Palestine",
+        "venue_year": "BMJ Open 2026"
+      },
+      {
+        "paper_id": "semanticscholar:396f8c63e4411a0c5e732cac4ef6511383679992",
+        "title": "Individualizing first-line treatment choices in metastatic urothelial carcinoma (mUC): Results from a cross-sectional study of physicians in Europe.",
+        "venue_year": "Journal of Clinical Oncology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:684347efaafbd1d897178e500b1537ea553a175a",
+        "title": "Voice-based Early Risk Screening of Parkinson’s Disease using a Cross-Platform Machine Learning Framework",
+        "venue_year": "International conference Computer Networks and Inventive Communication Technologies 2026"
+      },
+      {
+        "paper_id": "semanticscholar:bd115b4836759eced3ca0fc9b5e21d3c4dd01fea",
+        "title": "Understanding Pain in Osteochondral Lesions of the Talus: A Cross-Sectional, CT‑Based Analysis Showing Limited and Inconsistent Associations With Pain",
+        "venue_year": "Foot & ankle international 2026"
+      },
+      {
+        "paper_id": "semanticscholar:e29911448d157d209c62b3bb422aa5f0ba907123",
+        "title": "Evaluation of the usability of YouTube videos as educational materials in improving patients’ metered dose inhaler use skills: A cross-sectional study",
+        "venue_year": "Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:341737c510f9333f56f8e9a29ce6460dcdbc2662",
+        "title": "Physician knowledge and practices regarding cardiovascular risk assessment and LDL-cholesterol targets determination: A monocentric cross-sectional survey.",
+        "venue_year": "Vascular diseases 2026"
+      },
+      {
+        "paper_id": "semanticscholar:822a0a60045035b4b0fa73e22463047b6f9b40d6",
+        "title": "Development, validation, and visualization of a novel depression screening tool for hypertensive patients based on NHANES data: A cross-sectional study",
+        "venue_year": "Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:4bb55d09b4e3cd61a3560a7fcf5e235bec049e88",
+        "title": "Real-World Prescribing Patterns of Clomiphene Citrate for Male Infertility: A National Cross-Sectional Survey of Urologists in Türkiye",
+        "venue_year": "Journal of Clinical Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:fbc7e670b4568787621e51675415f45cafdead54",
+        "title": "Cross-cultural validation and reliability of the Turkish version of the anal fistula quality of life scale for cryptoglandular anal fistula",
+        "venue_year": "Techniques in Coloproctology 2026"
+      },
+      {
+        "paper_id": "semanticscholar:3bcc17831d2507a6e3a5cecfcd4d2fe7d9a81c5a",
+        "title": "Epidemiological changes and surgical trends of distal radius fractures in adults over 50 years during the COVID-19 pandemic in Korea: a nationwide repeated cross-sectional study",
+        "venue_year": "Journal of Musculoskeletal Trauma 2026"
+      },
+      {
+        "paper_id": "semanticscholar:f0404b56ef524264400cf2bf781f05109d693ac8",
+        "title": "Cross-Cancer Circulating Proteins for the Prognosis of Primary and Metastatic Liver Cancer Treated with Local Ablation: Post Hoc Exploratory Analysis of the ESTIMATE Trial.",
+        "venue_year": "Radiology: Imaging Cancer 2026"
+      },
+      {
+        "paper_id": "semanticscholar:eb4f006a4a0785e4e847302f311a80c505d406e4",
+        "title": "Shared decision-making in the treatment of uncomplicated gallstone disease: A cross-sectional pilot study.",
+        "venue_year": "Scandinavian Journal of Surgery 2026"
+      },
+      {
+        "paper_id": "semanticscholar:c1711af001b082f4300da89a2fdd87170263c6e5",
+        "title": "Abstract PS2-06-30: Real-world uptake of gBRCA testing as a companion diagnostic for olaparib in patients with HER2-negative recurrent high-risk early breast cancer in Japan: a cross-sectional multicenter study (BRCAwareness)",
+        "venue_year": "Clinical Cancer Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:2f2d8b9d224ec17d985a083ac664019ab7d477bd",
+        "title": "Practical guide for the selection of digital solutions oriented to PROMs and PREMs in the hospital pharmacy.",
+        "venue_year": "European Journal of Hospital Pharmacy: Science and Practice 2026"
+      },
+      {
+        "paper_id": "semanticscholar:ca498c572000fdba1a5a5b2b9a55e93c643ac590",
+        "title": "Surgeon decision-making and implant selection in primary total knee arthroplasty: association of training, experience, and robotic-assisted surgical innovation with implant selection",
+        "venue_year": "Frontiers in Medicine 2026"
+      },
+      {
+        "paper_id": "semanticscholar:1f5cebe970533c43ba726a100d14da749c185357",
+        "title": "Feature Selection-Driven Machine Learning for Improved Seizure Detection",
+        "venue_year": "Journal of Physics, Conference Series 2026"
+      },
+      {
+        "paper_id": "semanticscholar:5cf4c5671d325cef8234c7d959ad3520a354a7a9",
+        "title": "Analysis of Demographic Determinants in the Selection of Implant-Supported Prostheses: A Retrospective Study of 984 Patients Treated at a Spanish University Clinic",
+        "venue_year": "Journal of Clinical and Experimental Dentistry 2026"
+      }
+    ]
+  }
+}

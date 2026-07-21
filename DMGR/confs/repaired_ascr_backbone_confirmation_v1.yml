@@ -1,0 +1,65 @@
+name: repaired_ascr_backbone_confirmation_v1
+status: validation_only_locked
+created_on: 2026-07-19
+
+question: does repaired ASCR improve validation CPM beyond the matched no-gradient trajectory on representative non-Small-CNN detectors
+
+scope:
+  training_data: cbis_train_only
+  threshold_data: cbis_validation_normal_only
+  endpoint_data: cbis_validation_positive_only
+  frozen_cbis_test_used: false
+  inbreast_used: false
+
+backbones: [resnet18, convnext_tiny]
+groups: [real_only, global_local_no_grad, repaired_ascr]
+model_seeds: [9201, 9202, 9203, 9204, 9205]
+fixed_random_seeds:
+  sampler: 9101
+  augmentation: 9101
+  negative_crop: 9101
+
+training:
+  steps: 800
+  batch_size: 64
+  synthetic_limit: 66
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  random_translate_px: 4
+  random_intensity_shift: 0.1
+  random_contrast: 0.2
+  random_noise_std: 0.03
+  random_gamma_min: 0.7
+  random_gamma_max: 1.4
+
+manifests:
+  global: /root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv
+  local: /root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  copy_paste_required_placeholder: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/copy_n128_clean_manifest.csv
+  simple_insert_required_placeholder: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/simple_n128_clean_manifest.csv
+  ascr_required_placeholder: /root/autodl-tmp/dmgr-data/synthetic/ascr_signal_calibrated_v1/calibrated_manifest.csv
+  global_local_no_grad: /root/autodl-tmp/dmgr-data/ascr-mechanism-ablation-v1/calibrated/global_local_no_grad/calibrated_manifest.csv
+  repaired_ascr: /root/autodl-tmp/dmgr-data/ascr-rectification-diagnosis-v1/calibrated/rect_step_020/calibrated_manifest.csv
+  cbis_validation_positive: /root/autodl-tmp/dmgr-data/lesion-level/real-256-val-v1/manifest.csv
+
+evaluation:
+  crop_size: 80
+  stride: 32
+  nms_iou: 0.3
+  component_filter: light
+  fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+  primary_contrast: repaired_ascr_minus_global_local_no_grad
+  secondary_contrast: repaired_ascr_minus_real_only
+  statistics: paired_two_sided_t_test_across_matched_model_seeds
+
+decision:
+  confirmation_requires:
+    - mean_delta_cpm_greater_than_zero
+    - repaired_wins_at_least_4_of_5_seeds
+    - paired_95ci_excludes_zero
+  frozen_transfer_allowed: false
+  rationale: this experiment diagnoses detector dependence and must not reopen frozen-test model selection
+
+outputs:
+  root: /root/autodl-tmp/dmgr-data/repaired-ascr-backbone-confirmation-v1
+  report: /root/autodl-tmp/dmgr-data/repaired-ascr-backbone-confirmation-v1/analysis_report.md

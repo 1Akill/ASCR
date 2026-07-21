@@ -1,0 +1,3274 @@
+Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 31959–31982
+July 27 - August 1, 2025 ©2025 Association for Computational Linguistics
+ScaleBiO: Scalable Bilevel Optimization for LLM Data Reweighting
+Rui Pan1* , Dylan Zhang1* , Hanning Zhang1* , Xingyuan Pan1* , Minrui Xu2 ,
+Jipeng Zhang2 , Renjie Pi2, Xiaoyu Wang2 , Tong Zhang1
+1University of Illinois Urbana-Champaign
+2The Hong Kong University of Science and Technology
+{ruip4, shizhuo2, hanning5, xp12}@illinois.edu
+{mxubh, jzhanggr, rpi, maxywang}@ust.hk
+tongzhang@tongzhang-ml.org
+Abstract
+Bilevel optimization has shown its utility across
+various machine learning settings, yet most al-
+gorithms in practice require second-order in-
+formation, making it challenging to scale them
+up. Only recently, a paradigm of first-order
+algorithms has emerged in the theoretical liter-
+ature, capable of effectively addressing bilevel
+optimization problems. Nevertheless, the prac-
+tical efficiency of this paradigm remains unver-
+ified, particularly in the context of large lan-
+guage models (LLMs). This paper introduces
+the first scalable instantiation of this paradigm
+called ScaleBiO, focusing on bilevel optimiza-
+tion for large-scale LLM data reweighting. By
+combining with a recently proposed memory-
+efficient training technique called LISA, our
+novel algorithm allows the paradigm to scale to
+∼30B-sized LLMs on 8×H100 GPUs, marking
+the first successful application of bilevel opti-
+mization under practical scenarios for large-
+sized LLMs. Empirically, extensive experi-
+ments on data reweighting verify the effective-
+ness of ScaleBiO for different-scaled models,
+including Llama-3-8B, Gemma-2-9B, Qwen-
+2-7B, and Qwen-2.5-32B, where bilevel opti-
+mization succeeds in instruction-following and
+math reasoning tasks, outperforming several
+popular baselines, including uniform sampling,
+influence-aware data filtering, and reference-
+model-based sampling methods. Theoretically,
+ScaleBiO ensures the optimality of the learned
+data weights, along with a convergence guaran-
+tee matching the conventional first-order bilevel
+optimization paradigm on smooth and strongly
+convex objectives.
+1
+Introduction
+Data quality plays a crucial role in the success
+of Large Language Models (LLMs) (Gunasekar
+et al., 2023; Yang et al., 2024a; Dubey et al., 2024).
+Among various techniques for improving data qual-
+ity, data reweighting has gained increasing atten-
+* Equal Contribution.
+tion for advancing LLMs, particularly in areas
+such as enhancing fairness (Roh et al., 2021, 2020,
+2023), accelerating pre-training (Xia et al., 2024a;
+Xie et al., 2024), strengthening training robust-
+ness (Jain et al., 2024), and boosting transfer learn-
+ing (Xia et al., 2024b). It is widely acknowledged
+that data reweighting and filtering techniques can
+lead to significant improvements across a diverse
+range of tasks (Gunasekar et al., 2023; Xu et al.,
+2024; Hu et al., 2024; Yang et al., 2024a; Liu et al.,
+2024).
+On the other hand, Bilevel Optimization (BO)
+has emerged as a prominent area of research for
+solving this data re-weighting task, which draws
+substantial attention due to its effectiveness in nu-
+merous machine learning applications, such as hy-
+perparameter optimization (Domke, 2012; Maclau-
+rin et al., 2015; Franceschi et al., 2017; Lorraine
+et al., 2020), meta-learning (Andrychowicz et al.,
+2016; Franceschi et al., 2018; Rajeswaran et al.,
+2019) and reinforcement learning (Konda and Tsit-
+siklis, 1999; Hong et al., 2020). In its standard for-
+mulation, bilevel optimization involves a two-level
+hierarchical structure with inner-outer dependence,
+min
+λ∈Λ
+L(λ) = L1(λ, w∗(λ))
+s.t.
+w∗(λ) = arg min
+w L2(λ, w).
+(1)
+For example, on data reweighting tasks, λ are
+weights of different data sources, w represents the
+trainable model parameters, w∗(λ) means the opti-
+mal parameters trained on a weighted dataset, while
+outer function L1 and inner function L2 stand for
+validation and training losses, respectively.
+Despite the inherent flexibility and applicabil-
+ity of bilevel optimization across a wide range of
+problems, its extensive utilization in large-scale
+problems has been relatively limited thus far. The
+primary obstacle hindering the scalability of bilevel
+optimization arises from the interdependence be-
+tween the upper-level and lower-level problems.
+31959
+
+
+The natural gradient-based iterative method of solv-
+ing Problem (1) is to compute (or estimate) the
+hyper-gradient
+∂L(λ)
+∂λ
+= ∂L1(w∗(λ), λ)
+∂λ
++ ∂L1(w∗, λ)
+∂w∗
+∂w∗(λ)
+∂λ
+,
+(2)
+where the main challenge lies in efficiently comput-
+ing or approximating the derivative ∂w∗(λ)/∂λ in
+(2). There is a line of research (Domke, 2012; Pe-
+dregosa, 2016; Grazzi et al., 2020; Lorraine et al.,
+2020; Franceschi et al., 2017; Shaban et al., 2019;
+Grazzi et al., 2020; Ghadimi and Wang, 2018;
+Hong et al., 2020; Yang et al., 2021; Ji et al., 2021;
+Chen et al., 2022) have been tempted to address
+this challenge. However, these works all require
+the computation of Hessian, Jacobian, or their prod-
+ucts with vectors, which can be computationally
+expensive and memory-intensive for large-scale
+problems. Recently, Kwon et al. (2023) proposed
+a fully first-order method for stochastic bilevel op-
+timization via only the first-order gradient oracle.
+This approach addresses the challenges associated
+with second-order computations and offers promis-
+ing potential for stochastic bilevel optimization.
+Despite these groundbreaking advancements in
+algorithms and theory, the practical performance
+of theoretically-optimal bilevel optimization algo-
+rithms in large-scale real-world settings has yet
+to be thoroughly investigated. Aiming to close
+this gap, this paper considers a practical scenario
+where LLMs are fine-tuned with different sources
+of datasets. We identify a significant challenge
+in determining the optimal sampling weights for
+each data source. For instance, Wang et al. (2024)
+have demonstrated that LLMs’ task-specific perfor-
+mance degrades in the presence of certain training
+datasets. However, the inclusion and combination
+of various datasets should intuitively enhance the
+models’ overall performance with proper sampling
+weights. This data-task misalignment poses a pri-
+mary challenge in training LLMs with multiple
+data sources:
+How to balance each data source in the training
+dataset to obtain optimal performance?
+Various methods have been proposed in attempting
+to address this challenge. However, they either rely
+on intuitive preset (Zhou et al., 2024; Muennighoff
+et al., 2022; Du et al., 2022b; Almazrouei et al.,
+2023) or lacks theoretical guarantees (Xia et al.,
+2024b; Xie et al., 2024; Xia et al., 2024a), leading
+to suboptimal sampling weights. To this end, we
+test theoretical-optimal bilevel optimization in data
+re-weighting tasks for LLMs, aiming to overcome
+the limitations of existing methods. Our primary
+contributions are summarized as follows:
+• We propose the first scalable and theoretically-
+optimal instantiation of bilevel optimization
+on large-sized LLM training problems, which
+is capable of scaling to models with ∼30 bil-
+lion parameters.
+• We successfully bridge the gap between theo-
+retical advancements in bilevel optimization
+and their application in data reweighting, al-
+lowing the optimal data weights to be learn-
+able for large-scale LLMs.
+• We provide both experimental and theoreti-
+cal results to demonstrate the effectiveness of
+ScaleBiO. Empirically, ScaleBiO outperforms
+popular data filtering/reweighting baselines,
+including uniform sampling, LESS (Xia et al.,
+2024b), and RHO-LOSS (Mindermann et al.,
+2022a), surpassing them by a non-trivial mar-
+gin of 1% −9% in GSM8K (Cobbe et al.,
+2021) and MATH (Hendrycks et al., 2021b).
+This superiority of ScaleBiO also holds in
+instruction following tasks.
+Theoretically,
+ScaleBiO’s convergence guarantee matches
+the results of Kwon et al. (2023) on smooth
+and strongly convex objectives.
+2
+Related Work
+2.1
+Bilevel Optimization
+Traditional bilevel optimization algorithms are ma-
+jorly categorized into two classes: 1) approximate
+implicit differentiable (AID) methods (Domke,
+2012; Pedregosa, 2016; Grazzi et al., 2020; Lor-
+raine et al., 2020), or 2) iterative differentiable
+(ITD) methods (Domke, 2012; Maclaurin et al.,
+2015; Franceschi et al., 2017; Shaban et al., 2019;
+Grazzi et al., 2020). Both approaches follow a two-
+loops manner and require huge computational cost
+for large-scale problems. To reduce the cost, at-
+tempts in stochastic bilevel optimization have been
+made (Ghadimi and Wang, 2018; Hong et al., 2020;
+Ji et al., 2021; Chen et al., 2022; Khanduri et al.,
+2021), which significantly improve the efficiency
+of traditional methods, but still lack practicality
+for large-scale settings due to the requirements of
+second-order information, such as Jacobian- and
+31960
+
+
+Method
+Description
+Task
+Model
+Size
+RMD (Bengio, 2000)
+2-nd order, deterministic
+hyperparameter optimization
+Linear
+<1M
+CG (Grazzi et al., 2020)
+2-nd order, deterministic
+equilibrium models
+CNN
+<1M
+stocBiO (Ji et al., 2021)
+2-nd order, stochastic
+meta learning
+CNN
+<1M
+FdeHBO (Yang et al., 2023)
+1-st order, stochastic
+hyper-representation
+LeNet
+<1M
+BOME (Liu et al., 2022)
+1-st order, stochastic
+data hyper-cleaning
+Linear
+<1M
+SOBA (Dagréou et al., 2022)
+2-nd order, stochastic
+data reweighting
+Transformers
+7M
+PZOBO (Sow et al., 2022)
+1-st order, stochastic
+few-shot meta-learning
+ResNet
+12M
+SAMA (Choe et al., 2023)
+2-nd order, stochastic
+noisy fine-tuning
+BERT
+110M
+BFTSS (Somayajula et al.,
+2023)
+1-st order, stochastic
+task-dependent structure learning
+BERT
+336M
+(FG)2U (Shen et al., 2024)
+1-st order, stochastic
+online adaptation
+GPT-2-XL
+1.5B
+ScaleBiO (Ours)
+1-st order, stochastic
+data reweighting
+Qwen-2.5-32B
+32B
+Table 1: In this table, we compare the maximal model size implemented in their original paper, where ’M’ stands for
+million and ’B’ stands for billion. We also summarize their methods in Description and report the task they tested.
+Hessian-vector products for estimating the hyper-
+gradient. Sow et al. (2022); Yang et al. (2023) at-
+tempt to approximate the Jacobian matrix ∇y∗(x)
+in (2) by finite differences, but the finite-different
+estimation can be sensitive to the selection of the
+smoothing constant and may suffer from some
+numerical issues in practice (Jorge and Stephen,
+2006).
+Recently, a new paradigm of fully first-order
+penalty-based methods has been introduced, which
+reformulate the inner-level problem into the op-
+timality constraint (Liu et al., 2022; Kwon et al.,
+2023; Chen et al., 2023). Liu et al. (2022) first find
+the hypergradient only involving first-order infor-
+mation, while the method only applies to determin-
+istic functions. Kwon et al. (2023) introduced a
+first-order gradient-based approach that avoids the
+estimations of Hessian or Jacobian. This method is
+easily adapted and extended to stochastic bilevel op-
+timization settings. Chen et al. (2023) provided the
+near-optimal sample complexity, which improves
+the theoretical result of (Kwon et al., 2023) in the
+deterministic bilevel optimization. These results
+verify the effectiveness of the proposed paradigm in
+theory, yet its practical applications in large-scale
+LLM settings remain unexplored.
+On the practical side, bilevel optimization has
+been explored in various NLP tasks.
+Somaya-
+jula et al. (2023) use bilevel optimization to learn
+the task-dependent similarity structure. Although
+their approach demonstrates effectiveness on BERT
+models (Devlin et al., 2018), the finite difference
+approximation suffers from high error and therefore
+lacks the scalability in LLMs with billions of pa-
+rameters. Grangier et al. (2024) adopt SOBA (Da-
+gréou et al., 2022) to modify the training data distri-
+butions for language modeling under domain shift.
+However, the algorithm still requires gradient ap-
+proximation and Hessian-vector products, posing
+challenges to scalability and engineering for large-
+scale problems. We summarize typical bilevel al-
+gorithms and their model sizes in Table 1, where
+to the best of our knowledge, no approach listed
+in the table has been successfully applied to over
+3B-sized LLM models.
+2.2
+Data Reweighting
+The proportion of training data sources signifi-
+cantly affects the performance of large language
+models (Du et al., 2022a; Xie et al., 2023). To
+this end, various methods have been proposed to
+reweight data sources for optimal training data mix-
+ture. For example, Mindermann et al. (2022b)
+utilizes the loss gap between a trained model and
+a base model to identify learnable data samples,
+assigning them higher weights on the fly. Thakkar
+et al. (2023) propose to use a self-influence score
+to guide the reweighting in mini-batch during pre-
+training. Xia et al. (2024a) leverages reference
+losses on validation sets and adjusts the weights
+dynamically, adding minimal overhead to standard
+training. DoReMi (Xie et al., 2024) applies distri-
+butionally robust optimization (DRO) to tuning the
+domain weights without knowledge of downstream
+tasks. Nevertheless, none of the aforementioned
+methods ensures the optimality of the learned data
+weights, let alone scalable experiments on over
+30B-sized models.
+31961
+
+
+Algorithm 1 ScaleBiO for high-dimensional and large-scale minimax problems
+1: Input: step-sizes {ηu, ηω, ηλ}, penalty α, and initialization λ0, u0, w0
+2: for k = 0 : K −1 do
+3:
+Uniformly and independently select two jk, rk block coordinates from {1, 2, · · · , J}, respectively
+4:
+Generating i.i.d. samples
+
+Dk
+tr, Dk
+val
+	
+from training dataset Dtr and validation dataset Dval
+5:
+ujk
+k+1 = ujk
+k −αηu∇jkL2(λk, uk; Dk
+tr)
+6:
+uk+1 = uk + Ujk(ujk
+k+1 −ujk
+k )
+▷Map the permuted block parameters back
+7:
+wrk
+k+1 = wrk
+k −ηw
+ ∇rkL1(λk, wk; Dk
+val) + α∇rkL2(λk, wk; Dk
+tr)
+
+8:
+wk+1 = wk + Wrk(wrk
+k+1 −wrk
+k )
+▷Map the permuted block parameters back
+9:
+λk+1 = λk −ηλ
+ ∇L1(λk, wk; Dk
+val) + α
+ ∇L2(λk, wk; Dk
+tr) −∇L2(λk, uk; Dk
+tr)
+
+10: end for
+11: Output: (λK, wK, uK)
+3
+Methods
+In this section, we elaborate on our ScaleBiO
+method for finding the optimal sampling weights
+when training large-scale LLMs. We first formulate
+this problem as a bilevel optimization problem in
+Section 3.1 and then develop an efficient training
+method for our formulation in Section 3.2.
+3.1
+Problem Formulation
+Suppose that m data sources are available for train-
+ing, e.g. Alpaca (Taori et al., 2023), FLAN (Wei
+et al., 2021), and ShareGPT (Chiang et al., 2023),
+where each source Si is a set of ni examples
+Si = {ai
+1, ai
+2, . . . , ai
+ni}. The desired dataset mix-
+ture can be obtained by assigning each data source
+Si a sampling weight pi that satisfies Pm
+i=1 pi = 1.
+Accordingly, each data source Si contributes
+pi|Dtrn| samples to the training dataset Dtrn, where
+the sampling weights can be optimized to minimize
+the model’s loss on validation set Dval. This leads
+to the following bilevel optimization problem:
+min
+p∈Λ Lval(w∗(p))
+s.t. w∗(p) = arg min
+w
+m
+X
+i=1
+pi
+ni
+ni
+X
+j=1
+Ltrn(w, ai
+j)
+where w denotes the parameters of LLM, {pi} is
+the probability distribution over m data sources,
+Lval and Ltrn respectively denote the language
+modeling loss on Dval and Dtrn. To ensure non-
+negativity of the sampling weights {pi}m
+i=1, an ad-
+ditional trainable variable λ ∈Rm is introduced to
+represent pi = eλi/ Pm
+j=1 eλj.
+3.2
+Fully First-order Hypergradient Method
+Recent advancements in the theoretical literature of
+bilevel optimization allow scalable methods to be
+developed. The main idea is actually quite similar
+to merging digits in radix sort. The first step is to
+decouple two “digit” terms and view the inner-level
+problem in (1) as a higher-order digit,
+min
+λ∈Λ,w
+L1(λ, w)
+s.t.
+L2(λ, w) −min
+u L2(λ, u) = 0.
+(3)
+Here the auxiliary variable u is introduced to de-
+tach the inner-outer dependency, which transforms
+the inner problem w∗(λ) = arg minw L2(λ, w) to
+be the constraint L2(λ, w) −minu L2(λ, u) = 0.
+By prioritizing the “high-order” constraint term of
+(3) with multiplier α > 0, the minimax formula-
+tion in Kwon et al. (2023); Lu and Mei (2023) is
+recovered:
+min
+λ∈Λ,w max
+u
+Lα(λ, w, u).
+(4)
+where
+Lα(λ, w, u) = L1(λ, w) + α (L2(λ, w) −L2(λ, u))
+In this way, the approximation of both inner con-
+straint and outer optimum can be obtained during
+the same optimization process, and α controls the
+priority. When α →∞, the bilevel problem (1)
+is equivalent to the minimax problem (4) under
+certain smoothness assumptions.
+To precisely describe the optimality of the min-
+imax problem with the stationarity of the bilevel
+problem, the following notations in (4) are over-
+loaded and defined as
+Φα(λ, w) := max
+u
+Lα(λ, w, u);
+(5)
+u∗(λ) := arg max
+u
+Lα(λ, w, u);
+(6)
+Γα(λ) := min
+w Φα(λ, w);
+(7)
+wα
+∗(λ) = arg min
+w Φα(λ, w).
+(8)
+31962
+
+
+Additionally, the following assumptions are made
+for the proposed minimax problem throughout this
+paper.
+Assumption 1. Suppose that
+(1) L1(λ, w) is twice continuously differentiable,
+ℓ10-Lipschitz continuous in w; ℓ11-gradient
+Lipschitz.
+(2) L2(λ, w) is ℓ21-gradient Lipschitz,
+ℓ22-
+Hessian Lipschitz, and µ2-strongly convex in
+w.
+Lemma 1. Under Assumption 1, if α > 2ℓ11/µ2,
+we have
+|L(λ) −Γα(λ)| ≤O
+ 1
+α
+
+(9)
+∥∇L(λ) −∇Γα(λ)∥≤O
+ 1
+α
+
+(10)
+∇2Γα(λ)
+ ≤O(κ3)
+(11)
+where the condition number κ is defined by
+max {ℓ10, ℓ11, ℓ21, ℓ22} /µ2.
+Under Assumption 1, as indicated by Lemma 1,
+if α goes to infinity, the stationary point of the min-
+imax problem (4) is also a stationary point of the
+bilevel problem (1). Intuitively, it is like finding
+a way to the same peak of the mountain with dis-
+tinct paths, where bilevel optimization suggests a
+winding road, and minimax utilizes a helicopter.
+3.3
+Proposed Algorithm
+To solve this reformulated large-scale min-max
+problem, we introduce ScaleBiO in Algorithm 1,
+a single-loop framework that is capable of scal-
+ing up to 30B-sized models. To further reduce
+memory consumption, randomized block coordi-
+nate methods are employed to update the inner
+variables u, w (Nesterov, 2012; Pan et al., 2024),
+where Uj, Wj ∈Rd×dj denotes the block matri-
+ces that map the permutation of parameters back
+to model weights. The optimizer choice varies de-
+pending on the backbone model, where Adam or
+AdamW (Kingma and Ba, 2015; Loshchilov, 2017)
+is much preferable for LLMs. The penalty coeffi-
+cient α is predefined with a large factor that ensures
+the min-max solution is a good approximation of
+the original bilevel problem.
+3.4
+Theoretical Results
+In this part, we provide a convergence analysis of
+Algorithm 1, explaining how fast the algorithm can
+reach a desired stationary point. Before showing
+the details of theoretical results, we introduce the
+notations for partitions. Let
+
+x1, x2, · · · , xJ	
+with
+xj ∈Rdj×1 be J non-overlapping blocks of x. Let
+the matrix Uj ∈Rd×dj be dj columns of a d × d
+permutation matrix U corresponding to j block
+coordinates in x. For any partition of x and U,
+x =
+J
+X
+j=1
+Ujxj,
+xj = UT
+j x.
+(12)
+The essential lemmas are available in Ap-
+pendix C to show the theoretical properties of min-
+imax objective Lα in (4), as well as its optimiz-
+ers u∗and wα
+∗. Lemma 1 provides clear evidence
+that Γα(λ) is smooth with parameter ℓΓ = O(κ3)
+which is independent on the multiplier α.
+Theorem 1. Suppose that Assumptions 1 holds
+and the parameter α and step-sizes ηu, ηw, ηλ are
+properly chosen such that
+α = K1/7, ηu = ηw =
+η0
+K4/7 , ηλ =
+ηλ
+0
+K5/7 .
+Consider Algorithm 1, if α ≥ℓ11/µ2, for ηλ
+0 ≤
+1/(8ℓΓ), η0 ≤8J/µ2 and η0/ηλ
+0 ≥6
+√
+2κ2J, then
+E
+∇L(˜λ)
+
+2
+≤O
+
+1
+K2/7
+
+(13)
+where ˜λ is uniformly chosen from {λk}K
+k=1.
+When considering the batch size B = O(1), the
+complexity of finding an ϵ-stationary point of Al-
+gorithm 1 is O(ϵ−7), which matches that of (Kwon
+et al., 2023). The proof of Theorem 1 is provided
+in Appendix D.
+4
+Experiments
+To verify the effectiveness of ScaleBiO, two types
+of experiment are conducted: (1) Small Scale Ex-
+periments in Section 4.1, which offers intuitions for
+understanding ScaleBiO’s theoretical properties in
+toy settings, and (2) Real-World Application Exper-
+iments in Section 4.2 that validate its scalability in
+larger-sized models on instruction-following and
+mathematical reasoning tasks.
+4.1
+Small Scale Experiments
+To understand the properties of ScaleBiO, experi-
+ments with GPT-2 (124M) are conducted on three
+tasks with synthetic datasets: data denoising, mul-
+tilingual training, and instruction-following fine-
+tuning. Full details are available in Appendix B.1.
+31963
+
+
+0
+100
+200
+300
+400
+Step
+0.2
+0.4
+0.6
+0.8
+Weight
+Clean Data
+Noisy Data
+Figure 1: Data denoising with GPT-2: weights for
+noisy data and clean data.
+4.1.1
+Data Denoising
+In this experiment, ScaleBiO’s data denoising abil-
+ity is tested, where noisy samples are expected to be
+assigned with zero weights. The validation dataset,
+denoted as Dval, comprises 1000 clean samples ran-
+domly selected from the Alpaca dataset (Taori et al.,
+2023). The training dataset, Dtrn, is derived from
+two distinct sources: the first includes 1000 clean
+samples also from Alpaca, while the second incor-
+porates 9000 samples from Alpaca that have been
+artificially corrupted with synthetic noise, where
+the outputs are replaced with ".".
+Figure 1 demonstrates that our approach has a ro-
+bust capability to mitigate the influence of harmful
+data sources via automatic data denoising, where
+ScaleBiO assigns minimal weight to noisy data
+sources, effectively filtering the irrelevant samples.
+4.1.2
+Multilingual Training
+It is also intriguing to check if ScaleBiO can re-
+cover optimal sampling weights for more general
+distributions. To this end, the multilingual train-
+ing experiments are introduced, where the valida-
+tion data Dval comprises 600 random samples from
+Alpaca-GPT4-ZH (Peng et al., 2023) and 400 ran-
+dom samples from Alpaca-GPT4-EN (Peng et al.,
+2023). Hence, the underlying optimal weight is 6:4.
+In contrast, the training set Dtrn has a 1:1 mix ratio,
+which consists of 40,000/40,000 random examples
+from Alpaca-GPT4-EN and Alpaca-GPT4-ZH, re-
+spectively.
+As shown in Figure 2, ScaleBiO nearly repli-
+cates the optimal 6:4 ratio after reweighting the
+training data.
+This serves as another concrete
+proof that ScaleBiO is capable of adapting training
+data weights optimally to downstream validation
+0
+1000
+2000
+3000
+Step
+0.40
+0.45
+0.50
+0.55
+0.60
+Weight
+ZH
+EN
+Figure 2:
+Multilingual reweighting with GPT-2:
+weights of Chinese and English. Training set: 1:1; Vali-
+dation set: 6:4.
+datasets.
+4.1.3
+Instruction Following
+In instruction-following fine-tuning tasks, there is a
+fundamental tradeoff between diversity and quality.
+To verify if ScaleBiO can deduce these implicit
+weights of low- and high-quality datasets, experi-
+ments are conducted on instruction-following tasks
+with GPT-2, where Alpaca and Alpaca-GPT4 (Peng
+et al., 2023) are employed. Here Alpaca-GPT4
+shares the same instructions and input as Alpaca,
+whose high quality is distinguished by its outputs
+generated from a more sophisticated model GPT-
+4 (Achiam et al., 2023). The validation data for
+bilevel optimization Dval consists of 1000 random
+samples from Alpaca-GPT4, while the training data
+Dtrn consists of 2 separate parts: 1000 random sam-
+ples from Alpaca-GPT4 and 9000 random samples
+from Alpaca.
+0
+100
+200
+300
+400
+Step
+0.2
+0.4
+0.6
+0.8
+Weight
+Alpaca-GPT4
+Alpaca
+Figure 3: Instruction Following with GPT-2: weights
+for Alpaca-GPT4 and Alpaca.
+31964
+
+
+Method
+Model
+Llama-3-8B
+Qwen-2-7B
+Gemma-2-9B
+SOBA (Dagréou et al., 2022)
+OOM
+OOM
+OOM
+Uniform Weighting
+6.11
+6.66
+5.31
+LESS (Xia et al., 2024b)
+6.06
+7.18
+7.20
+RHO-LOSS (Mindermann et al., 2022a)
+6.89
+7.34
+7.38
+ScaleBiO
+7.12
+7.76
+7.51
+Table 2: Instruction Following. Here all methods are evaluated in MT-Bench (Zheng et al., 2023b) with GPT-4o
+LLM judge, where scores range from 0 to 10. OOM stands for out of memory.
+As shown in Figure 3, although Alpaca-GPT4
+accounts for only a small proportion of the training
+data (10%), it is highlighted by ScaleBiO, revealing
+that it can effectively up-weights the high-quality
+data source, leading to improved model outcomes.
+4.2
+Real-World Application Experiments
+In this section, ScaleBiO is tested in real-world
+data reweighting applications, including instruction
+following and mathematical reasoning tasks, which
+demonstrates its scalability and empirical benefits
+in practice.
+4.2.1
+Instruction Following
+In the instruction following setting, ScaleBiO is
+validated under the real-world scenario where the
+data collection is conducted in a non-filtered fash-
+ion, e.g. datasets of weak correlations with the
+downstream task may be included.
+Setup
+Three ∼7B-sized LLMs, including Llama-
+3-8B (Dubey et al., 2024), Qwen-2-7B (Yang et al.,
+2024b), and Gemma-2-9B (Team et al., 2024) are
+evaluated in the widely adopted benchmark of MT-
+Bench (Zheng et al., 2023b), where a GPT-4o
+judge (Hurst et al., 2024) is employed to score
+the generated responses of each model on 80 high-
+quality multi-turn questions. Different aspects of
+the model, such as writing, role play, and STEM,
+are scored by the GPT-4o judge and averaged in
+the final MT-Bench score.
+The training portfolio comprises ∼4.2M total
+samples from 18 different sources, as detailed in
+Table 10 in Appendix B.2. All datasets are col-
+lected in a task-agnostic fashion, where datasets
+necessary for general instruction following tasks,
+but have weak correlations to MT-Bench are also
+included. One typical example of such datasets is
+multi-lingual conversations.
+To form the training set, all data reweighting
+methods are required to assign weights to 18
+sources and extract 10K samples from the 4.2M
+portfolio. The target model will be trained on the
+training set and evaluated to produce the final MT-
+Bench score.
+Results
+As shown in Table 2, ScaleBiO is the
+only bilevel algorithm capable of yielding mean-
+ingful weights across data sources.
+On top of
+that, SaleBiO outperforms popular influence-aware
+data filtering method LESS (Xia et al., 2024b) and
+reference-model-based data reweighting approach
+RHO-LOSS (Mindermann et al., 2022a), both are
+considered strong non-bilevel baselines in the data
+reweighting literature.
+4.2.2
+Mathematical Reasoning
+To further demonstrate ScaleBiO’s data reweight-
+ing ability under scenarios with refined dataset
+sources, a training portfolio similar to Dong et al.
+(2024) is adopted for mathematical reasoning,
+where datasets detailed in Table 3 are proven to be
+conducive to downstream math tasks. Here coding
+and instruction following datasets are considered
+necessary, which allow the LLM to learn minimum
+reasoning and instruction following abilities for
+answering mathematical questions.
+Dataset
+#Samples
+hkust-nlp/dart-math-uniform
+591K
+Open-Orca/SlimOrca
+518K
+openbmb/UltraInteract_sft
+289K
+TIGER-Lab/MathInstruct
+262K
+microsoft/orca-math-word-problems-200k
+200K
+WizardLMTeam/WizardLM_evol_instruct_V2_196k
+196K
+ise-uiuc/Magicoder-Evol-Instruct-110K
+110K
+anon8231489123/ShareGPT_Vicuna_unfiltered
+94K
+teknium/GPTeacher-General-Instruct
+89K
+teknium/GPT4-LLM-Cleaned
+55K
+Total
+2.4M
+Table 3: Dataset for Mathematical Reasoning.
+Setup
+Similar to Section 4.2.1, three models of
+Llama-3-8B, Qwen-2-7B and Gemma-2-9B are
+employed.
+For evaluation, the standard math
+31965
+
+
+Method
+GSM8K (Cobbe et al., 2021)
+MATH (Hendrycks et al., 2021b)
+Llama-3-8B
+Qwen-2-7B
+Gemma-2-9B
+Llama-3-8B
+Qwen-2-7B
+Gemma-2-9B
+SOBA
+OOM
+OOM
+OOM
+OOM
+OOM
+OOM
+Uniform Weighting
+53.6
+65.0
+56.3
+14.2
+36.7
+24.8
+RHO-LOSS
+53.8
+70.7
+56.9
+13.6
+38.8
+25.0
+LESS
+52.5
+71.6
+57.9
+14.0
+38.9
+28.3
+ScaleBiO
+56.2
+74.1
+59.4
+15.1
+41.7
+30.0
+Table 4: Mathematical Reasoning. Here all metrics are accuracies ranging from 0 to 100. OOM stands for out of
+memory.
+benchmark of GSM8K (Cobbe et al., 2021) and
+MATH (Hendrycks et al., 2021b) are utilized. The
+reweighting methods are expected to extract 20K
+samples from the given 10 sources to form the train-
+ing set, with the target model fine-tuned on the set
+and evaluated to produce the final accuracy.
+Results
+As shown in Table 4, ScaleBiO consis-
+tently outperforms all baselines across different
+models and benchmarks, by a non-trivial margin of
+1%-9%, which demonstrates ScaleBiO’s superior-
+ity in reweighting task-oriented datasets.
+Method
+GSM8K
+MATH
+LESS
+OOM
+OOM
+RHO-LOSS
+OOM
+OOM
+Uniform Weighting
+78.1
+54.0
+ScaleBiO
+87.1
+59.8
+Table 5: Large-Scale Mathematical Reasoning on
+Qwen-2.5-32B (Yang et al., 2024a). Here all metrics
+are accuracies ranging from 0 to 100. OOM stands for
+out of memory.
+To further validate ScaleBiO’s scalability in even
+larger-sized LLMs, Qwen-2.5-32B (Yang et al.,
+2024a) is adopted in the same setting. As presented
+in Table 5, ScaleBiO is the only data reweighting
+implementation capable of scaling up to this size.
+Here LESS and RHO-LOSS both run out of GPU
+memories due to their non-scalable implementa-
+tion or requirement for extra reference models. In
+contrast, ScaleBiO has the same space complex-
+ity as full parameter fine-tuning, allowing it to be
+applicable in any single-node training scenarios.
+5
+Discussion
+Existence of Optimal Datasets?
+As ScaleBiO
+is capable of learning optimal task-orient data
+weights for different models, it serves as a great
+tool to inspect data weight transferability across
+different models.
+As it is unsurprising to find
+that Llama-3-8B-learned data weights can be trans-
+ferred to Llama-3-70B and still yield certain im-
+provement (Table 6), it is more intriguing to ob-
+serve that the learned data weights vary signifi-
+cantly across different model families, as shown in
+Table 7 of Appendix A.1.
+Model
+MT-Bench score
+Llama-3-8B →Llama-3-70B
+Uniform Weighting
+7.85
+ScaleBiO
+8.05
+Table 6: MT-Bench results of Llama-3-70B with transfer
+trained weights from Llama-3-8B.
+It is worth noticing that the weight difference is
+much smaller inside the same model family. This
+phenomenon is conjectured to stem from the dif-
+ference in LLMs’ pre-training dataset distributions,
+where the strengths of different models may vary
+from each other and need distinct datasets to adapt
+to the same downstream task. In that case, opti-
+mal dataset weights across models would be im-
+possible for small-sized dataset settings, leaving
+model-dependent reweighting be the only choice.
+6
+Conclusion
+In this paper, we propose ScaleBiO, the first bilevel
+optimization instantiation that is capable of scal-
+ing to over 30B-sized LLMs on data reweighting
+tasks. Theoretically, ScaleBiO ensures optimality
+of the learned data weights and enjoys the same
+convergence guarantees as conventional first-order
+penalty-based bilevel optimization algorithms on
+smooth and strongly convex objectives. Empiri-
+cally, ScaleBiO enables data reweighting on >30B-
+sized models, bringing forth an efficient data fil-
+tering and selection pipeline for improving model
+performance on various downstream tasks.
+31966
+
+
+Limitations
+The proposed algorithm of ScaleBiO has yet to be
+verified in large-scale pre-training settings, where a
+huge amount of computation resources are required
+for conducting such experiments. We hope the suc-
+cess of ScaleBiO in large-scale fine-tuning settings
+can be the first step towards this direction.
+The potential risks of ScaleBiO are the same as
+other data reweighting techniques, where optimiz-
+ing the sampling weights on a single loss metric
+may lead to models that neglect other aspects, such
+as safety or ethics. In that case, multi-objective
+losses and post-training alignments are highly rec-
+ommended to compensate for this deficiency.
+The positive aspect of ScaleBiO is that it helps
+reweight data more effectively, thus allowing the
+training cost of large language models to be further
+reduced.
+Ethical Considerations
+In conducting our experiments on a diverse set
+of datasets for instruction following, we have
+given careful consideration to ethical concerns
+that may arise. Our work involves datasets such
+as ShareGPT, OpenOrca, WildChat, AlpacaChat,
+LMSYS-Chat, Airoboros, etc. We list the license
+for each dataset in the Appendix and ensure compli-
+ance with the licensing agreements for each dataset.
+Furthermore, all these data sources are publicly
+available and do not involve privacy issues.
+References
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama
+Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
+Diogo Almeida, Janko Altenschmidt, Sam Altman,
+Shyamal Anadkat, et al. 2023. Gpt-4 technical report.
+arXiv preprint arXiv:2303.08774.
+Ebtesam Almazrouei, Hamza Alobeidli, Abdulaziz Al-
+shamsi, Alessandro Cappelli, Ruxandra Cojocaru,
+Mérouane Debbah, Étienne Goffinet, Daniel Hess-
+low, Julien Launay, Quentin Malartic, et al. 2023.
+The falcon series of open language models. arXiv
+preprint arXiv:2311.16867.
+Marcin Andrychowicz, Misha Denil, Sergio Gomez,
+Matthew W Hoffman, David Pfau, Tom Schaul, Bren-
+dan Shillingford, and Nando De Freitas. 2016. Learn-
+ing to learn by gradient descent by gradient descent.
+Advances in neural information processing systems,
+29.
+Yoshua Bengio. 2000. Gradient-based optimization of
+hyperparameters. Neural computation, 12(8):1889–
+1900.
+Ning Bian, Hongyu Lin, Yaojie Lu, Xianpei Han,
+Le Sun, and Ben He. 2023. Chatalpaca: A multi-
+turn dialogue corpus based on alpaca instructions.
+https://github.com/cascip/ChatAlpaca.
+Lesi Chen, Yaohua Ma, and Jingzhao Zhang. 2023.
+Near-optimal nonconvex-strongly-convex bilevel op-
+timization with fully first-order oracles.
+arXiv
+preprint arXiv:2306.14853.
+Tianyi Chen, Yuejiao Sun, Quan Xiao, and Wotao Yin.
+2022.
+A single-timescale method for stochastic
+bilevel optimization. In International Conference
+on Artificial Intelligence and Statistics, pages 2466–
+2488. PMLR.
+Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng,
+Zhanghao Wu, Hao Zhang, Lianmin Zheng, Siyuan
+Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion
+Stoica, and Eric P. Xing. 2023. Vicuna: An open-
+source chatbot impressing gpt-4 with 90%* chatgpt
+quality. Blog post.
+Sang Keun Choe, Sanket Vaibhav Mehta, Hwijeen Ahn,
+Willie Neiswanger, Pengtao Xie, Emma Strubell, and
+Eric P. Xing. 2023. Making scalable meta learning
+practical. ArXiv, abs/2310.05674.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot,
+Ashish Sabharwal, Carissa Schoenick, and Oyvind
+Tafjord. 2018. Think you have solved question an-
+swering? try arc, the ai2 reasoning challenge. arXiv
+preprint arXiv:1803.05457.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+Plappert, Jerry Tworek, Jacob Hilton, Reiichiro
+Nakano, et al. 2021. Training verifiers to solve math
+word problems. arXiv preprint arXiv:2110.14168.
+Mathieu Dagréou, Pierre Ablin, Samuel Vaiter, and
+Thomas Moreau. 2022. A framework for bilevel opti-
+mization that enables stochastic and global variance
+reduction algorithms. Advances in Neural Informa-
+tion Processing Systems, 35:26698–26710.
+DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang,
+Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu,
+Shirong Ma, Peiyi Wang, Xiao Bi, Xiaokang Zhang,
+Xingkai Yu, Yu Wu, Z. F. Wu, Zhibin Gou, Zhihong
+Shao, Zhuoshu Li, Ziyi Gao, Aixin Liu, Bing Xue,
+Bingxuan Wang, Bochao Wu, Bei Feng, Chengda Lu,
+Chenggang Zhao, Chengqi Deng, Chenyu Zhang,
+Chong Ruan, Damai Dai, Deli Chen, Dongjie Ji,
+Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo,
+Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang,
+Han Bao, Hanwei Xu, Haocheng Wang, Honghui
+Ding, Huajian Xin, Huazuo Gao, Hui Qu, Hui Li,
+Jianzhong Guo, Jiashi Li, Jiawei Wang, Jingchang
+Chen, Jingyang Yuan, Junjie Qiu, Junlong Li, J. L.
+Cai, Jiaqi Ni, Jian Liang, Jin Chen, Kai Dong, Kai
+Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai
+Yu, Lean Wang, Lecong Zhang, Liang Zhao, Litong
+Wang, Liyue Zhang, Lei Xu, Leyi Xia, Mingchuan
+Zhang, Minghua Zhang, Minghui Tang, Meng Li,
+31967
+
+
+Miaojun Wang, Mingming Li, Ning Tian, Panpan
+Huang, Peng Zhang, Qiancheng Wang, Qinyu Chen,
+Qiushi Du, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan,
+Runji Wang, R. J. Chen, R. L. Jin, Ruyi Chen,
+Shanghao Lu, Shangyan Zhou, Shanhuang Chen,
+Shengfeng Ye, Shiyu Wang, Shuiping Yu, Shunfeng
+Zhou, Shuting Pan, S. S. Li, Shuang Zhou, Shaoqing
+Wu, Shengfeng Ye, Tao Yun, Tian Pei, Tianyu Sun,
+T. Wang, Wangding Zeng, Wanjia Zhao, Wen Liu,
+Wenfeng Liang, Wenjun Gao, Wenqin Yu, Wentao
+Zhang, W. L. Xiao, Wei An, Xiaodong Liu, Xiaohan
+Wang, Xiaokang Chen, Xiaotao Nie, Xin Cheng, Xin
+Liu, Xin Xie, Xingchao Liu, Xinyu Yang, Xinyuan Li,
+Xuecheng Su, Xuheng Lin, X. Q. Li, Xiangyue Jin,
+Xiaojin Shen, Xiaosha Chen, Xiaowen Sun, Xiaoxi-
+ang Wang, Xinnan Song, Xinyi Zhou, Xianzu Wang,
+Xinxia Shan, Y. K. Li, Y. Q. Wang, Y. X. Wei, Yang
+Zhang, Yanhong Xu, Yao Li, Yao Zhao, Yaofeng
+Sun, Yaohui Wang, Yi Yu, Yichao Zhang, Yifan Shi,
+Yiliang Xiong, Ying He, Yishi Piao, Yisong Wang,
+Yixuan Tan, Yiyang Ma, Yiyuan Liu, Yongqiang Guo,
+Yuan Ou, Yuduan Wang, Yue Gong, Yuheng Zou, Yu-
+jia He, Yunfan Xiong, Yuxiang Luo, Yuxiang You,
+Yuxuan Liu, Yuyang Zhou, Y. X. Zhu, Yanhong Xu,
+Yanping Huang, Yaohui Li, Yi Zheng, Yuchen Zhu,
+Yunxian Ma, Ying Tang, Yukun Zha, Yuting Yan,
+Z. Z. Ren, Zehui Ren, Zhangli Sha, Zhe Fu, Zhean
+Xu, Zhenda Xie, Zhengyan Zhang, Zhewen Hao,
+Zhicheng Ma, Zhigang Yan, Zhiyu Wu, Zihui Gu, Zi-
+jia Zhu, Zijun Liu, Zilin Li, Ziwei Xie, Ziyang Song,
+Zizheng Pan, Zhen Huang, Zhipeng Xu, Zhongyu
+Zhang, and Zhen Zhang. 2025. Deepseek-r1: Incen-
+tivizing reasoning capability in llms via reinforce-
+ment learning. Preprint, arXiv:2501.12948.
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and
+Kristina Toutanova. 2018. Bert: Pre-training of deep
+bidirectional transformers for language understand-
+ing. arXiv preprint arXiv:1810.04805.
+Justin Domke. 2012. Generic methods for optimization-
+based modeling.
+In Proceedings of the Fifteenth
+International Conference on Artificial Intelligence
+and Statistics, volume 22 of Proceedings of Machine
+Learning Research, pages 318–326, La Palma, Ca-
+nary Islands. PMLR.
+Hanze Dong, Wei Xiong, Bo Pang, Haoxiang Wang,
+Han Zhao, Yingbo Zhou, Nan Jiang, Doyen Sahoo,
+Caiming Xiong, and Tong Zhang. 2024. Rlhf work-
+flow: From reward modeling to online rlhf. arXiv
+preprint arXiv:2405.07863.
+Nan Du, Yanping Huang, Andrew M Dai, Simon Tong,
+Dmitry Lepikhin, Yuanzhong Xu, Maxim Krikun,
+Yanqi Zhou, Adams Wei Yu, Orhan Firat, et al. 2022a.
+Glam: Efficient scaling of language models with
+mixture-of-experts. In International Conference on
+Machine Learning, pages 5547–5569. PMLR.
+Zhengxiao Du, Yujie Qian, Xiao Liu, Ming Ding,
+Jiezhong Qiu, Zhilin Yang, and Jie Tang. 2022b.
+Glm: General language model pretraining with au-
+toregressive blank infilling. In Proceedings of the
+60th Annual Meeting of the Association for Compu-
+tational Linguistics (Volume 1: Long Papers), pages
+320–335.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey,
+Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman,
+Akhil Mathur, Alan Schelten, Amy Yang, Angela
+Fan, et al. 2024. The llama 3 herd of models. arXiv
+preprint arXiv:2407.21783.
+Jon
+Durbin.
+2023.
+Airoboros:
+using
+large
+language
+models
+to
+fine-tune
+large
+language
+models.
+https://huggingface.co/datasets/
+jondurbin/airoboros-3.2.
+Luca Franceschi, Michele Donini, Paolo Frasconi, and
+Massimiliano Pontil. 2017.
+Forward and reverse
+gradient-based hyperparameter optimization. In Pro-
+ceedings of the 34th International Conference on
+Machine Learning, volume 70 of Proceedings of Ma-
+chine Learning Research, pages 1165–1173. PMLR.
+Luca Franceschi, Paolo Frasconi, Saverio Salzo, Ric-
+cardo Grazzi, and Massimiliano Pontil. 2018. Bilevel
+programming for hyperparameter optimization and
+meta-learning. In International Conference on Ma-
+chine Learning, pages 1568–1577. PMLR.
+Saeed Ghadimi and Mengdi Wang. 2018.
+Approxi-
+mation methods for bilevel programming.
+arXiv
+preprint arXiv:1802.02246.
+David Grangier, Pierre Ablin, and Awni Hannun. 2024.
+Bilevel optimization to learn training distributions for
+language modeling under domain shift. In NeurIPS
+2023 Workshop on Distribution Shifts: New Frontiers
+with Foundation Models.
+Riccardo Grazzi, Luca Franceschi, Massimiliano Pontil,
+and Saverio Salzo. 2020. On the iteration complex-
+ity of hypergradient computation. In International
+Conference on Machine Learning, pages 3748–3758.
+PMLR.
+Suriya Gunasekar, Yi Zhang, Jyoti Aneja, Caio
+César Teodoro Mendes, Allie Del Giorno, Sivakanth
+Gopi, Mojan Javaheripi, Piero Kauffmann, Gustavo
+de Rosa, Olli Saarikivi, et al. 2023. Textbooks are all
+you need. arXiv preprint arXiv:2306.11644.
+Dan Hendrycks, Collin Burns, Steven Basart, Andrew
+Critch, Jerry Li, Dawn Song, and Jacob Steinhardt.
+2021a. Aligning ai with shared human values. Pro-
+ceedings of the International Conference on Learning
+Representations (ICLR).
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou,
+Mantas Mazeika, Dawn Song, and Jacob Steinhardt.
+2020. Measuring massive multitask language under-
+standing. arXiv preprint arXiv:2009.03300.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+Arora, Steven Basart, Eric Tang, Dawn Song, and
+Jacob Steinhardt. 2021b.
+Measuring mathemati-
+cal problem solving with the math dataset. arXiv
+preprint arXiv:2103.03874.
+31968
+
+
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+Arora, Steven Basart, Eric Tang, Dawn Song, and
+Jacob Steinhardt. 2021c.
+Measuring mathemati-
+cal problem solving with the math dataset. arXiv
+preprint arXiv:2103.03874.
+Mingyi Hong, Hoi-To Wai, Zhaoran Wang, and Zhuoran
+Yang. 2020. A two-timescale framework for bilevel
+optimization: Complexity analysis and application to
+actor-critic. arXiv preprint arXiv:2007.05170.
+Zijian Hu, Jipeng Zhang, Rui Pan, Zhaozhuo Xu, Shan-
+shan Han, Han Jin, Alay Dilipbhai Shah, Dimitris
+Stripelis, Yuhang Yao, Salman Avestimehr, et al.
+2024.
+Fox-1 technical report.
+arXiv preprint
+arXiv:2411.05281.
+Aaron Hurst, Adam Lerer, Adam P Goucher, Adam
+Perelman, Aditya Ramesh, Aidan Clark, AJ Os-
+trow, Akila Welihinda, Alan Hayes, Alec Radford,
+et al. 2024. Gpt-4o system card. arXiv preprint
+arXiv:2410.21276.
+Saachi Jain, Kimia Hamidieh, Kristian Georgiev, An-
+drew Ilyas, Marzyeh Ghassemi, and Aleksander
+Madry. 2024. Data debiasing with datamodels (d3m):
+Improving subgroup robustness via data selection.
+arXiv preprint arXiv:2406.16846.
+Kaiyi Ji, Junjie Yang, and Yingbin Liang. 2021. Bilevel
+optimization: Convergence analysis and enhanced de-
+sign. In International conference on machine learn-
+ing, pages 4882–4892. PMLR.
+Nocedal Jorge and J Wright Stephen. 2006. Numerical
+optimization.
+Prashant Khanduri, Siliang Zeng, Mingyi Hong, Hoi-
+To Wai, Zhaoran Wang, and Zhuoran Yang. 2021.
+A near-optimal algorithm for stochastic bilevel opti-
+mization via double-momentum. Advances in neural
+information processing systems, 34:30271–30283.
+Diederik P Kingma and Jimmy Lei Ba. 2015. ADAM: A
+method for stochastic optimization. In International
+Conference on Learning Representations.
+Vijay Konda and John Tsitsiklis. 1999. Actor-critic al-
+gorithms. Advances in neural information processing
+systems, 12.
+Jeongyeol Kwon, Dohyun Kwon, Stephen Wright, and
+Robert D Nowak. 2023. A fully first-order method
+for stochastic bilevel optimization. In International
+Conference on Machine Learning, pages 18083–
+18113. PMLR.
+Wing Lian, Guan Wang, Bleys Goodson, Eugene Pent-
+land, Austin Cook, Chanvichet Vong, and "Teknium".
+2023. Slimorca: An open dataset of gpt-4 augmented
+flan reasoning traces, with verification.
+Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang,
+Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi
+Deng, Chenyu Zhang, Chong Ruan, et al. 2024.
+Deepseek-v3 technical report.
+arXiv preprint
+arXiv:2412.19437.
+Bo Liu, Mao Ye, Stephen Wright, Peter Stone, and
+Qiang Liu. 2022. Bome! bilevel optimization made
+easy: A simple first-order approach. In Advances in
+neural information processing systems, volume 35,
+pages 17248–17262.
+Jonathan Lorraine, Paul Vicol, and David Duvenaud.
+2020. Optimizing millions of hyperparameters by
+implicit differentiation. In International Conference
+on Artificial Intelligence and Statistics, pages 1540–
+1552. PMLR.
+I Loshchilov. 2017. Decoupled weight decay regulariza-
+tion. arXiv preprint arXiv:1711.05101.
+Ilya Loshchilov and Frank Hutter. 2017.
+Decou-
+pled weight decay regularization.
+arXiv preprint
+arXiv:1711.05101.
+Zhaosong Lu and Sanyou Mei. 2023. First-order penalty
+methods for bilevel optimization.
+arXiv preprint
+arXiv:2301.01716.
+Dougal Maclaurin, David Duvenaud, and Ryan Adams.
+2015. Gradient-based hyperparameter optimization
+through reversible learning. In Proceedings of the
+32nd International Conference on Machine Learn-
+ing, volume 37 of Proceedings of Machine Learning
+Research, pages 2113–2122, Lille, France. PMLR.
+Sören Mindermann, Jan M Brauner, Muhammed T Raz-
+zak, Mrinank Sharma, Andreas Kirsch, Winnie Xu,
+Benedikt Höltgen, Aidan N Gomez, Adrien Morisot,
+Sebastian Farquhar, et al. 2022a. Prioritized training
+on points that are learnable, worth learning, and not
+yet learnt. In International Conference on Machine
+Learning, pages 15630–15649. PMLR.
+Sören Mindermann, Jan M Brauner, Muhammed T Raz-
+zak, Mrinank Sharma, Andreas Kirsch, Winnie Xu,
+Benedikt Höltgen, Aidan N Gomez, Adrien Morisot,
+Sebastian Farquhar, et al. 2022b. Prioritized training
+on points that are learnable, worth learning, and not
+yet learnt. In International Conference on Machine
+Learning, pages 15630–15649. PMLR.
+Arindam Mitra, Hamed Khanpour, Corby Rosset, and
+Ahmed Awadallah. 2024. Orca-math: Unlocking
+the potential of slms in grade school math. Preprint,
+arXiv:2402.14830.
+Niklas Muennighoff, Thomas Wang, Lintang Sutawika,
+Adam Roberts, Stella Biderman, Teven Le Scao,
+M Saiful Bari, Sheng Shen, Zheng-Xin Yong, Hailey
+Schoelkopf, et al. 2022. Crosslingual generaliza-
+tion through multitask finetuning. arXiv preprint
+arXiv:2211.01786.
+Subhabrata Mukherjee, Arindam Mitra, Ganesh Jawa-
+har, Sahaj Agarwal, Hamid Palangi, and Ahmed
+Awadallah. 2023. Orca: Progressive learning from
+complex explanation traces of gpt-4.
+Preprint,
+arXiv:2306.02707.
+Yu Nesterov. 2012. Efficiency of coordinate descent
+methods on huge-scale optimization problems. SIAM
+Journal on Optimization, 22(2):341–362.
+31969
+
+
+Rui Pan, Xiang Liu, Shizhe Diao, Renjie Pi, Jipeng
+Zhang, Chi Han, and Tong Zhang. 2024. Lisa: Lay-
+erwise importance sampling for memory-efficient
+large language model fine-tuning. arXiv preprint
+arXiv:2403.17919.
+Fabian Pedregosa. 2016. Hyperparameter optimization
+with approximate gradient. In Proceedings of The
+33rd International Conference on Machine Learning,
+volume 48 of Proceedings of Machine Learning Re-
+search, pages 737–746, New York, New York, USA.
+PMLR.
+Baolin Peng, Chunyuan Li, Pengcheng He, Michel Gal-
+ley, and Jianfeng Gao. 2023. Instruction tuning with
+gpt-4. arXiv preprint arXiv:2304.03277.
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan,
+Dario Amodei, Ilya Sutskever, et al. 2019. Language
+models are unsupervised multitask learners. OpenAI
+blog, 1(8):9.
+Aravind Rajeswaran, Chelsea Finn, Sham M Kakade,
+and Sergey Levine. 2019. Meta-learning with im-
+plicit gradients. Advances in neural information pro-
+cessing systems, 32.
+Yuji Roh, Kangwook Lee, Steven Whang, and Changho
+Suh. 2021. Sample selection for fair and robust train-
+ing.
+Advances in Neural Information Processing
+Systems, 34:815–827.
+Yuji Roh, Kangwook Lee, Steven Euijong Whang, and
+Changho Suh. 2020. Fairbatch: Batch selection for
+model fairness. arXiv preprint arXiv:2012.01696.
+Yuji Roh, Weili Nie, De-An Huang, Steven Euijong
+Whang, Arash Vahdat, and Anima Anandkumar.
+2023. Dr-fairness: Dynamic data ratio adjustment
+for fair training on real and generated data.
+Amirreza Shaban, Ching-An Cheng, Nathan Hatch, and
+Byron Boots. 2019. Truncated back-propagation for
+bilevel optimization. In The 22nd International Con-
+ference on Artificial Intelligence and Statistics, pages
+1723–1732. PMLR.
+Qianli Shen, Yezhen Wang, Zhouhao Yang, Xi-
+ang Li, Haonan Wang, Yang Zhang, Jonathan
+Scarlett, Zhanxing Zhu, and Kenji Kawaguchi.
+2024.
+Memory-efficient gradient unrolling for
+large-scale bi-level optimization.
+arXiv preprint
+arXiv:2406.14095.
+Sai Ashish Somayajula, Lifeng Jin, Linfeng Song,
+Haitao Mi, and Dong Yu. 2023. Bi-level finetun-
+ing with task-dependent similarity structure for low-
+resource training. In Findings of the Association for
+Computational Linguistics: ACL 2023, pages 8569–
+8588.
+Daouda Sow, Kaiyi Ji, and Yingbin Liang. 2022. On
+the convergence theory for hessian-free bilevel algo-
+rithms. In Advances in Neural Information Process-
+ing Systems, volume 35, pages 4136–4149.
+Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann
+Dubois, Xuechen Li, Carlos Guestrin, Percy Liang,
+and Tatsunori B. Hashimoto. 2023. Stanford alpaca:
+An instruction-following llama model.
+https://
+github.com/tatsu-lab/stanford_alpaca.
+Gemma Team, Morgane Riviere, Shreya Pathak,
+Pier Giuseppe Sessa, Cassidy Hardin, Surya Bhupati-
+raju, Léonard Hussenot, Thomas Mesnard, Bobak
+Shahriari, Alexandre Ramé, et al. 2024. Gemma 2:
+Improving open language models at a practical size.
+arXiv preprint arXiv:2408.00118.
+"Teknium".
+2023.
+Gpteacher
+general-instruct.
+https://huggingface.co/datasets/teknium/
+GPTeacher-General-Instruct.
+Megh Thakkar, Tolga Bolukbasi, Sriram Ganapathy,
+Shikhar Vashishth, Sarath Chandar, and Partha Taluk-
+dar. 2023. Self-influence guided data reweighting
+for language model pre-training.
+arXiv preprint
+arXiv:2311.00913.
+Yuxuan Tong, Xiwen Zhang, Rui Wang, Ruidong Wu,
+and Junxian He. 2024. Dart-math: Difficulty-aware
+rejection tuning for mathematical problem-solving.
+Yizhong Wang, Hamish Ivison, Pradeep Dasigi, Jack
+Hessel, Tushar Khot, Khyathi Chandu, David Wad-
+den, Kelsey MacMillan, Noah A Smith, Iz Beltagy,
+et al. 2024. How far can camels go? exploring the
+state of instruction tuning on open resources. Ad-
+vances in Neural Information Processing Systems,
+36.
+Jason Wei, Maarten Bosma, Vincent Y Zhao, Kelvin
+Guu, Adams Wei Yu, Brian Lester, Nan Du, An-
+drew M Dai, and Quoc V Le. 2021. Finetuned lan-
+guage models are zero-shot learners. arXiv preprint
+arXiv:2109.01652.
+Mengzhou Xia, Tianyu Gao, Zhiyuan Zeng, and Danqi
+Chen. 2024a. Sheared LLaMA: Accelerating lan-
+guage model pre-training via structured pruning. In
+The Twelfth International Conference on Learning
+Representations.
+Mengzhou Xia, Sadhika Malladi, Suchin Gururangan,
+Sanjeev Arora, and Danqi Chen. 2024b. Less: Se-
+lecting influential data for targeted instruction tuning.
+arXiv preprint arXiv:2402.04333.
+Sang Michael Xie, Hieu Pham, Xuanyi Dong, Nan Du,
+Hanxiao Liu, Yifeng Lu, Percy S Liang, Quoc V
+Le, Tengyu Ma, and Adams Wei Yu. 2024. Doremi:
+Optimizing data mixtures speeds up language model
+pretraining. Advances in Neural Information Pro-
+cessing Systems, 36.
+Sang Michael Xie, Shibani Santurkar, Tengyu Ma, and
+Percy S Liang. 2023. Data selection for language
+models via importance resampling.
+Advances in
+Neural Information Processing Systems, 36:34201–
+34227.
+31970
+
+
+Zhangchen Xu, Fengqing Jiang, Luyao Niu, Yun-
+tian Deng, Radha Poovendran, Yejin Choi, and
+Bill Yuchen Lin. 2024. Magpie: Alignment data
+synthesis from scratch by prompting aligned llms
+with nothing. arXiv preprint arXiv:2406.08464.
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu,
+Fei Huang, Haoran Wei, et al. 2024a. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115.
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu,
+Fei Huang, Haoran Wei, et al. 2024b. Qwen2. 5
+technical report. arXiv preprint arXiv:2412.15115.
+Junjie Yang, Kaiyi Ji, and Yingbin Liang. 2021. Prov-
+ably faster algorithms for bilevel optimization. Ad-
+vances in Neural Information Processing Systems,
+34:13670–13682.
+Yifan Yang, Peiyao Xiao, and Kaiyi Ji. 2023. Achiev-
+ing O(ϵ−1.5) complexity in Hessian/Jacobian-free
+stochastic bilevel optimization. Advances in Neural
+Information Processing Systems, 36.
+Lifan Yuan, Ganqu Cui, Hanbin Wang, Ning Ding,
+Xingyao Wang, Jia Deng, Boji Shan, Huimin Chen,
+Ruobing Xie, Yankai Lin, Zhenghao Liu, Bowen
+Zhou, Hao Peng, Zhiyuan Liu, and Maosong Sun.
+2024. Advancing llm reasoning generalists with pref-
+erence trees. Preprint, arXiv:2404.02078.
+Xiang Yue, Xingwei Qu, Ge Zhang, Yao Fu, Wen-
+hao Huang, Huan Sun, Yu Su, and Wenhu Chen.
+2023. Mammoth: Building math generalist models
+through hybrid instruction tuning. arXiv preprint
+arXiv:2309.05653.
+Wenting Zhao, Xiang Ren, Jack Hessel, Claire Cardie,
+Yejin Choi, and Yuntian Deng. 2024. Wildchat: 1m
+chatGPT interaction logs in the wild. In The Twelfth
+International Conference on Learning Representa-
+tions.
+Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo,
+Chien-Chin Huang, Min Xu, Less Wright, Hamid
+Shojanazeri, Myle Ott, Sam Shleifer, et al. 2023. Py-
+torch fsdp: experiences on scaling fully sharded data
+parallel. arXiv preprint arXiv:2304.11277.
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Tianle
+Li, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang,
+Zhuohan Li, Zi Lin, Eric. P Xing, Joseph E. Gon-
+zalez, Ion Stoica, and Hao Zhang. 2023a. Lmsys-
+chat-1m: A large-scale real-world llm conversation
+dataset. Preprint, arXiv:2309.11998.
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan
+Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin,
+Zhuohan Li, Dacheng Li, Eric. P Xing, Hao Zhang,
+Joseph E. Gonzalez, and Ion Stoica. 2023b. Judg-
+ing llm-as-a-judge with mt-bench and chatbot arena.
+Preprint, arXiv:2306.05685.
+Chunting Zhou, Pengfei Liu, Puxin Xu, Srinivasan Iyer,
+Jiao Sun, Yuning Mao, Xuezhe Ma, Avia Efrat, Ping
+Yu, Lili Yu, et al. 2024. Lima: Less is more for align-
+ment. Advances in Neural Information Processing
+Systems, 36.
+31971
+
+
+A
+Additional Experiments
+A.1
+Data Weights across Model Families
+Table 7 shows the learned data weights from ScaleBiO for different backbone models under the instruction
+following setting.
+Llama-3-8B
+Llama-3-13B1
+Qwen-2-7B
+Gemma-2-9B
+GPT-NeoX-20B
+Yi-34B
+source
+weight
+source
+weight
+source
+weight
+source
+weight
+source
+weight
+source
+weight
+WildChat
+0.711
+WildChat
+0.711
+SlimOrca
+0.945
+Alpaca-pt
+0.198
+Airoboros
+0.986
+ShareGPT4
+0.627
+Airoboros
+0.154
+ShareGPT4
+0.137
+LMSYS-Chat
+0.008
+Alpaca-ko
+0.180
+ShareGPT4
+0.005
+Airoboros
+0.111
+ChatAlpaca
+0.119
+ChatAlpaca
+0.021
+ShareGPT4
+0.004
+Alpaca-it
+0.080
+ChatAlpaca
+0.003
+WildChat
+0.105
+Total
+0.984
+Total
+0.869
+Total
+0.957
+Total
+0.458
+Total
+0.994
+Total
+0.843
+Table 7: Data sources with top-3 weights for LLaMA-3-8B, LLaMA-3-13B, Qwen-2-7B, Gemma-2-9B, GPT-
+NeoX-20B and Yi-34B in Instruction Following tasks.
+Llama-3-8B
+Qwen-2-7B
+Gemma-2-9B
+source
+weight
+source
+weight
+source
+weight
+TIGER-Lab/MathInstruct
+0.131
+TIGER-Lab/MathInstruct
+0.132
+TIGER-Lab/MathInstruct
+0.121
+teknium/GPT4-LLM-Cleaned
+0.119
+ise-uiuc/Magicoder-Evol-Instruct-110K
+0.125
+DART-Math
+0.114
+anon8231489123/ShareGPT_Vicuna_unfiltered
+0.107
+teknium/GPTeacher-General-Instruct
+0.102
+openbmb/UltraInteract_sft
+0.110
+Total
+0.357
+Total
+0.359
+Total
+0.345
+Table 8: Data sources with top-3 weights for LLaMA-3-8B, Qwen-2-7B, Gemma-2-9B in Mathematical Reasoning
+tasks.
+A.2
+Mathematical Reasoning: Stronger Benchmarks
+We conducted additional experiments on mathematical reasoning using stronger benchmarks and a smaller
+but higher-quality dataset.
+Setup
+Specifically, we collect 8K prompts uniformly from DART-Math (Tong et al., 2024), Ultra-
+Interact (Yuan et al., 2024), MathInstruct (Yue et al., 2023), and Orca-Math (Mitra et al., 2024). We
+then use Deepseek-R1 (DeepSeek-AI et al., 2025) to generate responses with thinking paths to construct
+question-answer pairs. After obtaining the data, we select 4K training samples using the ScaleBiO method
+alongside baseline methods and fine-tune the DeepSeek-R1-Distill-Qwen-1.5B model (DeepSeek-AI
+et al., 2025). The fine-tuned models are then evaluated on the reference sets of AIME24, AIME25, and
+AIMO25, which contain 30, 30, and 10 questions, respectively.
+Method (pass@1)
+Method (cons@64)
+Method
+AIME 2024
+AIME 2025
+AIMO 2025
+AIME 2024
+AIME 2025
+AIMO 2025
+Uniform
+26.7
+20.0
+10.0
+33.3
+33.3
+30.0
+LESS
+26.7
+20.0
+10.0
+33.3
+36.7
+30.0
+RHO-LOSS
+30.0
+20.0
+20.0
+33.3
+33.3
+30.0
+ScaleBiO
+33.3
+26.7
+20.0
+33.3
+36.7
+30.0
+Table 9: Comparison of methods on AIME2024, AIME2025, and AIMO2025 datasets under pass@1 and cons@64
+metrics for DeepSeek-R1-Distill-Qwen-1.5B (DeepSeek-AI et al., 2025).
+Results
+As shown in Table 9, ScaleBiO consistently outperforms the baseline methods across the three
+benchmarks under the pass@1 metric. For the Cons@64 accuracy, ScaleBiO achieves performance
+1https://huggingface.co/Replete-AI/Llama-3-13B
+31972
+
+
+comparable to the baselines. We conjecture that the narrowing gap is due to the limited diversity of the
+small-sized dataset, which we expect to improve with the inclusion of a larger amount of data. In summary,
+ScaleBiO demonstrates stable and competitive performance on challenging benchmarks across different
+evaluation metrics, highlighting the effectiveness of our data selection method.
+B
+Experimental Details
+B.1
+Small Scale Experiments
+Throughout our small-scale experiments, we use GPT-2 (Radford et al., 2019) with 124 million parameters
+as the backbone model. For bilevel optimization hyperparameters, we set the learning rate to 10−2 for
+sampling weights λ and 10−5 for models u, w. We run our algorithm for 3 epochs with a batch size of 64
+and alpha of 10 while adopting AdamW (Loshchilov and Hutter, 2017) for optimization.
+B.2
+Large Scale Experiments
+Datasets
+#Samples
+Kind
+License
+AlpacaGPT4 (Peng et al., 2023)
+52K
+Instruction
+Apache-2.0
+ShareGPT4 (Chiang et al., 2023)
+6K Conversation
+Apache-2.0
+SlimOrca (Lian et al., 2023)
+518K
+Instruction
+MIT
+AlpacaChat (Bian et al., 2023)
+20K Conversation
+Apache-2.0
+OpenOrcaGPT4 (Mukherjee et al., 2023)
+1M
+Instruction
+MIT
+WildChat (Zhao et al., 2024)
+1M Conversation
+AI2 ImpACT
+LMSYS-Chat (Zheng et al., 2023a)
+1M Conversation
+LMSYS-Chat-1M
+GPTeacher ("Teknium", 2023)
+89K
+Instruction
+MIT
+Airoboros (Durbin, 2023)
+59K Conversation
+CC-BY-4.0
+Alpaca-es2
+52K
+Instruction
+CC-BY-4.0
+Alpaca-de3
+50K
+Instruction
+Apache-2.0
+Alpaca-ja4
+52K
+Instruction CC-BY-NC-SA-4.0
+Alpaca-ko5
+50K
+Instruction
+CC-BY-NC-4.0
+Alpaca-ru6
+30K
+Instruction
+CC-BY-4.0
+Alpaca-it7
+52K
+Instruction CC-BY-NC-SA-4.0
+Alpaca-fr8
+55K
+Instruction
+Apache-2.0
+Alpaca-zh9
+49K
+Instruction
+CC-BY-4.0
+Alpaca-pt10
+52K
+Instruction
+CC-BY-NC-4.0
+Table 10: Training data sources for the Instruction Following task.
+2https://huggingface.co/datasets/bertin-project/alpaca-spanish
+3https://huggingface.co/datasets/mayflowergmbh/alpaca-gpt4_de
+4https://huggingface.co/datasets/fujiki/japanese_alpaca_data
+5https://huggingface.co/datasets/Bingsu/ko_alpaca_data
+6https://huggingface.co/datasets/IlyaGusev/ru_turbo_alpaca
+7https://huggingface.co/datasets/mchl-labs/stambecco_data_it
+8https://huggingface.co/datasets/jpacifico/French-Alpaca-dataset-Instruct-55K
+9https://huggingface.co/datasets/llm-wizard/alpaca-gpt4-data-zh
+10https://huggingface.co/datasets/dominguesm/alpaca-data-pt-br
+31973
+
+
+Instruction Following
+Our training data consists of 18 distinct sources as detailed in Table 10. We
+collect 9 high-quality datasets and 9 multilingual Alpaca datasets which serve as irrelevant data sources.
+For each data source, we preprocess by filtering out conversations/instructions that exceed the max length
+(1024 tokens in our experiments). For our reference dataset Dval that corresponds to loss L1, we prompt
+GPT4 using the prompt
+"Help me generate 3 sets of 2-turn instructions to evaluate the {category} ability of LLMs. The instruc-
+tions for the second turn need to be highly relevant to the first turn. The following is an example.\n\n\n
+EXAMPLE:{example}\n TURN1:{turn1}\n TURN2:{turn2}\n".
+Here {category} represents one of the 8 categories in MT-Bench and {example} is one example from
+MT-Bench. In this way, we obtain a reference dataset with 1,200 samples with a similar distribution to MT-
+Bench. Furthermore, additional 600 samples generated in similar fashions are adopted for hyperparameter
+tuning for all methods.
+Concerning the data reweighting and training process, we first sample 3,000 data from each source for
+reweighting. Then we sample 10,000 data according to the weights at the end of bilevel optimization to
+train the backbone model.
+For ScaleBiO, the data reweighting process lasts for 3 epochs with α equals to 100 and initial learning
+rate 10−2 for weights λ. The learning rates of models u, w are set to be the same and searched in range
+{10−6, 2 × 10−6, 3 × 10−6, 4 × 10−6, 5 × 10−6, 6 × 10−6, 8 × 10−6, 10−5}. For all the fine-tuning
+processes, we train the LLM for 1 epoch with an initial learning rate of 8 × 10−6 and a global batch
+size of 64. Throughout our experiments, we adopt randomized coordinate descent with AdamW (Pan
+et al., 2024) and bfloat16 precision for efficient training and inference. Our experiments are conducted
+on 8 NVIDIA H100 80GB GPUs, where the total computational cost is around ∼6K GPU hours. The
+multi-GPU feature of ScaleBiO is enabled by Pytorch’s FSDP (Zhao et al., 2023).
+For baselines, all of them are free to utilize the additional 1,800 MT-Bench-styled samples to ensure a
+fair comparison with ScaleBiO, where
+• Uniform Weighting: directly sample 10,000 / 18 ≈5556 samples from each source, along with the
+additional MT-styled 1,200 samples to conduct supervised fine-tuning.
+• LESS: we stick to settings in its original paper (Xia et al., 2024b), which adopts a warm-up training
+setup of learning rate 10−5, batch size 32, maximum sequence length of 1024, number of epochs
+4, optimizer Adam with linear decay learning rate schedule. The LoRA setup is also similar, with
+r = 128, α = 512, dropout = 0.1.
+• RHO-LOSS: a training setup of learning rate 10−5, batch size 32, maximum sequence length 1024,
+number of epochs 1, optimizer of Adam with cosine decay learning rate schedule. Here the same
+reference model Qwen-2-1.5B is employed for different settings, which according to the original
+paper (Mindermann et al., 2022a), is fine given the algorithm’s non-sensitiveness to the reference
+model.
+Mathematical Reasoning
+The validation set comes from the validation sets (if available) or training sets
+(if validation is not available) from the validation sources presented in Table 11, where 280 samples are
+11https://huggingface.co/datasets/hkust-nlp/dart-math-uniform
+12https://huggingface.co/datasets/Open-Orca/SlimOrca
+13https://huggingface.co/datasets/openbmb/UltraInteract_sft
+14https://huggingface.co/datasets/TIGER-Lab/MathInstruct
+15https://huggingface.co/datasets/microsoft/orca-math-word-problems-200k
+16https://huggingface.co/datasets/WizardLMTeam/WizardLM_evol_instruct_V2_196k
+17https://huggingface.co/datasets/ise-uiuc/Magicoder-Evol-Instruct-110K
+18https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered
+19https://huggingface.co/datasets/teknium/GPTeacher-General-Instruct
+20https://huggingface.co/datasets/teknium/GPT4-LLM-Cleaned
+21https://huggingface.co/datasets/EleutherAI/hendrycks_math
+22https://huggingface.co/datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k
+23https://huggingface.co/datasets/cais/mmlu
+31974
+
+
+Datasets
+#Samples
+Kind
+License
+DART-Math11 (Tong et al., 2024)
+591K
+Math
+MIT
+SlimOrca12 (Lian et al., 2023)
+518K Instruction
+MIT
+openbmb/UltraInteract_sft13 (Yuan et al., 2024)
+289K
+Reasoning
+MIT
+TIGER-Lab/MathInstruct14 (Yue et al., 2023)
+262K
+Reasoning
+MIT
+microsoft/orca-math-word-problems-200k15 (Mitra et al., 2024)
+200K
+Math
+MIT
+WizardLMTeam/WizardLM_evol_instruct_V2_196k16
+196K Instruction
+MIT
+ise-uiuc/Magicoder-Evol-Instruct-110K17
+110K
+Coding
+Apache-2.0
+anon8231489123/ShareGPT_Vicuna_unfiltered18
+94K Instruction
+Apache-2.0
+teknium/GPTeacher-General-Instruct19
+89K Instruction
+MIT
+teknium/GPT4-LLM-Cleaned20
+55K Instruction
+Apache-2.0
+GSM8K (Cobbe et al., 2021)
+7.5K
+Math
+MIT
+Competition Math21 (Hendrycks et al., 2021c)
+12.5K
+Math
+MIT
+bigcode/self-oss-instruct-sc2-exec-filter-50k22
+50.7K
+Coding
+ODC-By
+cais/mmlu23 (Hendrycks et al., 2020, 2021a)
+116K
+Science
+MIT
+ARC-Easy (Clark et al., 2018)
+5.2K Instruction CC-BY-SA-4.0
+ARC-Challenge (Clark et al., 2018)
+2.6K Instruction CC-BY-SA-4.0
+Table 11: Training (above the line) and validation data sources (below the line) for the Mathematical Reasoning
+task.
+randomly chosen from each source and form a validation set with 280 × 6 = 1680 samples. For ScaleBiO,
+the dataset is proportionally split into two sets with 1, 400 samples and 280 samples individually, where
+the former is treated as the Dval for L1 in reweighting and the latter is adopted for hyperparameter tuning.
+The whole validation set is available to other baselines. Other settings and statistics remain the same as
+the instruction-following task.
+C
+Important Lemmas
+Suppose Assumption 1 hold, the functions Lα(λ, w, u) and Γα(λ) satisfy the following properties.
+Lemma 2. Under Assumption 1, the followings hold:
+(i) Lα(λ, w, u) is µ2α-strongly concave w.r.t. u;
+(ii) Lα(λ, w, u) is µ2α/2-strongly convex w.r.t. w if α > 2ℓ11/µ2.
+The results of Lemma 2 can be found in (Kwon et al., 2023) and Lemma B.1 of (Chen et al., 2023).
+From Lemma B.7 in (Chen et al., 2023), the following result holds for Γα(λ):
+Lemma 3. Under Assumption 1, if α > 2ℓ11/µ2, then Γα(λ) is ℓΓ-smooth, where ℓΓ = O(κ3) is a
+constant that is independent on α.
+Moreover, the functions wα
+∗(λ) and u∗(λ) satisfy the following properties.
+Lemma 4. Under Assumption 1, we have
+∥wα
+∗(λ) −w∗(λ)∥≤C0
+α
+where C0 = ℓ10/µ2.
+The result in Lemma 4 follows from Lemma B.2 of (Chen et al., 2023).
+Lemma 5. Under Assumption 1, if α > 2ℓ11/µ2, then we have
+31975
+
+
+(i) u∗(λ) is κ-Lipschitz continuous;
+(ii) wα
+∗(λ) is ℓu∗,0-Lipschitz continuous where ℓu∗,0 = 3κ.
+where the condition number κ = max {ℓ10, ℓ11, ℓ21, ℓ22} /µ2
+Claim (i) in Lemma 5 can be found in Lemma 2.2 of (Ghadimi and Wang, 2018) and Claim (ii) implies
+from Lemma 3.2 (setting λ1 = λ2) of (Kwon et al., 2023).
+Lemma 6. Under Assumption 1, if α > 2ℓf,1/µg, then u∗(λ) is ℓ∇u∗-smooth where ℓ∇∗
+=
+O
+
+κ2
+µ2 (ℓ21 + 1)
+
+where the condition number κ = max {ℓ10, ℓ11, ℓ21, ℓ22} /µ2
+Following Lemma A.3 of (Kwon et al., 2023) and recalling the Lipschitz continuous property of u∗(λ)
+from Lemma 5, we have this claim is correct.
+D
+Proofs of Theorem 1
+Proof. We sample the function Lα by the following mini-batch approximation Lα
+Dk per iteration:
+Lα
+Dk := L1(λ, w; Dk
+val) + α
+
+L2(λ, w; Dk
+tr) −L2(λ, u; Dk
+tr)
+
+(14)
+where Dk
+tr is i.i.d. from the training dataset Dtrain, Dk
+val are i.i.d. from the validation dataset Dval and
+independent with Dtrain. We use Fk to denote the random information before the iteration (λk, wk, uk),
+that is Fk := σ ({(λk, ωk, uk), Dk−1, · · · , D1}). We use Ck = σ ({j1, j2 · · · , jt−1; r1, r2, · · · , rt−1}) to
+denote the random information of variables u, w for the randomized block coordinates before the iteration
+k.
+We recall the iterating formula of λ in the stochastic version of the minimax algorithm that λk+1 −λk =
+−ηλ∇λLα
+Dk(λk, wk, uk). At each iteration,
+E[∇Lα
+Dk(λk, ωk, uk) | Fk] = ∇Lα(λk, ωk, uk).
+(15)
+By the smoothness of Γα (see Lemma 3), we have
+Γα(λk+1) ≤Γα(λk) + ⟨∇Γα(λk), λk+1 −λk⟩+ ℓΓ
+2 ∥λk+1 −λk∥2
+= Γα(λk) −ηλ
+
+∇Γα(λk), ∇λLα
+Dk(λk, ωk, uk)
+
++ ℓΓη2
+λ
+2
+∇λLα
+Dk(λk, ωk, uk)
+2 .
+(16)
+Taking conditional expectation w.r.t. Fk, Ck on the above inequality, we have
+E[Γα(λk+1) | Fk, Ck]
+≤Γα(λk) −ηλ
+
+∇Γα(λk), E[∇λLα
+Dk(λk, ωk, uk) | Fk, Ck]
+
++ ℓΓη2
+λ
+2
+E
+h∇λLα
+Dk(λk, ωk, uk)
+2 | Fk, Ck
+i
+≤Γα(λk) −ηλ ⟨∇Γα(λk), ∇λLα(λk, ωk, uk)⟩+ ℓΓη2
+λ
+2
+E
+h∇λLα
+Dk(λk, ωk, uk)
+2 | Fk, Ck
+i
+(17)
+where the inequality follows the fact that Lα
+Dk is an unbiased estimation of Lα and
+E
+h∇λLα
+Dk(λk, ωk, uk)
+2 | Fk, Ck
+i
+= E
+h∇λLα
+Dk(λk, ωk, uk) −∇λLα(λk, ωk, uk) + ∇λLα(λk, ωk, uk)
+2 | Fk
+i
+≤E
+h∇λLα
+Dk(λk, ωk, uk) −∇λLα(λk, ωk, uk)
+2 | Fk
+i
++ ∥∇λLα(λk, ωk, uk)∥2
+≤σ2
+1 + 2α2σ2
+2
+B
++ ∥∇λLα(λk, ωk, uk)∥2
+(18)
+31976
+
+
+where the variance of the minibatch stochastic gradients (with batch size B) is bounded
+E
+∇L1(λ, w; Dk
+val) −∇L1(λ, w)
+
+2
+≤σ2
+1
+B ,
+E
+∇L2(λ, w; Dk
+tr) −∇L2(λ, w)
+
+2
+≤σ2
+2
+B ,
+(19)
+then
+E
+h∇λLα
+Dk(λk, ωk, uk) −∇λLα(λk, ωk, uk)
+2 | Fk
+i
+= E
+∇λL1(λk, wk; Dk
+val) −∇λL1(λk, wk)
+
+2
++ α2 ∇λL2(λk, wk; Dk
+tr) −∇λL2(λk, wk)
+
+2
+| Fk
+
++ α2E
+∇λL2(λk, uk; Dk
+tr) −∇λL2(λk, uk)
+
+2
+| Fk
+
+≤σ2
+1 + 2α2σ2
+2
+B
+.
+(20)
+Applying the above results, we have
+E[Γα(λk+1) | Fk, Ck] ≤Γα(λk) −ηλ ⟨∇Γα(λk), ∇λLα(λk, ωk, uk)⟩+ ℓΓη2
+λ
+2
+∥∇λLα(λk, ωk, uk)∥2
++ ℓΓη2
+λ
+2B
+ σ2
+1 + 2α2σ2
+2
+
+.
+(21)
+Let δk = ∥uk −u∗(λk)∥2 and rk = ∥wk −wα
+∗(λk)∥2. The inner product term of RHS of (21) is
+estimated as follows:
+−⟨∇Γα(λk), ∇λLα(λk, ωk, uk)⟩
+= −⟨∇Γα(λk), ∇λLα(λk, ωk, uk) −∇λLα(λk, wk, u∗(λk))⟩
+−⟨∇Γα(λk), ∇λLα(λk, wk, u∗(λk)) −∇λΦα(wα
+∗(λk), λk) + ∇λΦα(wα
+∗(λk), λk)⟩
+(a)
+= −⟨∇Γα(λk), ∇λLα(λk, wk, uk) −∇λLα(λk, wk, u∗(λk))⟩
+−⟨∇Γα(λk), ∇λΦα(λk, wk) −∇λΦα(λk, wα
+∗(λk)) + ∇Γα(λk)⟩
+= −∥∇Γα(λk)∥2 −⟨∇Γα(λk), ∇λLα(uk, ωk, λk) −∇λLα(λk, wk, u∗(λk))⟩
+−⟨∇Γα(λk), ∇λLα(λk, wk, u∗(λk)) −∇λLα(λk, wα
+∗(λk), u∗(λk))⟩
+(b)
+≤−1
+2 ∥∇Γα(λk)∥2 + ∥∇λLα(λk, wk, uk) −∇λLα(λk, wk, u∗(λk))∥2
++ ∥∇λLα(λk, wk, u∗(λk)) −∇λLα(λk, wα
+∗(λk), u∗(λk))∥2
+(c)
+≤−1
+2 ∥∇Γα(λk)∥2 + α2ℓ2
+21 ∥uk −u∗(λk)∥2 + 2
+ ℓ2
+11 + α2ℓ2
+21
+
+∥ωk −ωα
+∗(λk)∥2
+= −1
+2 ∥∇Γα(λk)∥2 + α2ℓ2
+21δk + 2
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+(22)
+where (a) uses the optimality of Φ over w
+that ∇λΦα(wα
+∗(λk), λk)
+=
+∇Γα(λk)
+=
+∇λLα(λk, wα
+∗(λk), u∗(λk)), (b) follows from the Cauchy-Schwartz inequality and (c) uses the smooth-
+ness of L1 and L2. Next we turn to estimate the norm of gradient ∇λLα(λk, wk, uk) as follows
+∥∇λLα(λk, wk, uk)∥2 = ∥∇λLα(λk, wk, uk) −∇Γα(λk) + ∇Γα(λk)∥2
+≤2
+
+∥∇Γα(λk)∥2 + ∥∇λLα(λk, wk, uk) −∇Γα(λk)∥2
+≤2 ∥∇Γα(λk)∥2 + 4 ∥∇λLα(λk, wk, uk) −∇λLα(λk, wk, u∗(λk))∥2
++ 4 ∥∇λLα(λk, wk, u∗(λk)) −∇λLα(λk, wα
+∗(λk), u∗(λk))∥2
+(a)
+≤2 ∥∇Γα(λk)∥2 + 4α2ℓ2
+11 ∥uk −u∗(λk)∥2 + 8
+ ℓ2
+11 + α2ℓ2
+21
+
+∥ωk −ωα
+∗(λk)∥2
+= 2 ∥∇Γ(λk)∥2 + 4α2ℓ2
+11δk + 8
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+(23)
+31977
+
+
+where (a) uses the smoothness of objectives L1, L2. Incorporating the above inequalities (22) and (23)
+into (21) gives
+E[Γα(λk+1) | Fk, Ck] ≤Γα(λk) −ηλ
+2 ∥∇Γα(λk)∥2 + ℓΓη2
+λ
+2
+
+2 ∥∇Γα(λk)∥2 + 4α2ℓ2
+11δk + 8
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+
++ ηλ
+ α2ℓ2
+11δk + 2
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+
++ ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
+.
+(24)
+Then, we focus on estimating δk and rk. For the inner variables u, w, we use the randomized block
+coordinates method with total J blocks and each block is uniformly chosen. By the strong concavity of
+Lα with respect to u, we first achieve the following evaluations for δk:
+E
+h
+∥uk+1 −u∗(λk)∥2 | Fk, Ck
+i
+= E
+huk −αηuUjt∇uL2
+ λk, uk; Dtr
+k
+
+−u∗(λk)
+2 | Fk, Ck
+i
+= ∥u∗(λk) −uk∥2 −2αηuE
+h
+uk −u∗(λk), ∇uL2(λk, uk; Dtr
+k)
+
+jt | Fk, Ck
+i
++ α2η2
+uE
+hUjt∇uL2(uk, λk; Dtr
+k)
+2 | Fk, Ck
+i
+(a)
+= ∥u∗(λk) −uk∥2 −2αηu
+J
+⟨uk −u∗(λk), ∇uL2(λk, uk)⟩+ α2η2
+u
+J
+E
+h∇uL2(λk, uk; Dtr
+k)
+2 | Fk
+i
+(b)
+≤∥u∗(λk) −uk∥2 −2ηuα
+J
+
+L2(λk, uk) −L2(λk, u∗(λk)) + µ2
+2 ∥u∗(λk) −uk∥2
++ α2η2
+u
+J
+E
+h∇uL2(λk, uk; Dtr
+k)
+2 | Fk
+i
+(c)
+= ∥u∗(λk) −uk∥2 −2ηuα
+J
+
+L2(λk, uk) −L2(λk, u∗(λk)) + µ2
+2 ∥u∗(λk) −uk∥2
++ α2η2
+u
+J
+E
+h∇uL2(λk, uk; Dtr
+k) −∇uL2(λk, uk)
+2 | Fk
+i
++ α2η2
+u
+J
+∥∇uL2(λk, uk)∥2
+(d)
+≤∥u∗(λk) −uk∥2 −2ηuα
+J
+
+L2(λk, uk) −L2(λk, u∗(λk)) + µ2
+2 ∥u∗(λk) −uk∥2
++ α2η2
+u
+J
+E
+h∇uL2(λk, uk; Dtr
+k) −∇uL2(λk, uk)
+2 | Fk
+i
++ 2ℓ21η2
+uα2
+J
+(L2(λk, uk) −L2(λk, u∗(λk)))
+(e)
+≤
+
+1 −αµ2ηu
+J
+
+∥u∗(λk) −uk∥2 + α2η2
+uσ2
+2
+JB
+.
+(25)
+where (a) use the truth that since the jk block coordinate is uniformly chosen from {1, 2, · · · , J}, we
+have
+E
+h
+uk −u∗(λk), ∇uL2(λk, uk; Dtr
+k)
+
+jt | Fk, Ck
+i
+= 1
+J E
+
+uk −u∗(λk), ∇uL2(λk, uk; Dtr
+k)
+
+| Fk
+
+= 1
+J ⟨uk −u∗(λk), ∇uL2(λk, uk)⟩
+(26)
+and
+E
+hUjt∇uL2(uk, λk; Dtr
+k)
+2 | Fk, Ck
+i
+= 1
+J E
+h∇uL2(λk, uk; Dtr
+k)
+2 | Fk
+i
+(27)
+(b) follows from the strong convexity of L2 w.r.t. u which implies that
+L2(λk, u∗(λk)) ≥L2(λk, uk) + ⟨∇uL2(λk, uk), u∗(λk) −uk⟩+ µ2
+2 ∥uk −u∗(λk)∥2 ,
+(c) uses the relationship E
+
+∇uL2(λk, uk; Dk
+tr) | Fk
+
+= ∇uL2(λk, uk) which induces that
+E
+h∇uL2(λk, uk; Dstr
+k )
+2 | Fk
+i
+= E
+h∇uL2(λk, uk; Dstr
+k ) −∇uL2(λk, uk)
+2 | Fk
+i
++ ∥∇uL2(λk, uk)∥2
+(28)
+31978
+
+
+and (d) uses the optimality of u∗(λ) and the smoothness of L2 such that
+L2(λk, u∗(λk)) −L2(λk, uk) ≤L2(λk, ˜u) −L2(λk, uk)
+≤L2(λk, uk) + ⟨∇uL2(λk, uk), ˜u −uk⟩+ ℓ21
+2 ∥˜u −uk∥2 −L2(λk, uk)
+= −1
+2ℓ21
+∥∇uL2(λk, uk)∥2
+(29)
+where ˜u = uk −
+1
+ℓ21 ∇uL2(λk, uk) and (e) uses
+E
+h∇uL2(λk, uk; Dstr
+k ) −∇uL2(λk, uk)
+2 | Fk
+i
+≤σ2
+2
+B .
+(30)
+and ηu ≤1/(αℓ21). Then we make the following recursive estimation for δk:
+δk+1 = ∥u∗(λk+1) −uk+1∥2 = ∥u∗(λk+1) −u∗(λk) + u∗(λk) −uk+1∥2
+(a)
+≤(1 + γ1) ∥u∗(λk+1) −u∗(λk)∥2 + (1 + 1/γ1) ∥u∗(λk) −uk+1∥2
+(b)
+≤(1 + γ1)κ2 ∥λk+1 −λk∥2 + (1 + 1/γ1) ∥u∗(λk) −uk+1∥2
+(c)
+≤(1 + γ1)κ2 ∥λk+1 −λk∥2 + (1 + 1/γ1)
+
+1 −αµ2ηu
+J
+
+δk + α2η2
+uσ2
+2
+JB
+
+(d)
+≤(1 + γ1)κ2η2
+λ ∥∇λLα(uk, ωk, λk)∥2 + (1 + 1/γ1)
+
+1 −αµ2ηu
+J
+
+δk + (1 + 1/γ1)α2η2
+uσ2
+2
+JB
+(e)
+≤(1 + γ1)κ2η2
+λ
+
+2 ∥∇Γα(λk)∥2 + 4α2ℓ2
+21δk + 8
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+
++ (1 + 1/γ1)
+
+1 −αµ2ηu
+J
+
+δk
++ (1 + 1/γ1)α2η2
+uσ2
+2
+JB
+=
+
+4α2(1 + γ1)κ2η2
+λℓ2
+21 + (1 + 1/γ1)
+
+1 −αµ2ηu
+J
+
+δk + 8(1 + γ1)κ2η2
+λ
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
++ 2(1 + γ1)κ2η2
+λ ∥∇Γα(λk)∥2 + (1 + 1/γ1)α2η2
+uσ2
+2
+JB
+(31)
+where (a) follows from Cauchy-Schwartz inequality with γ1 > 0; (b) uses the Lipschitz continuity of u∗
+from Lemma 5; (c) follows from the inequality (25); (d) uses the iterating formula of λk+1; (e) follows
+from the inequality (23).
+Since L1 + αL2 is strongly convex with respect to w with parameter αµ2/2 if α ≥2ℓ21/µ2. Similar
+to δk, we can achieve the following result for rk
+E
+h
+∥ωα
+∗(λk) −ωk+1∥2 | Fk, Ck
+i
+≤
+
+1 −αµ2ηw
+2J
+
+rk + η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+.
+(32)
+Following the same procedure as in (31), we estimate the recursion rk as below
+rk+1 ≤(1 + γ2) ∥ωα
+∗(λk+1) −ωα
+∗(λk)∥2 + (1 + γ−1
+2 ) ∥ωα
+∗(λk) −ωk+1∥2
+≤(1 + γ2)κ2 ∥λk+1 −λk∥2 + (1 + γ−1
+2 )
+ 
+1 −αµ2ηw
+2J
+
+rk + η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+!
+≤
+
+4(1 + γ2)κ2η2
+λ
+ ℓ2
+11 + α2ℓ2
+21
+
++ (1 + 1/γ2)
+
+1 −αµ2ηw
+2J
+
+rk + 8(1 + γ2)κ2η2
+λα2ℓ2
+21δk
++ 2(1 + γ2)κ2η2
+λ ∥∇Γα(λk)∥2 + (1 + 1/γ2)η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+(33)
+where γ2 > 0.
+31979
+
+
+We define the Lyapunov function
+Rk = Γα(λk) −Γα
+min + ξ1
+kδk + ξk
+2rk
+(34)
+where ξ1
+k, ξ2
+k > 0 are non-increasing sequences and Γα
+min is the minimum of Γα. We must have Rk ≥0.
+Incorporating the results of (24), (31), (33) gives
+E[Rk+1 | Fk, Ck]
+≤Rk −ηλ
+2 ∥∇Γ(λk)∥2 + ℓΓη2
+λ
+2
+
+2 ∥∇Γα(λk)∥2 + 4α2ℓ2
+21δk + 8
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+
++ ηλ
+ α2ℓ2
+21δk + 2
+ ℓ2
+11 + α2ℓ2
+21
+
+rk
+
++ ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
++
+ ξ1
+k+1δk+1 −ξ1
+kδk
+
++
+ ξ2
+k+1rk+1 −ξ2
+krk
+
+≤Rk −
+ηλ
+2 −ℓΓη2
+λ −2ξ1
+k+1(1 + γ1)κ2η2
+λ −2ξ2
+k+1(1 + γ2)κ2η2
+λ
+
+∥∇Γα(λk)∥2 + ϕ1δk + ϕ2rk
++ ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
++ ξ1
+k+1(1 + γ−1
+1 )α2η2
+uσ2
+2
+JB
++ ξ2
+k+1(1 + γ−1
+2 )η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+(35)
+where
+ϕ1 = ξ1
+k+1
+
+4α2(1 + γ1)κ2η2
+λℓ2
+21 + (1 + 1/γ1)
+
+1 −αµ2ηu
+J
+
+−ξ1
+k + 2ℓΓη2
+λα2ℓ2
+21 + ηλα2ℓ2
+21
++ 8ξ2
+k+1(1 + γ2)κ2η2
+λ
+ ℓ2
+11 + α2ℓ2
+21
+
+ϕ2 = ξ2
+k+1
+
+4(1 + γ2)κ2η2
+λ
+ ℓ2
+11 + α2ℓ2
+21
+
++ (1 + 1/γ2)
+
+1 −αµ2ηw
+2J
+
+−ξ2
+k + 4ℓΓη2
+λ
+ ℓ2
+11 + α2ℓ2
+21
+
++ 2ηλ
+ ℓ2
+11 + α2ℓ2
+21
+
++ 8ξ1
+k+1(1 + γ1)κ2η2
+λα2ℓ2
+21.
+(36)
+Let ηu = ηω = η0/Ka and ηλ = η0
+λ/Kb, and α = Kc where 0 ≤a ≤b and c > 0, and ℓ=
+max {ℓ11, ℓ21} then ϕ1 and ϕ2 can be re-written as:
+ϕ1 = ξ1
+k+1
+4(1 + γ1)κ2(η0
+λ)2
+K2(b−c)
+ℓ2 + (1 + 1/γ1)
+
+1 −
+µ2η0
+JK(a−c)
+
+−ξ1
+k + 2ℓΓℓ2(η0
+λ)2
+K2(b−c)
++
+ℓ2η0
+λ
+K(b−2c)
++ 8ξ2
+k+1(1 + γ2)κ2ℓ2(η0
+λ)2
+K2(b−c)
+ϕ2 = ξ2
+k+1
+4(1 + γ2)κ2(η0
+λ)2
+K2(b−c)
+ℓ2 + (1 + 1/γ2)
+
+1 −
+µ2η0
+2JK(a−c)
+
+−ξ2
+k + 4ℓΓℓ2(η0
+λ)2
+K2(b−c)
++ 2ℓ2η0
+λ
+K(b−2c)
++ 8ξ1
+k+1(1 + γ1)κ2ℓ2(η0
+λ)2
+K2(b−c)
+.
+(37)
+In order to achieve ϕ1 ≤0 and ϕ2 ≤0, we might let γ1 = γ2 = 4JK(a−c)/(µ2η0) −1, then
+(1 + 1/γ1)
+
+1 −
+µ2η0
+JK(a−c)
+
+≤1 −
+3µ2η0
+4JK(a−c)
+(1 + 1/γ2)
+
+1 −
+µ2η0
+2JK(a−c)
+
+≤1 −
+µ2η0
+4JK(a−c) .
+(38)
+For η0 ≤8J
+µ2 , we have µ2η0
+4J
+≤1
+2. Consider that ξ1
+k and ξ2
+k are non-increasing sequence, then ξ1
+k ≥ξ1
+k+1
+and ξ2
+k ≥ξ2
+k+1, we have
+ϕ1 ≤ξ1
+k
+
+1 +
+(η0
+λ)2ℓ2κ2J
+µ2η0K(2b−c−a) −
+3µ2η0
+4JK(a−c)
+
+−ξ1
+k + 2ℓΓℓ2(η0
+λ)2
+K2(b−c)
++
+ℓ2η0
+λ
+K(b−2c) + ξ2
+k
+8J(η0
+λ)2ℓ2κ2
+µ2η0K(2b−c−a) ≤0
+ϕ2 ≤ξ2
+k
+
+1 +
+(η0
+λ)2ℓ2κ2J
+µ2η0K(2b−c−a) −
+µ2η0
+4JK(a−c)
+
+−ξ2
+k + 4ℓΓℓ2(η0
+λ)2
+K2(b−c)
++ 2ℓ2η0
+λ
+K(b−2c) + ξ1
+k
+8J(η0
+λ)2ℓ2κ2
+µ2η0K(2b−c−a) ≤0
+If η0
+λ ≤1/(2ℓΓ) and η0/η0
+λ ≥6
+√
+2κ2J, for b ≥a and k > 1, then
+2ℓΓℓ2(η0
+λ)2
+K2(b−c)
+≤
+ℓ2η0
+λ
+K(b−2c) , 9(η0
+λ)2ℓ2κ2J
+µ2η0
+≤µ2η0
+8J .
+31980
+
+
+The inequalities of ϕ1, ϕ2 can be simplified as
+ϕ1 ≤ξ1
+k
+
+1 −
+53µ2η0
+72JK(a−c)
+
+−ξ1
+k +
+ℓ2η0
+λ
+K(b−2c) + ξ2
+k
+µ2η0
+9JK(a−c) ≤0
+(39)
+ϕ2 ≤ξ2
+k
+
+1 −
+17µ2η0
+72JK(a−c)
+
+−ξ2
+k + 2ℓ2η0
+λ
+K(b−2c) + ξ1
+k
+µ2η0
+9JK(a−c) ≤0
+(40)
+We might solve the above inequalities and properly set
+ξ1
+k =
+−
+53µ2η0
+72JK(a−c)
+2ℓ2η0
+λ
+K(b−2c) −
+ℓ2η0
+λ
+K(b−2c)
+µ2η0
+9JK(a−c)
+µ2η0
+9JK(a−c)
+µ2η0
+9JK(a−c) −
+17µ2η0
+72JK(a−c)
+53µ2η0
+72JK(a−c)
+=
+114ℓ2η0
+λ
+K(b−2c)
+837µ2η0
+72JK(a−c)
+= 10ℓ2η0
+λ
+µ2η0
+J
+K(b−a−c)
+ξ2
+k =
+−
+17µ2η0
+72JK(a−c)
+ℓ2η0
+λ
+K(b−2c) −
+2ℓ2η0
+λ
+K(b−2c)
+µ2η0
+9JK(a−c)
+µ2η0
+9JK(a−c)
+µ2η0
+9JK(a−c) −
+17µ2η0
+72JK(a−c)
+53µ2η0
+72JK(a−c)
+= 3ℓ2η0
+λ
+µ2η0
+J
+K(b−a−c)
+to guarantee that ϕ1 ≤0 and ϕ2 ≤0. Then the main inequality (35) can be estimated as
+E[Rk+1 | Fk, Ck] ≤Rk −
+ηλ
+2 −ℓΓη2
+λ −2ξ1
+k+1(1 + γ1)κ2η2
+λ −2ξ2
+k+1(1 + γ2)κ2η2
+λ
+
+∥∇Γα(λk)∥2
++ ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
++ ξ1
+k+1(1 + γ−1
+1 )α2η2
+uσ2
+2
+JB
++ ξ2
+k+1(1 + γ−1
+2 )η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+.
+If we set η0
+λ ≤1/(8ℓΓ), then ℓΓη2
+λ ≤ηλ
+8 . For b ≥a and k ≥1, if we set η0/η0
+λ ≥8
+√
+3κ2J
+ξ1
+k(1 + γ1)κ2ηλ ≤40(η0
+λ)2K(a−c)ℓ2κ2J2
+µ2
+2η2
+0KbK(b−a−c)
+= 40(η0
+λ)2ℓ2κ2J2
+µ2
+2η2
+0K(2b−2a) ≤1
+16
+ξ2
+k(1 + γ2)κ2ηλ ≤12(η0
+λ)2K(a−c)ℓ2κ2J2
+µ2
+2η2
+0KbK(b−a−c)
+= 12(η0
+λ)2ℓ2κ2J2
+µ2
+2η2
+0K(2b−2a) ≤1
+16.
+Then
+E[Rk+1 | Fk, Ck] ≤Rk −ηλ
+4 ∥∇Γα(λk)∥2 + ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
++ 8ξ1
+k+1
+7
+α2η2
+uσ2
+2
+JB
++ 3ξ2
+k+1
+4
+η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+.
+Telescoping the above inequality gives
+E
+∇Γα(˜λ)
+
+2
+= 1
+K
+K
+X
+k=1
+E
+h
+∥∇Γα(λk)∥2i
+≤
+4
+Kηλ
+ T
+X
+k=1
+E[Rk | Fk−1, Ck−1] −E[Rk+1 | Fk], Ck
+!
++
+4
+Kηλ
+K
+X
+k=1
+ 
+ℓΓη2
+λ
+2
+ σ2
+1 + 2α2σ2
+2
+
++ 8ξ1
+k+1
+7
+α2η2
+uσ2
+2
+JB
++ 3ξ2
+k+1
+4
+η2
+w
+ σ2
+1 + α2σ2
+2
+
+JB
+!
+≤4E[R1]Kb
+η0
+λK
++ 4Kb
+η0
+λ
+ℓΓ(η0
+λ)2  σ2
+1 + K2cσ2
+2
+
+2K2b
++ 4Kb
+η0
+λ
+ 
+80ℓ2η0η0
+λK2cK−2aσ2
+2
+7µ2BK(b−a−c)
++ 9ℓ2η0η0
+λK−2a  σ2
+1 + K2cσ2
+2
+
+4µ2BK(b−a−c)
+!
+.
+Recalling the result of Lemma 1 states the relation between the stationarity of the minimax problem and
+31981
+
+
+the original bilevel problem, we have
+E
+∇L(˜λ)
+
+2
+= 1
+K
+K
+X
+k=1
+E
+h
+∥∇L(λk)∥2i
+≤2
+K
+K
+X
+k=1
+
+E
+h
+∥∇L(λk) −∇Γα(λk)∥2i
++ E
+h
+∥∇Γα(λk)∥2i
+≤2
+α2 + 2
+K
+K
+X
+k=1
+E
+h
+∥∇Γα(λk)∥2i
+≤
+2
+K2c + 8E[R1]Kb
+η0
+λK
++ 8Kb
+η0
+λ
+ℓΓ(η0
+λ)2  σ2
+1 + K2cσ2
+2
+
+2K2b
++ 8Kb
+η0
+λ
+ 
+80ℓ2η0η0
+λK2cK−2aσ2
+2
+7µ2BK(b−a−c)
++ 9ℓ2η0η0
+λK−2a  σ2
+1 + K2cσ2
+2
+
+4µ2BK(b−a−c)
+!
+.
+Let c = 1/7, a = 4/7, and b = 5/7, we have
+E
+∇L(˜λ)
+
+2
+= 1
+K
+K
+X
+k=1
+E
+h
+∥∇L(λk)∥2i
+≤O
+
+1
+K2/7
+
++ O
+ E[R1]
+η0
+λK2/7
+
++ O
+(1 + ℓκη0)σ2
+1
+BK4/7
+
++ O
+(1 + ℓκη0)σ2
+2
+BK2/7
+
+.
+Note that the initial state R1 can be controlled by a constant which is independent with α:
+R1 = Γα(λ1) −Γα
+min + ξ1
+1δ1 + ξ1
+2r1
+= Γα(λ1) −Γα
+min + O
+
+Jκηλ
+0/η0
+
+∥w1 −wα
+∗(λ1)∥2 + ∥u1 −u∗(λ1)∥2
+(41)
+where
+Γα(λ1) −Γα
+min ≤Lα(λ1, wα
+∗(λ1), u∗(λ1)) −Lα(λ∗, wα
+∗(λ∗), u∗(λ∗))
+= L1(λ1, wα
+∗(λ1)) −L1(λ∗, wα
+∗(λ∗)) + α (L2(λ1, wα
+∗(λ1)) −L2(λ1, u∗(λ1)))
++ α (L2(λ∗, wα
+∗(λ∗)) −L2(λ∗, u∗(λ∗)))
+= L1(λ1, w∗(λ1)) −L1(λ∗, w∗(λ∗)) + L1(λ1, wα
+∗(λ1)) −L1(λ1, w∗(λ1))
++ L1(λ∗, w∗(λ∗)) −L1(λ∗, wα
+∗(λ∗)) + α (L2(λ1, wα
+∗(λ1)) −L2(λ1, u∗(λ1)))
++ α (L2(λ∗, wα
+∗(λ∗)) −L2(λ∗, u∗(λ∗)))
+≤L(λ1) −L(λ∗) + ℓ10 ∥wα
+∗(λ1) −w∗(λ1)∥+ ℓ10 ∥wα
+∗(λ∗) −w∗(λ∗)∥
++ αℓ21
+2 ∥wα
+∗(λ1) −u∗(λ1)∥2 + αℓ21
+2 ∥wα
+∗(λ∗) −u∗(λ∗)∥2
+≤L(λ1) −L(λ∗) + 2ℓ10C0
+α
++ 2αℓ21
+2
+C2
+0
+α2
+≤L(λ1) −L(λ∗) + 2ℓ10C0µ2
+ℓ11
++ ℓ21C2
+0µ2
+ℓ11
+= L(λ1) −L(λ∗) + O
+ κ2ℓ21
+
+,
+(42)
+where by definitions we know w∗(λ) = u∗(λ) and the first inequality follows from the gradient-Lipschitz
+of L2 and the Lipschitz continuity of L1 in w, and the second inequality uses Lemma 4. The proof is
+complete.
+31982

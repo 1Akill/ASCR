@@ -13,7 +13,7 @@ Read these first:
 - `../README.md`
 - `../docs/README.md`
 - `../docs/research_positioning_v1/paper_storyline_v1.md`
-- `../EXPERIMENT_LOG.md`
+- `../docs/experiments/EXPERIMENT_LOG.md`
 
 ## Repository Layout
 
@@ -24,7 +24,9 @@ DMGR/
 ├── scripts/                       # CLI entry points for preprocessing, sampling, evaluation
 ├── confs/                         # Training configs
 ├── experiments/                   # Canonical experiment registry and status
-├── docs/                          # Planning docs and a small number of retained local notes
+├── docs/                          # Migration pointer to the workspace-level documentation index
+├── papers/                        # Topic-organized local literature cache; PDFs ignored by Git
+├── vendor_patches/                # Reproducible patches for ignored third-party checkouts
 ├── tests/                         # Unit and CLI tests
 ├── requirements-medical.txt
 ├── requirements-torch-cu128.txt
@@ -65,8 +67,9 @@ example:
 python -m dmgr_medical.evaluation.generation --help
 ```
 
-See `docs/ARCHITECTURE.md` for module boundaries, `scripts/README.md` for a
-grouped CLI index, and `experiments/registry.csv` before reusing any result.
+See `../docs/engineering/ARCHITECTURE.md` for module boundaries, `scripts/README.md` for a
+grouped CLI index, `confs/README.md` for configuration lifecycle, and
+`experiments/registry.csv` before reusing any result.
 
 ## CBIS-DDSM Preprocessing
 
@@ -97,7 +100,7 @@ python scripts/generate_cbis_patches.py \
 
 The current research docs in `../docs/research_positioning_v1/` describe the
 active positioning, assumptions, and open questions. Experiment conclusions are
-merged into `../EXPERIMENT_LOG.md`.
+merged into `../docs/experiments/EXPERIMENT_LOG.md`.
 
 ## Core CLIs
 

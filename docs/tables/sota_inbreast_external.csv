@@ -1,0 +1,5 @@
+method,inbreast_cpm_mean,inbreast_cpm_std,mean_external_fp_per_patch,mean_external_fp_per_patch_std,evidence_note
+real_only,0.655784,0.089488,4.348041,1.235726,reference
+repaired_ascr,0.687647,0.054316,5.972371,0.576252,locked_external
+lefusion_15k,0.288039,0.065813,2.068866,0.617325,repeated_depth_2p5d
+gcdm_5k,0.505490,0.112246,4.974845,1.646200,last_finite_checkpoint

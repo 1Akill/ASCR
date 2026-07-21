@@ -1,0 +1,79 @@
+name: ascr_conditional_contrast_v1
+status: ready_to_run
+evaluation_scope: validation_only
+paper_evidence: false
+purpose: local_prior_conditioned_contrast_direction_screen
+base_protocol: /root/code/DMGR/confs/ascr_mechanism_ablation_v1.yml
+output_root: /root/autodl-tmp/dmgr-data/ascr-conditional-contrast-v1
+
+# Estimated once from the 256 accepted Local-prior samples used by the locked
+# ASCR pair pool. Contrast is measured in the model's [-1, 1] intensity scale.
+contrast_reference:
+  source: /root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000
+  n: 256
+  median: 0.342427
+  q10: 0.238190
+  q90: 0.497825
+
+trace:
+  count: 16
+  timesteps: [199, 150, 100, 50, 10, 0]
+  overrides:
+    overwrite: true
+    ascr_step_size: 0.20
+    ascr_trust_region_enabled: false
+    ascr_componentwise_topk: false
+    ascr_component_coverage_weight: 0.0
+    ascr_contrast_target: 0.28
+    ascr_contrast_conditioning_weight: 0.50
+    ascr_contrast_conditioning_min: 0.238190
+    ascr_contrast_conditioning_max: 0.497825
+
+screen:
+  count: 66
+  candidates:
+    rect_step_020:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.0
+      ascr_contrast_target: 0.28
+      ascr_contrast_conditioning_weight: 0.0
+    rect_conditional_contrast_025:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.0
+      ascr_contrast_target: 0.28
+      ascr_contrast_conditioning_weight: 0.25
+      ascr_contrast_conditioning_min: 0.238190
+      ascr_contrast_conditioning_max: 0.497825
+    rect_conditional_contrast_050:
+      ascr_step_size: 0.20
+      ascr_step_schedule: constant
+      ascr_trust_region_enabled: false
+      ascr_componentwise_topk: false
+      ascr_component_coverage_weight: 0.0
+      ascr_contrast_target: 0.28
+      ascr_contrast_conditioning_weight: 0.50
+      ascr_contrast_conditioning_min: 0.238190
+      ascr_contrast_conditioning_max: 0.497825
+
+quality_gate:
+  reference_group: global_local_no_grad
+  current_group: ascr
+  maximum_edge_mae_delta: 0.0005
+  minimum_ssim_delta: -0.002
+  maximum_background_mae_delta: 0.00015
+  require_exact_outside_support: true
+  require_highpass_shift_no_worse_than_current: true
+  minimum_signal_ratio_vs_no_grad: 0.8
+  maximum_signal_ratio_vs_no_grad: 1.2
+
+# Use the formal training length for screening. The previous 200-step gate
+# produced a ranking reversal at 800 steps for component coverage.
+diagnostic_downstream:
+  model_seed: 9201
+  steps: 800

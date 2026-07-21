@@ -1,0 +1,102 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf identifies an augmentation-induced image property whose change predicts false-positive reduction while preserving true-lesion detections on both CBIS-DDSM and INbreast.",
+        "main_pattern": "targeted_self_supervised_objective",
+        "sub_pattern": "C17 (Design a Property-Targeting Pretext Objective)",
+        "tactical_failure_mode_quoted": "Drawn from a moderate Reject sample (n=6), the recurring shape is sourcing the pairing/alignment signal by composing two already-published components and presenting the composition itself as the contribution. These papers never re-derive why this pairing geometry uniquely encodes the property or provide an operational definition, direct probe, isolating ablation, and nearest pair-construction comparisons.",
+        "reject_lessons_evaluated": [
+          {"lesson_quoted": "Concatenating a frozen off-the-shelf predictor's output as an extra input channel injects no novel insight — it reads as combining two published systems regardless of the accuracy gain.", "candidate_match": "no", "reasoning": "The core_mechanism jointly trains a new relational margin through the generator conditioning path and detector rather than concatenating a frozen predictor output."},
+          {"lesson_quoted": "Claiming a representation is 'disentangled' or property-specific without an operational definition, a direct probe, or an isolating ablation leaves the central claim ungrounded and unverifiable.", "candidate_match": "no", "reasoning": "The candidate operationally defines A, directly measures it, and isolates it with annulus-permuted and L_pair-only controls."},
+          {"lesson_quoted": "Following reconstruction pretraining with a stock nearest-neighbor contrastive pass reads as stacking existing techniques unless you show the new stage reorganizes signal that could not otherwise arise.", "candidate_match": "no", "reasoning": "No sequential reconstruction-plus-stock-nearest-neighbor pipeline appears; A is embedded in end-to-end paired ASCR training."},
+          {"lesson_quoted": "A hard-pair construction strategy that closely recombines existing mixup/contrastive recipes collapses to 'incremental' the moment the nearest pair-construction baselines are missing from the comparison.", "candidate_match": "no", "reasoning": "The intervention uses same-seed mask-preserving generator counterfactuals and an explicitly new lesion–parenchyma margin rather than a mixup or hard-pair recipe."},
+          {"lesson_quoted": "Coupling a published clustering head to a published mutual-information objective via a feedback regularizer is judged a careful combination, not a contribution, when neither component nor the coupling is itself new.", "candidate_match": "no", "reasoning": "The candidate contains neither a clustering head nor a mutual-information objective."},
+          {"lesson_quoted": "Gains attributed to a new alignment component evaporate under scrutiny when the ablation suite never isolates that component from the borrowed backbone.", "candidate_match": "no", "reasoning": "The negative control breaks lesion–context correspondence while preserving marginals, and the positive control isolates L_pair across five backbones."}
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier leaf shows that the sensitivity–false-positive separation remains non-inferior across detector backbones rather than depending on one architecture's feature geometry.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions. Other recurring failures are circularity, merely confirmatory findings, scope-claim mismatch, and engineering assembly without an isolating insight.",
+        "reject_lessons_evaluated": [
+          {"lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.", "candidate_match": "no", "reasoning": "The audit estimates a previously unmeasured cross-backbone link between A and FP/image under CPM non-inferiority rather than merely re-reporting known false positives."},
+          {"lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.", "candidate_match": "no", "reasoning": "Training interventions are synthetic, but all reported CPM and FP/image outcomes are measured on untouched real CBIS-DDSM and INbreast test images."},
+          {"lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.", "candidate_match": "no", "reasoning": "Radiologist masks provide an oracle independent of the evaluated detector, while A is tested through downstream outcomes rather than treated as its own proof."},
+          {"lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.", "candidate_match": "no", "reasoning": "The detectors do not judge one another; fixed masks and prespecified CPM and FP/image computations score them."},
+          {"lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.", "candidate_match": "no", "reasoning": "Claims are bounded to mammography detection on two named datasets and five backbones, and the controlled variable A supplies the isolating insight."}
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier leaf distinguishes a causal ASCR effect from a dataset- or seed-specific association using paired interventions on the generated training examples.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions. Other recurring failures are circularity, merely confirmatory findings, scope-claim mismatch, and engineering assembly without an isolating insight.",
+        "reject_lessons_evaluated": [
+          {"lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.", "candidate_match": "no", "reasoning": "The paired intervention is designed to reveal whether a new representation variable causally tracks false-positive reduction, not to reconfirm a documented shortcut."},
+          {"lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.", "candidate_match": "no", "reasoning": "The intervention is applied during training and its consequence is evaluated on untouched real images from two datasets."},
+          {"lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.", "candidate_match": "no", "reasoning": "The load-bearing property has an explicit mathematical definition and must predict independent downstream CPM and FP/image outcomes."},
+          {"lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.", "candidate_match": "no", "reasoning": "The independent radiologist lesion masks and fixed evaluation code replace any model-consensus oracle."},
+          {"lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.", "candidate_match": "no", "reasoning": "The claim is explicitly limited to ASCR mammography false positives across two datasets, five seeds, and five backbones."}
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "All three entries avoid their cards' documented Reject shapes. The anchor gap is protected most directly against the lesson 'Gains attributed to a new alignment component evaporate under scrutiny when the ablation suite never isolates that component from the borrowed backbone' by the annulus-permuted and L_pair-only controls; both diagnostic gaps use independent masks and real-image test outcomes."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf identifies an augmentation-induced image property whose change predicts false-positive reduction while preserving true-lesion detections on both CBIS-DDSM and INbreast.",
+        "sub_pattern": "C17 (Design a Property-Targeting Pretext Objective)",
+        "tactical_pattern_quoted": "The shared move is to re-engineer the pairing/alignment geometry of a similarity/contrastive objective so that the targeted structural property is the only thing whose encoding minimizes the loss. The decisive act is replacing or inverting a default geometric primitive so the property is written directly into representation space.",
+        "instantiation_in_core_mechanism": "The mechanism constructs same-source x_low/x_base pairs and replaces generic similarity with A = cos(l,p)_low - cos(l,p)_base inside the margin loss L_pair = max(0, A + delta), whose gradients jointly update generator and detector.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier leaf shows that the sensitivity–false-positive separation remains non-inferior across detector backbones rather than depending on one architecture's feature geometry.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result. The load-bearing artifact is the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "The cross-backbone leg independently varies encoder geometry while holding pair construction, delta, lambda, thresholds, evaluation code, datasets, and intervention fixed, with radiologist masks as the independent oracle and FP/image plus CPM divergence as the result.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier leaf distinguishes a causal ASCR effect from a dataset- or seed-specific association using paired interventions on the generated training examples.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result. The load-bearing artifact is the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "The causal leg compares same-source pairs against mask- and histogram-matched cross-patient annulus permutations that break only lesion–context correspondence, then evaluates downstream detections with independent radiologist masks over both datasets and five seeds.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The anchor performs C17's distinctive pairing-geometry substitution through A and L_pair, while both C02 entries name and independently vary one confound with an external oracle and downstream divergence measures."
+  },
+  "anti_pattern_check": {
+    "composition_set": ["targeted_self_supervised_objective", "controlled_diagnostic_design"],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "arxiv:2604.10702v4",
+    "threat_source": "collision_hits",
+    "subsumption_argument": "This paper already performs a cross-backbone medical-imaging mechanism analysis with factorial ablations, cross-cohort validation, and counterfactual analysis, so the candidate cannot claim that cross-backbone controlled mechanism auditing is itself novel. It does not subsume the candidate's exact mechanism because it studies modality gating in prostate MRI rather than mask-preserving same-source mammography augmentation pairs, a lesion–parenchyma attraction margin, or CPM-constrained false-positive reduction.",
+    "addressable_via": "Add arxiv:2604.10702v4 to differentiation_from_lit and narrow the cross-backbone claim to the new A-mediated paired-ASCR intervention rather than the generic audit design."
+  },
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "The gap_closure rejection checks are clear, including the C17 lesson 'Gains attributed to a new alignment component evaporate under scrutiny when the ablation suite never isolates that component from the borrowed backbone,' because the candidate supplies both negative and positive controls; all recipe_application_check entries are applied and no anti-pattern composition matches. However, paper_pointed_threat.subsumption_argument shows that arxiv:2604.10702v4 already occupies generic cross-backbone counterfactual mechanism auditing, so the literature differentiation needs a targeted revision even though there is no exact-mechanism overlap.",
+  "revision_targets": [
+    {
+      "scope": "tactical",
+      "field": "differentiation_from_lit",
+      "issue": "paper_pointed_threat: arxiv:2604.10702v4 already demonstrates cross-backbone medical-imaging mechanism analysis with counterfactual and factorial controls.",
+      "fix_direction": "Add arxiv:2604.10702v4 as a closest methodological adjacent and state that its object is modality-gating behavior in prostate MRI, whereas this candidate intervenes on same-source mammography augmentation geometry through A and tests FP/image under dataset-wise CPM non-inferiority; avoid claiming novelty for cross-backbone auditing alone."
+    }
+  ]
+}

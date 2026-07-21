@@ -1,0 +1,228 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method determines whether a synthetic positive's improvement in lesion sensitivity at a stringent low-false-positive operating point is accompanied by an unacceptable increase in the extreme normal-score tail after the representation is retrained.",
+        "main_pattern": "architectural_operator_substitution",
+        "sub_pattern": "C30 (Substitute the Operator or Representation)",
+        "tactical_failure_mode_quoted": "The dominant failure is substituting curvature for a recognized cheaper proxy — a fixed Hessian approximation, an incrementally-maintained sketch, a continuous-ODE reformulation, or a standard NTK-style preconditioner — and applying it to a new but narrow setting, so the work reads as an incremental re-skin of a known technique rather than a new spectral insight. A second, deeper failure is letting the spectral-preservation claim rest on an unproven ansatz or on a positive-definiteness result borrowed from a simpler regime that does not actually transfer to the composite/operator-mixed object; when the linchpin assumption is only empirically motivated, every downstream theorem collapses with it.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Restructuring a known cheap curvature proxy into a drop-in first-order update reads as incremental unless you isolate and prove the specific spectral quantity it uniquely preserves.",
+            "candidate_match": "no",
+            "reasoning": "core_mechanism identifies preservation of the terminal response and Q-ordering margin as the spectral obligation and proposes a finite-horizon perturbation bound rather than presenting the surrogate as cheapness alone."
+          },
+          {
+            "lesson_quoted": "A spectral-equivalence ansatz that is empirically suggestive but formally unproven becomes a single point of failure that collapses every theorem built on top of it.",
+            "candidate_match": "borderline",
+            "reasoning": "core_mechanism states the ordering bound in terms of epsilon_U and epsilon_H but does not yet define a computable upper bound for true-curvature error or the nonlinear remainder connecting the linearized response to actual H-epoch retraining."
+          },
+          {
+            "lesson_quoted": "Maintaining a curvature surrogate by incremental low-rank updates is not novel on its own, and a regret/convergence analysis that ignores the drift between the surrogate and the true low-rank object yields an unsound guarantee.",
+            "candidate_match": "no",
+            "reasoning": "The surrogate is rebuilt at multiple saved checkpoints and the proposed certificate explicitly includes per-checkpoint curvature error epsilon_H, so trajectory drift is not simply omitted even though its bound needs specification."
+          },
+          {
+            "lesson_quoted": "Proving a conditioning-decoupling or depth-acceleration result only under a contrived regime (width-1 hidden layers, a single fixed response-function form) makes the advance read as an artifact of the restrictive assumption.",
+            "candidate_match": "no",
+            "reasoning": "The proposed claim concerns finite-horizon ordering preservation for a full detector backbone and head, not conditioning or depth acceleration in a width-1 or single-response toy regime."
+          },
+          {
+            "lesson_quoted": "Reformulating a discrete update rule as a continuous ODE solved by an adaptive integrator is a recognized equivalence; absent a strong baseline and a clearly removed bottleneck, it reads as a re-skin rather than a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The recurrence is a checkpoint-indexed curvature response propagator rather than a continuous-ODE reformulation, and its target bottleneck and full-retraining oracle are explicit."
+          },
+          {
+            "lesson_quoted": "Extending an established NTK convergence template to a different optimizer without strong motivation or any in-submission experiments reads as a straightforward exercise, not a conceptual advance.",
+            "candidate_match": "no",
+            "reasoning": "The proposal does not extend an NTK convergence template and specifies both candidate-specific retraining interventions and downstream detector experiments."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved frontier method establishes candidate utility using only patient-disjoint partitions of the available training cohort while preserving an untouched patient-level test set and avoiding direct held-out downstream policy selection.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper: taking an established attribution, decomposition, or estimation tool and pointing it at a new input granularity, a new architecture, or a new domain without re-deriving why the resulting scores are faithful to the model. These papers supply the computation but not the justification — no causal validation that the identified components actually drive behavior (only correlation), no axiomatic or soundness argument for why the proposed definition is the 'real' importance, and no confound control, so a reviewer can point to a methodological artifact (a computation-granularity difference, a degenerate zero baseline, an off-manifold perturbation) that explains the result instead.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The unit is an individual labeled synthetic positive and the proposal validates its approximated parameter response against actual candidate-specific retraining rather than applying an attribution tool at an arbitrary coarser granularity."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "no",
+            "reasoning": "The candidate contrasts its trajectory response with fixed-representation and local-influence families and includes full-retraining, LiBaGS, NTIS, plausibility, and random-selection comparisons."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "no",
+            "reasoning": "Q_j is tied directly to post-intervention changes in low-FP sensitivity and normal-tail CVaR, and actual candidate-specific retraining is the independent causal oracle."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "no",
+            "reasoning": "The proposal tests response-vector error and ranking agreement against actual retraining and uses matched diagnostics, so its central evidence is not only a granularity or zero-baseline contrast."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "The method is neither a suppression nor a privacy guarantee, and its selection objective and patient-level data separation are explicitly specified."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "D_j and Q_j provide one unifying counterfactual object, with candidate-specific retraining and a matched fixed-versus-retrained diagnostic as decisive tests."
+          }
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier method establishes that rankings from average accuracy, calibration, plausibility, or dataset-level utility remain valid for the rare normal cases that determine a stringent false-positive operating point.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The proposed headline is a previously unmeasured selector rank reversal at 0.25 false positives per image despite matched average metrics, not merely the generic fact that averages can hide tails."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The controlled strata are certified by patient-disjoint real assessment folds and the selected subsets are finally retrained and evaluated on an untouched patient-level test set."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The target metrics are preregistered clinical-operating quantities and the oracle is actual retraining on patient-disjoint data rather than the proposed trajectory score itself."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "No model-consensus oracle is used; labels, patient partitions, and full retraining determine the diagnostic outcomes."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "The claim is explicitly scoped to synthetic lesion augmentation on CBIS-DDSM and isolates rare-normal tail burden while holding average accuracy, calibration, and plausibility fixed."
+          }
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier paper tests whether synthetic-sample utility must be inferred from outputs of a predictor or representation fixed before the selected samples are used for retraining.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The dominant failure is substituting one selection rule for another that performs better empirically while omitting the theorem that explains when and why it wins — reviewers read this as a straightforward engineering combination without structural insight, even when the empirical gains are real. A second shape is pivoting an assumption the community regards as a reasonable modeling choice rather than a genuine restriction (removing an anchor or a repeated-query requirement that practitioners consider natural, or predicting an unmotivated quantity), which leaves both motivation and novelty in doubt.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.",
+            "candidate_match": "borderline",
+            "reasoning": "The proposal offers an ordering-preservation theorem for the trajectory surrogate but does not yet state conditions under which the pivoted Q-based rule strictly outperforms the fixed-output selection rule it replaces."
+          },
+          {
+            "lesson_quoted": "Pivoting an assumption the community treats as a reasonable modeling choice — rather than first proving it a genuine restriction — leaves both motivation and novelty in doubt.",
+            "candidate_match": "no",
+            "reasoning": "The matched fixed-versus-retrained diagnostic directly tests whether fixed-output rankings reverse after representation movement at the target operating point."
+          },
+          {
+            "lesson_quoted": "A re-derived guarantee whose binding constant is dataset-dependent and cannot be controlled by the practitioner is vacuous in the worst case and fails to convince.",
+            "candidate_match": "borderline",
+            "reasoning": "The certificate depends on epsilon_H, epsilon_U, product norms, and Lipschitz conversion, but core_mechanism does not yet show that all of these are observable, upper-bounded, and non-vacuous before candidate ranking."
+          },
+          {
+            "lesson_quoted": "Building the entire analysis on a regularity condition (such as continuity or a Lipschitz bound) that the selection mechanism provably violates contradicts and undermines the formal claims.",
+            "candidate_match": "no",
+            "reasoning": "The proposal invokes a Lipschitz conversion but does not posit continuity of the discrete selector itself, and no stated condition is visibly contradicted by the ranking rule."
+          },
+          {
+            "lesson_quoted": "Improving a bound by a marginal factor with no matching lower bound fails to demonstrate that the improvement is significant or near-optimal enough to clear the bar.",
+            "candidate_match": "no",
+            "reasoning": "The proposed certificate targets preserved ordering and a fixed-versus-retrained rank reversal rather than a marginal tightening of an existing bound."
+          },
+          {
+            "lesson_quoted": "Unlocking a new capability by violating an assumption while ignoring a protective property it guarded — detectability, validity, identifiability — invites rejection on the overlooked side effect rather than the headline result.",
+            "candidate_match": "no",
+            "reasoning": "The pivot explicitly preserves patient-level separation, penalizes extreme normal-tail harm, and validates the approximate response against actual retraining, so the principal protected validity properties are addressed."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The C30 architectural_operator_substitution entry drives the aggregate because the quoted spectral-equivalence lesson is borderline: epsilon_H and the nonlinear trajectory remainder are named but not made computably certifiable. The C11 assumption_audit_and_pivot entry is also borderline under the quoted heuristic-substitution and uncontrollable-constant lessons because the current theorem preserves surrogate ordering without yet proving when the pivot beats the fixed-output rule."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method determines whether a synthetic positive's improvement in lesion sensitivity at a stringent low-false-positive operating point is accompanied by an unacceptable increase in the extreme normal-score tail after the representation is retrained.",
+        "sub_pattern": "C30 (Substitute the Operator or Representation)",
+        "tactical_pattern_quoted": "This cluster treats the second-order/curvature object of the *training dynamics* — the Hessian, Gauss-Newton matrix, limiting NTK/linearized kernel, Fisher/natural-gradient metric, or gradient-flow vector field — as the operator to substitute or reshape, then discharges a spectral proof obligation.",
+        "instantiation_in_core_mechanism": "core_mechanism substitutes checkpoint-wise rank-r secant curvature operators for repeated retraining, propagates D_j through their spectra, and states a finite-horizon spectral error bound whose induced Q margin certifies preserved pair orderings.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier method establishes candidate utility using only patient-disjoint partitions of the available training cohort while preserving an untouched patient-level test set and avoiding direct held-out downstream policy selection.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "This cluster recasts an opaque transparency question about an already-trained model or dataset — which feature/datum/internal component is responsible, how uncertain a prediction is, what a hidden representation encodes — as a concrete measurement over a well-studied object: a manifold-constrained counterfactual optimization, a submodular subset selection, an expectation/estimator over marginal statistics, an additive decomposition into a (often sparse) basis, or an influence/Shapley score accumulated along the optimization trajectory. Fidelity is finally certified either by a causal intervention that flips model behavior when the identified object is perturbed, or by a soundness/optimality proof, rather than by the visual plausibility of the produced explanation.",
+        "instantiation_in_core_mechanism": "core_mechanism turns each synthetic datum's utility into the patient-cross-fitted counterfactual Q_j measurement and certifies it against actual candidate-specific full-retraining interventions on preregistered score deciles.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier method establishes that rankings from average accuracy, calibration, plausibility, or dataset-level utility remain valid for the rare normal cases that determine a stringent false-positive operating point.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score. The load-bearing artifact is always the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "core_mechanism constructs candidate strata matched on average accuracy, calibration, and plausibility while varying rare-normal tail burden, then uses patient-disjoint full retraining as the independent oracle for the rank divergence.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier paper tests whether synthetic-sample utility must be inferred from outputs of a predictor or representation fixed before the selected samples are used for retraining.",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "Every paper here centers on a selection / acquisition / query rule — which instance to keep, which candidate to query, which subset to retain, which component to route to, or when to stop buying information — and pivots the single assumption baked into that rule's criterion or its required structure (a fixed trial count implying linear cost, greedy residual minimization, mean-based centroid selection, a privileged anchor element present in every query, proximity-to-a-reference-distribution as a quality proxy, deterministic always-pick-the-global-best). The invariant deliverable is a re-derived performance certificate for the pivoted rule: a regret bound, competitive ratio, generalization error, approximation ratio, or privacy/resource budget, shown to match or strictly beat the pre-pivot baseline.",
+        "instantiation_in_core_mechanism": "core_mechanism replaces static fixed-output selection with a budgeted lower-confidence-bound rule over counterfactual Q_j and supplies a spectral ordering certificate, while the matched diagnostic tests the fixed-representation assumption by replacing D_j with a fixed-checkpoint response.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "All four cluster-specific moves are present in core_mechanism: C30 substitutes and spectrally certifies a training-dynamics operator, C00 defines and intervention-validates a per-datum counterfactual measurement, C02 isolates tail burden with an independent retraining oracle, and C11 pivots the budgeted selection rule and attaches a certificate. The weaknesses concern completeness and non-vacuity of the certificate, not bypass of the cited tactics."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "architectural_operator_substitution",
+      "reframe_as_solvable_object",
+      "controlled_diagnostic_design",
+      "assumption_audit_and_pivot"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "None of the three reject-favored compositions matches because heterogeneous_decomposition is absent from the set of main_pattern values."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "arxiv:2606.19817v1",
+    "threat_source": "lit_table",
+    "subsumption_argument": "CCDM is the sharpest competing paper because it already claims a pre-computable, training-free metric for synthetic object-detection data and reports perfect rank correlation with downstream YOLOv8 performance in its evaluated setting; that result directly challenges the necessity of a multi-checkpoint curvature propagator for predicting augmentation utility. It does not exactly subsume this candidate because the retrieved record describes dataset-level composition matching rather than candidate-level post-retraining responses, does not jointly target lesion sensitivity at 0.25 false positives per image and extreme normal-score CVaR, and supplies no spectral pair-order certificate, but the candidate stands or falls on demonstrating that those distinctions cause a measurable ranking advantage rather than merely add machinery.",
+    "addressable_via": "Add CCDM's composition-match proxy to core_mechanism_steps as a direct candidate-ranking baseline and require the matched tail diagnostic to show where its ranking diverges from full-retraining Q_j."
+  },
+  "verdict": "revise",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "No hard-floor condition fires: no Reject lesson is marked yes, recipe_application_check is applied, the anti-pattern composition is null, and arxiv:2606.19817v1 is a competing rather than exact-mechanism overlap. Revision is required because the C30 lesson 'A spectral-equivalence ansatz that is empirically suggestive but formally unproven becomes a single point of failure that collapses every theorem built on top of it.' is borderline at the load-bearing certificate, the C11 entry is borderline on whether the pivoted rule provably beats the fixed-output baseline with controllable constants, and the CCDM subsumption argument identifies an addressable direct baseline omitted from core_mechanism_steps.",
+  "revision_targets": [
+    {
+      "scope": "tactical",
+      "field": "core_mechanism",
+      "issue": "gap_closure_reject_check marks the C30 spectral-equivalence lesson and the C11 uncontrollable-constant and heuristic-substitution lessons borderline because epsilon_H and the nonlinear response remainder are not computably bounded and the certificate does not state when Q-based selection beats the fixed-output rule.",
+      "fix_direction": "Define train-fold-computable upper bounds for curvature drift, omitted-subspace error, and the nonlinear Taylor remainder; state the non-vacuity condition under which their induced Q interval preserves ordering; and add a formal regime statement showing that when representation-motion error exceeds that interval, any fixed-checkpoint selector can reverse an ordering that the trajectory rule preserves."
+    },
+    {
+      "scope": "tactical",
+      "field": "core_mechanism_steps",
+      "issue": "paper_pointed_threat identifies arxiv:2606.19817v1 as an addressable competitor that already reports a training-free synthetic object-detection utility proxy with perfect downstream rank correlation in one setting.",
+      "fix_direction": "Insert CCDM's composition-match proxy as a named direct baseline in the patient-cross-fitted candidate-ranking and matched-tail diagnostic steps, and require reporting whether its apparent dataset-level correlation survives candidate-level low-FP and normal-tail full-retraining evaluation."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+name: representation_sign_recovery_v1
+status: implementation_ready
+scope:
+  dataset: CBIS-DDSM
+  outcome_data: train_only
+  architecture: small_cnn
+  frozen_cbis_test_used: false
+  cbis_validation_used: false
+  inbreast_used: false
+candidate:
+  manifest: /root/autodl-tmp/dmgr-data/synthetic/clean_manifests/ascr_v7a_n128_clean_manifest.csv
+  manifest_sha256: 6dfd9df2deab01228bca2999031d8613dc4cafee5840572b9e605a08dd42843f
+  selection_rule: preregistered_before_response_stratified_by_density_pathology_and_bbox_area
+  ids:
+    - sample_00012
+    - sample_00034
+    - sample_00014
+    - sample_00002
+    - sample_00000
+    - sample_00024
+    - sample_00016
+    - sample_00042
+    - sample_00019
+    - sample_00058
+    - sample_00037
+    - sample_00054
+cross_fitting:
+  folds: 2
+  patient_disjoint: true
+  assignment_seed: 7319
+base_probe:
+  steps: 200
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  model_seed: 9401
+  sampler_seed: 9501
+  augmentation_seed: 9601
+  checkpoints: [40, 80, 120, 160, 200]
+intervention:
+  updates: 20
+  batch_positive: 32
+  batch_negative: 32
+  candidate_dose_per_update: 1
+  candidate_slot: 0
+  matched_control: preregistered_real_positive_sequence
+  sequence_seed: 9701
+  augmentation_seed: 9801
+estimators:
+  - classifier_head_ntis_v1
+  - last_conv_unroll_1
+  - last_conv_unroll_5
+  - tracin_cp_last_conv
+objectives:
+  lesion: heldout_train_positive_softplus_margin_at_normal_score_quantile_0.90
+  normal_tail: heldout_train_normal_score_cvar_0.90
+  normal_tail_fraction: 0.10
+gate:
+  minimum_stable_pareto_safe: 2
+  minimum_coordinate_spearman: 0.50
+  minimum_mean_gain_over_classifier_head: 0.20
+  maximum_permuted_mean_correlation: 0.10
+  permutation_repeats: 256
+  permutation_seed: 9901
+  require_nonzero_last_conv_displacement: true
+notes:
+  - Candidate and matched-control branches clone identical model and AdamW state.
+  - Every intervention batch contains exactly 32 positives and 32 negatives.
+  - This diagnostic cannot authorize CBIS validation, frozen-test, or INbreast evaluation.
+  - Full TSUS curvature estimation remains out of scope until this gate passes.

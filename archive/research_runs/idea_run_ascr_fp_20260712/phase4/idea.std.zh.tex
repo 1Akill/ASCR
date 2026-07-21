@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{反事实配对分离合成病灶敏感性与乳腺摄影假阳性}
+\textbf{方法名称：} Paired Attraction-Constrained ASCR (Paired-ASCR)
+\section*{研究动机}
+合成图像能让乳腺摄影检测器看到更多病灶样本，但也可能教会模型一条错误捷径：生成病灶在特征空间中过度接近其周围的正常腺体组织。这种捷径可能保住敏感性，却增加假阳性。现在缺少的关键证据是，直接改变病灶---腺体关系，是否会随之改变假阳性。
+
+近期工作已经分析跨架构的假阳性机制、增加后处理精修头，或编码病灶形状与拓扑，但没有在固定源图像、病灶 mask、随机种子和远端解剖结构的前提下，只改变局部病灶---背景关系。CBIS-DDSM 与 INbreast 的公开标注、可控生成器和常规检测器 feature hook，使这种受控比较现在可以落地。
+
+Paired-ASCR 生成两张严格配对的合成乳腺图，并在检测器内部计算病灶---腺体吸引边际 A。训练目标把 A 压低，再检验 FP/image 是否下降，同时要求每个数据集的 Competition Performance Metric (CPM) 均保持非劣。若该方向跨 backbone 成立，并在跨患者置换环带后消失，就能据此围绕检测器相关机制设计增强，而不再只看图像是否逼真。
+\section*{方法}
+\subsection*{背景}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item 把两个数据集整理成同一张记录表，字段包括 dataset、\(patient_{id}\)、\(image_{id}\)、投照位、乳房侧别、图像、\(lesion_{id}\)、诊断标签和二值病灶 mask。以患者为单位按 70\%/10\%/20\% 划分训练集、验证集和测试集，并在每个数据集内保持良恶性比例；同一患者的全部图像只能进入一个分区，同时保存随机 seed 和文件清单。随后检查 \(patient_{id}\) 不跨分区、每个 mask 非空且完全落在对应图像内，后续步骤只读取这份固定清单。
+\par\emph{为什么：} 所有方法必须看到完全相同的患者，比较才公平。
+\end{enumerate}
+\subsection*{M1 反事实配对构造器}
+\emph{构造带 provenance 的配对，只改变局部病灶---背景吸引关系。}
+\begin{enumerate}[leftmargin=*,start=2]
+  \item 对每个训练样本调用同一个 ASCR 生成器两次，固定源图像、病灶 mask、随机 seed、诊断条件、checkpoint 和全部采样器状态。普通 ASCR 路径生成 \(x_{base}\)，边界条件路径生成 \(x_{low}\)。【作者需决定：明确生成 \(x_{low}\) 的边界条件操作、输入条件张量及干预强度参数。】把病灶 mask 在图像坐标中向外膨胀 8 像素，只允许膨胀区域内发生变化，区域外像素必须逐值复制源图像。为图像对保存 source \(image_{id}\)、\(lesion_{id}\)、seed、checkpoint 与 mask 哈希、分支名称和可编辑区域 mask；若固定字段不一致或远端像素发生改变，就丢弃该图像对。
+\par\emph{为什么：} 一对图像之间只能改变局部病灶---背景关系。
+\end{enumerate}
+\subsection*{M2 吸引约束训练}
+\emph{测量 A，并让配对损失回传至生成器与检测器。}
+\begin{enumerate}[leftmargin=*,start=3]
+  \item 在每个检测器预测头之前的最后一张空间特征图上注册 forward hook。把病灶 mask 及其向外膨胀 8 像素的区域缩放到特征图的高和宽；病灶区取缩放后的 mask，环带区取膨胀区减去病灶区。对每个区域内各通道特征做掩膜全局平均池化，得到病灶向量 l 和环带向量 p，并用 \(\epsilon =10^{-8}\) 防止空区域或分母过小，再把两个向量归一化到单位长度。分别处理 \(x_{base}\) 和 \(x_{low}\)，按照本步骤所列定义，用两者余弦相似度的变化计算吸引边际 A，再用边际 \(\delta \) 计算铰链损失 \(L_{pair}\)。多病灶图像逐个病灶计算并在图像内取平均，同时保存每个病灶的 A、区域大小和损失。
+\noindent\emph{吸引边际 A 比较同一配对中病灶与环带特征的相似度变化。}
+\par\noindent{\small\ttfamily [eq~1, raw LaTeX, not typeset] A=\textbackslash\{\}cos(\textbackslash\{\}ell,p)\_\{\textbackslash\{\}mathrm\{low\}\}-\textbackslash\{\}cos(\textbackslash\{\}ell,p)\_\{\textbackslash\{\}mathrm\{base\}\}}
+\noindent\emph{铰链损失把 A 推到固定负边际 \(- \delta \) 以下。}
+\par\noindent{\small\ttfamily [eq~2, raw LaTeX, not typeset] L\_\{\textbackslash\{\}mathrm\{pair\}\}=\textbackslash\{\}max(0,A+\textbackslash\{\}delta)}
+\par\emph{为什么：} A 把所假设的捷径变成一个可测量、可训练的变量。
+  \item 每个 minibatch 只装入 provenance key 相同的 \(x_{base}/x_{low}\) 图像对。对两张图及其 mask 使用完全相同的随机裁剪、翻转、旋转等几何变换；若改变亮度或对比度，两张图也必须复用同一组采样参数。在普通 ASCR 目标上加入 \(\lambda \) 倍的 \(L_{pair}\)，并让梯度同时传入检测器和生成器的条件路径。普通 ASCR、paired-ASCR 与各对照必须使用相同的 minibatch 清单、增强抽样、训练 epoch、优化器类型、学习率计划和初始化 seed。分别记录普通损失、配对损失以及生成器和检测器的梯度范数，以便发现梯度未能传递的情况。
+\noindent\emph{配对目标联合更新生成器条件路径与检测器参数。}
+\par\noindent{\small\ttfamily [eq~3, raw LaTeX, not typeset] L=L\_\{\textbackslash\{\}mathrm\{ASCR\}\}+\textbackslash\{\}lambda L\_\{\textbackslash\{\}mathrm\{pair\}\}}
+\par\emph{为什么：} 干预必须改变整幅图像的检测结果，而不只是一个诊断分数。
+  \item 在固定的 CBIS-DDSM 验证集上，组合测试 \(\delta \in {0.01,0.05,0.10,0.20}\) 与 \(\lambda \in {0.01,0.05,0.10,0.50,1.00}\)。以患者为单位重采样 10,000 次，计算相对普通 ASCR 的竞争性能指标(Competition Performance Metric, CPM)差值及其 95\% 置信区间。只保留下界高于 \(- 0.02\) 的配置，从中选择每幅图像假阳性数(false positives per image, FP/image)下降最多者；若并列，先选择平均 A 更负者，再选择 \(\lambda \) 更小者。保存完整搜索表、决胜过程和最终 \(\delta \)、\(\lambda \) 到锁定配置文件，之后不再重新调参。
+\par\emph{为什么：} 统一配置可避免针对每个数据集反复调参直到结果有利。
+\end{enumerate}
+\subsection*{M3 反事实吸引审计}
+\emph{检验跨 backbone 结果、断开对应关系的对照以及 \(A\to FP/image\) 关系。}
+\begin{enumerate}[leftmargin=*,start=6]
+  \item 用统一 adapter 加载五个预训练检测 backbone，并让每个模型都暴露 第3步（在每个检测器预测头之前的最后\(\dots \)） 使用的最后一张特征图。【作者需决定：列出五个架构及其 checkpoint，并保证它们来自不同检测器家族，而不是同一模型的五种尺寸。】对每个 dataset、backbone、训练条件和 \(seed\in {0,1,2,3,4}\)，使用 第5步（在固定的 \(CBIS-DDSM\dots \)） 锁定的配置训练，并按同一条预注册验证集 CPM 规则选择 checkpoint。测试时冻结模型参数，对未改动的测试乳腺图执行确定性的强度标准化，不做测试时增强；在应用任何阈值前，逐候选框保存 dataset、\(patient_{id}\)、\(image_{id}\)、backbone、seed、condition、坐标、类别分数和 checkpoint 哈希。
+\par\emph{为什么：} 稳定的方向不应依赖某一个特征空间或初始化。
+  \item 读取每张乳腺图的乳腺影像报告与数据系统(Breast Imaging Reporting and Data System, BI-RADS)密度类别。在相同 dataset、密度类别、投照位和乳房侧别内建立跨患者错排，确保任何病灶都不会收到本患者的环带。提取供体病灶外侧 8 像素环带，用单调的 256 桶分位数映射把其强度分布匹配到受体环带，仅粘贴匹配后的环带，并保留受体病灶 mask 与其他全部像素。保存 donor \(patient_{id}\) 和 recipient \(patient_{id}\)，并自动检查两者不同、mask 几何不变、256 桶强度直方图在量化误差内一致且远端像素未变。随后用完全相同的流程和锁定配置重新生成并训练该对照。
+\par\emph{为什么：} 该操作保留边际外观，却切断病灶与其原始背景的对应关系。
+  \item 完成非极大值抑制(non-maximum suppression, NMS)后，若预测框中心落入放射科医师标注的病灶 mask，就记为真病灶检出，其余候选均记为假阳性。对每个 dataset、backbone、seed 和 intervention 扫描分数阈值，分别测量 FP/image 为 1/8、1/4、1/2、1、2、4、8 时的敏感性，并把七个敏感性的平均值定义为 CPM。另在对应的普通 ASCR 验证运行上选择达到 80\% 敏感性的单一分数阈值，并把该阈值原样用于 paired-ASCR 和置换对照的 FP/image 报告。以患者为单位配对重采样 10,000 次，计算 95\% 置信区间。每个 \(dataset\times backbone\times seed\times intervention\) 单独输出一行审计结果，包含指标及其差值、区间边界、阈值来源和测试清单哈希；非劣判断不得合并两个数据集。
+\par\emph{为什么：} 成功必须同时减少假阳性，并且不能用汇总结果掩盖敏感性下降。
+  \item 为每个 dataset、backbone、seed 和 intervention 建立一条记录，其中 A 取该训练运行内所有病灶的平均值，FP/image 取固定验证阈值下的结果。拟合线性混合效应回归：以 FP/image 为因变量、平均 A 为连续自变量，以 dataset、backbone 和 intervention 为固定效应，以 seed 为随机截距，并把普通 ASCR 设为 intervention 参考组。使用拟合前记录的训练运行均值和标准差对 A 标准化，以限制最大似然(restricted maximum likelihood, REML)拟合；报告 A 的回归系数、95\% 置信区间、p 值、边际与条件 \(R^{2}\)、残差诊断，以及按 seed 聚类重采样 10,000 次的 bootstrap 结果。查看结果后不得增加交互项或改变阈值。
+\par\emph{为什么：} 这样能报告机制方向与不确定性，又不会在看过结果后移动阈值。
+\end{enumerate}
+\end{document}
