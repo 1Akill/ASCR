@@ -11,6 +11,17 @@ __pycache__/
 .pytest_cache/
 **/.pytest_cache/
 
+# Local secrets and machine-specific credentials must never enter Git.
+.env
+.env.*
+*.secret
+credentials*
+zm.txt
+
+# Local literature cache. Bibliographic conclusions belong in docs/;
+# downloaded papers and extracted text remain machine-local.
+DMGR/papers/
+
 *.pt
 *.pth
 *.ckpt

@@ -25,7 +25,7 @@ DMGR/
 ├── confs/                         # Training configs
 ├── experiments/                   # Canonical experiment registry and status
 ├── docs/                          # Migration pointer to the workspace-level documentation index
-├── papers/                        # Topic-organized local literature cache; PDFs ignored by Git
+├── papers/                        # Machine-local literature cache; entire directory ignored by Git
 ├── vendor_patches/                # Reproducible patches for ignored third-party checkouts
 ├── tests/                         # Unit and CLI tests
 ├── requirements-medical.txt
@@ -43,6 +43,10 @@ export CBIS_DATA_ROOT=/path/to/cbis-ddsm-archive
 
 The data root should contain generated patches, checkpoints, synthetic
 composites, downstream outputs, reports, and the final experiment log.
+
+In the current workspace, `/root/autodl-tmp/` is the live heavy-artifact root.
+The repository-level `../autodl-tmp/` contains only selected lightweight Git
+snapshots for provenance and must not be used as a new output root.
 
 ## Installation
 
