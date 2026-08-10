@@ -8,7 +8,7 @@
 
 - 本文件现在也是 ASCR / downstream quick-test 的唯一实验主记录。
 - 以下旧文档已并入本文件并计划移除：`claude_response.md`、`DMGR/docs/ascr_generation_experiment_log.md`、`DMGR/docs/ascr_smoke_verdict.md`。
-- `docs/research_positioning_v1/` 保留为研究定位和论文规划文档，不再承担实验结果汇总职责。
+- 旧 `docs/research_positioning_v1/` 已在定位结论并入当前状态和稿件后退役。
 
 2026-07-18 文档与执行状态说明：
 
@@ -21,12 +21,12 @@
 
 ## 2026-07-14 实验产物整理
 
-- 新增 `DMGR/experiments/artifact_manifest.csv`，统一关联实验状态、报告、checkpoint、结论来源和保留策略。
+- 新增 `ascr/experiments/artifact_manifest.csv`，统一关联实验状态、报告、checkpoint、结论来源和保留策略。
 - 19 个旧验证、quicktest、单 seed 或已被替代的 FROC 报告目录移入 `/root/autodl-tmp/dmgr-data/archive/2026-07-14/reports/froc/`。
 - 5 组明确标记为 smoke 的 downstream checkpoint 和 39 个旧验证 checkpoint 分别移入日期归档。
 - Paired-ASCR smoke、早期 rectification smoke、smoke 报告和 notebook cache 已移入同一归档根目录。
 - 本次整理没有删除产物，没有移动 `CURRENT_STATUS.md` 或 `registry.csv` 指向的正式主产物，也没有改变任何实验结论。
-- 完整旧路径与归档规则见 `DMGR/experiments/ARTIFACT_ARCHIVE_2026-07-14.md`。
+- 旧归档已在结论固化后退役，完整删除记录见 `RETIRED_EXPERIMENT_DATA_LEDGER_2026-08-04.md`。
 
 ---
 
@@ -118,7 +118,7 @@ Paired-ASCR v1 已完成 ring-only 反事实生成、配对同步增强、Small 
 
 Small CNN 主协议已经用五个下游初始化 seed 比较八种方法：Real-only、Real-only positive oversampling、Simple Insert、修正版 Copy-Paste v2、Poisson Blending、SPADE、mask-conditioned DDPM Inpainting 和 ASCR。
 
-同时完成 ResNet-18、DenseNet-121、EfficientNet-B0 与 ConvNeXt-Tiny 骨干诊断。实验有效性和 artifact 路径以 `DMGR/experiments/registry.csv` 为准。
+同时完成 ResNet-18、DenseNet-121、EfficientNet-B0 与 ConvNeXt-Tiny 骨干诊断。实验有效性和 artifact 路径以 `ascr/experiments/registry.csv` 为准。
 
 ### 当前主结果
 
@@ -1819,7 +1819,7 @@ Malignant subset 的收益主要也集中在 0.5 FP/image；1.0 / 2.0 FP/image �
 - Disabling the component filter did not restore blur/noise performance, localizing the failure primarily to classifier representation rather than candidate post-processing.
 - Equal-weight bilateral consistency reduced noise FP but collapsed noise-positive CPM. A 4× positive-preservation variant caused moving-anchor collapse, reducing clean CPM by `−0.1543` and mean-stress CPM by `−0.1579` relative to legacy at seed 9201.
 - Decision: close the external-FP repair branch. Do not run additional seeds, frozen transfers, external evaluations, or weight/augmentation grids for these candidates. The paper may report a sensitivity–false-positive trade-off and valid negative repairs, but must not claim that external false positives were fixed.
-- Canonical report: `/root/code/docs/experiments/ASCR_EXTERNAL_FP_REPAIR_FINAL_REPORT_2026-07-20.md`.
+- Consolidated record: `/root/code/docs/experiments/CLOSED_ASCR_EXPERIMENT_LEDGER_2026-08-01.md`.
 
 ## 2026-07-21 — VinDr-Mammo 256×256 External Cohort Frozen Before Evaluation
 

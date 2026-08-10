@@ -1,0 +1,101 @@
+{
+  "query": "mammography lesion synthesis diffusion model microcalcification",
+  "source": "semantic_scholar",
+  "results": [
+    {
+      "title": "Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model",
+      "authors": [
+        "Xin Li",
+        "Kaixiang Yang",
+        "Qiang Li",
+        "Zhiwei Wang"
+      ],
+      "year": 2025,
+      "abstract": "Mammography is the most commonly used imaging modality for breast cancer screening, driving an increasing demand for deep-learning techniques to support large-scale analysis. However, the development of accurate and robust methods is often limited by insufficient data availability and a lack of diversity in lesion characteristics. While generative models offer a promising solution for data synthesis, current approaches often fail to adequately emphasize lesion-specific features and their relationships with surrounding tissues. In this paper, we propose Gated Conditional Diffusion Model (GCDM), a novel framework designed to jointly synthesize holistic mammogram images and localized lesions. GCDM is built upon a latent denoising diffusion framework, where the noised latent image is concatenated with a soft mask embedding that represents breast, lesion, and their transitional regions, ensuring anatomical coherence between them during the denoising process. To further emphasize lesion-specific features, GCDM incorporates a gated conditioning branch that guides the denoising process by dynamically selecting and fusing the most relevant radiomic and geometric properties of lesions, effectively capturing their interplay. Experimental results demonstrate that GCDM achieves precise control over small lesion areas while enhancing the realism and diversity of synthesized mammograms. These advancements position GCDM as a promising tool for clinical applications in mammogram synthesis. Our code is available at https://github.com/lixinHUST/Gated-Conditional-Diffusion-Model/",
+      "url": "https://www.semanticscholar.org/paper/6c279109143354d495e78f14c8e5fe6c6f9df69f",
+      "venue": "ACM Multimedia",
+      "citation_count": 1,
+      "publication_date": "2025-07-25",
+      "source": "semantic_scholar"
+    },
+    {
+      "title": "Using deep learning to construct microcalcification clusters in a mammography prediction model",
+      "authors": [
+        "Po-Yen Hsu",
+        "Jia-Lang Xu",
+        "Li-Lun Chen",
+        "Mu-Yen Chen"
+      ],
+      "year": 2025,
+      "abstract": "Breast cancer is one of the leading causes of cancer death among women in Taiwan, and it is also the type of cancer with the largest incidence worldwide. Early detection and treatment can effectively reduce mortality. In Taiwan, mammography is widely used to screen for microcalcifications in early breast cancer lesions. However, the characteristics of microcalcifications are difficult to observe, and helping radiologists more quickly and effectively identify microcalcifications is an important challenge. This article proposes a method for automatic lesion prediction and image segmentation using microcalcification cluster labeling data. U-Net and V-Net, two convolutional network architectures, are used for comparison, combining the standardized convolutional network architectures dropout and binary cross-entropy (BCE) with Dice as a loss function to detect microcalcification groups. Other preprocessing methods are used to optimize detection results, including window adjustment, image preprocessing, and data augmentation. Finally, the trained model is applied to mammography images to predict lesions through the image segmentation of microcalcification groups, thereby assisting radiologists in making diagnoses. The experimental results on the private dataset show that U-Net outperforms V-Net with an accuracy rate of 72% when using the original images for training, rising to 81% for training using preprocessed images, and 85% when applying the composite method to preprocessed images. V-Net training with preprocessed images only achieves 70% accuracy, rising to 72% by applying the composite method to preprocessed images.",
+      "url": "https://www.semanticscholar.org/paper/8d80f87d5815a078bda62adc1d48c7af41153e3a",
+      "venue": "Innovation and Emerging Technologies",
+      "citation_count": 3,
+      "publication_date": "2025-01-01",
+      "source": "semantic_scholar"
+    },
+    {
+      "title": "MSRepaint: Multiple Sclerosis Repaint with Conditional Denoising Diffusion Implicit Model for Bidirectional Lesion Filling and Synthesis",
+      "authors": [
+        "Jinwei Zhang",
+        "Lianrui Zuo",
+        "Yihao Liu",
+        "Hang Zhang",
+        "Samuel W. Remedios",
+        "Bennett A. Landman",
+        "Peter A. Calabresi",
+        "S. Saidha",
+        "Scott D. Newsome",
+        "D. Pham",
+        "Jerry L. Prince",
+        "Ellen M. Mowry",
+        "Aaron Carass"
+      ],
+      "year": 2025,
+      "abstract": "In multiple sclerosis, lesions interfere with automated magnetic resonance imaging analyses such as brain parcellation and deformable registration, while lesion segmentation models are hindered by the limited availability of annotated training data. To address both issues, we propose MSRepaint, a unified diffusion-based generative model for bidirectional lesion filling and synthesis that restores anatomical continuity for downstream analyses and augments segmentation through realistic data generation. MSRepaint conditions on spatial lesion masks for voxel-level control, incorporates contrast dropout to handle missing inputs, integrates a repainting mechanism to preserve surrounding anatomy during lesion filling and synthesis, and employs a multi-view DDIM inversion and fusion pipeline for 3D consistency with fast inference. Extensive evaluations demonstrate the effectiveness of MSRepaint across multiple tasks. For lesion filling, we evaluate both the accuracy within the filled regions and the impact on downstream tasks including brain parcellation and deformable registration. MSRepaint outperforms the traditional lesion filling methods FSL and NiftySeg, and achieves accuracy on par with FastSurfer-LIT, a recent diffusion model-based inpainting method, while offering over 20 times faster inference. For lesion synthesis, state-of-the-art MS lesion segmentation models trained on MSRepaint-synthesized data outperform those trained on CarveMix-synthesized data or real ISBI challenge training data across multiple benchmarks, including the MICCAI 2016 and UMCL datasets. Additionally, we demonstrate that MSRepaint's unified bidirectional filling and synthesis capability, with full spatial control over lesion appearance, enables high-fidelity simulation of lesion evolution in longitudinal MS progression.",
+      "url": "https://www.semanticscholar.org/paper/6ebfb4a18485f0dd74a7c599cc045bea9042a28e",
+      "venue": "",
+      "citation_count": 3,
+      "publication_date": "2025-10-02",
+      "source": "semantic_scholar"
+    },
+    {
+      "title": "Impact of synthetic data on training a deep learning model for lesion detection and classification in contrast-enhanced mammography",
+      "authors": [
+        "Astrid Van Camp",
+        "H. Woodruff",
+        "L. Cockmartin",
+        "M. Lobbes",
+        "Michael Majer",
+        "C. Balleyguier",
+        "N. Marshall",
+        "Hilde Bosmans",
+        "Philippe Lambin"
+      ],
+      "year": 2025,
+      "abstract": "Abstract. Purpose Predictive models for contrast-enhanced mammography often perform better at detecting and classifying enhancing masses than (non-enhancing) microcalcification clusters. We aim to investigate whether incorporating synthetic data with simulated microcalcification clusters during training can enhance model performance. Approach Microcalcification clusters were simulated in low-energy images of lesion-free breasts from 782 patients, considering local texture features. Enhancement was simulated in the corresponding recombined images. A deep learning (DL) model for lesion detection and classification was trained with varying ratios of synthetic and real (850 patients) data. In addition, a handcrafted radiomics classifier was trained using delineations and class labels from real data, and predictions from both models were ensembled. Validation was performed on internal (212 patients) and external (279 patients) real datasets. Results The DL model trained exclusively with synthetic data detected over 60% of malignant lesions. Adding synthetic data to smaller real training sets improved detection sensitivity for malignant lesions but decreased precision. Performance plateaued at a detection sensitivity of 0.80. The ensembled DL and radiomics models performed worse than the standalone DL model, decreasing the area under this receiver operating characteristic curve from 0.75 to 0.60 on the external validation set, likely due to falsely detected suspicious regions of interest. Conclusions Synthetic data can enhance DL model performance, provided model setup and data distribution are optimized. The possibility to detect malignant lesions without real data present in the training set confirms the utility of synthetic data. It can serve as a helpful tool, especially when real data are scarce, and it is most effective when complementing real data.",
+      "url": "https://www.semanticscholar.org/paper/62090c4fab88411e901a614dbd446fe247fa9631",
+      "venue": "Journal of Medical Imaging",
+      "citation_count": 2,
+      "publication_date": "2025-04-28",
+      "source": "semantic_scholar"
+    },
+    {
+      "title": "SkinDiff: A Novel Data Synthesis Method Based on Latent Diffusion Model for Skin Lesion Segmentation",
+      "authors": [
+        "Xin Jing",
+        "Shushu Yang",
+        "Heyang Zhou",
+        "Gao Wang",
+        "Keming Mao"
+      ],
+      "year": 2024,
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/9c5e7dc0ab4cab917efffb8edb1b0b685accd31f",
+      "venue": "International Conference on Intelligent Computing",
+      "citation_count": 2,
+      "publication_date": null,
+      "source": "semantic_scholar"
+    }
+  ]
+}

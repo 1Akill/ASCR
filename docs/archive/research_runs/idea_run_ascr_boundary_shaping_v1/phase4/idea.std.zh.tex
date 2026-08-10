@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{固定阈值乳腺X线摄影检测中的反事实载体孪生样本}
+\textbf{方法名称：} Counterfactual Carrier Twins (CCT)
+\section*{研究动机}
+现有的 ASCR 病灶合成方法能让乳腺X线摄影检测器发现更多微钙化，但也会让检测器对血管、组织边界和尖锐纹理等正常结构给出更高置信度。这个问题不能靠重新调阈值来掩盖，因为部署阈值是在源数据上选定后固定使用的；需要改变的是检测器所学到的区分依据。
+
+近期方法已经能更精细地控制局部生成。LesionLab 可以按表型生成病灶，InstructX2X 能保持未编辑区域的解剖结构不变，自监督脑病灶方法把合成与原型训练结合起来，RLAD 则在保留视网膜布局的同时改变病灶。但这些方法仍把单张合成阳性图像交给下游模型，因此阳性标签可能同时绑定病灶、宿主背景、插入边界和生成路径。
+
+Counterfactual Carrier Twins (CCT) 不改检测器，而是改变训练记录。每个 ASCR 阳性样本都配一个病灶为空的阴性孪生样本；二者使用同一宿主、掩膜、随机种子和去噪路径，并赋予相反标签。这样，两者共有的载体证据应当失去判别价值，只有病灶差异继续提供有效信号。ASCR 已具备同步两条生成分支所需的控制，CBIS-DDSM、INbreast 和 VinDr-Mammo 又能提供源域与外部数据，因此可以直接检验：源域固定阈值下的假阳性率 FPR 是否下降，同时病灶敏感度不降低。
+\section*{方法}
+\subsection*{背景}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item 把载体平衡训练表直接交给现有的小型卷积神经网络(Small Convolutional Neural Network, Small CNN)训练入口，并加载冻结的基线配置。图像预处理、数据增强、二元交叉熵、优化器、学习率日程、批次构造、训练轮数、初始化种子、打乱种子以及随机权重平均(Stochastic Weight Averaging, SWA)的起始点、更新频率和最终平均规则都保持不变。对每个种子，基线与孪生训练表必须从同一份初始网络参数开始，并读取相同顺序的行索引和相同的数据增强随机选择；只有上一步替换的图像文件可以不同。最终保存 SWA 检查点，并附上模型定义、配置、输入表、初始状态和种子集合的哈希。若配置哈希或训练步骤数偏离冻结协议，应报告协议错误，不能静默继续。
+\par\emph{为什么：} 学习器完全不变，观察到的差异才能归因于孪生训练记录。
+  \item 对每个配对检查点，在冻结的 CBIS-DDSM 验证块上各输出一个标量得分，再把得分和二元标签交给现有的源域阈值选择器。当前方法没有写明目标工作点、评估单位、得分汇总方式和并列时的处理规则。 【作者需决定：明确记录不变的阈值目标、评估单位、汇总方式和确定性的并列处理规则。】 把选出的源域阈值 \(\tau _{src}\) 连同检查点与验证预测哈希一起保存，随后原样用于 CBIS-DDSM test、INbreast 和 VinDr-Mammo，不得在外部数据上重新拟合。病灶敏感度定义为得分 \(\ge  \tau _{src}\) 的合格阳性块数除以全部合格阳性块数；正常块假阳性率(False-Positive Rate, FPR)定义为得分 \(\ge  \tau _{src}\) 的合格正常块数除以全部合格正常块数，每个数据集和种子都要同时报告分子与分母。查看模型得分之前，先把正常块标为血管、线性腺体组织、组织边界或尖锐纹理，但目前缺少标注方案。 【作者需决定：规定标签来源、可观察判据，以及一个块同时属于多组或不属于任何组时的处理规则。】 最后在每个预设形态组内按同一定义分别报告 FPR 的分子和分母。
+\par\emph{为什么：} 固定阈值能显示外部得分尾部是否真正改变，而不是重新校准带来的表面收益。
+\end{enumerate}
+\subsection*{M1：同步孪生生成器}
+\emph{从构造上保证含病灶与无病灶分支具有完全相同的载体和扩散来源。}
+\begin{enumerate}[leftmargin=*,start=3]
+  \item 在解剖条件化分数一致性校正(Anatomy-conditioned Score-Consistency Rectification, ASCR)已经选定正常宿主、插入掩膜和扩散种子之后，立即给该计划合成样本分配永久的 \(slot_{id}\)。保存生成器实际读取的完整预处理宿主图像，而不只保存数据库中的名称，并记录内容哈希以便核对字节是否改变。把掩膜保存为与宿主图像同坐标、无损的 \(H\times W\) 二值数组，同时记录形状；扩散种子则按生成器实际读取的整数或字节形式保存。在不可变的 \(carrier_{manifest}\) 中逐行记录 \(slot_{id}\)、\(host_{id}\)、数据划分、宿主文件引用、掩膜文件引用、种子、预处理记录和配置哈希。最后核对宿主顺序和数据划分与基线完全一致，后续步骤只能读取这些已保存对象，不能再次抽样。
+\par\emph{为什么：} 这三个量共同定义载体；改变病灶是否存在时，它们必须保持一致。
+  \item 在固定的 ASCR 采样器外增加二元开关 a。a=1 时，原样传入现有的微钙化条件；a=0 时，在每个去噪步骤把已保存的宿主图像送入原采样器已有的图像编码与前向加噪流程，再把与当前步骤匹配的加噪宿主内容放入掩膜 M 内。无病灶分支必须使用种子 z 已确定的同一份噪声，不能另抽噪声。两套条件数组要采用相同的形状、数据类型、像素对齐方式和掩膜约定，并在进入去噪器前确认 M 外的值完全一致。该接口最终返回属于同一载体的含病灶条件流和无病灶条件流。
+\noindent\emph{通过二元掩膜条件接口调用同一条 ASCR 轨迹，得到载体孪生对象。}
+\par\noindent{\small\ttfamily [eq~1, raw LaTeX, not typeset] T(h,M,z)=(x\textasciicircum{}\{+\},x\textasciicircum{}\{0\}),\textbackslash\{\}qquad x\textasciicircum{}\{a\}=G\_\{\textbackslash\{\}mathrm\{ASCR\}\}(h,M,z,a),\textbackslash\{\} a\textbackslash\{\}in\textbackslash\{\}\{0,1\textbackslash\{\}\}}
+\par\emph{为什么：} 方法只应改变病灶是否存在，因此复用原生成器，只切换掩膜内输入。
+  \item 只根据种子 z 生成一次初始扩散状态，再把这份状态逐字复制到含病灶与无病灶两条分支。两条分支按同一个去噪步骤序列同步前进；如果某一步需要随机更新噪声，只生成一份并同时传给两条分支。每次更新后，按完全相同的顺序应用现有 ASCR 边界规则；随后只生成一次该步骤的加噪宿主状态 \(h_{t}\)，并用它覆盖两条分支中掩膜 M 外的全部状态值。日志需记录 \(slot_{id}\)、去噪步骤、调度器状态、分支开关、掩膜哈希以及掩膜外状态的最大差值。最后用相同设置解码两条终态，并让两张输出图像始终携带同一份来源日志。
+\noindent\emph{在每个去噪步骤中，两条分支在掩膜外都被固定为同一个加噪宿主。}
+\par\noindent{\small\ttfamily [eq~2, raw LaTeX, not typeset] (1-M)\textbackslash\{\}odot x\_t\textasciicircum{}\{+\}=(1-M)\textbackslash\{\}odot x\_t\textasciicircum{}\{0\}=(1-M)\textbackslash\{\}odot h\_t,\textbackslash\{\}qquad \textbackslash\{\}forall t}
+\par\emph{为什么：} 这样能排除随机种子、未编辑解剖结构和边界处理对标签差异的影响。
+  \item 在保存文件、数值取整、检测器增强或后续归一化之前，直接比较两张解码图像的浮点数组。把二值掩膜扩展到所有图像通道，只检查掩膜外位置，逐元素计算两条分支的绝对差并取最大值；任何非有限值也直接判为失败。只有掩膜外最大差值 \(\le  10^{-6}\) 时才接收该孪生样本。失败时记录 \(slot_{id}\)、实测最大差值及其像素和通道位置、两张图像与掩膜的哈希以及生成来源；不得用检测器或质量评分器决定是否接收。当前方法没有说明失败样本应终止本次生成、保留原训练记录，还是改用预先规定的备用样本。 【作者需决定：预先选定一种失败处理规则，并说明它如何改变合格样本集合和配对率分母。】
+\par\emph{为什么：} 载体相同必须由生成过程保证，不能在观察检测器结果后再挑选。
+\end{enumerate}
+\subsection*{M2：相反标签载体平衡}
+\emph{让共享载体同时出现在两个标签下，并保持基线训练表的边际数量不变。}
+\begin{enumerate}[leftmargin=*,start=7]
+  \item 打开冻结的基线训练表，并给每一行设置稳定的 \(row_{id}\)。对每个已接收的孪生样本，把含病灶图像写入原定阳性行并标为 1，再用无病灶图像替换且只替换一条对应的正常宿主行并标为 0。原数据划分、样本权重和所有与合成无关的抽样字段都要照搬，而且不能把配对标识交给检测器。当前清单没有说明同一宿主被重复使用或没有空闲正常行时，应当消耗哪一条唯一阴性记录。 【作者需决定：规定可重复的一对一 \(slot\to \)阴性行分配，以及宿主复用或缺失阴性行时的冲突处理规则。】 两次行修改必须作为一个整体完成，同时记录来源，并核对总行数、正负样本数、各数据划分行数以及已消耗 \(\mathit{negative\_row\_id}\) 的唯一性。生成的仍是普通训练表，但同一载体证据会同时出现在两个标签下，病灶证据只出现在阳性图像中。
+\noindent\emph{局部特征模型分离共享载体 c，并给出成对二元交叉熵梯度沿该方向相消的条件。}
+\par\noindent{\small\ttfamily [eq~3, raw LaTeX, not typeset] \textbackslash\{\}phi(x\textasciicircum{}\{+\})=c+l,\textbackslash\{\}quad \textbackslash\{\}phi(x\textasciicircum{}\{0\})=c,\textbackslash\{\}quad \textbackslash\{\}nabla\_\{w\_c\}(L\_\{+\}+L\_\{0\})=(p\_\{+\}+p\_\{0\}-1)c}
+\par\emph{为什么：} 相反标签会削弱两张图共有的载体证据，只让病灶差异稳定地指向阳性。
+\end{enumerate}
+\subsection*{M3：配对率机制干预}
+\emph{通过 q 检验外部 FPR 变化是否来自精确载体配对，而非一般的无病灶数据增强。}
+\begin{enumerate}[leftmargin=*,start=8]
+  \item 从同一份已接收载体 slot 的固定顺序清单开始，把同载体配对率(Same-Carrier Pairing Rate, q)定义为保留精确无病灶孪生样本的比例。对每个实验种子，只生成一次可重复的均匀随机顺序，并使用嵌套前缀：q=0 不保留精确孪生样本，q=0.5 保留最接近一半的数量且并列时向上取整，q=1 全部保留；同时记录请求值和实际达到值。所有含病灶图像都保持不变。对不在精确配对前缀中的 slot，从同一数据划分的合格正常训练宿主中均匀选择另一宿主，并排除原 \(host_{id}\)；随后让该宿主使用该 slot 的掩膜 M 和种子 z 走同一个 a=0 无病灶分支。记录原宿主与替换宿主的标识，这样对照只改变阳性与阴性是否共享宿主，同时每个阳性仍对应一次无病灶生成。按照同一行映射规则重建阴性记录，核对三个 q 设置的总行数、正负样本数、各数据划分行数、阳性图像和无病灶输出数量完全相同，再调用同一套训练、阈值与评估代码。最后按实际 q 报告每个种子、数据集和形态组的外部 FPR 与病灶敏感度。
+\noindent\emph{机制预测：精确配对率 q 增大时，外部假阳性尾部下降，同时外部敏感度不降低。}
+\par\noindent{\small\ttfamily [eq~4, raw LaTeX, not typeset] q=\textbackslash\{\}frac\{N\_\{\textbackslash\{\}mathrm\{exact\textbackslash\{\} twin\}\}\}\{N\_\{\textbackslash\{\}mathrm\{ASCR+\}\}\},\textbackslash\{\}qquad \textbackslash\{\}frac\{\textbackslash\{\}partial\textbackslash\{\},\textbackslash\{\}mathrm\{FPR\}\_\{\textbackslash\{\}mathrm\{ext\}\}(\textbackslash\{\}tau\_\{\textbackslash\{\}mathrm\{src\}\})\}\{\textbackslash\{\}partial q\}<0,\textbackslash\{\}quad \textbackslash\{\}Delta\textbackslash\{\}mathrm\{Sens\}\_\{\textbackslash\{\}mathrm\{ext\}\}\textbackslash\{\}geq 0}
+\par\emph{为什么：} 如果精确配对是机制，q 增大时外部 FPR 应下降，q=0 时应回到 ASCR 基线附近，同时敏感度不降低。
+\end{enumerate}
+\end{document}

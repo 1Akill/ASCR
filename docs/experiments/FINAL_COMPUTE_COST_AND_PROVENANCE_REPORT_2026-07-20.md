@@ -30,7 +30,7 @@
 - GCDM 与 LeFusion 上游 commit 均与锁文件匹配；本地适配源码已逐文件哈希：`PASS`。
 - 当前 DMGR Git HEAD 为 `7a05cb2df8b4d3aadb879c0e1a0007aff6f438c2`；工作区 dirty=True，共 103 条状态记录。
 
-完整机器可读产物见 `DMGR/experiments/final_provenance_v1/manifest.json`、`files.csv` 和 `environment.json`。工作区未提交状态是审计限制，但不会造成已锁定 checkpoint、manifest 和结果文件身份不明，因为这些文件均已单独哈希。
+完整机器可读产物见 `ascr/experiments/final_provenance_v1/manifest.json`、`files.csv` 和 `environment.json`。工作区未提交状态是审计限制，但不会造成已锁定 checkpoint、manifest 和结果文件身份不明，因为这些文件均已单独哈希。
 
 ## 论文证据边界
 

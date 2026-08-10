@@ -1,0 +1,877 @@
+{
+  "queries": [
+    "diffusion synthetic microcalcification mammography lesion detection augmentation",
+    "mammography lesion synthesis diffusion model microcalcification",
+    "dual manifold gradient rectification diffusion sampling"
+  ],
+  "range": [
+    2018,
+    2026
+  ],
+  "deduplicated_count": 38,
+  "papers": [
+    {
+      "title": "Skin Lesion Classification Using Latent Diffusion Models with Low-Rank Adaptation for Synthetic Data Augmentation",
+      "authors": [
+        "Muhsin Ertuğrul Doğan",
+        "Çiğdem Eroğlu Erdem"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/sds70563.2026.00029",
+      "venue": "2026 IEEE Swiss Conference on Data Science and AI (SDS)",
+      "citation_count": 0,
+      "publication_date": "2026-05-06",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1109/sds70563.2026.00029"
+      ]
+    },
+    {
+      "title": "Partial-Path Rectification in Diffusion Sampling",
+      "authors": [
+        "Junyu Zhang",
+        "Daochang Liu",
+        "Jong Hwan Ko",
+        "Eunbyung Park",
+        "Shichao Zhang",
+        "Chang Xu"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/tmm.2026.3718271",
+      "venue": "IEEE Transactions on Multimedia",
+      "citation_count": 0,
+      "publication_date": "2026",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1109/tmm.2026.3718271"
+      ]
+    },
+    {
+      "title": "Papular skin lesion (on mammography)",
+      "authors": [
+        "Melisa Montecino"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.53347/rid-232630",
+      "venue": "Radiopaedia.org",
+      "citation_count": 0,
+      "publication_date": "2026-04-02",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.53347/rid-232630"
+      ]
+    },
+    {
+      "title": "MammoWise: Multi-Model Local RAG Pipeline for Mammography Report Generation",
+      "authors": [
+        "Raiyan Jahangir",
+        "Nafiz Imtiaz Khan",
+        "Amritanand Sudheerkumar",
+        "Vladimir Filkov"
+      ],
+      "year": 2026,
+      "abstract": "Screening mammography is high volume, time sensitive, and documentation heavy. Radiologists must translate subtle visual findings into consistent BI-RADS assessments, breast density categories, and structured narrative reports. While recent Vision Language Models (VLMs) enable image-to-text reporting, many rely on closed cloud systems or tightly coupled architectures that limit privacy, reproducibility, and adaptability. We present MammoWise, a local multi-model pipeline that transforms open source VLMs into mammogram report generators and multi-task classifiers. MammoWise supports any Ollama-hosted VLM and mammography dataset, and enables zero-shot, few-shot, and Chain-of-Thought prompting, with optional multimodal Retrieval Augmented Generation (RAG) using a vector database for case-specific context. We evaluate MedGemma, LLaVA-Med, and Qwen2.5-VL on VinDr-Mammo and DMID datasets, assessing report quality (BERTScore, ROUGE-L), BI-RADS classification, breast density, and key findings. Report generation is consistently strong and improves with few-shot prompting and RAG. Classification is feasible but sensitive to model and dataset choice. Parameter-efficient fine-tuning (QLoRA) of MedGemma improves reliability, achieving BI-RADS accuracy of 0.7545, density accuracy of 0.8840, and calcification accuracy of 0.9341 while preserving report quality. MammoWise provides a practical and extensible framework for deploying local VLMs for mammography reporting within a unified and reproducible workflow.",
+      "url": "http://arxiv.org/abs/2602.22462v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2026-02-25",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2602.22462v1"
+      ]
+    },
+    {
+      "title": "Gradient-manifold alignment scheduling for physics-guided diffusion",
+      "authors": [
+        "Liam Chalcroft",
+        "Eduardo Camarillo Abad",
+        "Peter Christopher",
+        "Oliver Burton",
+        "Thomas Albrow-Owen"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1117/12.3105598",
+      "venue": "Machine Learning in Photonics II",
+      "citation_count": 0,
+      "publication_date": "2026-05-27",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1117/12.3105598"
+      ]
+    },
+    {
+      "title": "Dual-Manifold Gradient Rectification: Reconciling Topology and Texture in Industrial Anomaly Synthesis",
+      "authors": [
+        "Weihang Luo",
+        "Jianxiongwen Huang",
+        "Zhijie Zhang",
+        "Hongyi Zhang",
+        "Huali Jiang",
+        "Xingen Gao"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/access.2026.3661342",
+      "venue": "IEEE Access",
+      "citation_count": 0,
+      "publication_date": "2026",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1109/access.2026.3661342"
+      ]
+    },
+    {
+      "title": "Value Gradient Sampler: Learning Invariant Value Functions for Equivariant Diffusion Sampling",
+      "authors": [
+        "Himchan Hwang",
+        "Hyeokju Jeong",
+        "Dong Kyu Shin",
+        "Che-Sang Park",
+        "Sehee Kweon",
+        "Sangwoong Yoon",
+        "Frank Chongwoo Park"
+      ],
+      "year": 2025,
+      "abstract": "We propose the Value Gradient Sampler (VGS), a diffusion sampler parameterized by value functions. VGS generates samples from an unnormalized target density (i.e., energy) by evolving randomly initialized particles along the gradient of the value function. In many sampling problems where the target density exhibits invariant symmetries, value functions provide a novel approach to leveraging invariant networks for sampling by inducing an equivariant gradient flow, without requiring more complex equivariant networks. The value networks are trained via temporal difference learning, which supports off-policy training and other established reinforcement learning (RL) techniques. By combining advanced RL methods with efficient invariant networks, VGS achieves both the highest sample quality and the fastest sampling speed among our baselines on the 55-particle Lennard-Jones system.",
+      "url": "http://arxiv.org/abs/2502.13280v3",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2025-02-18",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2502.13280v3"
+      ]
+    },
+    {
+      "title": "Using deep learning to construct microcalcification clusters in a mammography prediction model",
+      "authors": [
+        "Po-Yen Hsu",
+        "Jia-Lang Xu",
+        "Li-Lun Chen",
+        "Mu-Yen Chen"
+      ],
+      "year": 2025,
+      "abstract": "Breast cancer is one of the leading causes of cancer death among women in Taiwan, and it is also the type of cancer with the largest incidence worldwide. Early detection and treatment can effectively reduce mortality. In Taiwan, mammography is widely used to screen for microcalcifications in early breast cancer lesions. However, the characteristics of microcalcifications are difficult to observe, and helping radiologists more quickly and effectively identify microcalcifications is an important challenge. This article proposes a method for automatic lesion prediction and image segmentation using microcalcification cluster labeling data. U-Net and V-Net, two convolutional network architectures, are used for comparison, combining the standardized convolutional network architectures dropout and binary cross-entropy (BCE) with Dice as a loss function to detect microcalcification groups. Other preprocessing methods are used to optimize detection results, including window adjustment, image preprocessing, and data augmentation. Finally, the trained model is applied to mammography images to predict lesions through the image segmentation of microcalcification groups, thereby assisting radiologists in making diagnoses. The experimental results on the private dataset show that U-Net outperforms V-Net with an accuracy rate of 72% when using the original images for training, rising to 81% for training using preprocessed images, and 85% when applying the composite method to preprocessed images. V-Net training with preprocessed images only achieves 70% accuracy, rising to 72% by applying the composite method to preprocessed images.",
+      "url": "https://www.semanticscholar.org/paper/8d80f87d5815a078bda62adc1d48c7af41153e3a",
+      "venue": "Innovation and Emerging Technologies",
+      "citation_count": 3,
+      "publication_date": "2025-01-01",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/8d80f87d5815a078bda62adc1d48c7af41153e3a"
+      ]
+    },
+    {
+      "title": "Optimization of microcalcification cluster detection in wide-angle flying focal spot digital breast tomosynthesis and synthetic mammography: A virtual imaging study",
+      "authors": [
+        "Katrien Houbrechts",
+        "Astrid Van Camp",
+        "Lesley Cockmartin",
+        "Liesbeth Vancoillie",
+        "Nicholas Marshall",
+        "Hilde Bosmans"
+      ],
+      "year": 2025,
+      "abstract": "",
+      "url": "https://doi.org/10.1016/j.ejmp.2025.105676",
+      "venue": "Physica Medica",
+      "citation_count": 0,
+      "publication_date": "2025-12",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1016/j.ejmp.2025.105676"
+      ]
+    },
+    {
+      "title": "MSRepaint: Multiple Sclerosis Repaint with Conditional Denoising Diffusion Implicit Model for Bidirectional Lesion Filling and Synthesis",
+      "authors": [
+        "Jinwei Zhang",
+        "Lianrui Zuo",
+        "Yihao Liu",
+        "Hang Zhang",
+        "Samuel W. Remedios",
+        "Bennett A. Landman",
+        "Peter A. Calabresi",
+        "S. Saidha",
+        "Scott D. Newsome",
+        "D. Pham",
+        "Jerry L. Prince",
+        "Ellen M. Mowry",
+        "Aaron Carass"
+      ],
+      "year": 2025,
+      "abstract": "In multiple sclerosis, lesions interfere with automated magnetic resonance imaging analyses such as brain parcellation and deformable registration, while lesion segmentation models are hindered by the limited availability of annotated training data. To address both issues, we propose MSRepaint, a unified diffusion-based generative model for bidirectional lesion filling and synthesis that restores anatomical continuity for downstream analyses and augments segmentation through realistic data generation. MSRepaint conditions on spatial lesion masks for voxel-level control, incorporates contrast dropout to handle missing inputs, integrates a repainting mechanism to preserve surrounding anatomy during lesion filling and synthesis, and employs a multi-view DDIM inversion and fusion pipeline for 3D consistency with fast inference. Extensive evaluations demonstrate the effectiveness of MSRepaint across multiple tasks. For lesion filling, we evaluate both the accuracy within the filled regions and the impact on downstream tasks including brain parcellation and deformable registration. MSRepaint outperforms the traditional lesion filling methods FSL and NiftySeg, and achieves accuracy on par with FastSurfer-LIT, a recent diffusion model-based inpainting method, while offering over 20 times faster inference. For lesion synthesis, state-of-the-art MS lesion segmentation models trained on MSRepaint-synthesized data outperform those trained on CarveMix-synthesized data or real ISBI challenge training data across multiple benchmarks, including the MICCAI 2016 and UMCL datasets. Additionally, we demonstrate that MSRepaint's unified bidirectional filling and synthesis capability, with full spatial control over lesion appearance, enables high-fidelity simulation of lesion evolution in longitudinal MS progression.",
+      "url": "https://www.semanticscholar.org/paper/6ebfb4a18485f0dd74a7c599cc045bea9042a28e",
+      "venue": "",
+      "citation_count": 3,
+      "publication_date": "2025-10-02",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/6ebfb4a18485f0dd74a7c599cc045bea9042a28e"
+      ]
+    },
+    {
+      "title": "Lesion-Aware Generative Artificial Intelligence for Virtual Contrast-Enhanced Mammography in Breast Cancer",
+      "authors": [
+        "Aurora Rofena",
+        "Arianna Manchia",
+        "Claudia Lucia Piccolo",
+        "Bruno Beomonte Zobel",
+        "Paolo Soda",
+        "Valerio Guarrasi"
+      ],
+      "year": 2025,
+      "abstract": "Contrast-Enhanced Spectral Mammography (CESM) is a dual-energy mammographic technique that improves lesion visibility through the administration of an iodinated contrast agent. It acquires both a low-energy image, comparable to standard mammography, and a high-energy image, which are then combined to produce a dual-energy subtracted image highlighting lesion contrast enhancement. While CESM offers superior diagnostic accuracy compared to standard mammography, its use entails higher radiation exposure and potential side effects associated with the contrast medium. To address these limitations, we propose Seg-CycleGAN, a generative deep learning framework for Virtual Contrast Enhancement in CESM. The model synthesizes high-fidelity dual-energy subtracted images from low-energy images, leveraging lesion segmentation maps to guide the generative process and improve lesion reconstruction. Building upon the standard CycleGAN architecture, Seg-CycleGAN introduces localized loss terms focused on lesion areas, enhancing the synthesis of diagnostically relevant regions. Experiments on the CESM@UCBM dataset demonstrate that Seg-CycleGAN outperforms the baseline in terms of PSNR and SSIM, while maintaining competitive MSE and VIF. Qualitative evaluations further confirm improved lesion fidelity in the generated images. These results suggest that segmentation-aware generative models offer a viable pathway toward contrast-free CESM alternatives.",
+      "url": "http://arxiv.org/abs/2505.03018v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2025-05-05",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2505.03018v1"
+      ]
+    },
+    {
+      "title": "Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model",
+      "authors": [
+        "Xin Li",
+        "Kaixiang Yang",
+        "Qiang Li",
+        "Zhiwei Wang"
+      ],
+      "year": 2025,
+      "abstract": "Mammography is the most commonly used imaging modality for breast cancer screening, driving an increasing demand for deep-learning techniques to support large-scale analysis. However, the development of accurate and robust methods is often limited by insufficient data availability and a lack of diversity in lesion characteristics. While generative models offer a promising solution for data synthesis, current approaches often fail to adequately emphasize lesion-specific features and their relationships with surrounding tissues. In this paper, we propose Gated Conditional Diffusion Model (GCDM), a novel framework designed to jointly synthesize holistic mammogram images and localized lesions. GCDM is built upon a latent denoising diffusion framework, where the noised latent image is concatenated with a soft mask embedding that represents breast, lesion, and their transitional regions, ensuring anatomical coherence between them during the denoising process. To further emphasize lesion-specific features, GCDM incorporates a gated conditioning branch that guides the denoising process by dynamically selecting and fusing the most relevant radiomic and geometric properties of lesions, effectively capturing their interplay. Experimental results demonstrate that GCDM achieves precise control over small lesion areas while enhancing the realism and diversity of synthesized mammograms. These advancements position GCDM as a promising tool for clinical applications in mammogram synthesis. Our code is available at https://github.com/lixinHUST/Gated-Conditional-Diffusion-Model/",
+      "url": "http://arxiv.org/abs/2507.19201v1",
+      "venue": "arXiv",
+      "citation_count": 1,
+      "publication_date": "2025-07-25",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv",
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2507.19201v1",
+        "https://www.semanticscholar.org/paper/6c279109143354d495e78f14c8e5fe6c6f9df69f"
+      ]
+    },
+    {
+      "title": "Impact of synthetic data on training a deep learning model for lesion detection and classification in contrast-enhanced mammography",
+      "authors": [
+        "Astrid Van Camp",
+        "H. Woodruff",
+        "L. Cockmartin",
+        "M. Lobbes",
+        "Michael Majer",
+        "C. Balleyguier",
+        "N. Marshall",
+        "Hilde Bosmans",
+        "Philippe Lambin"
+      ],
+      "year": 2025,
+      "abstract": "Abstract. Purpose Predictive models for contrast-enhanced mammography often perform better at detecting and classifying enhancing masses than (non-enhancing) microcalcification clusters. We aim to investigate whether incorporating synthetic data with simulated microcalcification clusters during training can enhance model performance. Approach Microcalcification clusters were simulated in low-energy images of lesion-free breasts from 782 patients, considering local texture features. Enhancement was simulated in the corresponding recombined images. A deep learning (DL) model for lesion detection and classification was trained with varying ratios of synthetic and real (850 patients) data. In addition, a handcrafted radiomics classifier was trained using delineations and class labels from real data, and predictions from both models were ensembled. Validation was performed on internal (212 patients) and external (279 patients) real datasets. Results The DL model trained exclusively with synthetic data detected over 60% of malignant lesions. Adding synthetic data to smaller real training sets improved detection sensitivity for malignant lesions but decreased precision. Performance plateaued at a detection sensitivity of 0.80. The ensembled DL and radiomics models performed worse than the standalone DL model, decreasing the area under this receiver operating characteristic curve from 0.75 to 0.60 on the external validation set, likely due to falsely detected suspicious regions of interest. Conclusions Synthetic data can enhance DL model performance, provided model setup and data distribution are optimized. The possibility to detect malignant lesions without real data present in the training set confirms the utility of synthetic data. It can serve as a helpful tool, especially when real data are scarce, and it is most effective when complementing real data.",
+      "url": "https://www.semanticscholar.org/paper/62090c4fab88411e901a614dbd446fe247fa9631",
+      "venue": "Journal of Medical Imaging",
+      "citation_count": 2,
+      "publication_date": "2025-04-28",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/62090c4fab88411e901a614dbd446fe247fa9631"
+      ]
+    },
+    {
+      "title": "FSampler: Training Free Acceleration of Diffusion Sampling via Epsilon Extrapolation",
+      "authors": [
+        "Michael A. Vladimir"
+      ],
+      "year": 2025,
+      "abstract": "FSampler is a training free, sampler agnostic execution layer that accelerates diffusion sampling by reducing the number of function evaluations (NFE). FSampler maintains a short history of denoising signals (epsilon) from recent real model calls and extrapolates the next epsilon using finite difference predictors at second order, third order, or fourth order, falling back to lower order when history is insufficient. On selected steps the predicted epsilon substitutes the model call while keeping each sampler's update rule unchanged. Predicted epsilons are validated for finiteness and magnitude; a learning stabilizer rescales predictions on skipped steps to correct drift, and an optional gradient estimation stabilizer compensates local curvature. Protected windows, periodic anchors, and a cap on consecutive skips bound deviation over the trajectory. Operating at the sampler level, FSampler integrates with Euler/DDIM, DPM++ 2M/2S, LMS/AB2, and RES family exponential multistep methods and drops into standard workflows. FLUX.1 dev, Qwen Image, and Wan 2.2, FSampler reduces time by 8 to 22% and model calls by 15 to 25% at high fidelity (Structural Similarity Index (SSIM) 0.95 to 0.99), without altering sampler formulas. With an aggressive adaptive gate, reductions can reach 45 to 50% fewer model calls at lower fidelity (SSIM 0.73 to 0.74).",
+      "url": "http://arxiv.org/abs/2511.09180v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2025-11-12",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2511.09180v1"
+      ]
+    },
+    {
+      "title": "Diffusion-Based User-Guided Data Augmentation for Coronary Stenosis Detection",
+      "authors": [
+        "S. Seo",
+        "In Kyu Lee",
+        "Hyun-Woo Kim"
+      ],
+      "year": 2025,
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/bbf2d6112d73e310ac4c45783c9aa8dec5849534",
+      "venue": "MICCAI",
+      "citation_count": 3,
+      "publication_date": "2025",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/bbf2d6112d73e310ac4c45783c9aa8dec5849534"
+      ]
+    },
+    {
+      "title": "Advancing Neurodiagnostic with Generative AI: Synthetic Data-Driven Lesion Detection in MRI",
+      "authors": [
+        "Franchini Roberto"
+      ],
+      "year": 2025,
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/a574d6e29428457e03babe9c54bc7dac690c80c2",
+      "venue": "International Journal for Research in Applied Science and Engineering Technology",
+      "citation_count": 0,
+      "publication_date": "2025",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/a574d6e29428457e03babe9c54bc7dac690c80c2"
+      ]
+    },
+    {
+      "title": "Accelerated Diffusion-Weighted Imaging via Diffusion Gradient Alternation in Radial k-Space Sampling",
+      "authors": [
+        "Fateme Hoseini Rashkani",
+        "Abbas Nasiraei Moghaddam"
+      ],
+      "year": 2025,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/icbme68496.2025.11392574",
+      "venue": "2025 32nd National and 10th International Iranian Conference on Biomedical Engineering (ICBME)",
+      "citation_count": 0,
+      "publication_date": "2025-11-19",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1109/icbme68496.2025.11392574"
+      ]
+    },
+    {
+      "title": "Spatial Matching of 2D Mammography Images and Specimen Radiographs: Towards Improved Characterization of Suspicious Microcalcifications",
+      "authors": [
+        "Noor Nakhaei",
+        "Chrysostomos Marasinou",
+        "Akinyinka Omigbodun",
+        "Nina Capiro",
+        "Bo Li",
+        "Anne Hoyt",
+        "William Hsu"
+      ],
+      "year": 2024,
+      "abstract": "Accurate characterization of suspicious microcalcifications is critical to determine whether these calcifications are associated with invasive disease. Our overarching objective is to enable the joint characterization of microcalcifications and surrounding breast tissue using mammography images and digital histopathology images. Towards this goal, we investigate a template matching-based approach that utilizes microcalcifications as landmarks to match radiographs taken of biopsy core specimens to groups of calcifications that are visible on mammography. Our approach achieved a high negative predictive value (0.98) but modest precision (0.66) and recall (0.58) in identifying the mammographic region where microcalcifications were taken during a core needle biopsy.",
+      "url": "http://arxiv.org/abs/2405.13237v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2024-05-21",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2405.13237v1"
+      ]
+    },
+    {
+      "title": "SkinDiff: A Novel Data Synthesis Method Based on Latent Diffusion Model for Skin Lesion Segmentation",
+      "authors": [
+        "Xin Jing",
+        "Shushu Yang",
+        "Heyang Zhou",
+        "Gao Wang",
+        "Keming Mao"
+      ],
+      "year": 2024,
+      "abstract": "",
+      "url": "https://www.semanticscholar.org/paper/9c5e7dc0ab4cab917efffb8edb1b0b685accd31f",
+      "venue": "International Conference on Intelligent Computing",
+      "citation_count": 2,
+      "publication_date": null,
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://www.semanticscholar.org/paper/9c5e7dc0ab4cab917efffb8edb1b0b685accd31f"
+      ]
+    },
+    {
+      "title": "LeFusion: Controllable Pathology Synthesis via Lesion-Focused Diffusion Models",
+      "authors": [
+        "Hantao Zhang",
+        "Yuhe Liu",
+        "Jiancheng Yang",
+        "Shouhong Wan",
+        "Xinyuan Wang",
+        "Wei Peng",
+        "Pascal Fua"
+      ],
+      "year": 2024,
+      "abstract": "Patient data from real-world clinical practice often suffers from data scarcity and long-tail imbalances, leading to biased outcomes or algorithmic unfairness. This study addresses these challenges by generating lesion-containing image-segmentation pairs from lesion-free images. Previous efforts in medical imaging synthesis have struggled with separating lesion information from background, resulting in low-quality backgrounds and limited control over the synthetic output. Inspired by diffusion-based image inpainting, we propose LeFusion, a lesion-focused diffusion model. By redesigning the diffusion learning objectives to focus on lesion areas, we simplify the learning process and improve control over the output while preserving high-fidelity backgrounds by integrating forward-diffused background contexts into the reverse diffusion process. Additionally, we tackle two major challenges in lesion texture synthesis: 1) multi-peak and 2) multi-class lesions. We introduce two effective strategies: histogram-based texture control and multi-channel decomposition, enabling the controlled generation of high-quality lesions in difficult scenarios. Furthermore, we incorporate lesion mask diffusion, allowing control over lesion size, location, and boundary, thus increasing lesion diversity. Validated on 3D cardiac lesion MRI and lung nodule CT datasets, LeFusion-generated data significantly improves the performance of state-of-the-art segmentation models, including nnUNet and SwinUNETR. Code and model are available at https://github.com/M3DV/LeFusion.",
+      "url": "http://arxiv.org/abs/2403.14066v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2024-03-21",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2403.14066v2"
+      ]
+    },
+    {
+      "title": "Everything to the Synthetic: Diffusion-driven Test-time Adaptation via Synthetic-Domain Alignment",
+      "authors": [
+        "Jiayi Guo",
+        "Junhao Zhao",
+        "Chaoqun Du",
+        "Yulin Wang",
+        "Chunjiang Ge",
+        "Zanlin Ni",
+        "Shiji Song",
+        "Humphrey Shi",
+        "Gao Huang"
+      ],
+      "year": 2024,
+      "abstract": "Test-time adaptation (TTA) aims to improve the performance of source-domain pre-trained models on previously unseen, shifted target domains. Traditional TTA methods primarily adapt model weights based on target data streams, making model performance sensitive to the amount and order of target data. The recently proposed diffusion-driven TTA methods mitigate this by adapting model inputs instead of weights, where an unconditional diffusion model, trained on the source domain, transforms target-domain data into a synthetic domain that is expected to approximate the source domain. However, in this paper, we reveal that although the synthetic data in diffusion-driven TTA seems indistinguishable from the source data, it is unaligned with, or even markedly different from the latter for deep networks. To address this issue, we propose a \\textbf{S}ynthetic-\\textbf{D}omain \\textbf{A}lignment (SDA) framework. Our key insight is to fine-tune the source model with synthetic data to ensure better alignment. Specifically, we first employ a conditional diffusion model to generate labeled samples, creating a synthetic dataset. Subsequently, we use the aforementioned unconditional diffusion model to add noise to and denoise each sample before fine-tuning. This Mix of Diffusion (MoD) process mitigates the potential domain misalignment between the conditional and unconditional models. Extensive experiments across classifiers, segmenters, and multimodal large language models (MLLMs, \\eg, LLaVA) demonstrate that SDA achieves superior domain alignment and consistently outperforms existing diffusion-driven TTA methods. Our code is available at https://github.com/SHI-Labs/Diffusion-Driven-Test-Time-Adaptation-via-Synthetic-Domain-Alignment.",
+      "url": "http://arxiv.org/abs/2406.04295v2",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2024-06-06",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2406.04295v2"
+      ]
+    },
+    {
+      "title": "High-Fidelity Image Synthesis from Pulmonary Nodule Lesion Maps using Semantic Diffusion Model",
+      "authors": [],
+      "year": 2023,
+      "abstract": "<jats:p>Lung cancer has been one of the leading causes of cancer-related deaths worldwide for years. With the emergence of deep learning, computer-assisted diagnosis (CAD) models based on learning algorithms can accelerate the nodule screening process, providing valuable assistance to radiologists in their daily clinical workflows. However, developing such robust and accurate models often requires large-scale and diverse medical datasets with high-quality annotations. Generating synthetic data provides a pathway for augmenting datasets at a larger scale. Therefore, in this paper, we explore the use of Semantic Diffusion Models (SDM) to generate high-fidelity pulmonary CT images from segmentation maps. We utilize annotation information from the LUNA16 dataset to create paired CT images and masks, and assess the quality of the generated images using the Fr´echet Inception Distance (FID), as well as on two common clinical downstream tasks: nodule detection and nodule localization. Achieving improvements of 3.96% for detection accuracy and 8.50% for AP50 in nodule localization task, respectively, demonstrates the feasibility of the approach.</jats:p>",
+      "url": "https://doi.org/10.33140/jeee.02.04.12",
+      "venue": "Journal of Electrical Electronics Engineering",
+      "citation_count": 1,
+      "publication_date": "2023-11-15",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.33140/jeee.02.04.12"
+      ]
+    },
+    {
+      "title": "DDGM: Solving inverse problems by Diffusive Denoising of Gradient-based Minimization",
+      "authors": [
+        "Kyle Luther",
+        "H. Sebastian Seung"
+      ],
+      "year": 2023,
+      "abstract": "Inverse problems generally require a regularizer or prior for a good solution. A recent trend is to train a convolutional net to denoise images, and use this net as a prior when solving the inverse problem. Several proposals depend on a singular value decomposition of the forward operator, and several others backpropagate through the denoising net at runtime. Here we propose a simpler approach that combines the traditional gradient-based minimization of reconstruction error with denoising. Noise is also added at each step, so the iterative dynamics resembles a Langevin or diffusion process. Both the level of added noise and the size of the denoising step decay exponentially with time. We apply our method to the problem of tomographic reconstruction from electron micrographs acquired at multiple tilt angles. With empirical studies using simulated tilt views, we find parameter settings for our method that produce good results. We show that high accuracy can be achieved with as few as 50 denoising steps. We also compare with DDRM and DPS, more complex diffusion methods of the kinds mentioned above. These methods are less accurate (as measured by MSE and SSIM) for our tomography problem, even after the generation hyperparameters are optimized. Finally we extend our method to reconstruction of arbitrary-sized images and show results on 128 $\\times$ 1568 pixel images",
+      "url": "http://arxiv.org/abs/2307.04946v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2023-07-11",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2307.04946v1"
+      ]
+    },
+    {
+      "title": "Accurate Detection of Mediastinal Lesions with nnDetection",
+      "authors": [
+        "Michael Baumgartner",
+        "Peter M. Full",
+        "Klaus H. Maier-Hein"
+      ],
+      "year": 2023,
+      "abstract": "The accurate detection of mediastinal lesions is one of the rarely explored medical object detection problems. In this work, we applied a modified version of the self-configuring method nnDetection to the Mediastinal Lesion Analysis (MELA) Challenge 2022. By incorporating automatically generated pseudo masks, training high capacity models with large patch sizes in a multi GPU setup and an adapted augmentation scheme to reduce localization errors caused by rotations, our method achieved an excellent FROC score of 0.9922 at IoU 0.10 and 0.9880 at IoU 0.3 in our cross-validation experiments. The submitted ensemble ranked third in the competition with a FROC score of 0.9897 on the MELA challenge leaderboard.",
+      "url": "http://arxiv.org/abs/2303.11214v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2023-03-20",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2303.11214v1"
+      ]
+    },
+    {
+      "title": "Synthetic data of simulated microcalcification clusters to train and explain deep learning detection models in contrast-enhanced mammography",
+      "authors": [
+        "Astrid Van Camp",
+        "M. Beuque",
+        "L. Cockmartin"
+      ],
+      "year": 2022,
+      "abstract": "",
+      "url": "https://doi.org/10.1117/12.2621195",
+      "venue": "International Workshop on Breast Imaging",
+      "citation_count": 0,
+      "publication_date": "2022",
+      "source": "semantic_scholar",
+      "search_sources": [
+        "semantic_scholar"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1117/12.2621195"
+      ]
+    },
+    {
+      "title": "RePaint: Inpainting using Denoising Diffusion Probabilistic Models",
+      "authors": [
+        "Andreas Lugmayr",
+        "Martin Danelljan",
+        "Andres Romero",
+        "Fisher Yu",
+        "Radu Timofte",
+        "Luc Van Gool"
+      ],
+      "year": 2022,
+      "abstract": "Free-form inpainting with arbitrary binary masks using a pretrained unconditional DDPM. The reverse process samples known regions from the forward-noised source and unknown regions from the model, with forward/backward resampling to improve harmonization.",
+      "url": "https://arxiv.org/abs/2201.09865",
+      "venue": "CVPR 2022",
+      "citation_count": null,
+      "publication_date": "2022-08",
+      "source": "model-recall",
+      "search_sources": [
+        "model-recall"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2201.09865"
+      ]
+    },
+    {
+      "title": "Lesion detection in contrast enhanced spectral mammography",
+      "authors": [
+        "Clément Jailin",
+        "Pablo Milioni",
+        "Zhijin Li",
+        "Răzvan Iordache",
+        "Serge Muller"
+      ],
+      "year": 2022,
+      "abstract": "Background \\& purpose: The recent emergence of neural networks models for the analysis of breast images has been a breakthrough in computer aided diagnostic. This approach was not yet developed in Contrast Enhanced Spectral Mammography (CESM) where access to large databases is complex. This work proposes a deep-learning-based Computer Aided Diagnostic development for CESM recombined images able to detect lesions and classify cases. Material \\& methods: A large CESM diagnostic dataset with biopsy-proven lesions was collected from various hospitals and different acquisition systems. The annotated data were split on a patient level for the training (55%), validation (15%) and test (30%) of a deep neural network with a state-of-the-art detection architecture. Free Receiver Operating Characteristic (FROC) was used to evaluate the model for the detection of 1) all lesions, 2) biopsied lesions and 3) malignant lesions. ROC curve was used to evaluate breast cancer classification. The metrics were finally compared to clinical results. Results: For the evaluation of the malignant lesion detection, at high sensitivity (Se>0.95), the false positive rate was at 0.61 per image. For the classification of malignant cases, the model reached an Area Under the Curve (AUC) in the range of clinical CESM diagnostic results. Conclusion: This CAD is the first development of a lesion detection and classification model for CESM images. Trained on a large dataset, it has the potential to be used for helping the management of biopsy decision and for helping the radiologist detecting complex lesions that could modify the clinical treatment.",
+      "url": "http://arxiv.org/abs/2207.09692v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2022-07-20",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2207.09692v1"
+      ]
+    },
+    {
+      "title": "The impact on lesion detection via a multi‐vendor study: A phantom‐based comparison of digital mammography, digital breast tomosynthesis, and synthetic mammography",
+      "authors": [
+        "Liesbeth Vancoillie",
+        "Lesley Cockmartin",
+        "Nicholas Marshall",
+        "Hilde Bosmans"
+      ],
+      "year": 2021,
+      "abstract": "<jats:title>Abstract</jats:title><jats:sec><jats:title>Purpose</jats:title><jats:p>The aim of this study is to perform a test object‐based comparison of the imaging performance of digital mammography (DM), digital breast tomosynthesis (DBT), and synthetic mammography (SM).</jats:p></jats:sec><jats:sec><jats:title>Methods</jats:title><jats:p>Two test objects were used, the CDMAM and the L1‐structured phantom. Small‐detail detectability was assessed using CDMAM and the microcalcification simulating specks in the L1‐structured background. Detection of spiculated and non‐spiculated mass‐like objects was assessed using the L1 phantom. Six different systems were included: Amulet Innovality (Fujifilm), Senographe Pristina (GEHC), 3Dimensions (Hologic), Giotto Class (IMS), Clarity 2D/3D (Planmed), and Mammomat Revelation (Siemens). Images were acquired under automatic exposure control (AEC) and at adjusted levels of AEC/2 and 2 × AEC level. Threshold gold thickness (<jats:italic>T<jats:sub>tr</jats:sub></jats:italic>) was established for the 0.13‐mm‐diameter CDMAM discs. Threshold diameters for the calcifications (<jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic>), the spiculated masses (<jats:italic>d<jats:sub>tr_sm</jats:sub></jats:italic>), and for the non‐spiculated masses (<jats:italic>d<jats:sub>tr_nsm</jats:sub></jats:italic>) were established. The threshold condition was defined as the thickness or diameter for a 62.5% correct score.</jats:p></jats:sec><jats:sec><jats:title>Results</jats:title><jats:p><jats:italic>T<jats:sub>tr</jats:sub></jats:italic> for DM was generally superior to DBT, which in turn was superior to SM, but for most systems, these differences between modes were not significant. For L1, no significant differences in <jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic> were found between DM and DBT. The increase in <jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic> from DM to SM at AEC dose was 1%, 19%, 11%, 14%, 46%, and 27% for the Fujifilm, GEHC, Hologic, IMS, Planmed, and Siemens, respectively, indicating significantly poorer performance for all vendors except for Fujifilm, Hologic, and IMS. For both mass types, DBT performed better than SM, while SM showed no significant difference with DM (except for Fujifilm spiculated masses). The dose had an impact on small‐detail detectability for both phantoms but did not influence the detection of either mass type.</jats:p></jats:sec><jats:sec><jats:title>Conclusions</jats:title><jats:p>Both phantoms indicated potentially reduced small‐detail detectability for SM versus DM and DBT and should therefore not be used in stand‐alone mode. The L1 phantom demonstrated no significant difference in microcalcification detection between DM and DBT and also demonstrated the superiority of DBT, compared to DM for mass detection, for all six systems.</jats:p></jats:sec>",
+      "url": "https://doi.org/10.1002/mp.15171",
+      "venue": "Medical Physics",
+      "citation_count": 18,
+      "publication_date": "2021-10",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1002/mp.15171"
+      ]
+    },
+    {
+      "title": "Evaluation of microcalcification contrast in clinical images for digital mammography and synthetic mammography",
+      "authors": [
+        "P. Baldelli",
+        "P. Cardarelli",
+        "F. Flanagan",
+        "S. Maguire",
+        "N. Phelan",
+        "S. Tomasi",
+        "A. Taibi"
+      ],
+      "year": 2021,
+      "abstract": "",
+      "url": "https://doi.org/10.1016/j.ejrad.2021.109751",
+      "venue": "European Journal of Radiology",
+      "citation_count": 5,
+      "publication_date": "2021-07",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1016/j.ejrad.2021.109751"
+      ]
+    },
+    {
+      "title": "Unsupervised Lesion Detection via Image Restoration with a Normative Prior",
+      "authors": [
+        "Xiaoran Chen",
+        "Suhang You",
+        "Kerem Can Tezcan",
+        "Ender Konukoglu"
+      ],
+      "year": 2020,
+      "abstract": "Unsupervised lesion detection is a challenging problem that requires accurately estimating normative distributions of healthy anatomy and detecting lesions as outliers without training examples. Recently, this problem has received increased attention from the research community following the advances in unsupervised learning with deep learning. Such advances allow the estimation of high-dimensional distributions, such as normative distributions, with higher accuracy than previous methods.The main approach of the recently proposed methods is to learn a latent-variable model parameterized with networks to approximate the normative distribution using example images showing healthy anatomy, perform prior-projection, i.e. reconstruct the image with lesions using the latent-variable model, and determine lesions based on the differences between the reconstructed and original images. While being promising, the prior-projection step often leads to a large number of false positives. In this work, we approach unsupervised lesion detection as an image restoration problem and propose a probabilistic model that uses a network-based prior as the normative distribution and detect lesions pixel-wise using MAP estimation. The probabilistic model punishes large deviations between restored and original images, reducing false positives in pixel-wise detections. Experiments with gliomas and stroke lesions in brain MRI using publicly available datasets show that the proposed approach outperforms the state-of-the-art unsupervised methods by a substantial margin, +0.13 (AUC), for both glioma and stroke detection. Extensive model analysis confirms the effectiveness of MAP-based image restoration.",
+      "url": "http://arxiv.org/abs/2005.00031v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2020-04-30",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/2005.00031v1"
+      ]
+    },
+    {
+      "title": "Patterns of Microcalcification in Mammography Done In Benign and Malignant Breast Lesions",
+      "authors": [
+        "",
+        "Dr Divya. S."
+      ],
+      "year": 2020,
+      "abstract": "",
+      "url": "https://doi.org/10.18535/jmscr/v8i12.17",
+      "venue": "Journal of Medical Science And clinical Research",
+      "citation_count": 0,
+      "publication_date": "2020-12-12",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.18535/jmscr/v8i12.17"
+      ]
+    },
+    {
+      "title": "Mini Lesions Detection on Diabetic Retinopathy Images via Large Scale CNN Features",
+      "authors": [
+        "Qilei Chen",
+        "Xinzi Sun",
+        "Ning Zhang",
+        "Yu Cao",
+        "Benyuan Liu"
+      ],
+      "year": 2019,
+      "abstract": "Diabetic retinopathy (DR) is a diabetes complication that affects eyes. DR is a primary cause of blindness in working-age people and it is estimated that 3 to 4 million people with diabetes are blinded by DR every year worldwide. Early diagnosis have been considered an effective way to mitigate such problem. The ultimate goal of our research is to develop novel machine learning techniques to analyze the DR images generated by the fundus camera for automatically DR diagnosis. In this paper, we focus on identifying small lesions on DR fundus images. The results from our analysis, which include the lesion category and their exact locations in the image, can be used to facilitate the determination of DR severity (indicated by DR stages). Different from traditional object detection for natural images, lesion detection for fundus images have unique challenges. Specifically, the size of a lesion instance is usually very small, compared with the original resolution of the fundus images, making them diffcult to be detected. We analyze the lesion-vs-image scale carefully and propose a large-size feature pyramid network (LFPN) to preserve more image details for mini lesion instance detection. Our method includes an effective region proposal strategy to increase the sensitivity. The experimental results show that our proposed method is superior to the original feature pyramid network (FPN) method and Faster RCNN.",
+      "url": "http://arxiv.org/abs/1911.08588v1",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2019-11-19",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/1911.08588v1"
+      ]
+    },
+    {
+      "title": "Computer Aided Diagnosis in Mammography Microcalcification Analysis",
+      "authors": [
+        "Nadin Jamal Abualroos",
+        "Norlaili Ahmad Kabir"
+      ],
+      "year": 2019,
+      "abstract": "<jats:p>Objectives: The project aims to resolve missed or overlooked breast cancer lesions particularly due to dense breast structure. Dense breast makes microcalcifications difficult to be detected as both normal breast tissue and microcalcification appear white on mammograms. The carry out the project, a breast phantom was fabricated, and ImageJ software was used to improve the visibility of microcalcification.Methods: The phantom was fabricated, and the physical properties showed similarity to that of breast tissues. Calcium-Carbonate powder simulated microcalcifications. Images were acquired using CR mammography. The images acquired were post processed by ImageJ software through applying thresholding technique to help detection of subtle microcalcifications.Results: Microcalcifications appearance enhanced by threshold technique. The resultant images showed increasing in the contrast value at ROI from 3.9, 2.2, and 4.2 to 7.2, 6.8, and 7.6 respectively.Conclusion: The differences in contrast values were more consequential in areas of low Calcium Carbonate concentration after applying threshold technique.</jats:p>",
+      "url": "https://doi.org/10.24203/ajas.v7i2.5591",
+      "venue": "Asian Journal of Applied Sciences",
+      "citation_count": 0,
+      "publication_date": "2019-04-20",
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.24203/ajas.v7i2.5591"
+      ]
+    },
+    {
+      "title": "Sampling from manifold-restricted distributions using tangent bundle projections",
+      "authors": [
+        "Alvin J. K. Chua"
+      ],
+      "year": 2018,
+      "abstract": "A common problem in Bayesian inference is the sampling of target probability distributions at sufficient resolution and accuracy to estimate the probability density, and to compute credible regions. Often by construction, many target distributions can be expressed as some higher-dimensional closed-form distribution with parametrically constrained variables, i.e., one that is restricted to a smooth submanifold of Euclidean space. I propose a derivative-based importance sampling framework for such distributions. A base set of $n$ samples from the target distribution is used to map out the tangent bundle of the manifold, and to seed $nm$ additional points that are projected onto the tangent bundle and weighted appropriately. The method essentially acts as an upsampling complement to any standard algorithm. It is designed for the efficient production of approximate high-resolution histograms from manifold-restricted Gaussian distributions, and can provide large computational savings when sampling directly from the target distribution is expensive.",
+      "url": "http://arxiv.org/abs/1811.05494v3",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-11-13",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/1811.05494v3"
+      ]
+    },
+    {
+      "title": "Jeu de taquin, uniqueness of rectification, and ultradiscrete KP",
+      "authors": [
+        "Shinsuke Iwao"
+      ],
+      "year": 2018,
+      "abstract": "In this paper, we study tropical-theoretic aspects of the ``rectification algorithm'' on skew Young tableaux. It is shown that the algorithm is interpreted as a time evolution of some tropical integrable system. By using this fact, we construct a new combinatorial map that is essentially equivalent to the rectification algorithm. Some of properties of the rectification can be seen more clearly via this map. For example, the uniqueness of a rectification boils down to an easy combinatorial problem. Our method is mainly based on the two previous researches: the theory of geometric tableaux by Noumi-Yamada, and the study on the relationship between jeu de taquin slides and the ultradiscrete KP equation by Mikami and Katayama-Kakei.",
+      "url": "http://arxiv.org/abs/1803.01208v3",
+      "venue": "arXiv",
+      "citation_count": 0,
+      "publication_date": "2018-03-03",
+      "source": "arxiv",
+      "search_sources": [
+        "arxiv"
+      ],
+      "source_urls": [
+        "http://arxiv.org/abs/1803.01208v3"
+      ]
+    },
+    {
+      "title": "SYNTHETIC BRAIN STROKE DIFFUSION-WEIGHTED MRI FOR ENHANCED STROKE LESION DETECTION",
+      "authors": [
+        "Moritz Platscher",
+        "Jonathan Zopes",
+        "Christian Federau"
+      ],
+      "year": null,
+      "abstract": "",
+      "url": "https://doi.org/10.26226/morressier.5f5a58d42c3338b5c13cd118",
+      "venue": "",
+      "citation_count": 0,
+      "publication_date": null,
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.26226/morressier.5f5a58d42c3338b5c13cd118"
+      ]
+    },
+    {
+      "title": "SE-Attention U-Net: A Hybrid Loss-Optimized Model for Small Breast Lesion Segmentation in Mammography",
+      "authors": [
+        "Maliheh Habibi"
+      ],
+      "year": null,
+      "abstract": "<title>Abstract</title>\n                <p>Breast cancer remains a leading cause of mortality among women worldwide, with early detection via mammography significantly improving patient outcomes. Automated segmentation of mammographic lesions using deep learning can enhance diagnostic efficiency; however, existing methods face critical challenges: (1) severe class imbalance (&lt; 2% foreground pixels), (2) small lesion sizes (3–15 mm), and (3) limited annotated datasets, which hinder clinical applicability. To overcome these limitations, we propose SE-Attention U-Net, a hybrid framework featuring squeeze-and-excitation blocks for adaptive feature refinement, attention gates to focus on salient regions, and a novel loss function explicitly designed to address extreme class imbalance.We evaluated our approach on the publicly available CBIS-DDSM dataset, a widely recognized benchmark in mammography research. Our model achieved state-of-the-art performance with a Dice coefficient of 91.00%, Jaccard coefficient of 86.01%, accuracy of 99.54%, precision of 97.97%, sensitivity of 97.08%, and an F1-score of 97.53%. These results demonstrate robust lesion localization and minimized false positives, outperforming existing methods. The proposed framework shows significant potential for clinical integration, providing radiologists with a reliable tool for early and accurate segmentation of small breast lesions.</p>",
+      "url": "https://doi.org/10.21203/rs.3.rs-6800663/v1",
+      "venue": "",
+      "citation_count": 0,
+      "publication_date": null,
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.21203/rs.3.rs-6800663/v1"
+      ]
+    },
+    {
+      "title": "Manifold Geometric Prior and Structural Rectification for Infrared Small Target Detection",
+      "authors": [
+        "Anqing Wu",
+        "Qiang Guo",
+        "Mykola Kaliuzhnyi"
+      ],
+      "year": null,
+      "abstract": "<jats:p>Principal Component Analysis (RPCA) methods assume the global background is strictly low-rank. However, this rigid assumption over-smooths high-frequency background structures (e.g., sea waves and cloud edges), causing severe structural false alarms to leak into the sparse target component. To address this deficiency, we propose the Manifold Geometric Prior and Structural Rectification for Infrared Small Target Detection (MR-IRSTD) method. First, instead of relying on a global assumption, we construct a spatiotemporal patch matrix and design a KD-tree-accelerated Local Linear Embedding (LLE) framework. This extracts local geometric correlations to form a data-driven Manifold Geometric Prior, providing an optimal linear prediction for complex backgrounds. Second, recognizing that manifold approximation errors in dynamic scenes manifest as highly correlated structural artifacts rather than random noise, we inherently model them as a low-dimensional subspace. By innovatively shifting the nuclear norm constraint from the raw background to the manifold residual, our structural rectification mechanism strictly absorbs these ghosting artifacts into the low-rank component, fundamentally preventing them from contaminating the sparse targets. Finally, the sparse targets and the rectified background are precisely separated via an adaptive Alternating Direction Method of Multipliers (ADMM) algorithm. Experimental results demonstrate that the proposed MR-IRSTD method achieves superior robustness in complex scenarios with strong edges and noise, outperforming state-of-the-art methods in terms of background suppression and target preservation.</jats:p>",
+      "url": "https://doi.org/10.2139/ssrn.6754125",
+      "venue": "",
+      "citation_count": 0,
+      "publication_date": null,
+      "source": "crossref",
+      "search_sources": [
+        "crossref"
+      ],
+      "source_urls": [
+        "https://doi.org/10.2139/ssrn.6754125"
+      ]
+    }
+  ],
+  "source_failures": [
+    "Six-source query 1: command timed out after 120018 milliseconds",
+    "Five-source query 1 without OpenReview: command timed out after 180013 milliseconds",
+    "OpenAlex queries 1-3: command timed out after 90016 milliseconds; no results captured",
+    "Semantic Scholar query 3: command timed out after 90070 milliseconds; no results captured"
+  ],
+  "zero_result_sources": {
+    "dblp": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "openreview": [
+      "q1",
+      "q2",
+      "q3"
+    ]
+  }
+}

@@ -31,4 +31,4 @@
 
 停止 ASCR、LeFusion 和 GCDM 调参，不运行 GCDM 稳定 10k 重训。论文主表使用 repaired ASCR、LeFusion 15k 和 GCDM 5k 的锁定结果，并在脚注明确两种 SOTA 适配方式及 GCDM 数值发散限制。GCDM INbreast 只在论文明确要求所有基线具有双域结果时补跑，且只能作为外部边界分析。
 
-表格导出：`/root/code/docs/tables/sota_locked_comparison.csv` 和 `/root/code/docs/tables/sota_locked_comparison.tex`。
+表格导出：`/root/code/docs/tables/archive/sota_locked_comparison.csv` 和 `/root/code/docs/tables/archive/sota_locked_comparison.tex`。

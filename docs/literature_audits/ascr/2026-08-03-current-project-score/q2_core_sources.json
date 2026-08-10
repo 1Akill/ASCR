@@ -1,0 +1,166 @@
+{
+  "query": "mammography lesion synthesis diffusion model microcalcification",
+  "start_year": 2018,
+  "end_year": 2026,
+  "results": {
+    "arxiv": [
+      {
+        "title": "Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model",
+        "authors": [
+          "Xin Li",
+          "Kaixiang Yang",
+          "Qiang Li",
+          "Zhiwei Wang"
+        ],
+        "year": 2025,
+        "abstract": "Mammography is the most commonly used imaging modality for breast cancer screening, driving an increasing demand for deep-learning techniques to support large-scale analysis. However, the development of accurate and robust methods is often limited by insufficient data availability and a lack of diversity in lesion characteristics. While generative models offer a promising solution for data synthesis, current approaches often fail to adequately emphasize lesion-specific features and their relationships with surrounding tissues. In this paper, we propose Gated Conditional Diffusion Model (GCDM), a novel framework designed to jointly synthesize holistic mammogram images and localized lesions. GCDM is built upon a latent denoising diffusion framework, where the noised latent image is concatenated with a soft mask embedding that represents breast, lesion, and their transitional regions, ensuring anatomical coherence between them during the denoising process. To further emphasize lesion-specific features, GCDM incorporates a gated conditioning branch that guides the denoising process by dynamically selecting and fusing the most relevant radiomic and geometric properties of lesions, effectively capturing their interplay. Experimental results demonstrate that GCDM achieves precise control over small lesion areas while enhancing the realism and diversity of synthesized mammograms. These advancements position GCDM as a promising tool for clinical applications in mammogram synthesis. Our code is available at https://github.com/lixinHUST/Gated-Conditional-Diffusion-Model/",
+        "url": "http://arxiv.org/abs/2507.19201v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-07-25",
+        "source": "arxiv"
+      },
+      {
+        "title": "Spatial Matching of 2D Mammography Images and Specimen Radiographs: Towards Improved Characterization of Suspicious Microcalcifications",
+        "authors": [
+          "Noor Nakhaei",
+          "Chrysostomos Marasinou",
+          "Akinyinka Omigbodun",
+          "Nina Capiro",
+          "Bo Li",
+          "Anne Hoyt",
+          "William Hsu"
+        ],
+        "year": 2024,
+        "abstract": "Accurate characterization of suspicious microcalcifications is critical to determine whether these calcifications are associated with invasive disease. Our overarching objective is to enable the joint characterization of microcalcifications and surrounding breast tissue using mammography images and digital histopathology images. Towards this goal, we investigate a template matching-based approach that utilizes microcalcifications as landmarks to match radiographs taken of biopsy core specimens to groups of calcifications that are visible on mammography. Our approach achieved a high negative predictive value (0.98) but modest precision (0.66) and recall (0.58) in identifying the mammographic region where microcalcifications were taken during a core needle biopsy.",
+        "url": "http://arxiv.org/abs/2405.13237v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2024-05-21",
+        "source": "arxiv"
+      },
+      {
+        "title": "LeFusion: Controllable Pathology Synthesis via Lesion-Focused Diffusion Models",
+        "authors": [
+          "Hantao Zhang",
+          "Yuhe Liu",
+          "Jiancheng Yang",
+          "Shouhong Wan",
+          "Xinyuan Wang",
+          "Wei Peng",
+          "Pascal Fua"
+        ],
+        "year": 2024,
+        "abstract": "Patient data from real-world clinical practice often suffers from data scarcity and long-tail imbalances, leading to biased outcomes or algorithmic unfairness. This study addresses these challenges by generating lesion-containing image-segmentation pairs from lesion-free images. Previous efforts in medical imaging synthesis have struggled with separating lesion information from background, resulting in low-quality backgrounds and limited control over the synthetic output. Inspired by diffusion-based image inpainting, we propose LeFusion, a lesion-focused diffusion model. By redesigning the diffusion learning objectives to focus on lesion areas, we simplify the learning process and improve control over the output while preserving high-fidelity backgrounds by integrating forward-diffused background contexts into the reverse diffusion process. Additionally, we tackle two major challenges in lesion texture synthesis: 1) multi-peak and 2) multi-class lesions. We introduce two effective strategies: histogram-based texture control and multi-channel decomposition, enabling the controlled generation of high-quality lesions in difficult scenarios. Furthermore, we incorporate lesion mask diffusion, allowing control over lesion size, location, and boundary, thus increasing lesion diversity. Validated on 3D cardiac lesion MRI and lung nodule CT datasets, LeFusion-generated data significantly improves the performance of state-of-the-art segmentation models, including nnUNet and SwinUNETR. Code and model are available at https://github.com/M3DV/LeFusion.",
+        "url": "http://arxiv.org/abs/2403.14066v2",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2024-03-21",
+        "source": "arxiv"
+      },
+      {
+        "title": "MammoWise: Multi-Model Local RAG Pipeline for Mammography Report Generation",
+        "authors": [
+          "Raiyan Jahangir",
+          "Nafiz Imtiaz Khan",
+          "Amritanand Sudheerkumar",
+          "Vladimir Filkov"
+        ],
+        "year": 2026,
+        "abstract": "Screening mammography is high volume, time sensitive, and documentation heavy. Radiologists must translate subtle visual findings into consistent BI-RADS assessments, breast density categories, and structured narrative reports. While recent Vision Language Models (VLMs) enable image-to-text reporting, many rely on closed cloud systems or tightly coupled architectures that limit privacy, reproducibility, and adaptability. We present MammoWise, a local multi-model pipeline that transforms open source VLMs into mammogram report generators and multi-task classifiers. MammoWise supports any Ollama-hosted VLM and mammography dataset, and enables zero-shot, few-shot, and Chain-of-Thought prompting, with optional multimodal Retrieval Augmented Generation (RAG) using a vector database for case-specific context. We evaluate MedGemma, LLaVA-Med, and Qwen2.5-VL on VinDr-Mammo and DMID datasets, assessing report quality (BERTScore, ROUGE-L), BI-RADS classification, breast density, and key findings. Report generation is consistently strong and improves with few-shot prompting and RAG. Classification is feasible but sensitive to model and dataset choice. Parameter-efficient fine-tuning (QLoRA) of MedGemma improves reliability, achieving BI-RADS accuracy of 0.7545, density accuracy of 0.8840, and calcification accuracy of 0.9341 while preserving report quality. MammoWise provides a practical and extensible framework for deploying local VLMs for mammography reporting within a unified and reproducible workflow.",
+        "url": "http://arxiv.org/abs/2602.22462v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2026-02-25",
+        "source": "arxiv"
+      },
+      {
+        "title": "Lesion-Aware Generative Artificial Intelligence for Virtual Contrast-Enhanced Mammography in Breast Cancer",
+        "authors": [
+          "Aurora Rofena",
+          "Arianna Manchia",
+          "Claudia Lucia Piccolo",
+          "Bruno Beomonte Zobel",
+          "Paolo Soda",
+          "Valerio Guarrasi"
+        ],
+        "year": 2025,
+        "abstract": "Contrast-Enhanced Spectral Mammography (CESM) is a dual-energy mammographic technique that improves lesion visibility through the administration of an iodinated contrast agent. It acquires both a low-energy image, comparable to standard mammography, and a high-energy image, which are then combined to produce a dual-energy subtracted image highlighting lesion contrast enhancement. While CESM offers superior diagnostic accuracy compared to standard mammography, its use entails higher radiation exposure and potential side effects associated with the contrast medium. To address these limitations, we propose Seg-CycleGAN, a generative deep learning framework for Virtual Contrast Enhancement in CESM. The model synthesizes high-fidelity dual-energy subtracted images from low-energy images, leveraging lesion segmentation maps to guide the generative process and improve lesion reconstruction. Building upon the standard CycleGAN architecture, Seg-CycleGAN introduces localized loss terms focused on lesion areas, enhancing the synthesis of diagnostically relevant regions. Experiments on the CESM@UCBM dataset demonstrate that Seg-CycleGAN outperforms the baseline in terms of PSNR and SSIM, while maintaining competitive MSE and VIF. Qualitative evaluations further confirm improved lesion fidelity in the generated images. These results suggest that segmentation-aware generative models offer a viable pathway toward contrast-free CESM alternatives.",
+        "url": "http://arxiv.org/abs/2505.03018v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-05-05",
+        "source": "arxiv"
+      }
+    ],
+    "dblp": [],
+    "crossref": [
+      {
+        "title": "High-Fidelity Image Synthesis from Pulmonary Nodule Lesion Maps using Semantic Diffusion Model",
+        "authors": [],
+        "year": 2023,
+        "abstract": "<jats:p>Lung cancer has been one of the leading causes of cancer-related deaths worldwide for years. With the emergence of deep learning, computer-assisted diagnosis (CAD) models based on learning algorithms can accelerate the nodule screening process, providing valuable assistance to radiologists in their daily clinical workflows. However, developing such robust and accurate models often requires large-scale and diverse medical datasets with high-quality annotations. Generating synthetic data provides a pathway for augmenting datasets at a larger scale. Therefore, in this paper, we explore the use of Semantic Diffusion Models (SDM) to generate high-fidelity pulmonary CT images from segmentation maps. We utilize annotation information from the LUNA16 dataset to create paired CT images and masks, and assess the quality of the generated images using the Fr´echet Inception Distance (FID), as well as on two common clinical downstream tasks: nodule detection and nodule localization. Achieving improvements of 3.96% for detection accuracy and 8.50% for AP50 in nodule localization task, respectively, demonstrates the feasibility of the approach.</jats:p>",
+        "url": "https://doi.org/10.33140/jeee.02.04.12",
+        "venue": "Journal of Electrical Electronics Engineering",
+        "citation_count": 1,
+        "publication_date": "2023-11-15",
+        "source": "crossref"
+      },
+      {
+        "title": "Patterns of Microcalcification in Mammography Done In Benign and Malignant Breast Lesions",
+        "authors": [
+          "",
+          "Dr Divya. S."
+        ],
+        "year": 2020,
+        "abstract": "",
+        "url": "https://doi.org/10.18535/jmscr/v8i12.17",
+        "venue": "Journal of Medical Science And clinical Research",
+        "citation_count": 0,
+        "publication_date": "2020-12-12",
+        "source": "crossref"
+      },
+      {
+        "title": "SE-Attention U-Net: A Hybrid Loss-Optimized Model for Small Breast Lesion Segmentation in Mammography",
+        "authors": [
+          "Maliheh Habibi"
+        ],
+        "year": null,
+        "abstract": "<title>Abstract</title>\n                <p>Breast cancer remains a leading cause of mortality among women worldwide, with early detection via mammography significantly improving patient outcomes. Automated segmentation of mammographic lesions using deep learning can enhance diagnostic efficiency; however, existing methods face critical challenges: (1) severe class imbalance (&lt; 2% foreground pixels), (2) small lesion sizes (3–15 mm), and (3) limited annotated datasets, which hinder clinical applicability. To overcome these limitations, we propose SE-Attention U-Net, a hybrid framework featuring squeeze-and-excitation blocks for adaptive feature refinement, attention gates to focus on salient regions, and a novel loss function explicitly designed to address extreme class imbalance.We evaluated our approach on the publicly available CBIS-DDSM dataset, a widely recognized benchmark in mammography research. Our model achieved state-of-the-art performance with a Dice coefficient of 91.00%, Jaccard coefficient of 86.01%, accuracy of 99.54%, precision of 97.97%, sensitivity of 97.08%, and an F1-score of 97.53%. These results demonstrate robust lesion localization and minimized false positives, outperforming existing methods. The proposed framework shows significant potential for clinical integration, providing radiologists with a reliable tool for early and accurate segmentation of small breast lesions.</p>",
+        "url": "https://doi.org/10.21203/rs.3.rs-6800663/v1",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "crossref"
+      },
+      {
+        "title": "Computer Aided Diagnosis in Mammography Microcalcification Analysis",
+        "authors": [
+          "Nadin Jamal Abualroos",
+          "Norlaili Ahmad Kabir"
+        ],
+        "year": 2019,
+        "abstract": "<jats:p>Objectives: The project aims to resolve missed or overlooked breast cancer lesions particularly due to dense breast structure. Dense breast makes microcalcifications difficult to be detected as both normal breast tissue and microcalcification appear white on mammograms. The carry out the project, a breast phantom was fabricated, and ImageJ software was used to improve the visibility of microcalcification.Methods: The phantom was fabricated, and the physical properties showed similarity to that of breast tissues. Calcium-Carbonate powder simulated microcalcifications. Images were acquired using CR mammography. The images acquired were post processed by ImageJ software through applying thresholding technique to help detection of subtle microcalcifications.Results: Microcalcifications appearance enhanced by threshold technique. The resultant images showed increasing in the contrast value at ROI from 3.9, 2.2, and 4.2 to 7.2, 6.8, and 7.6 respectively.Conclusion: The differences in contrast values were more consequential in areas of low Calcium Carbonate concentration after applying threshold technique.</jats:p>",
+        "url": "https://doi.org/10.24203/ajas.v7i2.5591",
+        "venue": "Asian Journal of Applied Sciences",
+        "citation_count": 0,
+        "publication_date": "2019-04-20",
+        "source": "crossref"
+      },
+      {
+        "title": "Papular skin lesion (on mammography)",
+        "authors": [
+          "Melisa Montecino"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.53347/rid-232630",
+        "venue": "Radiopaedia.org",
+        "citation_count": 0,
+        "publication_date": "2026-04-02",
+        "source": "crossref"
+      }
+    ],
+    "openreview": []
+  }
+}

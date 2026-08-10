@@ -1,0 +1,51 @@
+storage_root,status,role,retention_policy,size_before_batch4_bytes,batch4_action
+ascr-blob-isotropic-distribution-v8,deleted,blob-isotropic distribution screen,retain aggregate evidence and configuration,4753752,no new deletion
+ascr-candidate-fp-reducer-screen-v1,active,current HistGB candidate reducer screen,retain complete,136476293,protected
+ascr-candidate-label-audit-center-v1,deleted,center-label candidate audit,retain reports summaries configuration and audit tables,56955832,remove labeled candidate rows
+ascr-candidate-label-audit-v1,deleted,initial candidate label audit,retain reports summaries configuration and audit tables,19400535,remove labeled candidate rows
+ascr-carrier-residual-offsets-v1,deleted,initial carrier offset manifest screen,retain aggregate evidence and configuration,379731,no new deletion
+ascr-carrier-residual-offsets-v2,deleted,fixed carrier offset robustness screen,retain aggregate evidence and configuration,13755026,no new deletion
+ascr-carrier-residual-screen-v1,deleted,carrier residual strength screen,retain aggregate evidence and configuration,8662885,no new deletion
+ascr-component-adaptive-topk-v1,deleted,component-adaptive top-k rectification screen,retain reports summaries configuration and safety gate,4352059,no new deletion
+ascr-component-coverage-v1,deleted,component coverage rectification screen,retain reports summaries configuration and safety gate,23189169,no new deletion
+ascr-componentwise-guide-v1,deleted,component-wise guidance screen,retain reports summaries configuration and safety gate,4344671,no new deletion
+ascr-conditional-contrast-v1,deleted,conditional contrast rectification screen,retain reports summaries configuration and safety gate,5547634,no new deletion
+ascr-conservative-candidate-gate-v2,deleted,one-seed conservative candidate gate,retain reports summaries configuration and safety gate,6716,no new deletion
+ascr-conservative-candidate-gate-v2-frozen,deleted,five-seed conservative candidate gate,retain reports summaries configuration and safety gate,6136491,remove failed checkpoints
+ascr-constraint-leave-one-out-v1,formal_evidence,formal constraint leave-one-out ablation,retain complete,117485927,protected
+ascr-counterfactual-carrier-twins-v1,deleted,counterfactual carrier twin diagnostic,retain aggregate evidence manifests and configuration,23266479,no new deletion
+ascr-current-swa-matched-seeds-v1,active,current matched-seed SWA detector and FP audits,retain complete,314587879,protected
+ascr-dual-scale-candidate-gate-v1,deleted,five-seed dual-scale candidate gate,retain reports summaries configuration and safety gate,6159111,remove failed checkpoints
+ascr-expanded-128-dose-matched-v2,deleted,dose-matched expanded sample screen,retain aggregate evidence and configuration,929087,no new deletion
+ascr-expanded-128-v1,deleted,expanded 128-sample generator screen,retain aggregate evidence and configuration,2044156,no new deletion
+ascr-external-fp-bilateral-consistency-v1,deleted,first bilateral consistency screen,retain reports summaries and configuration,3569620,no new deletion
+ascr-external-fp-bilateral-consistency-v2,deleted,positive-preserving bilateral consistency screen,retain reports summaries and configuration,3564932,no new deletion
+ascr-external-fp-factorial-v1,deleted,invalid external FP factorial screen,retain reports summaries and configuration,3565342,no new deletion
+ascr-external-fp-factorial-v2,deleted,corrected external FP factorial screen,retain reports summaries and configuration,10678677,no new deletion
+ascr-external-fp-negative-fresh-v1,deleted,negative-only fresh augmentation screen,retain reports summaries and configuration,2678706,no new deletion
+ascr-external-fp-repair-v1,deleted,source-balancing external FP repair branch,retain reports summaries and configuration,10769559,no new deletion
+ascr-extreme-line-projection-v9,deleted,extreme-line projection distribution screen,retain aggregate evidence and configuration,1056536,no new deletion
+ascr-fp-aware-v1,deleted,first FP-aware rectification branch,retain reports summaries critic configuration and safety evidence,2537063,no new deletion
+ascr-fp-aware-v2,deleted,hard-negative-ranked FP-aware branch,retain reports summaries critic configuration and safety evidence,2330693,no new deletion
+ascr-fp-aware-v3,deleted,domain-invariant FP-aware branch,retain reports summaries critic configuration and safety evidence,2224929,no new deletion
+ascr-fp-aware-v4,deleted,prototype-repulsion FP-aware branch,retain reports summaries critic configuration and safety evidence,2218847,no new deletion
+ascr-image-relative-candidate-gate-v3,deleted,image-relative candidate gate that failed the locked gate,retain reports summaries configuration and safety gate,159842312,remove external candidate rows
+ascr-matched-highpass-v1,deleted,first matched high-pass diagnostic,retain reports summaries and matched tables,135333,no new deletion
+ascr-matched-highpass-v2,deleted,corrected matched high-pass diagnostic,retain reports summaries and matched tables,122204,no new deletion
+ascr-mature-module-screen-v1,deleted,mature detector-module screen,retain reports summaries configuration and lock,11987258,no new deletion
+ascr-mechanism-ablation-v1,formal_evidence,formal ASCR mechanism ablation,retain complete,72189365,protected
+ascr-missing-component-hinge-v1,deleted,missing-component hinge screen,retain reports summaries configuration and safety gate,5415062,no new deletion
+ascr-morphology-gated-distribution-v4,deleted,hard morphology-gated distribution screen,retain aggregate evidence and configuration,1131572,no new deletion
+ascr-morphology-soft-distribution-v5,deleted,soft morphology-gated distribution screen,retain aggregate evidence and configuration,1137905,no new deletion
+ascr-no-sparse-hf-confirm-v1,formal_evidence,formal no-sparse-high-frequency confirmation,retain complete,66828125,protected
+ascr-real-reference-adaptive-v1,deleted,initial real-reference adaptive generator,retain aggregate evidence and configuration,170668,no new deletion
+ascr-real-reference-adaptive-v2,deleted,second real-reference adaptive generator,retain aggregate evidence and configuration,4653253,no new deletion
+ascr-real-reference-distribution-v3,active,current real-reference conditional distribution source,retain complete,440520733,protected
+ascr-rectification-diagnosis-v1,formal_evidence,canonical rectification diagnosis and frozen evaluation,retain complete,89625912,protected
+ascr-rectification-trust-region-mean-floor-v1,deleted,mean-floor trust-region validation branch,retain reports summaries manifests configuration and safety gate,81959131,remove detail rows and PNG intermediates
+ascr-rectification-trust-region-v1,deleted,initial trust-region mechanism diagnostic,retain reports summaries manifests configuration and safety gate,44006398,remove PNG intermediates
+ascr-spectral-normalization-screen-v1,deleted,spectral normalization detector screen,retain reports summaries and configuration,912799,no new deletion
+ascr-stochastic-endpoints-v6,deleted,stochastic endpoint generator screen v6,retain aggregate evidence and configuration,1061370,no new deletion
+ascr-stochastic-endpoints-v7,deleted,stochastic endpoint generator screen v7,retain aggregate evidence and configuration,1061367,no new deletion
+ascr-utility-v1,deleted,early utility gate diagnostic,retain reports summaries manifests and provenance,68661,no new deletion
+ascr-vs-lefusion-external-gap-diagnosis-v1,deleted,ASCR versus LeFusion external gap diagnosis,retain complete tabular evidence,6826574,no new deletion

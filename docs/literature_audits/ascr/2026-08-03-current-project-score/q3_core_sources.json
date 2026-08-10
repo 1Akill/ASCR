@@ -1,0 +1,167 @@
+{
+  "query": "dual manifold gradient rectification diffusion sampling",
+  "start_year": 2018,
+  "end_year": 2026,
+  "results": {
+    "dblp": [],
+    "crossref": [
+      {
+        "title": "Partial-Path Rectification in Diffusion Sampling",
+        "authors": [
+          "Junyu Zhang",
+          "Daochang Liu",
+          "Jong Hwan Ko",
+          "Eunbyung Park",
+          "Shichao Zhang",
+          "Chang Xu"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.1109/tmm.2026.3718271",
+        "venue": "IEEE Transactions on Multimedia",
+        "citation_count": 0,
+        "publication_date": "2026",
+        "source": "crossref"
+      },
+      {
+        "title": "Manifold Geometric Prior and Structural Rectification for Infrared Small Target Detection",
+        "authors": [
+          "Anqing Wu",
+          "Qiang Guo",
+          "Mykola Kaliuzhnyi"
+        ],
+        "year": null,
+        "abstract": "<jats:p>Principal Component Analysis (RPCA) methods assume the global background is strictly low-rank. However, this rigid assumption over-smooths high-frequency background structures (e.g., sea waves and cloud edges), causing severe structural false alarms to leak into the sparse target component. To address this deficiency, we propose the Manifold Geometric Prior and Structural Rectification for Infrared Small Target Detection (MR-IRSTD) method. First, instead of relying on a global assumption, we construct a spatiotemporal patch matrix and design a KD-tree-accelerated Local Linear Embedding (LLE) framework. This extracts local geometric correlations to form a data-driven Manifold Geometric Prior, providing an optimal linear prediction for complex backgrounds. Second, recognizing that manifold approximation errors in dynamic scenes manifest as highly correlated structural artifacts rather than random noise, we inherently model them as a low-dimensional subspace. By innovatively shifting the nuclear norm constraint from the raw background to the manifold residual, our structural rectification mechanism strictly absorbs these ghosting artifacts into the low-rank component, fundamentally preventing them from contaminating the sparse targets. Finally, the sparse targets and the rectified background are precisely separated via an adaptive Alternating Direction Method of Multipliers (ADMM) algorithm. Experimental results demonstrate that the proposed MR-IRSTD method achieves superior robustness in complex scenarios with strong edges and noise, outperforming state-of-the-art methods in terms of background suppression and target preservation.</jats:p>",
+        "url": "https://doi.org/10.2139/ssrn.6754125",
+        "venue": "",
+        "citation_count": 0,
+        "publication_date": null,
+        "source": "crossref"
+      },
+      {
+        "title": "Accelerated Diffusion-Weighted Imaging via Diffusion Gradient Alternation in Radial k-Space Sampling",
+        "authors": [
+          "Fateme Hoseini Rashkani",
+          "Abbas Nasiraei Moghaddam"
+        ],
+        "year": 2025,
+        "abstract": "",
+        "url": "https://doi.org/10.1109/icbme68496.2025.11392574",
+        "venue": "2025 32nd National and 10th International Iranian Conference on Biomedical Engineering (ICBME)",
+        "citation_count": 0,
+        "publication_date": "2025-11-19",
+        "source": "crossref"
+      },
+      {
+        "title": "Gradient-manifold alignment scheduling for physics-guided diffusion",
+        "authors": [
+          "Liam Chalcroft",
+          "Eduardo Camarillo Abad",
+          "Peter Christopher",
+          "Oliver Burton",
+          "Thomas Albrow-Owen"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.1117/12.3105598",
+        "venue": "Machine Learning in Photonics II",
+        "citation_count": 0,
+        "publication_date": "2026-05-27",
+        "source": "crossref"
+      },
+      {
+        "title": "Dual-Manifold Gradient Rectification: Reconciling Topology and Texture in Industrial Anomaly Synthesis",
+        "authors": [
+          "Weihang Luo",
+          "Jianxiongwen Huang",
+          "Zhijie Zhang",
+          "Hongyi Zhang",
+          "Huali Jiang",
+          "Xingen Gao"
+        ],
+        "year": 2026,
+        "abstract": "",
+        "url": "https://doi.org/10.1109/access.2026.3661342",
+        "venue": "IEEE Access",
+        "citation_count": 0,
+        "publication_date": "2026",
+        "source": "crossref"
+      }
+    ],
+    "arxiv": [
+      {
+        "title": "Sampling from manifold-restricted distributions using tangent bundle projections",
+        "authors": [
+          "Alvin J. K. Chua"
+        ],
+        "year": 2018,
+        "abstract": "A common problem in Bayesian inference is the sampling of target probability distributions at sufficient resolution and accuracy to estimate the probability density, and to compute credible regions. Often by construction, many target distributions can be expressed as some higher-dimensional closed-form distribution with parametrically constrained variables, i.e., one that is restricted to a smooth submanifold of Euclidean space. I propose a derivative-based importance sampling framework for such distributions. A base set of $n$ samples from the target distribution is used to map out the tangent bundle of the manifold, and to seed $nm$ additional points that are projected onto the tangent bundle and weighted appropriately. The method essentially acts as an upsampling complement to any standard algorithm. It is designed for the efficient production of approximate high-resolution histograms from manifold-restricted Gaussian distributions, and can provide large computational savings when sampling directly from the target distribution is expensive.",
+        "url": "http://arxiv.org/abs/1811.05494v3",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2018-11-13",
+        "source": "arxiv"
+      },
+      {
+        "title": "Value Gradient Sampler: Learning Invariant Value Functions for Equivariant Diffusion Sampling",
+        "authors": [
+          "Himchan Hwang",
+          "Hyeokju Jeong",
+          "Dong Kyu Shin",
+          "Che-Sang Park",
+          "Sehee Kweon",
+          "Sangwoong Yoon",
+          "Frank Chongwoo Park"
+        ],
+        "year": 2025,
+        "abstract": "We propose the Value Gradient Sampler (VGS), a diffusion sampler parameterized by value functions. VGS generates samples from an unnormalized target density (i.e., energy) by evolving randomly initialized particles along the gradient of the value function. In many sampling problems where the target density exhibits invariant symmetries, value functions provide a novel approach to leveraging invariant networks for sampling by inducing an equivariant gradient flow, without requiring more complex equivariant networks. The value networks are trained via temporal difference learning, which supports off-policy training and other established reinforcement learning (RL) techniques. By combining advanced RL methods with efficient invariant networks, VGS achieves both the highest sample quality and the fastest sampling speed among our baselines on the 55-particle Lennard-Jones system.",
+        "url": "http://arxiv.org/abs/2502.13280v3",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-02-18",
+        "source": "arxiv"
+      },
+      {
+        "title": "DDGM: Solving inverse problems by Diffusive Denoising of Gradient-based Minimization",
+        "authors": [
+          "Kyle Luther",
+          "H. Sebastian Seung"
+        ],
+        "year": 2023,
+        "abstract": "Inverse problems generally require a regularizer or prior for a good solution. A recent trend is to train a convolutional net to denoise images, and use this net as a prior when solving the inverse problem. Several proposals depend on a singular value decomposition of the forward operator, and several others backpropagate through the denoising net at runtime. Here we propose a simpler approach that combines the traditional gradient-based minimization of reconstruction error with denoising. Noise is also added at each step, so the iterative dynamics resembles a Langevin or diffusion process. Both the level of added noise and the size of the denoising step decay exponentially with time. We apply our method to the problem of tomographic reconstruction from electron micrographs acquired at multiple tilt angles. With empirical studies using simulated tilt views, we find parameter settings for our method that produce good results. We show that high accuracy can be achieved with as few as 50 denoising steps. We also compare with DDRM and DPS, more complex diffusion methods of the kinds mentioned above. These methods are less accurate (as measured by MSE and SSIM) for our tomography problem, even after the generation hyperparameters are optimized. Finally we extend our method to reconstruction of arbitrary-sized images and show results on 128 $\\times$ 1568 pixel images",
+        "url": "http://arxiv.org/abs/2307.04946v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2023-07-11",
+        "source": "arxiv"
+      },
+      {
+        "title": "Jeu de taquin, uniqueness of rectification, and ultradiscrete KP",
+        "authors": [
+          "Shinsuke Iwao"
+        ],
+        "year": 2018,
+        "abstract": "In this paper, we study tropical-theoretic aspects of the ``rectification algorithm'' on skew Young tableaux. It is shown that the algorithm is interpreted as a time evolution of some tropical integrable system. By using this fact, we construct a new combinatorial map that is essentially equivalent to the rectification algorithm. Some of properties of the rectification can be seen more clearly via this map. For example, the uniqueness of a rectification boils down to an easy combinatorial problem. Our method is mainly based on the two previous researches: the theory of geometric tableaux by Noumi-Yamada, and the study on the relationship between jeu de taquin slides and the ultradiscrete KP equation by Mikami and Katayama-Kakei.",
+        "url": "http://arxiv.org/abs/1803.01208v3",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2018-03-03",
+        "source": "arxiv"
+      },
+      {
+        "title": "FSampler: Training Free Acceleration of Diffusion Sampling via Epsilon Extrapolation",
+        "authors": [
+          "Michael A. Vladimir"
+        ],
+        "year": 2025,
+        "abstract": "FSampler is a training free, sampler agnostic execution layer that accelerates diffusion sampling by reducing the number of function evaluations (NFE). FSampler maintains a short history of denoising signals (epsilon) from recent real model calls and extrapolates the next epsilon using finite difference predictors at second order, third order, or fourth order, falling back to lower order when history is insufficient. On selected steps the predicted epsilon substitutes the model call while keeping each sampler's update rule unchanged. Predicted epsilons are validated for finiteness and magnitude; a learning stabilizer rescales predictions on skipped steps to correct drift, and an optional gradient estimation stabilizer compensates local curvature. Protected windows, periodic anchors, and a cap on consecutive skips bound deviation over the trajectory. Operating at the sampler level, FSampler integrates with Euler/DDIM, DPM++ 2M/2S, LMS/AB2, and RES family exponential multistep methods and drops into standard workflows. FLUX.1 dev, Qwen Image, and Wan 2.2, FSampler reduces time by 8 to 22% and model calls by 15 to 25% at high fidelity (Structural Similarity Index (SSIM) 0.95 to 0.99), without altering sampler formulas. With an aggressive adaptive gate, reductions can reach 45 to 50% fewer model calls at lower fidelity (SSIM 0.73 to 0.74).",
+        "url": "http://arxiv.org/abs/2511.09180v1",
+        "venue": "arXiv",
+        "citation_count": 0,
+        "publication_date": "2025-11-12",
+        "source": "arxiv"
+      }
+    ],
+    "openreview": []
+  }
+}

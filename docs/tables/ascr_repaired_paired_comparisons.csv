@@ -1,5 +1,0 @@
-contrast,n_seeds,mean_delta_cpm,ci95_low,ci95_high,p_two_sided,repaired_wins,evidence_status
-repaired_ascr_minus_single_local_repaint,5,0.029611,0.002778,0.056444,0.037516,4,supported
-repaired_ascr_minus_local_posthoc,5,0.016858,-0.004562,0.038279,0.094203,4,directional
-repaired_ascr_minus_global_local_no_grad,5,0.019969,0.001673,0.038265,0.038768,5,supported
-repaired_ascr_minus_original_ascr,5,0.022208,0.007544,0.036873,0.013645,5,supported

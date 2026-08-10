@@ -1,0 +1,88 @@
+{
+  "query": "diffusion synthetic microcalcification mammography lesion detection augmentation",
+  "source": "crossref",
+  "results": [
+    {
+      "title": "SYNTHETIC BRAIN STROKE DIFFUSION-WEIGHTED MRI FOR ENHANCED STROKE LESION DETECTION",
+      "authors": [
+        "Moritz Platscher",
+        "Jonathan Zopes",
+        "Christian Federau"
+      ],
+      "year": null,
+      "abstract": "",
+      "url": "https://doi.org/10.26226/morressier.5f5a58d42c3338b5c13cd118",
+      "venue": "",
+      "citation_count": 0,
+      "publication_date": null,
+      "source": "crossref"
+    },
+    {
+      "title": "Evaluation of microcalcification contrast in clinical images for digital mammography and synthetic mammography",
+      "authors": [
+        "P. Baldelli",
+        "P. Cardarelli",
+        "F. Flanagan",
+        "S. Maguire",
+        "N. Phelan",
+        "S. Tomasi",
+        "A. Taibi"
+      ],
+      "year": 2021,
+      "abstract": "",
+      "url": "https://doi.org/10.1016/j.ejrad.2021.109751",
+      "venue": "European Journal of Radiology",
+      "citation_count": 5,
+      "publication_date": "2021-07",
+      "source": "crossref"
+    },
+    {
+      "title": "Skin Lesion Classification Using Latent Diffusion Models with Low-Rank Adaptation for Synthetic Data Augmentation",
+      "authors": [
+        "Muhsin Ertuğrul Doğan",
+        "Çiğdem Eroğlu Erdem"
+      ],
+      "year": 2026,
+      "abstract": "",
+      "url": "https://doi.org/10.1109/sds70563.2026.00029",
+      "venue": "2026 IEEE Swiss Conference on Data Science and AI (SDS)",
+      "citation_count": 0,
+      "publication_date": "2026-05-06",
+      "source": "crossref"
+    },
+    {
+      "title": "Optimization of microcalcification cluster detection in wide-angle flying focal spot digital breast tomosynthesis and synthetic mammography: A virtual imaging study",
+      "authors": [
+        "Katrien Houbrechts",
+        "Astrid Van Camp",
+        "Lesley Cockmartin",
+        "Liesbeth Vancoillie",
+        "Nicholas Marshall",
+        "Hilde Bosmans"
+      ],
+      "year": 2025,
+      "abstract": "",
+      "url": "https://doi.org/10.1016/j.ejmp.2025.105676",
+      "venue": "Physica Medica",
+      "citation_count": 0,
+      "publication_date": "2025-12",
+      "source": "crossref"
+    },
+    {
+      "title": "The impact on lesion detection via a multi‐vendor study: A phantom‐based comparison of digital mammography, digital breast tomosynthesis, and synthetic mammography",
+      "authors": [
+        "Liesbeth Vancoillie",
+        "Lesley Cockmartin",
+        "Nicholas Marshall",
+        "Hilde Bosmans"
+      ],
+      "year": 2021,
+      "abstract": "<jats:title>Abstract</jats:title><jats:sec><jats:title>Purpose</jats:title><jats:p>The aim of this study is to perform a test object‐based comparison of the imaging performance of digital mammography (DM), digital breast tomosynthesis (DBT), and synthetic mammography (SM).</jats:p></jats:sec><jats:sec><jats:title>Methods</jats:title><jats:p>Two test objects were used, the CDMAM and the L1‐structured phantom. Small‐detail detectability was assessed using CDMAM and the microcalcification simulating specks in the L1‐structured background. Detection of spiculated and non‐spiculated mass‐like objects was assessed using the L1 phantom. Six different systems were included: Amulet Innovality (Fujifilm), Senographe Pristina (GEHC), 3Dimensions (Hologic), Giotto Class (IMS), Clarity 2D/3D (Planmed), and Mammomat Revelation (Siemens). Images were acquired under automatic exposure control (AEC) and at adjusted levels of AEC/2 and 2 × AEC level. Threshold gold thickness (<jats:italic>T<jats:sub>tr</jats:sub></jats:italic>) was established for the 0.13‐mm‐diameter CDMAM discs. Threshold diameters for the calcifications (<jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic>), the spiculated masses (<jats:italic>d<jats:sub>tr_sm</jats:sub></jats:italic>), and for the non‐spiculated masses (<jats:italic>d<jats:sub>tr_nsm</jats:sub></jats:italic>) were established. The threshold condition was defined as the thickness or diameter for a 62.5% correct score.</jats:p></jats:sec><jats:sec><jats:title>Results</jats:title><jats:p><jats:italic>T<jats:sub>tr</jats:sub></jats:italic> for DM was generally superior to DBT, which in turn was superior to SM, but for most systems, these differences between modes were not significant. For L1, no significant differences in <jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic> were found between DM and DBT. The increase in <jats:italic>d<jats:sub>tr_c</jats:sub></jats:italic> from DM to SM at AEC dose was 1%, 19%, 11%, 14%, 46%, and 27% for the Fujifilm, GEHC, Hologic, IMS, Planmed, and Siemens, respectively, indicating significantly poorer performance for all vendors except for Fujifilm, Hologic, and IMS. For both mass types, DBT performed better than SM, while SM showed no significant difference with DM (except for Fujifilm spiculated masses). The dose had an impact on small‐detail detectability for both phantoms but did not influence the detection of either mass type.</jats:p></jats:sec><jats:sec><jats:title>Conclusions</jats:title><jats:p>Both phantoms indicated potentially reduced small‐detail detectability for SM versus DM and DBT and should therefore not be used in stand‐alone mode. The L1 phantom demonstrated no significant difference in microcalcification detection between DM and DBT and also demonstrated the superiority of DBT, compared to DM for mass detection, for all six systems.</jats:p></jats:sec>",
+      "url": "https://doi.org/10.1002/mp.15171",
+      "venue": "Medical Physics",
+      "citation_count": 18,
+      "publication_date": "2021-10",
+      "source": "crossref"
+    }
+  ]
+}

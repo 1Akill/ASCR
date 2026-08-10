@@ -1,0 +1,629 @@
+                                         Joint Holistic and Lesion Controllable Mammogram Synthesis via
+                                                         Gated Conditional Diffusion Model
+                                                                                    Xin Li∗                                                                     Kaixiang Yang∗
+                                                    Wuhan National Laboratory for Optoelectronics,                                           Wuhan National Laboratory for Optoelectronics,
+                                                    Huazhong University of Science and Technology                                            Huazhong University of Science and Technology
+                                                                    Wuhan, China                                                                            Wuhan, China
+                                                               lixin2023@hust.edu.cn                                                                    kxyang@hust.edu.cn
+
+                                                                                  Qiang Li                                                                      Zhiwei Wang†
+                                                    Wuhan National Laboratory for Optoelectronics,                                           Wuhan National Laboratory for Optoelectronics,
+                                                    Huazhong University of Science and Technology                                            Huazhong University of Science and Technology
+arXiv:2507.19201v1 [cs.CV] 25 Jul 2025
+
+
+
+
+                                                                   Wuhan, China                                                                             Wuhan, China
+                                                               liqiang8@hust.edu.cn                                                                     zwwang@hust.edu.cn
+
+                                         ABSTRACT                                                                                        CCS CONCEPTS
+                                         Mammography is the most commonly used imaging modality for                                      • Computing methodologies → Computer vision.
+                                         breast cancer screening, driving an increasing demand for deep-
+                                         learning techniques to support large-scale analysis. However, the                               KEYWORDS
+                                         development of accurate and robust methods is often limited by in-                              Mammogram Synthesis, Small Mass Control, Latent Diffusion Model,
+                                         sufficient data availability and a lack of diversity in lesion character-                       Gated Fusion Mechanism
+                                         istics. While generative models offer a promising solution for data
+                                                                                                                                         ACM Reference Format:
+                                         synthesis, current approaches often fail to adequately emphasize                                Xin Li, Kaixiang Yang, Qiang Li, and Zhiwei Wang. 2025. Joint Holistic
+                                         lesion-specific features and their relationships with surrounding tis-                          and Lesion Controllable Mammogram Synthesis via Gated Conditional
+                                         sues. In this paper, we propose Gated Conditional Diffusion Model                               Diffusion Model. In Proceedings of the 33rd ACM International Conference on
+                                         (GCDM), a novel framework designed to jointly synthesize holistic                               Multimedia (MM ’25), October 27–31, 2025, Dublin, Ireland. ACM, New York,
+                                         mammogram images and localized lesions. GCDM is built upon                                      NY, USA, 10 pages. https://doi.org/10.1145/3746027.3755292
+                                         a latent denoising diffusion framework, where the noised latent
+                                         image is concatenated with a soft mask embedding that represents                                1    INTRODUCTION
+                                         breast, lesion, and their transitional regions, ensuring anatomical                             Breast cancer, the most prevalent malignant tumor among middle-
+                                         coherence between them during the denoising process. To further                                 aged and elderly women, impacts approximately 1.2 million women
+                                         emphasize lesion-specific features, GCDM incorporates a gated                                   annually [7]. Traditional immunohistochemical analysis is invasive,
+                                         conditioning branch that guides the denoising process by dynami-                                complex, and often insufficient for precise diagnosis and personal-
+                                         cally selecting and fusing the most relevant radiomic and geometric                             ized treatment. In contrast, radiomics-based breast cancer diagno-
+                                         properties of lesions, effectively capturing their interplay. Exper-                            sis [16] provides a non-invasive, comprehensive, and cost-effective
+                                         imental results demonstrate that GCDM achieves precise control                                  alternative. Among imaging modalities, mammography has demon-
+                                         over small lesion areas while enhancing the realism and diversity of                            strated significant efficacy in early detection and diagnosis [18].
+                                         synthesized mammograms. These advancements position GCDM                                        Recently, advancements in deep learning have led to the develop-
+                                         as a promising tool for clinical applications in mammogram synthe-                              ment of computer-aided diagnosis (CAD) systems that leverage
+                                         sis. Our code is available at https://github.com/lixinHUST/Gated-                               mammography to improve large-scale screening, enabling faster
+                                         Conditional-Diffusion-Model/                                                                    and more objective clinical decision-making.
+                                                                                                                                            However, deep learning-based CAD models typically require
+                                                                                                                                         large volumes of high-quality training data, and acquiring accu-
+                                         ∗ Co-first authors.
+                                         † Corresponding author.
+                                                                                                                                         rately annotated medical images is both costly and time-intensive [34,
+                                                                                                                                         35]. Generative models present a promising solution by simulating
+                                                                                                                                         the data distribution of real images to synthesize realistic samples,
+                                                                                                                                         thereby facilitating efficient and cost-effective data augmentation.
+                                         Permission to make digital or hard copies of all or part of this work for personal or
+                                         classroom use is granted without fee provided that copies are not made or distributed           Among these, conditional image synthesis provides a more targeted
+                                         for profit or commercial advantage and that copies bear this notice and the full citation       approach compared to unconditional generation. By leveraging
+                                         on the first page. Copyrights for components of this work owned by others than the              conditional generation, it becomes possible to better control the
+                                         author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+                                         republish, to post on servers or to redistribute to lists, requires prior specific permission   class and spatial diversity of synthesized images, thereby addressing
+                                         and/or a fee. Request permissions from permissions@acm.org.                                     specific data deficiencies in a focused manner.
+                                         MM ’25, October 27–31, 2025, Dublin, Ireland                                                       Currently, conditional image synthesis is primarily achieved
+                                         © 2025 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+                                         ACM ISBN 979-8-4007-2035-2/2025/10. . . $15.00                                                  through two approaches: generative adversarial networks (GANs)
+                                         https://doi.org/10.1145/3746027.3755292                                                         and denoising diffusion probabilistic models (DDPMs). GAN-based
+MM ’25, October 27–31, 2025, Dublin, Ireland                                                           Xin Li, Kaixiang Yang, Qiang Li, Zhiwei Wang
+
+
+methods, such as Pix2Pix [9], have demonstrated remarkable suc-                 preserves diagnostic consistency and enhances lesion control
+cess in high-quality image synthesis. These methods [12, 23, 26,                during the synthesis process.
+36, 39] typically utilize a UNet generator to transform input masks           • We conduct a comprehensive quantitative evaluation of GCDM
+into realistic images and a PatchGAN discriminator to differenti-               on the VinDr-Mammo dataset [21]. Experimental results
+ate between real image-mask pairs and generated ones. Despite                   in Section 4.2 demonstrate that our method outperforms
+their achievements, GANs are plagued by inherent limitations,                   state-of-the-art approaches in mammogram synthesis qual-
+including unstable adversarial training dynamics [5], which can                 ity (FID), global anatomical coherence (PA, Breast IoU), and
+compromise their reliability and overall performance. In contrast,              precise lesion control (Mass IoU).
+DDPM-based methods have emerged as a robust alternative, gen-
+erating images by iteratively denoising Gaussian noise through a        2 RELATED WORKS
+learned reverse process [6]. This approach, explored in various stud-
+                                                                        2.1 GAN-based Controllable Image Synthesis
+ies [2, 4, 14, 37, 40, 42], offers more stable training and enhanced
+synthesis quality [1], making it a promising avenue for advancing       Generative Adversarial Networks (GANs) [3] consist of a generator
+conditional image synthesis.                                            and a discriminator, where the generator maps a low-dimensional
+   Based on the aforementioned analysis, most current methods           latent space to high-dimensional image space, while the discrimina-
+for mammogram synthesis are rooted in DDPM-based approaches,            tor distinguishes real from generated images, providing feedback to
+which integrate control conditions during the denoising process         improve synthesis quality. In controllable image synthesis, GANs
+to guide the generation of mammograms with desired lesions. For         are trained with adversarial and reconstruction losses, enabling
+example, Seg-Diff [14] leverages semantic segmentation masks as         mask-to-image translation. The generator learns to produce images
+conditioning inputs to direct the diffusion model toward generating     that align with input masks, while the discriminator differentiates
+anatomically coherent structures. However, these methods predom-        real image-mask pairs and generated image-mask pairs. Methods
+inantly emphasize global control and often fall short in achieving      like Pix2pix [9] employ a UNet generator and a PatchGAN discrim-
+precise fine-grained lesion control. Mammogram synthesis, as a          inator to refine mask-to-image translation, achieving remarkable
+specialized task in medical image generation, places significant em-    success in high-quality image synthesis, while Pix2pixHD [36]
+phasis on lesion-controllable synthesis to ensure both anatomical       enhances resolution with a multi-scale generator. SPADE [23] im-
+fidelity and clinical relevance. Beyond producing visually realistic    proves semantic alignment using spatially-adaptive normalization
+mammograms, it is essential to preserve the intricate relationships     in generator.
+between lesions and their surrounding tissues, as well as to main-         Unlike the aforementioned methods that primarily rely on ad-
+tain clinically meaningful attributes that are critical for accurate    versarial loss between the generator and discriminator, the pSp [26]
+diagnosis and analysis.                                                 framework is a GAN inversion method, provides a fast and accu-
+   In this paper, we present the Gated Conditional Diffusion Model      rate solution for encoding masks into the 𝑊 + latent space of a
+(GCDM), a novel framework designed to enhance the quality and           pretrained StyleGAN [12] generator. It employs an FPN-based en-
+diversity of mammogram synthesis while achieving precise control        coder to extract style vectors at different pyramid scales, which are
+over local lesion regions. Built upon a fine-tuned image-conditioned    then injected into the generator at corresponding spatial levels. The
+stable diffusion model, GCDM integrates the noised latent image         optimization process incorporates pixel-wise reconstruction loss,
+with the embedding of a soft mask label through channel con-            perceptual loss, and average latent code regularization to maintain
+catenation, ensuring anatomical coherence between lesions and           structural coherence.
+surrounding tissues. The soft mask label is generated by applying a        Although GAN-based methods have achieved remarkable suc-
+blurring operation to the hard label, facilitating smooth transitions   cess, they inherently suffer from instability in adversarial train-
+at lesion boundaries.                                                   ing, which can result in mode collapse and challenges in conver-
+   To further strengthen lesion control, we introduce a gated condi-    gence [5].
+tioning branch that dynamically selects and fuses the most relevant
+radiomic and geometric properties of lesions. Leveraging a gate         2.2     DDPM-based Controllable Image Synthesis
+fusion network with a top-𝑘 strategy, this branch maximizes the         Diffusion models have emerged as a powerful approach for image
+correlation between lesion features and provides high-quality mass      generation, progressively denoising a random noise input over
+feature representations for mammogram synthesis.                        multiple steps. At the core of this process is the UNet denoising
+   Our key contributions are summarized as follows:                     network, which predicts the noise in a noisy image based on the
+                                                                        current time step. During inference, images can be generated using
+     • We propose the GCDM framework, which enables holis-              the DDPM strategy [6], or alternatively, the DDIM strategy [29],
+       tic mammogram synthesis with precise lesion control. By          which reduces the number of denoising steps while maintaining
+       channel-wise concatenation of the soft mask label with the       high-quality outputs, enabling faster image generation.
+       noisy latent image in the latent diffusion model, our approach      DDPM-based semantic image synthesis involves conditioning
+       ensures global anatomical consistency between lesions and        each denoising step on semantic masks, enabling the generation
+       surrounding tissues.                                             of semantically coherent images. Currently, there are two primary
+     • We introduce a gated conditioning branch that dynamically        classes of methods for incorporating conditioning inputs into the
+       selects and fuses the most relevant radiomic and geometric       denoising process: concatenation-based and cross-attention-based
+       features of lesions using a top-𝑘 strategy. This innovation      approaches.
+Mammogram Synthesis via Gated Conditional Diffusion Model                                                 MM ’25, October 27–31, 2025, Dublin, Ireland
+
+
+   The concatenation-based approach directly integrates condi-           and are less prone to mode collapse, offering a broader diversity of
+tioning features with the noisy image through channel concate-           output samples [2]. These models provide a more reliable frame-
+nation. For example, SR3 [28] concatenates low-resolution images         work for incorporating semantic masks, thereby improving anatom-
+with noisy images to guide the denoising process, producing high-        ical alignment and coherence.
+resolution outputs. Similarly, Zero123 [15] employs the reference           Despite these advantages, existing methods often fall short in
+view image as a control condition, concatenating it with the noisy       achieving precise control over localized features, such as lesions, as
+image during denoising to generate the target view image. This           they primarily focus on global structures. Furthermore, the gener-
+method provides a straightforward and efficient way to achieve           ated lesions frequently lack consistency with surrounding tissues,
+global control over the generated images. Beyond concatenating           appearing abrupt and poorly integrated. To address these limita-
+with noisy inputs, some methods integrate conditioning features          tions, we propose a hybrid mechanism based on diffusion models
+with intermediate features in the UNet through skip connections.         that combines concatenation and cross-attention for controllable
+For instance, ControlNet [42] duplicates the UNet’s downsampling         mammogram synthesis. This approach ensures enhanced anatomi-
+layers to create a control encoder, ensuring that conditioning fea-      cal alignment between lesions and surrounding tissues while en-
+tures are processed at corresponding network depths before be-           abling precise control over lesion characteristics, ultimately improv-
+ing injected back via zero convolutions for precise guidance. T2I-       ing both the realism and diagnostic relevance of the synthesized
+adapter [19] follows a similar approach but uses an external light-      images.
+weight network to extract conditioning features, aligning them
+with UNet features at different layers to enhance controllability        3     METHOD
+while preserving the pretrained model’s structure.                       We propose the Gated Conditional Diffusion Model (GCDM), a novel
+   The cross-attention-based approach, on the other hand, lever-         framework for precise and effective mammogram synthesis that
+ages a cross-attention mechanism [33] to enable deeper interaction       ensures accurate preservation of geometric and radiomic properties
+between conditioning features and the denoising process. This ap-        of generated masses, shown in Fig. 1. This section first reviews the
+proach is most commonly used with text as the conditioning input.        preliminaries of Denoising Diffusion Probabilistic Models (DDPM),
+In this architecture, the 𝑄 matrix is derived from UNet features,        then introduces GCDM, and finally details the gated-fusion-based
+while the 𝐾 and 𝑉 matrices are derived from the embedding of             Mass Control Branch.
+conditioning inputs. Stable diffusion models [40] utilize this mech-
+anism to interact with text features through a cross-attention layer,    3.1     The Preliminaries of Diffusion Models
+achieving fine-grained control over generated images. Extending
+                                                                         Diffusion models [6, 29] approximate the data distribution 𝑞(𝑥 0 )
+this, the IP-adapter [41] introduces style image encoding features,
+                                                                         with a model-predicted distribution 𝑝𝜃 (𝑥 0 ) by reversing a noising
+enabling precise control over image style through decoupled cross-
+                                                                         process, comprising forward and reverse phases.
+attention in addition to text-based guidance. This approach excels in
+fine-grained control, allowing for precise manipulation of localized        Forward Process. Data is corrupted by adding Gaussian noise
+regions, such as lesions, while maintaining anatomical consistency.      with a predefined increasing normalized variance schedule {𝛽𝑡 }𝑇𝑡=1
+   In summary, concatenation-based methods offer simplicity and
+                                                                                                          Î𝑡
+                                                                         at each time step. Defining 𝛼¯𝑡 = 𝑠=1 (1 − 𝛽𝑠 ), the noisy data 𝑥𝑡 at
+efficiency for global control, while cross-attention-based methods       step 𝑡 is:
+                                                                                                    √        √
+provide superior fine-grained control, making them particularly                                𝑥𝑡 = 𝛼¯𝑡 𝑥 0 + 1 − 𝛼¯𝑡 𝜖                    (1)
+suitable for tasks requiring detailed manipulation of specific image     where 𝜖 ∼ N (0, I) and 𝑡 ∼ [1,𝑇 ] is randomly sampled during
+regions.                                                                 training.
+                                                                             Reverse Process. A neural network 𝜖𝜃 is trained by minimizing:
+2.3    Medical Image Synthesis
+                                                                                             L = E𝑥 0 ,𝜖,𝑡 ∥𝜖 − 𝜖𝜃 (𝑥𝑡 , 𝑡)∥ 2                    (2)
+Medical image generation, particularly mammogram synthesis, re-
+quires a high degree of anatomical accuracy and precise lesion             During inference, a Gaussian noise map 𝑥𝑇 ∼ N (0, I) is first
+control. GAN-based methods, such as VTGAN [11], which em-                sampled and then denoised iteratively over 𝑇 steps:
+ploy a coarse-to-fine generator and a Vision Transformer-based
+                                                                                                                          
+                                                                                            1          1 − 𝛼𝑡
+discriminator for angiogram synthesis, often suffer from training                  𝑥𝑡 −1 = √    𝑥𝑡 − √          𝜖𝜃 (𝑥𝑡 , 𝑡) + 𝜎𝑡 𝜖   (3)
+                                                                                            𝛼𝑡          1 − 𝛼¯𝑡
+instability. Prior-Guided GAN [10] incorporates tissue priors in
+                                                                         where 𝜎𝑡 depends on 𝛽𝑡 .
+class-conditional GAN, such as density and lesion maps. By fusing
+                                                                            By incorporating additional conditional information 𝑐 (e.g., text,
+these priors with latent codes, it generates realistic, class-specific
+                                                                         labels, or images), the denoising model becomes 𝜖𝜃 (𝑥𝑡 , 𝑡, 𝑐), ensur-
+mammograms that preserve anatomical details.
+                                                                         ing the generated outputs adhere to the provided conditions.
+   In contrast, DDPM-based models, such as Seg-Diff [14], gener-
+ate breast MRI from anatomical segmentation by concatenating
+the mask with the noisy image in the image space to guide the
+                                                                         3.2     Holistic Mammogram Synthesis for
+denoising process. MAM-E [17] and RadiomicsFill [20] both utilize                Capturing Tissue Interaction
+conditional diffusion models for mammogram tumor inpainting,             Fig. 1(right) illustrates the mammogram synthesis pipeline. Given
+leveraging prompt text and radiomics features, respectively. Com-        a real clean mammogram image 𝑥 0 ∈ R3×𝐻 ×𝑊 , where 𝐻 and 𝑊
+pared to GANs, diffusion models exhibit greater training stability       denote the image height and width, respectively, we employ an
+MM ’25, October 27–31, 2025, Dublin, Ireland                                                                  Xin Li, Kaixiang Yang, Qiang Li, Zhiwei Wang
+
+
+
+
+                                                                             Conv
+                 푥�                     푀����                                                    c
+                                                                             Top-k
+                                                                               ＋
+                ❄
+      PyRadiomics                         CLIP ❄                                                            Q        Q             Q          Q
+                                                                    ...        ⨀                     C
+                                                                                                           KV        KV            KV        KV
+                                                                           wgate            푧�
+   Radiomic Features             Geometric Features                   ⨀                                                     ×푇
+
+                                                                                                                        UNet 휖�
+                                                             AVG            MLP                      휀                                     D
+
+                      Cross-Concat                                   ...                     푀                                                     푥�
+                                                                    풇����
+         Mass Feature Extraction                                 Gated Fusion                            Mammogram Synthesis
+
+Figure 1: An overview of the proposed Gated Conditional Diffusion Model (GCDM) for precise and effective mammogram
+synthesis, ensuring global anatomical consistency between lesions and surrounding tissues, while preserving diagnostic
+accuracy and enhancing lesion controllability.
+
+
+off-the-shelf Variational Autoencoder (VAE) [13] to encode it into            fails to achieve fine-grained control, particularly in aligning synthe-
+the latent space as 𝑧 0 = E (𝑥 0 ) ∈ R4×32×32 , where E represents the        sized lesions with clinical knowledge. To address this, we adopt the
+VAE encoder. Noise 𝜖 ∼ N (0, I) is then added to 𝑧 0 over 𝑡 steps             Stable Diffusion model as our denoising framework, leveraging its
+according to the forward process of diffusion models, as described            text-conditioning branch to emphasize lesion features and ensure
+in Eq. (1), resulting in the noisy latent representation 𝑧𝑡 ∈ R4×32×32 :      clinical alignment. However, since Stable Diffusion is trained on nat-
+                             √            √                                   ural images, it lacks inherent medical concepts like ‘normal tissue’
+                       𝑧𝑡 = 𝛼¯𝑡 E (𝑥 0 ) + 1 − 𝛼¯𝑡 𝜖                (4)       and ‘mass’, often leading to poor radiological fidelity and distorted
+   During training, we utilize a denoising model 𝜖𝜃 to predict the            mass regions. To overcome this, we propose a gated-fusion-based
+added noise, as shown in Eq. 2. In addition to the noised latent              Mass Control Branch, guiding the model to generate mammograms
+image 𝑧𝑡 , we also input an encoded three-channel binary mask                 with accurate geometric and clinically relevant radiomic properties.
+𝑀 ∈ R3×𝐻 ×𝑊 , where each channel corresponds to the background,                  Fig. 1(left) demonstrates the mass feature extraction process. To
+breast tissue, and lesion (i.e., mass) regions, respectively. This mask,      emphasize the radiomic characteristics of the generated mass, we
+which includes the location and shape of both the breast and the              extract radiomic features 𝑓 from the lesion channel 𝑀𝑚𝑎𝑠𝑠 and
+mass, serves as a conditioning input to control both the global               the corresponding image 𝑥 0 using PyRadiomics [32]. The feature
+geometric properties of the breast and the local characteristics of           vector 𝑓 ∈ R1×67 includes four types of radiomic features: shape
+the lesion.                                                                   (9 dimensions), histogram (18 dimensions), Gray-Level Size Zone
+   To enhance the model’s ability to capture the interaction between          Matrix (GLSZM, 16 dimensions), and Gray-Level Co-occurrence
+the breast and the lesion, we apply a Gaussian blur operation G to            Matrix (GLCM, 24 dimensions). If no mass is present, 𝑓 is set to a
+the lesion channel of 𝑀, creating a soft boundary that facilitates            zero vector, i.e., 𝑓 = 0 ∈ R1×67 . Convolutional operations are then
+better integration of the mass with the surrounding tissue. The               applied to 𝑓 to produce 𝑓𝑟𝑎𝑑 ∈ R𝑛×67 . Simultaneously, to emphasize
+training objective is formulated as:                                          the geometric properties of the lesion, we employ CLIP [24] to
+                                                                              embed the mass mask 𝑀𝑚𝑎𝑠𝑠 and apply convolutional operations,
+           L = E𝑥 0 ,𝜖,𝑡 ∥𝜖 − 𝜖𝜃 (concat(𝑧𝑡 , E (G(𝑀))), 𝑡)∥ 2       (5)      yielding candidate geometric features 𝑓𝑔𝑒𝑜 ∈ R𝑚×768 .
+                                                                                 Geometric features 𝑓𝑔𝑒𝑜 capture the spatial properties of lesions,
+where concat denotes the concatenation operation along the chan-              while radiomic features 𝑓𝑟𝑎𝑑 encode their textural and statistical
+nel dimension, and G represents the Gaussian blur operation ap-               characteristics. Combining these features ensures that the synthe-
+plied to the lesion channel.                                                  sized lesions exhibit both accurate shapes and clinically meaningful
+                                                                              textures. Although directly setting 𝑚 = 𝑛 and concatenating the
+3.3     Gated-Fusion-Based Lesion Control Branch                              features is straightforward, geometric and radiomic features are in-
+        for Emphasizing Clinical Knowledge                                    terdependent, and direct fusion may lead to feature incompatibility
+While concatenating a soft mask with the input enables rough mam-             or redundancy. To address this, we design a gated feature fusion
+mogram synthesis and captures interactions between regions, it
+Mammogram Synthesis via Gated Conditional Diffusion Model                                                         MM ’25, October 27–31, 2025, Dublin, Ireland
+
+
+mechanism to effectively integrate the most relevant geometric and       image contrast. For images containing mass, we use the bounding-
+radiomic features.                                                       box annotations provided by the dataset as the prompt for MedSAM
+   The geometric features 𝑓𝑔𝑒𝑜 ∈ R𝑚×768 and radiomic features            to obtain the instance mask. We then extract the radiomic features 𝑓
+𝑓𝑟𝑎𝑑 ∈ R𝑛×67 are cross-concatenated to generate 𝑚 × 𝑛 mixed can-         of the mass using PyRadiomics. Each dimension of 𝑓 is normalized
+didate features, denoted as 𝑓𝑐𝑜𝑚𝑏 ∈ R𝑚×𝑛× (768+67) , which contain       using Min-Max normalization across the entire training dataset,
+𝑚 × 𝑛 feature fusion candidates.                                         and the corresponding values are applied to the validation and test
+   As illustrated in Fig. 1(center), the Gated Fusion module trans-      set.
+forms 𝑓𝑐𝑜𝑚𝑏 into the ultimate conditioning vector c for UNet. To
+                                                                            Evaluation Metrics. As shown in Fig. 2, we primarily evaluate
+compute the relevance score wgate for each feature fusion candidate
+                                                                         the quality of generation and the consistency learned. For quality
+in 𝑓𝑐𝑜𝑚𝑏 , reflecting their intra- and inter-feature relationships, we
+                                                                         evaluation, we calculate the widely adopted Fréchet Inception Dis-
+use average pooling (AVG) to capture intra-feature information and
+                                                                         tance (FID), which measures the distance between the distributions
+a multi-layer perceptron (MLP) [8] to model inter-feature depen-
+                                                                         of real and generated images in feature space, where features are
+dencies. The final relevance score is obtained by multiplying these
+                                                                         extracted by Inception network[31]:
+two components:
+                                                                                       FID = ∥𝜇𝑟 − 𝜇𝑔 ∥ 2 + Tr(Σ𝑟 + Σ𝑔 − 2(Σ𝑟 Σ𝑔 ) 1/2 )                   (9)
+                 wgate = AVG(𝑓𝑐𝑜𝑚𝑏 ) ⊙ MLP(𝑓𝑐𝑜𝑚𝑏 )                 (6)
+                                                                         where Tr represents the trace, 𝜇𝑟 and Σ𝑟 are the mean vector and
+   We then scale the original fused features using wgate and se-
+                                                                         covariance matrix of the real images’ features, and 𝜇𝑔 and Σ𝑔 are
+lect the top-𝑘 fused features based on their relevance scores. The
+                                                                         the mean vector and covariance matrix of the generated images’
+final conditional features are obtained through a convolutional
+                                                                         features. In the experiments, FID is calculated between all real and
+operation:
+                                                                         generated images in the test set.
+              c = Conv(TopK(𝑓𝑐𝑜𝑚𝑏 + wgate ⊙ 𝑓𝑐𝑜𝑚𝑏 ))               (7)
+   The generated features c serve as the control condition for the                           Quality Evaluation
+Mass Control Branch. These features interact with the denoising
+model 𝜖𝜃 via a cross-attention mechanism, where they act as the
+                                                                                       MedSAM                 GCDM                        MedSAM
+key and value for control, similar to other methods [15, 27, 41]. This
+ensures that the synthesized mammograms exhibit both geometric
+accuracy and clinically meaningful radiomic properties.                   Real Image             Real Mask              Generated Image         Generated Mask
+   Finally, GCDM employs two types of conditional controls: (1) the
+                                                                                                                       Consistency Evaluation
+holistic mask 𝑀 in concatenation, and (2) the lesion feature c. The
+denoising network 𝜖𝜃 is optimized using the following objective
+function:                                                                Figure 2: The flowchart of quantitative evaluation. We con-
+                                                                         duct a quality evaluation between the real image and the
+         L = E𝑥 0 ,𝑡,𝜖 ∥𝜖 − 𝜖𝜃 (concat(𝑧𝑡 , E (G(𝑀))), 𝑡, c)∥ 2    (8)
+                                                                         generated image, and perform a consistency evaluation be-
+   Once the denoising model is trained, we initialize the process        tween the real mask and the generated image’s mask.
+with a random Gaussian noise map 𝑧𝑇 ∼ N (0, I). The denoising
+model iteratively refines 𝑧𝑇 over 𝑇 steps to estimate the clean latent      The learned consistency focus on the correspondence between
+representation 𝑧ˆ0 using 𝜖𝜃 (concat(𝑧𝑡 , E (G(𝑀))), 𝑡, c) and Eq. (3).   the generated image and the mask condition. For consistency evalu-
+At last, 𝑧ˆ0 is decoded into the synthesized mammogram image using       ation, we use Intersection over Union (IoU) and Pixel Accuracy (PA)
+the VAE decoder D as 𝑥ˆ0 = D (𝑧ˆ0 ). This process not only ensures       during real mask and corresponding generated image’s mask, as
+the generation of realistic mammograms with precise control over         shown in Fig. 2. IoU measures the overlap between corresponding
+the semantic mask, which includes the lesion, breast, and their tran-    regions of two masks, while PA quantifies the percentage of same
+sitional areas, effectively modeling their anatomical relationships,     pixels in the two masks. IoU and PA can be formulated as:
+but also emphasizes the lesion region through its morphological
+and radiomic characteristics, aligning it with clinical knowledge.                                                  |𝑃 ∩ 𝐺 |
+                                                                                                         IoU =                                           (10)
+                                                                                                                    |𝑃 ∪ 𝐺 |
+4 EXPERIMENTS                                                                                                 Í
+                                                                                                                   𝑖 I(𝑝𝑖 = 𝑔𝑖 )
+                                                                                                      PA =                             (11)
+4.1 Materials and Details                                                                                   𝑁
+                                                                         where 𝐺 and 𝑔𝑖 represent the real mask and its pixel value, and 𝑃
+   Dataset. All experiments have been conducted on the public
+                                                                         and 𝑝𝑖 denote the generated image’s mask and its pixel value. 𝑁 is
+dataset VinDr-Mammo [21], using only the cranial-caudal oblique
+                                                                         the total number of pixels in the mask. IoU and PA are computed
+(CC) images. We split the dataset into a training set of 6704 im-
+                                                                         for each individual image in the test set and then averaged.
+ages, a validation set of 748 images, and a test set of 1871 images,
+with the number of images containing mass (one or more) being               Implementation Details. The entire framework is implemented in
+373, 45, and 104, respectively. For all images, we first apply the       PyTorch, and trained on two NVIDIA A100 80GB GPUs. The version
+algorithm for the maximum connected component to remove the              of Stable Diffusion we use is v1.5. In our gate fusion module, 𝑚, 𝑛,
+extraneous black background and resize the images to 256 × 256.          and 𝑘 are set to 5. When applying Gaussian blur to the breast mask
+Subsequently, truncation normalization is utilized to enhance the        M, the 𝜎 is set to 1.5. AdamW optimizer with an initial learning rate
+MM ’25, October 27–31, 2025, Dublin, Ireland                                                          Xin Li, Kaixiang Yang, Qiang Li, Zhiwei Wang
+
+
+  Real Image                Mask               SPADE         pSp           SR3           ControlNet        Seg-Diff         GCDM(ours)
+
+
+
+
+Figure 3: Visual results on the VinDr-Mammo dataset. We compare our GCDM with several SOTA methods, i.e., SPADE, pSp, SR3,
+ControlNet and Seg-Diff. Our approach provides superior visual quality in terms of realism, lesion consistency, and anatomical
+coherence. The yellow arrows indicate the synthesized mass regions with different methods.
+
+
+of 1𝑒 − 4 is used for optimization. To ensure training stability and     Table 1: Quantitative comparison with existing methods on
+generation equality, we set {𝛽𝑖 }𝑇𝑖=1 to linearly vary from 8.5𝑒 − 4     VinDr-Mammo dataset. Bold: Best result. Underline: Second-
+to 0.012. GCDM is trained for 400 epochs using a batch size of           best result.
+32 for each GPU. The total steps 𝑇 are set as 1000 and 50 steps
+are used during inference. We employ the CFG strategy, where                  Method       FID↓    Mass IoU %↑      Breast IoU %↑       PA %↑
+during training, the input conditions are randomly masked with a              SPADE        51.60       83.57             97.67          98.40
+probability of 0.1, and during inference, the guidance scale is set to
+7.5 to achieve high-quality generation results.                                 pSp        45.92       71.51             95.08          96.65
+                                                                                SR3        39.28       84.02             97.08          98.04
+4.2     Comparison with SOTA Methods                                        ControlNet     33.67       79.36             97.42          98.27
+   Quantitative Comparison. We compare our GCDM with several                  Seg-Diff     30.50       79.34             96.94          98.01
+SOTA methods on the VinDr-Mammo dataset, including GAN-                   GCDM(Ours)       26.77       86.30             97.63          98.41
+based methods (SPADE [23], pSp [26]) and diffusion-based methods
+(SR3 [28], Seg-Diff [14], ControlNet [42]). All compared methods
+use the same train-test split as our approach.                           conditioning input. For ControlNet [42], we first fine-tune Stable
+   SPADE [23] and pSp [26] are mask-controlled synthesis methods         Diffusion v1.5 on the mammogram dataset using the Diffusers li-
+designed for natural scenes. We utilized the official implementations    brary, then train the mask-controlled branch. For Seg-Diff [14],
+to train these models for mammogram synthesis. SR3 [28], origi-          we follow the official implementation, replacing breast MRI with
+nally a super-resolution method, uses interpolated low-resolution        mammogram images.
+images as control conditions. In our adaptation for mammogram              The results shown in Table 1 demonstrate significant improve-
+synthesis, we replace the low-resolution images with masks as the        ment in most evaluation metrics compared to the SOTA methods,
+Mammogram Synthesis via Gated Conditional Diffusion Model                                            MM ’25, October 27–31, 2025, Dublin, Ireland
+
+
+   Real Image                Hard                 Soft 1.0       Soft 1.5        Soft 2.0            Soft 2.5               Soft 3.0
+
+
+
+
+      Seed1
+
+
+
+
+      Seed2
+
+
+
+
+      Seed1
+
+
+
+
+      Seed2
+
+
+
+Figure 4: Visualization of breast mask softness variations. Each column demonstrates progressively increasing degrees of
+softness, with yellow arrows highlighting the synthesized mass regions.
+
+
+particularly in the FID and Mass IoU. Our method markedly im-         that adhere to both geometric and radiomic features. This is of
+proves FID and Mass IoU by 12.2% and 2.71% compared to second-        significant clinical importance.
+best result, with corresponding p-values of 0.025 and 0.039, indi-
+cating a statistically significant improvements of our model. The        Qualitative Comparison. We visually compare the synthesis re-
+comparison results on Breast IoU and PA show that all methods per-    sults inferred by GCDM and several SOTA methods, including
+form well in global control, with our method showing only a slight    SPADE [23], pSp [26],SR3 [28], Seg-Diff [14] and ControlNet [42],
+improvement in PA. Based on the results from the four metrics,        on the VinDr-Mammo dataset. Fig. 3 presents several cases of mam-
+our method, while achieving better performance in overall breast      mogram synthesis. SPADE exhibits lower breast tissue realism,
+synthesis control as other SOTA methods, leverages our designed       while pSp lacks control over the lesions. SR3 struggles with synthe-
+mass control branch to accurately and realistically generate masses   sizing multiple lesions, and both ControlNet and Seg-Diff demon-
+                                                                      strate poor consistency between the generated lesions and the input
+                                                                      mask. In contrast, our method synthesizes mammograms that are
+MM ’25, October 27–31, 2025, Dublin, Ireland                                                                     Xin Li, Kaixiang Yang, Qiang Li, Zhiwei Wang
+
+
+Table 2: Ablation study of the proposed components of                      4.4      The softness of the breast mask
+GCDM on VinDr-Mammo. LCB, RF, and GF represent Le-
+                                                                           In our method, we use soft labels obtained by applying Gaussian
+sion Control Branch, Radiomics Features, and Gated Fusion,
+                                                                           blurring to hard labels to enhance the model’s ability to capture
+respectively.
+                                                                           the interaction between the breast and the lesion. Here, we investi-
+                                                                           gate the impact of both hard and soft labels with varying Gaussian
+  LCB      RF    GF      FID↓     Mass IoU %↑   Breast IoU %↑   PA %↑      variances on generation performance. Considering that soft labels
+    ×      —      —     31.25         83.48         96.45       97.62      enhance anatomical coherence between lesions and surrounding
+   ✓       ×      —     29.60         84.97         96.69       97.98      tissues through appropriate boundary blurring, we focus on evalu-
+                                                                           ating two key metrics: FID for generation quality and Mass IoU for
+   ✓       ✓      ×     28.21         85.78         97.37       98.24
+                                                                           lesion control. The Table 3 presents the results for hard labels, soft
+   ✓       ✓      ✓     26.77         86.30        97.63        98.41      labels with different variance.
+
+                                                                                  Table 3: The impact of hard labels and soft labels.
+
+visually closer to real images, with richer breast tissue details. The           Labels       Hard    Soft 1.0    Soft 1.5   Soft 2.0   Soft 2.5   Soft 3.0
+mass produced by our method align more accurately with the se-                    FID↓        27.23    28.84       26.77      22.86      20.62      20.89
+mantic segmentation mask, and the transition between lesions and               Mass IoU %↑    86.19    86.83       86.30      85.36      84.20      83.00
+surrounding tissue is more natural, avoiding abrupt boundaries.
+Overall, our approach provides superior visual quality in terms of
+realism, lesion consistency, and anatomical coherence.                        From the results, we observe that using soft labels with a variance
+                                                                           of 1.5 reduces the FID score and increases the mass IoU compared to
+                                                                           hard labels, indicating improvements in both the quality of mammo-
+4.3     Ablation Study                                                     gram generation and the control over mass regions. As the variance
+In the ablation study, we first investigate the key components of          of the soft labels increases further, the FID continues to decrease,
+GCDM, i.e., Lesion Condition Branch (LCB), and the subcomponents           suggesting enhanced image quality. However, the mass IoU drops
+Radiomics Features (RF) and Gated Fusion (GF) within Branch. The           significantly, indicating that the increased blur weakens the control
+effects of these modules are validated by sequentially adding them         over the mass boundary, as shown in Fig. 4. This trade-off under-
+to the baseline, with the results shown in Table 2:                        scores the balance between image quality and precise mass control,
+                                                                           leading us to select soft labels with a variance of 1.5.
+      • Baseline: Without the lesion control branch, the breast mask
+        𝑀 and noisy latent are concatenated as input to the denoising
+                                                                           5     CONCLUSION
+        network 𝜖𝜃 . This configuration results in low-quality outputs,
+        with the highest FID value of 31.25 and a poor Mass IoU of         In this paper, we introduce a Gated Conditional Diffusion Model
+        83.48%.                                                            (GCDM) for controlled mammogram image synthesis, addressing
+      • Baseline+LCB: Adding the Lesion Control Branch, where              the challenges of fine-grained control over lesions and maintaining
+        the geometric features of the mass mask 𝑀𝑚𝑎𝑠𝑠 are used as          anatomical consistency. Our approach incorporates a hybrid mech-
+        conditional controls, results in a significant improvement.        anism combining concatenation and cross-attention techniques
+        The FID decreases by 1.65, and the Mass IoU increases by           within the diffusion process. The concatenation with soft labels
+        1.49%, indicating better quality and more accurate lesion          ensures the consistency between the lesion and the surrounding
+        control.                                                           tissue. And the cross-attention mechanism enables precise con-
+      • Baseline+LCB+RF: By adding Radiomics Features, which               trol over the lesion’s characteristics with the gated conditioning
+        are concatenated with geometric features, the FID decreases        branch, dynamically selecting and fusing the most relevant radiomic
+        by 1.39, and the Mass IoU increases by 0.81%. While the            and geometric lesion properties. Extensive experimental results on
+        combined condition results in more precise mass control,           the VinDr-Mammo dataset demonstrate that our proposed GCDM
+        directly concatenating features from two different domains         significantly improves mammogram image synthesis quality and
+        (geometric and radiomic) fails to effectively provide sufficient   outperforms previous state-of-the-art methods in lesion control
+        control for mass generation.                                       and anatomical consistency. Our method provides an effective solu-
+      • Full GCDM: When all components are included, the model             tion for medical image generation, with substantial potential for
+        achieves the best performance with an FID of 26.77, Mass IoU       advancing research and clinical applications.
+        of 86.30%, Breast IoU of 97.63%, and PA of 98.41%. Ultimately,
+        our GCDM significantly improves the anatomical consis-             ACKNOWLEDGMENTS
+        tency, lesion control, and overall realism of the generated        This work was supported in part by National Natural Science Foun-
+        mammogram images.                                                  dation of China (Grant No.62202189), research grants from Wuhan
+                                                                           United Imaging Healthcare Surgical Technology Co., Ltd.
+   Overall, the ablation study demonstrates the crucial contribu-
+tion of the Condition Branch, including Radiomics Features and             REFERENCES
+Gate Fusion, to maintaining high-quality and controllable lesion            [1] Wenting Chen, Pengyu Wang, Hui Ren, Lichao Sun, Quanzheng Li, Yixuan
+synthesis.                                                                      Yuan, and Xiang Li. 2024. Medical image synthesis via fine-grained image-text
+Mammogram Synthesis via Gated Conditional Diffusion Model                                                                           MM ’25, October 27–31, 2025, Dublin, Ireland
+
+
+     alignment and anatomy-pathology prompting. In International Conference on                   et al. 2021. Learning transferable visual models from natural language supervision.
+     Medical Image Computing and Computer-Assisted Intervention. Springer, 240–250.              In International conference on machine learning. PMLR, 8748–8763.
+ [2] Prafulla Dhariwal and Alexander Nichol. 2021. Diffusion models beat gans on            [25] Tianhe Ren, Shilong Liu, Ailing Zeng, Jing Lin, Kunchang Li, He Cao, Jiayu Chen,
+     image synthesis. Advances in neural information processing systems 34 (2021),               Xinyu Huang, Yukang Chen, Feng Yan, et al. 2024. Grounded sam: Assembling
+     8780–8794.                                                                                  open-world models for diverse visual tasks. arXiv preprint arXiv:2401.14159
+ [3] Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley,               (2024).
+     Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. Generative adversarial        [26] Elad Richardson, Yuval Alaluf, Or Patashnik, Yotam Nitzan, Yaniv Azar, Stav
+     nets. Advances in neural information processing systems 27 (2014).                          Shapiro, and Daniel Cohen-Or. 2021. Encoding in style: a stylegan encoder for
+ [4] Anees Ur Rehman Hashmi, Ibrahim Almakky, Mohammad Areeb Qazi, Santosh                       image-to-image translation. In Proceedings of the IEEE/CVF conference on computer
+     Sanjeev, Vijay Ram Papineni, Jagalpathy Jagdish, and Mohammad Yaqub. 2024.                  vision and pattern recognition. 2287–2296.
+     Xreal: Realistic anatomy and pathology-aware x-ray generation via controllable         [27] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn
+     diffusion model. arXiv preprint arXiv:2403.09240 (2024).                                    Ommer. 2022. High-resolution image synthesis with latent diffusion models. In
+ [5] Yang Heng, Ma Yinghua, Fiaz Gul Khan, Ahmad Khan, Farman Ali, Ahmad Ali                     Proceedings of the IEEE/CVF conference on computer vision and pattern recognition.
+     AlZubi, and Zeng Hui. 2024. Survey: application and analysis of generative                  10684–10695.
+     adversarial networks in medical images. Artificial Intelligence Review 58, 2 (2024),   [28] Chitwan Saharia, Jonathan Ho, William Chan, Tim Salimans, David J Fleet, and
+     39.                                                                                         Mohammad Norouzi. 2022. Image super-resolution via iterative refinement. IEEE
+ [6] Jonathan Ho, Ajay Jain, and Pieter Abbeel. 2020. Denoising diffusion probabilistic          transactions on pattern analysis and machine intelligence 45, 4 (2022), 4713–4726.
+     models. Advances in neural information processing systems 33 (2020), 6840–6851.        [29] Jiaming Song, Chenlin Meng, and Stefano Ermon. 2020. Denoising diffusion
+ [7] Hedayatollah Hosseini, Milan MS Obradović, Martin Hoffmann, Kathryn L                       implicit models. arXiv preprint arXiv:2010.02502 (2020).
+     Harper, Maria Soledad Sosa, Melanie Werner-Klein, Lahiri Kanth Nanduri, Chris-         [30] Zizhao Sun, Huiqin Jiang, Ling Ma, Zhan Yu, and Hongwei Xu. 2022. Transformer
+     tian Werno, Carolin Ehrl, Matthias Maneck, et al. 2016. Early dissemination seeds           based multi-view network for mammographic image classification. In Interna-
+     metastasis in breast cancer. Nature 540, 7634 (2016), 552–558.                              tional conference on medical image computing and computer-assisted intervention.
+ [8] Jie Hu, Li Shen, and Gang Sun. 2018. Squeeze-and-excitation networks. In Proceed-           Springer, 46–54.
+     ings of the IEEE conference on computer vision and pattern recognition. 7132–7141.     [31] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jon Shlens, and Zbigniew
+ [9] Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, and Alexei A Efros. 2017. Image-to-               Wojna. 2016. Rethinking the inception architecture for computer vision. In
+     image translation with conditional adversarial networks. In Proceedings of the              Proceedings of the IEEE conference on computer vision and pattern recognition.
+     IEEE conference on computer vision and pattern recognition. 1125–1134.                      2818–2826.
+[10] Annie Julie Joseph, Priyansh Dwivedi, Jiffy Joseph, Seenia Francis, Pournami           [32] Joost JM Van Griethuysen, Andriy Fedorov, Chintan Parmar, Ahmed Hosny,
+     PN, Jayaraj PB, Ashna V Shamsu, and Praveen Sankaran. 2024. Prior-guided                    Nicole Aucoin, Vivek Narayan, Regina GH Beets-Tan, Jean-Christophe Fillion-
+     generative adversarial network for mammogram synthesis. Biomedical Signal                   Robin, Steve Pieper, and Hugo JWL Aerts. 2017. Computational radiomics system
+     Processing and Control 87 (2024), 105456.                                                   to decode the radiographic phenotype. Cancer research 77, 21 (2017), e104–e107.
+[11] Sharif Amit Kamran, Khondker Fariha Hossain, Alireza Tavakkoli, Stewart Lee            [33] A Vaswani. 2017. Attention is all you need. Advances in Neural Information
+     Zuckerbrod, and Salah A Baker. 2021. Vtgan: Semi-supervised retinal image                   Processing Systems (2017).
+     synthesis and disease prediction using vision transformers. In Proceedings of the      [34] Guotai Wang, Xiangde Luo, Ran Gu, Shuojue Yang, Yijie Qu, Shuwei Zhai, Qianfei
+     IEEE/CVF international conference on computer vision. 3235–3245.                            Zhao, Kang Li, and Shaoting Zhang. 2023. PyMIC: A deep learning toolkit
+[12] Tero Karras. 2019. A Style-Based Generator Architecture for Generative Adver-               for annotation-efficient medical image segmentation. Computer Methods and
+     sarial Networks. arXiv preprint arXiv:1812.04948 (2019).                                    Programs in Biomedicine 231 (2023), 107398.
+[13] Diederik P Kingma. 2013. Auto-encoding variational bayes. arXiv preprint               [35] Shanshan Wang, Cheng Li, Rongpin Wang, Zaiyi Liu, Meiyun Wang, Hongna
+     arXiv:1312.6114 (2013).                                                                     Tan, Yaping Wu, Xinfeng Liu, Hui Sun, Rui Yang, et al. 2021. Annotation-efficient
+[14] Nicholas Konz, Yuwen Chen, Haoyu Dong, and Maciej A Mazurowski. 2024.                       deep learning for automatic medical image segmentation. Nature communications
+     Anatomically-controllable medical image generation with segmentation-guided                 12, 1 (2021), 5915.
+     diffusion models. In International Conference on Medical Image Computing and           [36] Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Andrew Tao, Jan Kautz, and Bryan
+     Computer-Assisted Intervention. Springer, 88–98.                                            Catanzaro. 2018. High-resolution image synthesis and semantic manipulation
+[15] Ruoshi Liu, Rundi Wu, Basile Van Hoorick, Pavel Tokmakov, Sergey Zakharov,                  with conditional gans. In Proceedings of the IEEE conference on computer vision
+     and Carl Vondrick. 2023. Zero-1-to-3: Zero-shot One Image to 3D Object.                     and pattern recognition. 8798–8807.
+     arXiv:2303.11328 [cs.CV]                                                               [37] Weilun Wang, Jianmin Bao, Wengang Zhou, Dongdong Chen, Dong Chen, Lu
+[16] Chia-Feng Lu, Fei-Ting Hsu, Kevin Li-Chun Hsieh, Yu-Chieh Jill Kao, Sho-Jen                 Yuan, and Houqiang Li. 2022. Semantic image synthesis via diffusion models.
+     Cheng, Justin Bo-Kai Hsu, Ping-Huei Tsai, Ray-Jade Chen, Chao-Ching Huang,                  arXiv preprint arXiv:2207.00050 (2022).
+     Yun Yen, et al. 2018. Machine learning–based radiomics for molecular subtyping         [38] Zhiwei Wang, Junlin Xian, Kangyi Liu, Xin Li, Qiang Li, and Xin Yang. 2023.
+     of gliomas. Clinical Cancer Research 24, 18 (2018), 4429–4436.                              Dual-view correlation hybrid attention network for robust holistic mammogram
+[17] Ricardo Montoya-del Angel, Karla Sam-Millan, Joan C Vilanova, and Robert                    classification. arXiv preprint arXiv:2306.10676 (2023).
+     Martí. 2024. MAM-E: Mammographic synthetic image generation with diffusion             [39] McKell Woodland, John Wood, Brian M Anderson, Suprateek Kundu, Ethan
+     models. Sensors 24, 7 (2024), 2076.                                                         Lin, Eugene Koay, Bruno Odisio, Caroline Chung, Hyunseon Christine Kang,
+[18] SM Moss, Lennarth Nyström, Hakan Jonsson, E Paci, E Lynge, S Njor, and M                    Aradhana M Venkatesan, et al. 2022. Evaluating the performance of StyleGAN2-
+     Broeders. 2012. The impact of mammographic screening on breast cancer mortal-               ADA on medical images. In International Workshop on Simulation and Synthesis
+     ity in Europe: a review of trend studies. Journal of medical screening 19, 1_suppl          in Medical Imaging. Springer, 142–153.
+     (2012), 26–32.                                                                         [40] Zhaohu Xing, Sicheng Yang, Sixiang Chen, Tian Ye, Yijun Yang, Jing Qin, and
+[19] Chong Mou, Xintao Wang, Liangbin Xie, Yanze Wu, Jian Zhang, Zhongang Qi,                    Lei Zhu. 2024. Cross-conditioned diffusion model for medical image to im-
+     and Ying Shan. 2024. T2i-adapter: Learning adapters to dig out more controllable            age translation. In International Conference on Medical Image Computing and
+     ability for text-to-image diffusion models. In Proceedings of the AAAI Conference           Computer-Assisted Intervention. Springer, 201–211.
+     on Artificial Intelligence, Vol. 38. 4296–4304.                                        [41] Hu Ye, Jun Zhang, Sibo Liu, Xiao Han, and Wei Yang. 2023. Ip-adapter: Text
+[20] Inye Na, Jonghun Kim, Eun Sook Ko, and Hyunjin Park. 2024. RadiomicsFill-                   compatible image prompt adapter for text-to-image diffusion models. arXiv
+     Mammo: Synthetic Mammogram Mass Manipulation with Radiomics Features.                       preprint arXiv:2308.06721 (2023).
+     In International Conference on Medical Image Computing and Computer-Assisted           [42] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. 2023. Adding conditional con-
+     Intervention. Springer, 723–733.                                                            trol to text-to-image diffusion models. In Proceedings of the IEEE/CVF International
+[21] Hieu T Nguyen, Ha Q Nguyen, Hieu H Pham, Khanh Lam, Linh T Le, Minh                         Conference on Computer Vision. 3836–3847.
+     Dao, and Van Vu. 2023. VinDr-Mammo: A large-scale benchmark dataset for                [43] Jiayuan Zhu, Abdullah Hamdi, Yunli Qi, Yueming Jin, and Junde Wu. 2024. Medi-
+     computer-aided diagnosis in full-field digital mammography. Scientific Data 10,             cal sam 2: Segment medical images as video via segment anything model 2. arXiv
+     1 (2023), 277.                                                                              preprint arXiv:2408.00874 (2024).
+[22] Junzhi Ning, Cheng Tang, Kaijin Zhou, Diping Song, Lihao Liu, Ming Hu, Wei
+     Li, Yanzhou Su, Tianbing Li, Jiyao Liu, et al. 2025. RetinaLogos: Fine-Grained
+     Synthesis of High-Resolution Retinal Images Through Captions. arXiv preprint
+     arXiv:2505.12887 (2025).
+[23] Taesung Park, Ming-Yu Liu, Ting-Chun Wang, and Jun-Yan Zhu. 2019. Semantic
+     image synthesis with spatially-adaptive normalization. In Proceedings of the
+     IEEE/CVF conference on computer vision and pattern recognition. 2337–2346.
+[24] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+     Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+MM ’25, October 27–31, 2025, Dublin, Ireland                                                                           Xin Li, Kaixiang Yang, Qiang Li, Zhiwei Wang
+
+
+A     THE PRACTICALITY OF GCDM                                                Table 4: Classification performance. Training (Tr) and test
+                                                                              (Ts) datasets show benign/malignant case counts.
+
+                                                                                   Model         Tr         Tr(ours)            Ts       Acc         AUC       F1
+                                                                                ResNet-50     191/227              -           57/47     0.673       0.663    0.605
+                                                                                ResNet-50     191/227      1910/2270           57/47    0.712       0.701     0.651
+                                                                                  ViT-B/16    191/227              -           57/47     0.654       0.656    0.640
+                                                                                  ViT-B/16    191/227      1910/2270           57/47    0.692      0.682      0.628
+
+
+                                                                              C      ABLATION W/O MEDSAM
+Figure 5: Controllable mammogram synthesis results with                       To evaluate the impact of segmentation source on GCDM per-
+GCDM. The first row shows hand-drawn masks with vary-                         formance, we replaced MedSAM with GroundedSAM2 [25] and
+ing masses, accompanied by radiomic features, guiding the                     MedSAM2 [43] during inference, while keeping the trained model
+GCDM model to generate semantically consistent images.                        unchanged. The synthesized images were then compared with the
+                                                                              corresponding real images. As shown in Table 5, different segmenta-
+                                                                              tion tools have limited influence on model performance, indicating
+   To further evaluate the practicality of our GCDM, we also inves-           that the superior results of our method primarily stem from the
+tigate the generation performance of model when only manually                 effectiveness of the model design itself.
+defined mask and radiomic features are used. Since 𝑓 reflects the
+radiomic properties of the mass and cannot be generated randomly                      Table 5: Segmentation Tools Impact on GCDM.
+without constraints, we first calculate the mean, minimum, and
+maximum value for each dimension of 𝑓 using all samples contain-
+                                                                                      Tools            FID↓    Mass IoU %↑             Breast IoU %↑          PA %↑
+ing mass. We then define a template 𝑓𝑡𝑒𝑚𝑝 using the mean values.
+During manual definition, for each dimension, we randomly sample                     MedSAM            26.77            86.30                97.63            98.41
+                               𝑖
+a variation 𝛿𝑖 ∈ [min(𝑓𝑖 ) − 𝑓𝑡𝑒𝑚𝑝                𝑖
+                                   , max(𝑓𝑖 ) − 𝑓𝑡𝑒𝑚𝑝 ], resulting in the       GroundedSAM2           26.78            84.75                98.34            98.88
+final manual radiomic features 𝑓𝑚𝑎𝑛𝑢𝑎𝑙 :                                            MedSAM2            26.72            85.88                98.37            98.90
+                      1            2                    67
+         𝑓𝑚𝑎𝑛𝑢𝑎𝑙 = [𝑓𝑡𝑒𝑚𝑝 + 𝛿 1, 𝑓𝑡𝑒𝑚𝑝 + 𝛿 2, . . . , 𝑓𝑡𝑒𝑚𝑝 + 𝛿 67 ]   (12)
+Thus, by combining the manually defined breast and mass masks,                D      DIFFERENT RESOLUTIONS
+we can generate mammogram images with reasonable radiomic
+properties and geometric shapes.                                              We conducted experiments at both 256×256 and 512×512 resolu-
+   Fig. 5 shows mammographic images generated without a mass,                 tions by adjusting the size of the latent space in our model. Results
+with a single mass, and with multiple masses, using manually drawn            in Table 6 show that 256×256 offers a good trade-off between perfor-
+breast masks and mass features generated from 𝑓𝑡𝑒𝑚𝑝 as conditional            mance and efficiency. Moreover, this resolution is clinically mean-
+controls. As observed, the generated results are highly realistic, with       ingful and commonly used in prior classification studies[30, 38].
+the interaction between the mass and surrounding tissue well. This            Therefore, we adopt 256×256 in the main experiments.
+further demonstrates the clinical applicability of our GCDM.
+                                                                              Table 6: Comparison of different resolutions. G denotes GPU
+B     CLINICAL VALIDATION                                                     memory usage, Tr and Ts represent training and testing, re-
+                                                                              spectively, while d and s stand for days and seconds.
+We conducted an additional downstream experiment to evaluate
+the clinical utility of our synthesized mammogram images, focus-
+                                                                                      GPU Tr/Ts       Time Tr/Ts         FID     Mass IoU        Breast IoU     PA
+ing on benign versus malignant classification. We used the VinDr-
+Mammo dataset and followed standard clinical practice by grouping              256     33G/17G         1.1d/3.2s        26.77        86.30         97.63       98.41
+BI-RADS categories 1–3 as benign and 4–5 as malignant. Follow-                 512     77G/19G         2.2d/5.6s        27.60        87.07         97.70       98.46
+ing [22], two widely used classification backbones were tested:
+ResNet-50 and ViT-B/16. Both models were trained either on real
+images only or on real images augmented with our synthesized
+data, and evaluated on a held-out real test set.
+   The results in Table 4 show that augmentation with our synthe-
+sized images consistently improves performance across backbones.
+For ResNet-50, accuracy improved from 0.673 to 0.712, AUC from
+0.663 to 0.701, and F1-score from 0.605 to 0.651. For ViT-B/16, ac-
+curacy improved from 0.654 to 0.692 and AUC from 0.656 to 0.682.
+These findings demonstrate the practical value of our model for
+enhancing downstream tasks.
+

@@ -1,0 +1,7 @@
+model,role,canonical_source,compatibility_path,lifecycle
+ascr,primary_method,/root/code/ascr,,active
+lefusion,sota_comparator,/root/code/lefusion,,locked_supporting
+gcdm,sota_comparator,/root/code/gcdm,,locked_supporting
+spade,baseline_module,/root/code/ascr/dmgr_medical/spade_baseline.py,,retained_baseline
+ddpm_inpainting,baseline_module,/root/code/ascr/dmgr_medical/ddpm_inpainting.py,,retained_baseline
+frd_score,evaluation_tool,/root/code/tools/frd-score,,tool

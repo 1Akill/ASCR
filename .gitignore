@@ -1,7 +1,7 @@
+ascr/.git.bak/
 DMGR/.git.bak/
 .git.bak/
 
-.claude/settings.local.json
 .worktrees/
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
@@ -10,6 +10,20 @@ __pycache__/
 *.pyc
 .pytest_cache/
 **/.pytest_cache/
+
+# Rebuildable local R package library and high-resolution figure exports.
+# Figure PNG/SVG source artifacts remain trackable; TIFF files are regenerated
+# for submission from the checked-in plotting scripts.
+docs/figures/**/*.tiff
+
+# Keep rendered research-idea cards, not transient retrieval/model phase caches.
+docs/idea_runs/**/phase0/
+docs/idea_runs/**/phase1/
+docs/idea_runs/**/phase2_generate/
+docs/idea_runs/**/phase2_select/
+docs/idea_runs/**/phase3_collision/
+docs/idea_runs/**/phase3_critique/
+docs/idea_runs/**/phase4/*.json
 
 # Local secrets and machine-specific credentials must never enter Git.
 .env
@@ -20,7 +34,6 @@ zm.txt
 
 # Local literature cache. Bibliographic conclusions belong in docs/;
 # downloaded papers and extracted text remain machine-local.
-DMGR/papers/
 
 *.pt
 *.pth
@@ -40,32 +53,11 @@ training/
 runs/
 
 # Third-party repositories stay as independent Git checkouts. Reproducible
-# local changes are tracked as patches under DMGR/vendor_patches/.
-DMGR/external/GCDM/
-DMGR/external/LeFusion/
-DMGR/external/frd-score/
+# local changes are tracked as patches under ascr/vendor_patches/.
+gcdm/
+lefusion/
+tools/frd-score/
 
-# Tracked lightweight snapshots from /root/autodl-tmp.
-autodl-tmp/*
-!autodl-tmp/dmgr-cbis/
-!autodl-tmp/dmgr-cbis/**
-!autodl-tmp/dmgr-data/
-autodl-tmp/dmgr-data/*
-!autodl-tmp/dmgr-data/patches-v1/
-!autodl-tmp/dmgr-data/patches-v1/**
-!autodl-tmp/dmgr-data/patches-local-80-filtered-v1/
-!autodl-tmp/dmgr-data/patches-local-80-filtered-v1/**
-!autodl-tmp/dmgr-data/reports/
-!autodl-tmp/dmgr-data/reports/**
-!autodl-tmp/dmgr-data/synthetic/
-!autodl-tmp/dmgr-data/synthetic/**
-!autodl-tmp/dmgr-data/rectified/
-!autodl-tmp/dmgr-data/rectified/**
-!autodl-tmp/dmgr-data/rectified-smoke-step50k30k/
-!autodl-tmp/dmgr-data/rectified-smoke-step50k30k/**
-!autodl-tmp/dmgr-data/lesion-level/
-!autodl-tmp/dmgr-data/lesion-level/**
-!autodl-tmp/dmgr-data/samples/
-!autodl-tmp/dmgr-data/samples/**
-!autodl-tmp/dmgr-data/downstream/
-!autodl-tmp/dmgr-data/downstream/**
+# Experiment datasets and outputs live outside the repository. Summaries and
+# provenance belong under docs/ and ascr/experiments/.
+autodl-tmp/
