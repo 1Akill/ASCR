@@ -1,4 +1,0 @@
-method,adaptation,validation_cpm_mean,validation_cpm_std,frozen_cbis_cpm_mean,frozen_cbis_cpm_std,frd_v1,fid_clean_descriptive,lesion_iou,component_recall,mask_spill_ratio
-repaired_ascr,task_matched_global_local_rectification_step_020,0.651944,0.015101,0.624294,0.015353,5.4321,78.82,0.6358,0.8977,0.0110
-lefusion_15k,official_3d_core_repeated_depth_2p5d,0.660902,0.025587,0.595706,0.026287,5.6068,103.40,0.0396,0.1010,0.0850
-gcdm_5k,official_2d_architecture_last_finite_checkpoint,0.638445,0.021376,0.580613,0.023364,5.8362,109.95,0.2981,0.8674,0.6354

@@ -1,4 +1,0 @@
-name,path,exists,declared_split,rows,patients,manifest_split_values,patients_outside_declared_split,outside_patient_ids
-ASCR,/root/autodl-tmp/dmgr-data/synthetic/clean_manifests/ascr_n128_clean_manifest.csv,True,val,128,38,val,0,
-SIMPLE,/root/autodl-tmp/dmgr-data/synthetic/clean_manifests/simple_n128_clean_manifest.csv,True,val,128,38,val,0,
-COPY,/root/autodl-tmp/dmgr-data/synthetic/clean_manifests/copy_n128_clean_manifest.csv,True,val,128,38,val,0,

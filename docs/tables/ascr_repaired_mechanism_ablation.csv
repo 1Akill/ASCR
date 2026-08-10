@@ -1,6 +1,0 @@
-method,global_prior,local_prior,joint_trajectory,gradient_rectification,step_size,cpm_mean,cpm_std
-single_local_repaint,0,1,0,0,,0.622333,0.016989
-local_posthoc,0,1,0,0,,0.635086,0.020122
-global_local_no_grad,1,1,1,0,,0.631975,0.013215
-original_ascr,1,1,1,1,0.40,0.629736,0.017515
-repaired_ascr,1,1,1,1,0.20,0.651944,0.015101

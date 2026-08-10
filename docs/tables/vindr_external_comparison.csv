@@ -1,7 +1,0 @@
-method,vindr_cpm_mean,vindr_cpm_std,mean_normal_fp_per_patch,mean_normal_fp_per_patch_std,normal_fp_at_cbis_target_4,normal_fp_at_cbis_target_4_std
-Repaired ASCR step=0.20,0.827826,0.023750,9.143700,0.179937,12.353000,0.429859
-Original ASCR step=0.40,0.799304,0.017287,8.377950,0.551750,12.153500,0.472857
-Global+Local no-gradient,0.791304,0.012359,8.457700,0.648384,12.036000,0.593877
-LeFusion 15k,0.745739,0.065065,6.436000,1.114553,9.670250,1.199960
-Real-only,0.744348,0.018610,7.679700,1.128428,11.811250,0.428169
-GCDM 5k,0.565565,0.085496,6.026450,1.237959,10.354250,1.676901

@@ -1,6 +1,0 @@
-method,support_background_mae,support_background_edge_mae,support_background_ssim,outside_mask_mae,outside_mask_max_abs,outside_support_mae,outside_support_max_abs,calc_component_count,calc_total_area,calc_cluster_span,lesion_peak_contrast,lesion_highpass_p95,highpass_p95_standardized_shift
-global_only_repaint,0.013691,0.033957,0.829944,0.000089,0.056803,0,0,0.045455,0.060606,0.000000,0.010667,0.007120,-1.482384
-single_local_repaint,0.019136,0.052961,0.684162,0.000124,0.134106,0,0,1.303030,5.969697,5.002569,0.165076,0.080139,12.937080
-local_posthoc,0.009734,0.034039,0.847613,0.000071,0.093286,0,0,1.242424,7.515152,6.413553,0.164711,0.073832,11.691581
-global_local_no_grad,0.014560,0.042012,0.820214,0.000095,0.058883,0,0,1.424242,6.196970,6.737189,0.130481,0.065326,10.011933
-repaired_ascr,0.014066,0.038444,0.828724,0.000092,0.055734,0,0,1.318182,4.454545,6.320773,0.111263,0.059951,8.950357
