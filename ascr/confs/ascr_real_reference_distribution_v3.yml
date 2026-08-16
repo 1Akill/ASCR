@@ -1,0 +1,28 @@
+name: ascr_real_reference_distribution_v3
+status: frozen
+
+inputs:
+  real_manifest: /root/autodl-tmp/datasets/cbis-ddsm/processed/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  source_manifest: /root/autodl-tmp/dmgr-data/ascr-no-sparse-hf-confirm-v1/calibrated/w_o_sparse_hf/calibrated_manifest.csv
+
+conditional_distribution:
+  fixed_components: [0.05, 0.10, 0.25, 0.50]
+  adaptive_component: conditional_real_reference_strength
+  distribution_offset: 0
+  assignment: balanced_locked_cycle
+  neighbors: 32
+  reference_quantile: 0.25
+  min_strength: 0.05
+  max_strength: 1.0
+  grid_step: 0.005
+
+projection:
+  inpaint_method: Telea
+  inpaint_radius: 5
+  alpha_dilate: 4
+  alpha_blur_sigma: 2.0
+
+output:
+  directory: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest
+  manifest: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/manifest.csv
+  audit: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/audit.json
