@@ -17,44 +17,14 @@ try:
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import _bootstrap  # noqa: F401
 
-from dmgr_medical.downstream.records import (
-    Record,
-    global_negative_records as _global_negative_records,
-    local_records as _local_records,
-    manifest_sha256 as _manifest_sha256,
-    named_manifest as _named_manifest,
-    negative_records_from_manifest as _negative_records_from_manifest,
-    oversampled_positive_records as _oversampled_positive_records,
-    synthetic_positive_records as _synthetic_positive_records,
-)
-from dmgr_medical.downstream.datasets import PatchClassificationDataset
-from dmgr_medical.downstream.samplers import (
-    DrawIndexedSampler,
-    FixedRatioBatchSampler,
-    MorphRebalanceBatchSampler,
-    SourceBalancedBatchSampler,
-    StrengthPhaseBatchSampler,
-)
-from dmgr_medical.downstream.metrics import (
-    auc as _auc,
-    average_precision as _average_precision,
-    classification_metrics as _metrics,
-    evaluate as _evaluate,
-    sensitivity_at_fpr as _sensitivity_at_fpr,
-)
 from dmgr_medical.downstream.trainer import (
-    class_weights as _class_weights,
     seed_everything as _seed_everything,
     train_group as _train_group,
-    write_records as _write_records,
 )
 from dmgr_medical.downstream.config import (
     parse_args as _parse_args,
-    resolve_component_seeds,
-    validate_hard_negative_args,
 )
 from dmgr_medical.downstream.experiment import build_experiment_records
-from dmgr_medical.downstream.reporting import write_report as _report
 
 
 def parse_args():
@@ -62,18 +32,7 @@ def parse_args():
 
 
 def main() -> None:
-    args = resolve_component_seeds(parse_args())
-    validate_hard_negative_args(args)
-    args.negative_crop_manifest_sha256 = (
-        _manifest_sha256(args.negative_crop_manifest)
-        if args.negative_crop_manifest is not None
-        else None
-    )
-    args.hard_negative_manifest_sha256 = (
-        _manifest_sha256(args.hard_negative_manifest)
-        if args.hard_negative_manifest is not None
-        else None
-    )
+    args = parse_args()
     if args.device == "auto":
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
@@ -97,7 +56,6 @@ def main() -> None:
         )
         results.append(result)
         print(json.dumps(result, sort_keys=True))
-    _report(results, args.output_dir, args)
 
 
 if __name__ == "__main__":

@@ -5,20 +5,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dmgr-medical"
 version = "0.1.0"
-description = "Medical-image data adapters for DMGR"
+description = "Frozen ASCR mammography model"
 requires-python = ">=3.10"
 dependencies = [
   "matplotlib>=3.9,<4",
   "numpy>=1.26",
   "opencv-python-headless>=4.10,<5",
   "pandas>=2.2,<3",
-  "pydicom>=3,<4",
   "Pillow>=10",
+  "PyYAML>=6,<7",
+  "scikit-image>=0.24,<1",
+  "scikit-learn>=1.5,<2",
+  "scipy>=1.13,<2",
+  "torch>=2.11",
+  "torchvision>=0.26",
 ]
 
 [tool.setuptools.packages.find]
-include = ["conf_mgt*", "dmgr_medical*", "guided_diffusion*", "utils*"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
+include = ["dmgr_medical*", "guided_diffusion*", "scripts*", "utils*"]

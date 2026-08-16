@@ -18,9 +18,6 @@ import torch
 import joblib
 from scipy.special import logit
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 from skimage.filters import frangi
 
 from dmgr_medical.evaluation.fp_stratification import appearance_descriptors
@@ -169,11 +166,6 @@ def fit_reducers(train: pd.DataFrame) -> dict[str, object]:
     features = train.loc[:, BASE_FEATURES].to_numpy(dtype=np.float64)
     labels = train["hit"].to_numpy(dtype=np.int64)
     weights = balanced_sample_weights(labels)
-    logistic = make_pipeline(
-        StandardScaler(),
-        LogisticRegression(C=0.2, class_weight="balanced", max_iter=1000),
-    )
-    logistic.fit(features, labels)
     tree = HistGradientBoostingClassifier(
         learning_rate=0.05,
         max_iter=120,
@@ -183,7 +175,7 @@ def fit_reducers(train: pd.DataFrame) -> dict[str, object]:
         random_state=1729,
     )
     tree.fit(features, labels, sample_weight=weights)
-    return {"logistic": logistic, "histgb": tree}
+    return {"histgb": tree}
 
 
 def add_reducer_scores(frame: pd.DataFrame, reducers: dict[str, object]) -> pd.DataFrame:
@@ -281,7 +273,7 @@ def evaluate_score(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--group", default="w_o_sparse_hf")
+    parser.add_argument("--group", default="real_reference_distribution")
     parser.add_argument("--cbis-global-manifest", type=Path, required=True)
     parser.add_argument("--cbis-train-positive-manifest", type=Path, required=True)
     parser.add_argument("--cbis-test-positive-manifest", type=Path, required=True)
@@ -375,8 +367,6 @@ def main() -> None:
     metric_rows: list[dict[str, object]] = []
     score_columns = [
         "first_score",
-        "logistic",
-        "first_x_logistic",
         "histgb",
         "first_x_histgb",
     ]

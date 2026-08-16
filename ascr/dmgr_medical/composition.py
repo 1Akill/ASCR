@@ -1,12 +1,7 @@
-"""Synthetic lesion composition baselines."""
+"""Image composition utilities used by ASCR generation."""
 
 from __future__ import annotations
 
-import csv
-import hashlib
-import json
-import math
-import shutil
 from pathlib import Path
 from typing import Any
 
@@ -15,24 +10,10 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from dmgr_medical.stratification import (
-    CLINICAL_METADATA_COLUMNS,
-    clinical_metadata_from_row,
-)
+from dmgr_medical.stratification import clinical_metadata_from_row
 
 
 _MANIFEST_COLUMNS = {"kind", "split", "image_path"}
-SUPPORTED_COMPOSITION_MODES = frozenset(
-    {"copy_paste", "simple_insert", "mask_inpaint_baseline"}
-)
-
-
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def read_gray(path: Path) -> np.ndarray:
@@ -224,30 +205,6 @@ def soft_alpha(mask: np.ndarray, *, dilate: int, blur_sigma: float) -> np.ndarra
     return np.clip(alpha, 0.0, 1.0)
 
 
-def _mask_inpaint_baseline_region(
-    region: np.ndarray,
-    adjusted_local: np.ndarray,
-    lesion: np.ndarray,
-    support: np.ndarray,
-) -> np.ndarray:
-    """Classical mask-conditioned inpaint baseline for a synthetic positive."""
-    inpaint_mask = support.astype(np.uint8) * 255
-    region_u8 = np.round(region).clip(0, 255).astype(np.uint8)
-    inpainted = cv2.inpaint(region_u8, inpaint_mask, 3.0, cv2.INPAINT_TELEA).astype(np.float32)
-
-    local_bg = (
-        float(np.median(adjusted_local[~lesion]))
-        if (~lesion).any()
-        else float(np.median(adjusted_local))
-    )
-    lesion_response = np.maximum(adjusted_local - local_bg, 0.0)
-    core_alpha = soft_alpha(lesion, dilate=1, blur_sigma=0.8).astype(np.float32)
-    core_alpha = np.where(lesion, np.maximum(core_alpha, 0.85), core_alpha * 0.25)
-
-    composed = inpainted + lesion_response * core_alpha
-    return np.clip(composed, 0, 255)
-
-
 def valid_insert_locations(
     background: np.ndarray,
     patch_size: int,
@@ -306,218 +263,3 @@ def match_local_intensity(local: np.ndarray, region: np.ndarray, lesion: np.ndar
     scale = float(np.clip(scale, 0.75, 1.25))
     adjusted = (local_float - local_bg) * scale + region_bg
     return np.clip(adjusted, 0, 255)
-
-
-def _compose(
-    background: np.ndarray,
-    local: np.ndarray,
-    *,
-    mode: str,
-    rng: np.random.Generator,
-    tissue_threshold: int,
-    min_tissue_fraction: float,
-    max_location_attempts: int,
-    alpha_dilate: int,
-    alpha_blur_sigma: float,
-) -> dict[str, Any]:
-    if mode not in SUPPORTED_COMPOSITION_MODES:
-        raise ValueError(f"mode must be one of {sorted(SUPPORTED_COMPOSITION_MODES)}")
-
-    lesion = lesion_mask(local)
-    alpha = soft_alpha(lesion, dilate=alpha_dilate, blur_sigma=alpha_blur_sigma)
-    support = alpha > 0.01
-    patch_size = local.shape[0]
-    top, left = valid_insert_locations(
-        background,
-        patch_size,
-        rng,
-        tissue_threshold=tissue_threshold,
-        min_tissue_fraction=min_tissue_fraction,
-        attempts=max_location_attempts,
-    )
-    region = background[top : top + patch_size, left : left + patch_size].astype(np.float32)
-    adjusted_local = match_local_intensity(local, region, lesion)
-    alpha3 = alpha.astype(np.float32)
-
-    simple_region = region * (1.0 - alpha3) + adjusted_local * alpha3
-
-    if mode == "copy_paste":
-        hard_alpha = lesion.astype(np.float32)
-        composed_region = region * (1.0 - hard_alpha) + adjusted_local * hard_alpha
-    elif mode == "simple_insert":
-        composed_region = simple_region
-    elif mode == "mask_inpaint_baseline":
-        composed_region = _mask_inpaint_baseline_region(
-            region,
-            adjusted_local,
-            lesion,
-            support,
-        )
-    else:
-        raise ValueError(f"Unsupported mode: {mode}")
-
-    output = background.astype(np.float32).copy()
-    output[top : top + patch_size, left : left + patch_size] = np.clip(
-        composed_region,
-        0,
-        255,
-    )
-    hard_canvas = np.zeros(background.shape, dtype=np.uint8)
-    support_canvas = np.zeros(background.shape, dtype=np.uint8)
-    alpha_canvas = np.zeros(background.shape, dtype=np.uint8)
-    hard_canvas[top : top + patch_size, left : left + patch_size] = lesion.astype(np.uint8) * 255
-    support_canvas[top : top + patch_size, left : left + patch_size] = support.astype(np.uint8) * 255
-    alpha_canvas[top : top + patch_size, left : left + patch_size] = np.round(alpha * 255).astype(np.uint8)
-    return {
-        "image": np.round(output).clip(0, 255).astype(np.uint8),
-        "lesion_mask": hard_canvas,
-        "support_mask": support_canvas,
-        "alpha_mask": alpha_canvas,
-        "bbox": bbox(hard_canvas > 0),
-        "top": top,
-        "left": left,
-        "patch_size": patch_size,
-    }
-
-
-def _write_grid(paths: list[Path], destination: Path, max_images: int = 256) -> None:
-    selected = paths[:max_images]
-    if not selected:
-        return
-    with Image.open(selected[0]) as first:
-        width, height = first.size
-    side = math.ceil(math.sqrt(len(selected)))
-    grid = Image.new("L", (side * width, side * height))
-    for index, path in enumerate(selected):
-        with Image.open(path).convert("L") as image:
-            grid.paste(image, ((index % side) * width, (index // side) * height))
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    grid.save(destination)
-
-
-def compose_dataset(
-    *,
-    mode: str,
-    output_dir: Path,
-    count: int,
-    seed: int,
-    background_records: list[dict[str, Any]],
-    local_records: list[dict[str, Any]],
-    overwrite: bool,
-    tissue_threshold: int,
-    min_tissue_fraction: float,
-    max_location_attempts: int,
-    alpha_dilate: int,
-    alpha_blur_sigma: float,
-) -> dict[str, Any]:
-    if mode not in SUPPORTED_COMPOSITION_MODES:
-        raise ValueError(f"mode must be one of {sorted(SUPPORTED_COMPOSITION_MODES)}")
-    if count <= 0:
-        raise ValueError("count must be positive")
-    output_dir = Path(output_dir)
-    if output_dir.exists():
-        if not overwrite:
-            raise FileExistsError(f"Output directory already exists: {output_dir}")
-        shutil.rmtree(output_dir)
-    images_dir = output_dir / "images"
-    masks_dir = output_dir / "masks"
-    support_dir = output_dir / "support_masks"
-    alpha_dir = output_dir / "alpha_masks"
-    for directory in (images_dir, masks_dir, support_dir, alpha_dir):
-        directory.mkdir(parents=True, exist_ok=True)
-
-    rng = np.random.default_rng(seed)
-    records: list[dict[str, Any]] = []
-    image_paths: list[Path] = []
-    for index in range(count):
-        background_record = background_records[index % len(background_records)]
-        local_record = local_records[int(rng.integers(0, len(local_records)))]
-        background_path = Path(background_record["path"])
-        local_path = Path(local_record["path"])
-        background = read_gray(background_path)
-        local = read_gray(local_path)
-        if local.shape[0] != local.shape[1]:
-            raise ValueError(f"Local patch must be square: {local_path}")
-        result = _compose(
-            background,
-            local,
-            mode=mode,
-            rng=rng,
-            tissue_threshold=tissue_threshold,
-            min_tissue_fraction=min_tissue_fraction,
-            max_location_attempts=max_location_attempts,
-            alpha_dilate=alpha_dilate,
-            alpha_blur_sigma=alpha_blur_sigma,
-        )
-        filename = f"sample_{index:05d}.png"
-        image_path = images_dir / filename
-        mask_path = masks_dir / filename
-        support_path = support_dir / filename
-        alpha_path = alpha_dir / filename
-        save_gray(image_path, result["image"])
-        save_gray(mask_path, result["lesion_mask"])
-        save_gray(support_path, result["support_mask"])
-        save_gray(alpha_path, result["alpha_mask"])
-        image_paths.append(image_path)
-        records.append(
-            {
-                "sample_id": Path(filename).stem,
-                "mode": mode,
-                "seed": seed,
-                "image_path": str(image_path.resolve()),
-                "mask_path": str(mask_path.resolve()),
-                "support_mask_path": str(support_path.resolve()),
-                "alpha_mask_path": str(alpha_path.resolve()),
-                "background_path": str(background_path.resolve()),
-                "local_path": str(local_path.resolve()),
-                "top": result["top"],
-                "left": result["left"],
-                "patch_size": result["patch_size"],
-                "bbox_left": result["bbox"][0],
-                "bbox_top": result["bbox"][1],
-                "bbox_width": result["bbox"][2],
-                "bbox_height": result["bbox"][3],
-                "image_sha256": file_sha256(image_path),
-                "mask_sha256": file_sha256(mask_path),
-                **_composite_clinical_metadata(
-                    background_metadata=background_record.get("metadata", {}),
-                    local_metadata=local_record.get("metadata", {}),
-                ),
-            }
-        )
-
-    manifest_path = output_dir / "manifest.csv"
-    with manifest_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]))
-        writer.writeheader()
-        writer.writerows(records)
-    _write_grid(image_paths, output_dir / "grid.png")
-    metadata = {
-        "mode": mode,
-        "count": count,
-        "seed": seed,
-        "background_count": len(background_records),
-        "local_count": len(local_records),
-        "tissue_threshold": tissue_threshold,
-        "min_tissue_fraction": min_tissue_fraction,
-        "alpha_dilate": alpha_dilate,
-        "alpha_blur_sigma": alpha_blur_sigma,
-        "manifest": str(manifest_path.resolve()),
-    }
-    (output_dir / "metadata.json").write_text(
-        json.dumps(metadata, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    return metadata
-
-
-_sha256 = file_sha256
-_read_gray = read_gray
-_save_gray = save_gray
-_source_records = source_records
-_generated_source_records = generated_source_records
-_lesion_mask = lesion_mask
-_soft_alpha = soft_alpha
-_valid_insert_locations = valid_insert_locations
-_bbox = bbox
-_match_local_intensity = match_local_intensity

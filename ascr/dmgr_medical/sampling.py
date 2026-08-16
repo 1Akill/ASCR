@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import json
 import math
 import time
@@ -36,14 +35,6 @@ REQUIRED_DIFFUSION_CONFIG_KEYS = {
     "rescale_timesteps",
     "rescale_learned_sigmas",
 }
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _checkpoint_step(value: Any) -> int:
@@ -81,14 +72,12 @@ def save_sample_artifacts(
     height, width = pixels.shape[-2:]
     grid_side = math.ceil(math.sqrt(len(pixels)))
     grid = Image.new("L", (grid_side * width, grid_side * height))
-    sample_sha256: dict[str, str] = {}
     for index, tensor in enumerate(pixels[:, 0]):
         image = Image.frombytes("L", (width, height), tensor.contiguous().numpy().tobytes())
         filename = f"sample_{index:05d}.png"
         path = samples_dir / filename
         image.save(path)
         grid.paste(image, ((index % grid_side) * width, (index // grid_side) * height))
-        sample_sha256[filename] = _sha256(path)
 
     grid_path = output_dir / "grid.png"
     grid.save(grid_path)
@@ -96,8 +85,6 @@ def save_sample_artifacts(
     result.update(
         {
             "num_samples": len(pixels),
-            "sample_sha256": sample_sha256,
-            "grid_sha256": _sha256(grid_path),
         }
     )
     metadata_path = output_dir / "metadata.json"
@@ -170,7 +157,6 @@ def sample_checkpoint(
         "source_checkpoint": package.get(
             "source_checkpoint", str(checkpoint.resolve())
         ),
-        "source_sha256": package["source_sha256"],
         "step": package["step"],
         "sample_shape": list(samples.shape[1:]),
         "batch_size": batch_size,
@@ -198,7 +184,6 @@ def export_ema_checkpoint(source: Path, destination: Path) -> dict[str, Any]:
         "ema": state["ema"],
         "config": state["config"],
         "source_checkpoint": str(source),
-        "source_sha256": _sha256(source),
     }
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)

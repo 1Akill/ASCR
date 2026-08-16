@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Ensemble evaluator: resnet18 + densenet121, seed-9201.
+"""Frozen ResNet-18 + DenseNet-121 ensemble evaluator.
 
 Uses CBIS train candidates for reducer fitting, CBIS validation normals for
 threshold calibration, and frozen CBIS test blocks plus external cohorts for
@@ -8,14 +8,17 @@ evaluation. first_score is the mean probability of the two backbones.
 """
 import argparse
 import csv
-import sys
 from pathlib import Path
+
+try:
+    from scripts import _bootstrap  # noqa: F401
+except ModuleNotFoundError:  # pragma: no cover
+    import _bootstrap  # noqa: F401
 
 import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/root/code/ascr")
 from dmgr_medical.evaluation.froc import (
     _load_model, _read_gray, _score_candidate_grid, _component_filter_mask,
     _nms, _mask_hit,
@@ -177,7 +180,7 @@ def main() -> None:
     scored.to_csv(args.output_dir / "candidate_scores.csv", index=False)
 
     summary = []
-    for score_column in ["first_score", "first_x_histgb", "first_x_logistic", "histgb", "logistic"]:
+    for score_column in ["first_score", "histgb", "first_x_histgb"]:
         summary += evaluate_score(
             scored,
             score_column=score_column,

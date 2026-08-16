@@ -44,7 +44,71 @@ diffusion_priors:
     timestep_sampler: uniform
 
 generation:
+  global_checkpoint: /root/autodl-tmp/checkpoints/trained/ascr-diffusion/global-256/checkpoints/step_0050000.pt
+  local_checkpoint: /root/autodl-tmp/checkpoints/trained/ascr-diffusion/local-80-filtered/checkpoints/step_0030000.pt
+  background_dir: /root/autodl-tmp/dmgr-data/samples/global-256-ddpm1000-reject-v1-n256-seed-4701
+  local_dir: /root/autodl-tmp/dmgr-data/samples/local-80-filtered-ddpm1000-reject-morph-n256-seed-4701-step-0030000
+  background_manifest: /root/autodl-tmp/dmgr-data/patches-v1/patch_manifest_clinical.csv
+  background_kind: global
+  background_split: train
+  local_manifest: /root/autodl-tmp/dmgr-data/patches-local-80-filtered-v1/patch_manifest_clinical.csv
+  local_kind: local
+  local_split: train
+  output_dir: /root/autodl-tmp/experiments/ascr/ascr-frozen-generation-v1
+  count: 66
+  batch_size: 8
   seed: 9101
+  device: cuda:0
+  injection_mode: ascr_score_rect
+  lambda_schedule: power
+  lambda_min: 0.3
+  lambda_max: 1.0
+  lambda_power: 0.7
+  lambda_switch_frac: 0.7
+  ring_width: 0
+  ring_alpha: 0.0
+  anatomy_gate_gamma: 0.0
+  anatomy_complexity_window: 9
+  anatomy_complexity_tissue_mask: 1
+  ascr_step_size: 0.2
+  ascr_hf_weight: 0.0
+  ascr_sparse_boost: 0.0
+  ascr_dc_weight: 3.0
+  ascr_x0_target_weight: 1.0
+  ascr_topk_fraction: 1.0
+  ascr_topk_min_pixels: 1
+  ascr_topk_max_pixels: 6400
+  ascr_topk_temperature: 0.05
+  ascr_adaptive_topk: false
+  ascr_topk_small_area_threshold: 100.0
+  ascr_topk_large_area_threshold: 400.0
+  ascr_topk_small_fraction: 0.10
+  ascr_topk_medium_fraction: 0.05
+  ascr_topk_large_fraction: 0.03
+  ascr_count_weight: 0.1
+  ascr_calibrated_x0_weight: 1.0
+  ascr_contrast_weight: 4.0
+  ascr_contrast_target: 0.28
+  ascr_boundary_preserve_weight: 0.0
+  ascr_core_erode: 0
+  ascr_boundary_guard_width: 2
+  ascr_boundary_blend: 0.5
+  ascr_boundary_blend_distance_width: 2
+  ascr_boundary_blend_distance_power: 1.0
+  ascr_boundary_trajectory_lock_width: 2
+  ascr_boundary_trajectory_lock_weight: 0.25
+  ascr_boundary_trajectory_lock_distance_width: 2
+  ascr_boundary_trajectory_lock_distance_power: 1.0
+  ascr_edge_preserve_weight: 0.0
+  ascr_edge_laplacian_weight: 0.0
+  ascr_dark_halo_weight: 0.0
+  ascr_dark_halo_margin: 0.0
+  tissue_threshold: 5
+  min_tissue_fraction: 0.70
+  max_location_attempts: 500
+  alpha_dilate: 4
+  alpha_blur_sigma: 2.0
+  overwrite: false
   synthetic_positive_count: 66
   manifest: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/manifest.csv
   audit: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/audit.json
