@@ -1,0 +1,216 @@
+name: ascr_optimal_frozen_v1
+status: model_configuration_frozen
+frozen_on: 2026-08-16
+scope: training_generation_inference_and_scoring
+selection_closed: true
+result_status: not_frozen_pending_protocol_compliant_rerun
+
+decision:
+  generation_variant: real_reference_conditional_distribution_v3
+  downstream_detector: resnet18_densenet121_probability_ensemble
+  candidate_reducer: hist_gradient_boosting_13_features
+  final_score: first_score_times_histgb_probability
+  reducer_exponent: 1.0
+  rationale: existing_best_outputs_and_current_code_use_first_score_times_histgb
+  supersedes_for_current_ensemble:
+    - historical_alpha4_development_reference
+    - docs/paper/BEST_CONFIG_2026-08-07.md
+  selection_policy: do_not_select_or_tune_on_frozen_test_or_external_datasets
+
+diffusion_priors:
+  global:
+    image_size: 256
+    channels: 1
+    checkpoint: /root/autodl-tmp/checkpoints/trained/ascr-diffusion/global-256/checkpoints/step_0050000.pt
+    train_steps: 50000
+    batch_size: 4
+  local:
+    image_size: 80
+    channels: 1
+    checkpoint: /root/autodl-tmp/checkpoints/trained/ascr-diffusion/local-80-filtered/checkpoints/step_0030000.pt
+    train_steps: 30000
+    batch_size: 48
+  shared_training:
+    optimizer: AdamW
+    learning_rate: 0.0001
+    weight_decay: 0.0
+    precision: bf16
+    gradient_norm_clip: 1.0
+    ema_decay: 0.9999
+    diffusion_steps: 1000
+    beta_schedule: linear
+    beta_start: 0.0001
+    beta_end: 0.02
+    timestep_sampler: uniform
+
+generation:
+  seed: 9101
+  synthetic_positive_count: 66
+  manifest: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/manifest.csv
+  audit: /root/autodl-tmp/experiments/ascr/ascr-real-reference-distribution-v3/manifest/audit.json
+  active_rectification:
+    ascr_step_size: 0.2
+    ascr_dc_weight: 3.0
+    ascr_x0_target_weight: 1.0
+    ascr_calibrated_x0_weight: 1.0
+    ascr_contrast_weight: 4.0
+    ascr_contrast_target: 0.28
+    ascr_count_weight: 0.1
+    ascr_topk_fraction: 1.0
+    ascr_topk_min_pixels: 1
+    ascr_topk_max_pixels: 6400
+    ascr_topk_temperature: 0.05
+    ascr_boundary_blend: 0.5
+    ascr_boundary_guard_width: 2
+    ascr_boundary_trajectory_lock_width: 2
+    ascr_boundary_trajectory_lock_weight: 0.25
+    ascr_boundary_trajectory_lock_distance_width: 2
+    ascr_boundary_trajectory_lock_distance_power: 1.0
+    rectification_step_schedule: constant
+    confidence_schedule: constant
+  disabled_components:
+    ascr_hf_weight: 0.0
+    ascr_sparse_boost: 0.0
+    ring_width: 0
+    ring_alpha: 0.0
+    anatomy_gate_gamma: 0.0
+    trust_region_enabled: false
+    componentwise_topk: false
+    component_coverage_weight: 0.0
+    missing_component_weight: 0.0
+    boundary_preserve_weight: 0.0
+    edge_preserve_weight: 0.0
+    edge_laplacian_weight: 0.0
+    dark_halo_weight: 0.0
+  strength_distribution:
+    fixed_components: [0.05, 0.10, 0.25, 0.50]
+    adaptive_component: conditional_real_reference_strength
+    assignment: balanced_locked_cycle
+    component_counts: [14, 13, 13, 13, 13]
+    reference_bank_size: 445
+    neighbors: 32
+    reference_quantile: 0.25
+    min_strength: 0.05
+    max_strength: 1.0
+    grid_step: 0.005
+    require_exact_outside_support: true
+  replay_contract:
+    lambda_schedule: power
+    lambda_max: 1.0
+    lambda_power: 0.7
+    lambda_implementation: "(1 - t / (T - 1)) ** 0.7"
+    inpaint_method: Telea
+    inpaint_radius: 5
+    mask_dilate_pixels: 4
+    gaussian_blur_sigma: 2.0
+    note: these_fields_are_locked_here_because_the_original_manifest_audit_did_not_serialize_all_of_them
+
+downstream_training:
+  architectures: [resnet18, densenet121]
+  pretrained_weights: null
+  completed_model_seeds: [9201, 3407, 42]
+  additional_model_seeds_allowed: true
+  sampler_seed: 9101
+  augmentation_seed: 9101
+  negative_crop_seed: 9101
+  image_size: 80
+  steps: 800
+  swa_start_step: 640
+  batch_size: 64
+  eval_batch_size: 256
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  loss: bce
+  synthetic_limit: 66
+  synthetic_positive_per_batch: 4
+  synthetic_loss_weight: 1.0
+  source_balanced_batches: true
+  real_positive_count: 445
+  real_negative_count: 3908
+  augmentation:
+    photometric_probability: 1.0
+    random_contrast: 0.08
+    random_intensity_shift: 0.04
+    random_noise_std: 0.015
+    random_translate_pixels: 4
+    random_blur_probability: 0.0
+    mixstyle_probability: 0.0
+  checkpoint_root: /root/autodl-tmp/experiments/ascr/ascr-backbone-v1/downstream
+  checkpoint_path_pattern: "seed{seed}_backbone_{architecture}/real_reference_distribution/model.pt"
+
+candidate_scoring:
+  crop_size: 80
+  stride: 32
+  nms_iou: 0.3
+  component_filter: light
+  first_score_formula: "0.5 * (sigmoid(resnet18_logit) + sigmoid(densenet121_logit))"
+  reducer:
+    type: HistGradientBoostingClassifier
+    feature_count: 13
+    features:
+      - first_logit
+      - mean_intensity
+      - std_intensity
+      - max_intensity
+      - p95_intensity
+      - p99_intensity
+      - laplacian_var
+      - high_frequency_energy
+      - bright_component_count
+      - largest_bright_component_area
+      - frangi_mean
+      - frangi_p95
+      - frangi_max
+    learning_rate: 0.05
+    max_iter: 120
+    max_leaf_nodes: 15
+    min_samples_leaf: 30
+    l2_regularization: 0.2
+    random_state: 1729
+    negative_candidates_per_training_image: 5
+    training_source: cbis_train_candidates_only
+    training_partition: "numeric patient_id mod 10 < 6"
+  final_score_formula: "first_score * histgb_probability"
+  reducer_exponent: 1.0
+
+data_locks:
+  cbis_train_positive:
+    path: /root/autodl-tmp/datasets/cbis-ddsm/processed/lesion-level/real-256-train-v1/manifest.csv
+  cbis_validation_positive:
+    path: /root/autodl-tmp/datasets/cbis-ddsm/processed/lesion-level/real-256-val-v1/manifest.csv
+  cbis_frozen_test_positive:
+    path: /root/autodl-tmp/datasets/cbis-ddsm/processed/lesion-level/real-256-test-v1/manifest.csv
+    blocks: 326
+    patients: 151
+  cbis_frozen_test_normal:
+    path: /root/autodl-tmp/datasets/cbis-ddsm/processed/patches-test-v1/patch_manifest.csv
+    blocks: 1136
+  inbreast_positive:
+    path: /root/autodl-tmp/datasets/inbreast/processed/lesion_patch_v2_cluster3/positive_manifest.csv
+  inbreast_normal:
+    path: /root/autodl-tmp/datasets/inbreast/processed/lesion_patch_v2_cluster3/normal_manifest.csv
+  vindr_positive:
+    path: /root/autodl-tmp/datasets/vindr-mammo/processed/patch256_frozen_v1/positive_manifest.csv
+  vindr_normal:
+    path: /root/autodl-tmp/datasets/vindr-mammo/processed/patch256_frozen_v1/normal_manifest.csv
+
+evaluation_contract:
+  task: mammography_microcalcification_detection
+  evaluation_unit: 256x256_block
+  fp_unit: FP_per_256x256_block
+  fp_targets: [0.25, 0.5, 1.0, 2.0, 4.0]
+  cpm_definition: arithmetic_mean_of_sensitivity_at_five_fp_targets
+  threshold_source: cbis_validation_global_normal_992_blocks_only
+  reducer_or_threshold_refit_on_external_data: forbidden
+  external_threshold_transfer: exact_cbis_validation_thresholds
+  include_zero_candidate_blocks: true
+  hit_rule: at_least_one_pixel_overlap_with_reference_mask
+  primary_internal_test:
+    positive_blocks: 326
+    normal_blocks: 1136
+  required_methods: 8
+  completed_model_seeds: [9201, 3407, 42]
+  additional_model_seeds_allowed: true
+  rerun_required: true
+  implementation_status: ready_for_protocol_compliant_rerun

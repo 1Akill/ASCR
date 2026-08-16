@@ -2,11 +2,9 @@
 # -*- coding: utf-8 -*-
 """Ensemble evaluator: resnet18 + densenet121, seed-9201.
 
-Exact mirror of screen_candidate_fp_reducer.py pipeline (stride=32, nms=0.3,
-component_filter=light, appearance+line descriptors, cbis_partition via
-SHA256(patient_id) mod 10 < 6) but first_score = mean of two backbone
-sigmoids on the same candidate grid. Output froc_metrics.csv compatible with
-existing comparison scripts.
+Uses CBIS train candidates for reducer fitting, CBIS validation normals for
+threshold calibration, and frozen CBIS test blocks plus external cohorts for
+evaluation. first_score is the mean probability of the two backbones.
 """
 import argparse
 import csv
@@ -20,12 +18,12 @@ import torch
 sys.path.insert(0, "/root/code/ascr")
 from dmgr_medical.evaluation.froc import (
     _load_model, _read_gray, _score_candidate_grid, _component_filter_mask,
-    _nms, _mask_hit, _threshold_for_fp,
+    _nms, _mask_hit,
 )
 from dmgr_medical.evaluation.fp_stratification import appearance_descriptors
 from scripts.screen_candidate_fp_reducer import (
     add_reducer_scores, fit_reducers, training_candidates, evaluate_score,
-    per_image_scores, line_descriptors, patient_in_training_partition,
+    line_descriptors, patient_in_training_partition, relocate_manifest_paths,
 )
 
 FP_TARGETS = [0.25, 0.5, 1.0, 2.0, 4.0]
@@ -104,7 +102,9 @@ def main() -> None:
     parser.add_argument("--resnet-model", type=Path, required=True)
     parser.add_argument("--densenet-model", type=Path, required=True)
     parser.add_argument("--cbis-global-manifest", type=Path, required=True)
-    parser.add_argument("--cbis-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-train-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-test-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-test-normal-manifest", type=Path, required=True)
     parser.add_argument("--inbreast-positive-manifest", type=Path, required=True)
     parser.add_argument("--inbreast-normal-manifest", type=Path, required=True)
     parser.add_argument("--vindr-positive-manifest", type=Path, required=True)
@@ -123,24 +123,39 @@ def main() -> None:
     model_rn = _load_model(args.resnet_model, device)
     model_dn = _load_model(args.densenet_model, device)
 
-    cbis_global = pd.read_csv(args.cbis_global_manifest)
-    cbis_train = cbis_global[cbis_global["split"] == "train"]
-    cbis_val = cbis_global[cbis_global["split"] == "val"]
-    cbis_pos = pd.read_csv(args.cbis_positive_manifest)
-    inb_norm = pd.read_csv(args.inbreast_normal_manifest)
-    inb_pos = pd.read_csv(args.inbreast_positive_manifest)
-    vd_norm = pd.read_csv(args.vindr_normal_manifest)
-    vd_pos = pd.read_csv(args.vindr_positive_manifest)
+    cbis_global = relocate_manifest_paths(pd.read_csv(args.cbis_global_manifest))
+    cbis_train = cbis_global[
+        cbis_global["kind"].eq("global") & cbis_global["split"].eq("train")
+    ]
+    cbis_val = cbis_global[
+        cbis_global["kind"].eq("global") & cbis_global["split"].eq("val")
+    ]
+    cbis_train_pos = relocate_manifest_paths(pd.read_csv(args.cbis_train_positive_manifest))
+    cbis_test_pos = relocate_manifest_paths(pd.read_csv(args.cbis_test_positive_manifest))
+    cbis_test_norm = relocate_manifest_paths(pd.read_csv(args.cbis_test_normal_manifest))
+    inb_norm = relocate_manifest_paths(pd.read_csv(args.inbreast_normal_manifest))
+    inb_pos = relocate_manifest_paths(pd.read_csv(args.inbreast_positive_manifest))
+    vd_norm = relocate_manifest_paths(pd.read_csv(args.vindr_normal_manifest))
+    vd_pos = relocate_manifest_paths(pd.read_csv(args.vindr_positive_manifest))
 
     comp_cache: dict = {}
     feat_cache: dict = {}
     rows: list[dict] = []
-    for frame, dataset, normal in [
-        (cbis_train, "cbis_normal", True), (cbis_val, "cbis_normal", True),
-        (cbis_pos, "cbis_positive", False),
+    specifications = [
+        (cbis_train, "cbis_train_normal", True),
+        (cbis_train_pos, "cbis_train_positive", False),
+        (cbis_val, "cbis_validation_normal", True),
+        (cbis_test_norm, "cbis_normal", True),
+        (cbis_test_pos, "cbis_positive", False),
         (inb_norm, "inbreast_normal", True), (inb_pos, "inbreast_positive", False),
         (vd_norm, "vindr_normal", True), (vd_pos, "vindr_positive", False),
-    ]:
+    ]
+    image_paths_by_dataset = {
+        dataset: frame["image_path"].astype(str).tolist()
+        for frame, dataset, _ in specifications
+        if dataset not in {"cbis_train_normal", "cbis_train_positive"}
+    }
+    for frame, dataset, normal in specifications:
         rows += candidate_rows_ensemble(
             model_rn, model_dn, frame, dataset=dataset, normal=normal, device=device,
             component_cache=comp_cache, feature_cache=feat_cache,
@@ -150,11 +165,11 @@ def main() -> None:
         print("done:", dataset, len(frame), flush=True)
 
     candidates = pd.DataFrame(rows)
-    candidates["cbis_partition"] = "external"
-    cbis = candidates["dataset"].str.startswith("cbis_")
-    candidates.loc[cbis, "cbis_partition"] = candidates.loc[cbis, "patient_id"].map(
-        lambda value: "train" if patient_in_training_partition(value) else "evaluate"
-    )
+    candidates["cbis_partition"] = "not_training"
+    reducer_pool = candidates["dataset"].isin({"cbis_train_normal", "cbis_train_positive"})
+    candidates.loc[reducer_pool, "cbis_partition"] = candidates.loc[
+        reducer_pool, "patient_id"
+    ].map(lambda value: "train" if patient_in_training_partition(value) else "evaluate")
 
     train = training_candidates(candidates)
     reducers = fit_reducers(train)
@@ -163,7 +178,11 @@ def main() -> None:
 
     summary = []
     for score_column in ["first_score", "first_x_histgb", "first_x_logistic", "histgb", "logistic"]:
-        summary += evaluate_score(scored, score_column=score_column)
+        summary += evaluate_score(
+            scored,
+            score_column=score_column,
+            image_paths_by_dataset=image_paths_by_dataset,
+        )
     with open(args.output_dir / "froc_metrics.csv", "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(summary[0].keys()))
         writer.writeheader()

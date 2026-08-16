@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -51,10 +50,30 @@ BASE_FEATURES = (
     "frangi_max",
 )
 
+PATH_RELOCATIONS = (
+    ("/root/autodl-tmp/dmgr-data/patches-test-v1/", "/root/autodl-tmp/datasets/cbis-ddsm/processed/patches-test-v1/"),
+    ("/root/autodl-tmp/dmgr-data/patches-v1/", "/root/autodl-tmp/datasets/cbis-ddsm/processed/patches-v1/"),
+    ("/root/autodl-tmp/dmgr-data/lesion-level/", "/root/autodl-tmp/datasets/cbis-ddsm/processed/lesion-level/"),
+    ("/root/autodl-tmp/dmgr-data/external/inbreast/processed/", "/root/autodl-tmp/datasets/inbreast/processed/"),
+    ("/root/autodl-tmp/dmgr-data/external/vindr-mammo-v1/processed/", "/root/autodl-tmp/datasets/vindr-mammo/processed/"),
+)
+
 
 def patient_in_training_partition(value: object) -> bool:
-    digest = hashlib.sha256(str(value).encode("utf-8")).hexdigest()
-    return int(digest[:8], 16) % 10 < 6
+    patient_number = int("".join(char for char in str(value) if char.isdigit()))
+    return patient_number % 10 < 6
+
+
+def relocate_manifest_paths(frame: pd.DataFrame) -> pd.DataFrame:
+    result = frame.copy()
+    for column in ("image_path", "mask_path"):
+        if column not in result:
+            continue
+        for old, new in PATH_RELOCATIONS:
+            result[column] = result[column].map(
+                lambda value: value.replace(old, new) if isinstance(value, str) else value
+            )
+    return result
 
 
 def line_descriptors(crop: np.ndarray) -> dict[str, float]:
@@ -177,33 +196,48 @@ def add_reducer_scores(frame: pd.DataFrame, reducers: dict[str, object]) -> pd.D
     return result
 
 
-def per_image_scores(frame: pd.DataFrame, column: str) -> list[np.ndarray]:
-    return [
-        group[column].to_numpy(dtype=np.float64)
-        for _, group in frame.groupby("image_path", sort=False)
-    ]
+def per_image_scores(
+    frame: pd.DataFrame,
+    column: str,
+    image_paths: list[str],
+) -> list[np.ndarray]:
+    grouped = {
+        str(image_path): group[column].to_numpy(dtype=np.float64)
+        for image_path, group in frame.groupby("image_path", sort=False)
+    }
+    return [grouped.get(path, np.asarray([], dtype=np.float64)) for path in image_paths]
 
 
 def evaluate_score(
     frame: pd.DataFrame,
     *,
     score_column: str,
+    image_paths_by_dataset: dict[str, list[str]],
 ) -> list[dict[str, object]]:
-    calibration = frame[
-        frame["dataset"].eq("cbis_normal")
-        & frame["cbis_partition"].eq("evaluate")
-    ]
-    calibration_scores = per_image_scores(calibration, score_column)
+    calibration = frame[frame["dataset"].eq("cbis_validation_normal")]
+    calibration_scores = per_image_scores(
+        calibration,
+        score_column,
+        image_paths_by_dataset["cbis_validation_normal"],
+    )
     rows: list[dict[str, object]] = []
     for target in FP_TARGETS:
         threshold = _threshold_for_fp(calibration_scores, target)
-        for dataset, group in frame.groupby("dataset", sort=False):
-            if dataset.startswith("cbis_"):
-                group = group[group["cbis_partition"].eq("evaluate")]
-            image_groups = list(group.groupby("image_path", sort=False))
+        for dataset, image_paths in image_paths_by_dataset.items():
+            if dataset == "cbis_validation_normal":
+                continue
+            group = frame[frame["dataset"].eq(dataset)]
+            image_groups = {
+                str(image_path): image
+                for image_path, image in group.groupby("image_path", sort=False)
+            }
             if dataset.endswith("normal"):
                 counts = np.asarray(
-                    [(image[score_column] >= threshold).sum() for _, image in image_groups],
+                    [
+                        int((image_groups[path][score_column] >= threshold).sum())
+                        if path in image_groups else 0
+                        for path in image_paths
+                    ],
                     dtype=np.float64,
                 )
                 rows.append(
@@ -220,7 +254,12 @@ def evaluate_score(
             else:
                 detected = []
                 nonlesion = []
-                for _, image in image_groups:
+                for path in image_paths:
+                    if path not in image_groups:
+                        detected.append(0)
+                        nonlesion.append(0)
+                        continue
+                    image = image_groups[path]
                     active = image[score_column].to_numpy() >= threshold
                     hits = image["hit"].to_numpy(dtype=bool)
                     detected.append(int(bool((active & hits).any())))
@@ -244,7 +283,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--group", default="w_o_sparse_hf")
     parser.add_argument("--cbis-global-manifest", type=Path, required=True)
-    parser.add_argument("--cbis-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-train-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-test-positive-manifest", type=Path, required=True)
+    parser.add_argument("--cbis-test-normal-manifest", type=Path, required=True)
     parser.add_argument("--inbreast-positive-manifest", type=Path, required=True)
     parser.add_argument("--inbreast-normal-manifest", type=Path, required=True)
     parser.add_argument("--vindr-positive-manifest", type=Path, required=True)
@@ -266,18 +307,36 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
     model = _load_model(args.run_dir / args.group / "model.pt", device)
-    cbis_normal = pd.read_csv(args.cbis_global_manifest)
-    cbis_normal = cbis_normal[
-        cbis_normal["kind"].eq("global") & cbis_normal["split"].eq("val")
+    cbis_global = relocate_manifest_paths(pd.read_csv(args.cbis_global_manifest))
+    cbis_train_normal = cbis_global[
+        cbis_global["kind"].eq("global") & cbis_global["split"].eq("train")
     ]
+    cbis_validation_normal = cbis_global[
+        cbis_global["kind"].eq("global") & cbis_global["split"].eq("val")
+    ]
+    cbis_train_positive = relocate_manifest_paths(pd.read_csv(args.cbis_train_positive_manifest))
+    cbis_test_positive = relocate_manifest_paths(pd.read_csv(args.cbis_test_positive_manifest))
+    cbis_test_normal = relocate_manifest_paths(pd.read_csv(args.cbis_test_normal_manifest))
+    inbreast_normal = relocate_manifest_paths(pd.read_csv(args.inbreast_normal_manifest))
+    inbreast_positive = relocate_manifest_paths(pd.read_csv(args.inbreast_positive_manifest))
+    vindr_normal = relocate_manifest_paths(pd.read_csv(args.vindr_normal_manifest))
+    vindr_positive = relocate_manifest_paths(pd.read_csv(args.vindr_positive_manifest))
     specifications = [
-        ("cbis_normal", cbis_normal, True),
-        ("cbis_positive", pd.read_csv(args.cbis_positive_manifest), False),
-        ("inbreast_normal", pd.read_csv(args.inbreast_normal_manifest), True),
-        ("inbreast_positive", pd.read_csv(args.inbreast_positive_manifest), False),
-        ("vindr_normal", pd.read_csv(args.vindr_normal_manifest), True),
-        ("vindr_positive", pd.read_csv(args.vindr_positive_manifest), False),
+        ("cbis_train_normal", cbis_train_normal, True),
+        ("cbis_train_positive", cbis_train_positive, False),
+        ("cbis_validation_normal", cbis_validation_normal, True),
+        ("cbis_normal", cbis_test_normal, True),
+        ("cbis_positive", cbis_test_positive, False),
+        ("inbreast_normal", inbreast_normal, True),
+        ("inbreast_positive", inbreast_positive, False),
+        ("vindr_normal", vindr_normal, True),
+        ("vindr_positive", vindr_positive, False),
     ]
+    image_paths_by_dataset = {
+        dataset: frame["image_path"].astype(str).tolist()
+        for dataset, frame in specifications
+        if dataset not in {"cbis_train_normal", "cbis_train_positive"}
+    }
     cache: dict = {}
     feature_cache: dict[tuple[str, int, int, int, int], dict[str, float]] = {}
     if args.feature_cache is not None and args.feature_cache.is_file():
@@ -304,11 +363,11 @@ def main() -> None:
         temporary_cache.replace(args.feature_cache)
         print(f"Saved {len(feature_cache)} cached window descriptors", flush=True)
     candidates = pd.DataFrame(rows)
-    candidates["cbis_partition"] = "external"
-    cbis = candidates["dataset"].str.startswith("cbis_")
-    candidates.loc[cbis, "cbis_partition"] = candidates.loc[cbis, "patient_id"].map(
-        lambda value: "train" if patient_in_training_partition(value) else "evaluate"
-    )
+    candidates["cbis_partition"] = "not_training"
+    reducer_pool = candidates["dataset"].isin({"cbis_train_normal", "cbis_train_positive"})
+    candidates.loc[reducer_pool, "cbis_partition"] = candidates.loc[
+        reducer_pool, "patient_id"
+    ].map(lambda value: "train" if patient_in_training_partition(value) else "evaluate")
     train = training_candidates(candidates)
     reducers = fit_reducers(train)
     scored = add_reducer_scores(candidates, reducers)
@@ -322,7 +381,13 @@ def main() -> None:
         "first_x_histgb",
     ]
     for score_column in score_columns:
-        metric_rows.extend(evaluate_score(scored, score_column=score_column))
+        metric_rows.extend(
+            evaluate_score(
+                scored,
+                score_column=score_column,
+                image_paths_by_dataset=image_paths_by_dataset,
+            )
+        )
     metrics = pd.DataFrame(metric_rows)
     metrics.to_csv(args.output_dir / "froc_metrics.csv", index=False)
     summary = (
@@ -339,10 +404,14 @@ def main() -> None:
                 **vars(args),
                 "features": list(BASE_FEATURES),
                 "fp_targets": list(FP_TARGETS),
-                "partition": "SHA256(patient_id) mod 10 < 6 trains reducer",
+                "partition": "numeric patient_id mod 10 < 6 trains reducer",
                 "negative_candidates_per_training_image": 5,
                 "training_candidates": len(train),
                 "training_positive_candidates": int(train["hit"].sum()),
+                "evaluation_image_counts": {
+                    dataset: len(paths)
+                    for dataset, paths in image_paths_by_dataset.items()
+                },
             },
             indent=2,
             sort_keys=True,
